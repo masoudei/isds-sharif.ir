@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { posts } from '../../data/site';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post: p } = Astro.props;
+const fa = '۰۱۲۳۴۵۶۷۸۹';
+const related = posts.filter((x) => x.slug !== p.slug && x.tag !== p.tag).slice(0, 2);
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+---
+
+<BaseLayout footerEdge={false} title={`${p.title} — بینش‌های ISDS`} description={p.summary}>
+  <PageHero
+    label={`Insight / ${p.tag}`}
+    title={p.title}
+    lead={p.summary}
+    crumbs={[['خانه', '/'], ['بینش‌ها', '/blog'], [p.tag, '/blog']]}
+    chips={[p.date, `مطالعهٔ ${p.read}`, p.author]}
+  />
+
+  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-article">
+    <div class="mx-auto grid max-w-[90rem] gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:py-20">
+      <nav class="hidden lg:block" aria-label="فهرست یادداشت">
+        <div class="sticky top-[9rem]">
+          <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
+            <span class="size-1.5 bg-current" aria-hidden="true"></span>Contents
+          </p>
+          <ul class="m-0 mt-5 flex list-none flex-col gap-0 p-0">
+            {p.body.map((s, i) => (
+              <li class="border-t border-(--color-navy,#102D6D)/12 last:border-b">
+                <a
+                  href={`#sec-${i + 1}`}
+                  data-spy-link
+                  aria-current={i === 0 ? 'true' : 'false'}
+                  class="flex items-baseline gap-3 py-3.5 text-[0.875rem] leading-[1.6] text-(--color-navy-300,#8796B6) no-underline transition-colors duration-200 hover:text-(--color-slate,#5B6478) aria-[current=true]:text-(--color-navy,#102D6D)"
+                >
+                  <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] tabular-nums aria-[current=true]:text-(--color-isds-blue,#4263FC)">{fa[i + 1]}</span>
+                  {s.h}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8 border border-(--color-navy,#102D6D)/14 p-4">
+            <p class="m-0 text-[0.75rem] leading-[1.7] text-(--color-slate,#5B6478)">این یادداشت بخشی از دانش فنی ISDS است؛ برای دریافت یادداشت‌های بعدی عضو خبرنامه شوید.</p>
+            <a href="/contact" class="mt-3 inline-flex items-center gap-2 text-[0.8125rem] leading-none text-(--color-isds-blue,#4263FC) no-underline">عضویت خبرنامه</a>
+          </div>
+        </div>
+      </nav>
+
+      <article class="max-w-[46rem]">
+        {p.body.map((s, i) => (
+          <section id={`sec-${i + 1}`} data-spy-panel class={`scroll-mt-32 ${i > 0 ? 'mt-12' : ''} ${reveal}`} data-enter data-stagger="body">
+            <h2 class="m-0 flex items-baseline gap-3 text-[clamp(1.25rem,2.2vw,1.625rem)] leading-[1.45] font-extrabold">
+              <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.75rem] leading-none tabular-nums text-(--color-isds-blue,#4263FC)">۰{i + 1}</span>
+              {s.h}
+            </h2>
+            {s.p.map((para, j) => (
+              <p class={`${i === 0 && j === 0 ? 'mt-5 text-[1.125rem] leading-[2] text-(--color-navy,#102D6D)' : 'mt-4 text-[1rem] leading-[2] text-(--color-slate,#5B6478)'}`}>{para}</p>
+            ))}
+          </section>
+        ))}
+
+        <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-(--color-navy,#102D6D)/14 pt-6">
+          <div class="flex items-center gap-3">
+            <span class="border border-(--color-navy,#102D6D)/16 px-2 py-1 text-[0.6875rem] leading-none text-(--color-slate,#5B6478)">{p.tag}</span>
+            <span class="text-[0.75rem] leading-none text-(--color-steel,#A3AABA)">{p.date}</span>
+          </div>
+          <span class="text-[0.75rem] leading-none text-(--color-slate,#5B6478)">{p.author}</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-article-related">
+    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 class="m-0 text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.35] font-extrabold">یادداشت‌های مرتبط</h2>
+        <a href="/blog" class="group inline-flex items-center gap-2.5 border-b border-(--color-navy,#102D6D)/35 pb-1.5 text-[0.875rem] leading-none text-(--color-navy,#102D6D) no-underline transition-colors duration-200 hover:border-(--color-isds-blue,#4263FC) hover:text-(--color-isds-blue,#4263FC)">
+          همهٔ یادداشت‌ها
+          <svg class="size-3.5 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+        </a>
+      </div>
+      <div class="mt-8 grid gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 sm:grid-cols-2">
+        {related.map((r) => (
+          <a href={`/blog/${r.slug}`} class={`group flex flex-col gap-3 bg-(--color-paper,#F6F7FA) p-6 no-underline transition-colors duration-300 hover:bg-(--color-bg,#ffffff) lg:p-7 ${reveal}`} data-enter data-stagger="related">
+            <span class="text-[0.6875rem] leading-none text-(--color-steel,#A3AABA)">{r.tag} · {r.date}</span>
+            <span class="text-[1.0625rem] leading-[1.6] font-bold transition-colors duration-300 group-hover:text-(--color-isds-blue,#4263FC)">{r.title}</span>
+            <span class="text-[0.875rem] leading-[1.9] text-(--color-slate,#5B6478)">{r.summary}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    label="Talk to us"
+    title="این موضوع را روی دادهٔ خودتان بررسی کنیم."
+    lead="یک جلسهٔ فنی کوتاه، معمولاً سریع‌تر از هر مقاله‌ای مسیر را روشن می‌کند."
+    primary={['درخواست جلسهٔ فنی', '/contact']}
+    secondary={['مشاهدهٔ محصولات', '/products']}
+  />
+</BaseLayout>
+
+<script>
+  import '../../scripts/scroll-spy';
+</script>

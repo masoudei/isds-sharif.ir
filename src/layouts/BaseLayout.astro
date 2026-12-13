@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PageRails from '../components/PageRails.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  footerEdge?: boolean;
+}
+
+const { title, description, noindex = false, footerEdge = true } = Astro.props;
+const SITE_NAME = 'مرکز سیستم‌های اطلاعات و علوم داده شریف';
+const canonical = new URL(Astro.url.pathname, 'https://isds-sharif.ir').href;
+const ogImage = 'https://isds-sharif.ir/og-default.png';
+---
+
+<!doctype html>
+<html lang="fa" dir="rtl" data-smooth-scroll="true">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#102D6D" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE_NAME} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={SITE_NAME} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: SITE_NAME,
+        alternateName: 'ISDS',
+        description,
+        url: 'https://isds-sharif.ir/',
+      })}
+    />
+    <script>
+      import '../scripts/smooth-scroll';
+      import '../scripts/section-motion';
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col bg-night text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[300] focus:rounded-btn focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-accent-ink"
+    >
+      رفتن به محتوای اصلی
+    </a>
+    <SiteHeader />
+    <PageRails />
+    <main id="main" tabindex="-1" class="relative flex-1 outline-none">
+      <slot />
+    </main>
+    <SiteFooter edge={footerEdge} />
+  </body>
+</html>

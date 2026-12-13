@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { products } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+const { product: p } = Astro.props;
+const fa = '۰۱۲۳۴۵۶۷۸۹';
+const related = products.filter((x) => x.slug !== p.slug).slice(0, 2);
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+---
+
+<BaseLayout footerEdge={false} title={`${p.name} — ${p.fa} | ISDS`} description={p.summary}>
+  <PageHero
+    label={`Product / ${p.name}`}
+    title={`${p.name} — ${p.fa}`}
+    lead={p.tagline}
+    crumbs={[['خانه', '/'], ['محصولات', '/products'], [p.name, '']]}
+    chips={p.tags}
+    primary={['درخواست دمو', '/contact']}
+    secondary={['همهٔ محصولات', '/products']}
+  />
+
+  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-product-intro">
+    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16 lg:px-10 lg:py-20">
+      <div class={reveal} data-enter data-stagger="intro">
+        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
+          <span class="size-1.5 bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>Overview
+        </p>
+        <p class="mt-6 mb-0 text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.7] font-semibold text-balance">{p.summary}</p>
+      </div>
+      <dl class="m-0 self-start border-t border-(--color-navy,#102D6D)/16">
+        {p.specs.map(([k, v]) => (
+          <div class="flex items-baseline justify-between gap-4 border-b border-(--color-navy,#102D6D)/16 py-4">
+            <dt class="text-[0.75rem] leading-none text-(--color-slate,#5B6478)">{k}</dt>
+            <dd class="m-0 text-[0.875rem] leading-[1.5] font-semibold text-end">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-product-features">
+    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <SectionHead label="Capabilities" title="چه چیزی داخل محصول است" lead={`قابلیت‌هایی که ${p.name} را از یک نمونهٔ آزمایشی جدا می‌کند.`} />
+      <div class="mt-10 grid gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 md:grid-cols-2">
+        {p.features.map(([t, d], i) => (
+          <article class={`group flex gap-5 bg-(--color-bg,#ffffff) p-6 transition-colors duration-300 hover:bg-(--color-paper,#F6F7FA) lg:p-8 ${reveal}`} data-enter data-stagger="features">
+            <span class="grid size-9 flex-none place-items-center rounded-full border border-(--color-navy,#102D6D)/30 text-[0.8125rem] leading-none">{fa[i + 1]}</span>
+            <div>
+              <h3 class="m-0 text-[1.0625rem] leading-[1.6] font-bold">{t}</h3>
+              <p class="mt-3 mb-0 text-[0.9375rem] leading-[1.9] text-(--color-slate,#5B6478)">{d}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rule relative overflow-hidden bg-(--color-night,#081F4E) text-(--color-on-night,#ffffff)" data-section="isds-product-steps">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
+    </div>
+    <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <SectionHead tone="dark" label="Deployment path" title="از اتصال تا انتشار" lead="چهار مرحلهٔ روشن؛ هر مرحله خروجی قابل بررسی دارد." />
+      <ol class="m-0 mt-10 grid list-none gap-px border border-(--color-on-night,#ffffff)/16 bg-(--color-on-night,#ffffff)/16 p-0 md:grid-cols-2 xl:grid-cols-4">
+        {p.steps.map(([t, d], i) => (
+          <li class={`relative flex flex-col gap-4 bg-(--color-night,#081F4E) p-6 ${reveal}`} data-enter data-stagger="steps">
+            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] text-(--color-accent,#4263FC)">Step / 0{i + 1}</span>
+            <h3 class="m-0 text-[1.0625rem] leading-[1.5] font-bold">{t}</h3>
+            <p class="m-0 text-[0.875rem] leading-[1.85] text-(--color-on-night-muted,#DCE2EE)">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-product-faq">
+    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:py-20">
+      <div class="lg:sticky lg:top-[9rem] lg:self-start">
+        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
+          <span class="size-1.5 bg-current" aria-hidden="true"></span>FAQ
+        </p>
+        <h2 class="mt-6 mb-0 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.32] font-extrabold">پرسش‌های متداول</h2>
+        <a href="/contact" class="mt-6 inline-flex items-center gap-2.5 border-b border-(--color-navy,#102D6D)/35 pb-1.5 text-[0.875rem] leading-none text-(--color-navy,#102D6D) no-underline transition-colors duration-200 hover:border-(--color-isds-blue,#4263FC) hover:text-(--color-isds-blue,#4263FC)">
+          پرسش دیگری دارید؟
+          <svg class="size-3.5 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+        </a>
+      </div>
+      <FaqList items={p.faq} />
+    </div>
+  </section>
+
+  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-product-related">
+    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <SectionHead label="Related" title="در همان مسیر" href="/products" hrefLabel="همهٔ محصولات" />
+      <div class="mt-10 grid gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 sm:grid-cols-2">
+        {related.map((r, i) => (
+          <a href={`/products/${r.slug}`} class={`group flex items-start justify-between gap-6 bg-(--color-bg,#ffffff) p-6 no-underline transition-colors duration-300 hover:bg-(--color-paper,#F6F7FA) lg:p-8 ${reveal}`} data-enter data-stagger="related">
+            <div>
+              <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.8125rem] leading-none font-semibold tracking-[0.02em]" dir="ltr">{r.name}</span>
+              <p class="mt-2 mb-0 text-[0.8125rem] leading-[1.7] text-(--color-slate,#5B6478)">{r.fa}</p>
+            </div>
+            <svg class="mt-1 size-4 flex-none text-(--color-steel,#A3AABA) transition-transform duration-200 group-hover:-translate-x-1 group-hover:text-(--color-isds-blue,#4263FC) rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title={`${p.name} را روی دادهٔ خودتان ببینید.`}
+    lead="یک محیط آزمون با دادهٔ واقعی سازمان، بهترین راه برای تصمیم‌گیری است."
+    primary={['درخواست محیط آزمون', '/contact']}
+    secondary={['مشاهدهٔ خدمات', '/services']}
+  />
+</BaseLayout>

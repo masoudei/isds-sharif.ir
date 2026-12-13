@@ -1,0 +1,95 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  lead: string;
+  stats?: [string, string][];
+  crumbs?: [string, string][];
+  chips?: string[];
+  primary?: [string, string];
+  secondary?: [string, string];
+}
+
+const { label, title, lead, stats = [], crumbs = [], chips = [], primary, secondary } = Astro.props;
+const statCols = stats.length >= 4 ? 'sm:grid-cols-4' : stats.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+---
+
+<section
+  class="relative overflow-hidden bg-(--color-night,#081F4E) pt-[7.5rem] pb-10 text-(--color-on-night,#ffffff) lg:pt-[9.5rem] lg:pb-12"
+  data-section="isds-page-hero"
+>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute inset-0 bg-[radial-gradient(90%_80%_at_100%_0%,#19419C_0%,transparent_60%)] opacity-80"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
+    <img src="/brand/isds-emblem-light.svg" alt="" width="198" height="198" class="absolute -top-28 -end-20 w-[30rem] opacity-[0.05]" />
+  </div>
+
+  <div class="relative mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-10">
+    {crumbs.length > 0 && (
+      <nav aria-label="مسیر صفحه" class="mb-6">
+        <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.14em] uppercase text-(--color-on-night-muted,#DCE2EE)">
+          {crumbs.map(([t, h], i) => (
+            <li class="flex items-center gap-2">
+              {i > 0 && <span class="text-(--color-on-night,#ffffff)/30" aria-hidden="true">/</span>}
+              {h ? <a href={h} class="no-underline transition-colors duration-200 hover:text-(--color-accent,#4263FC)">{t}</a> : <span>{t}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <p class={`m-0 inline-flex items-center gap-2.5 border border-(--color-on-night,#ffffff)/25 px-3 py-2 ${reveal}`} data-enter data-stagger="hero">
+      <span class="size-1.5 flex-none bg-(--color-accent,#4263FC)" aria-hidden="true"></span>
+      <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-on-night-muted,#DCE2EE)">{label}</span>
+    </p>
+    <div class="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16">
+      <h1 class="m-0 max-w-[40rem] text-[clamp(1.875rem,4.2vw,3.5rem)] leading-[1.25] font-extrabold tracking-[-0.01em]">{title}</h1>
+      <p class="m-0 text-[1.0625rem] leading-[1.9] text-(--color-on-night-muted,#DCE2EE) lg:pb-2">{lead}</p>
+    </div>
+
+    {chips.length > 0 && (
+      <ul class={`m-0 mt-8 flex list-none flex-wrap gap-2 p-0 ${reveal}`} data-enter data-stagger="hero">
+        {chips.map((chip) => (
+          <li class="border border-(--color-on-night,#ffffff)/20 px-2.5 py-1.5 text-[0.75rem] leading-none text-(--color-on-night-muted,#DCE2EE)">{chip}</li>
+        ))}
+      </ul>
+    )}
+
+    {(primary || secondary) && (
+      <div class={`mt-8 flex flex-wrap gap-3 ${reveal}`} data-enter data-stagger="hero">
+        {primary && (
+          <a href={primary[1]} class="group inline-flex h-12 items-center gap-2.5 bg-(--color-accent,#4263FC) px-6 text-[0.9375rem] leading-none text-(--color-accent-ink,#ffffff) no-underline transition-[filter] duration-200 hover:brightness-110">
+            {primary[0]}
+            <svg class="size-4 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+          </a>
+        )}
+        {secondary && (
+          <a href={secondary[1]} class="inline-flex h-12 items-center gap-2.5 border border-(--color-on-night,#ffffff)/30 px-6 text-[0.9375rem] leading-none text-(--color-on-night,#ffffff) no-underline transition-colors duration-200 hover:border-(--color-on-night,#ffffff)/70">
+            {secondary[0]}
+          </a>
+        )}
+      </div>
+    )}
+
+    {stats.length > 0 && (
+      <dl class={`m-0 mt-14 grid grid-cols-2 border-t border-(--color-on-night,#ffffff)/18 ${statCols} ${reveal}`} data-enter data-stagger="hero">
+        {stats.map(([value, label], i) => (
+          <div class={`flex flex-col gap-2 py-5 ${i > 0 ? 'sm:border-s sm:border-(--color-on-night,#ffffff)/18 sm:ps-6' : ''}`}>
+            <dt class="text-[0.75rem] leading-none text-(--color-on-night-muted,#DCE2EE)">{label}</dt>
+            <dd class="order-first m-0 text-[clamp(1.375rem,2vw,1.75rem)] leading-none font-extrabold">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {Astro.slots.has('showcase') && (
+      <div class={`mx-auto mt-12 w-full max-w-[58rem] lg:mt-16 ${stats.length === 0 ? reveal : ''}`} data-enter={stats.length === 0 ? true : undefined} data-stagger={stats.length === 0 ? 'hero' : undefined}>
+        <div class="text-(--color-navy,#102D6D)">
+          <slot name="showcase" />
+        </div>
+      </div>
+    )}
+  </div>
+</section>

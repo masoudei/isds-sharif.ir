@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { posts } from '../../data/site';
+
+const fa = '۰۱۲۳۴۵۶۷۸۹';
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+
+const [featured, ...rest] = posts;
+const tags: [string, string][] = [['all', 'همه'], ...Array.from(new Set(posts.map((p) => p.tag))).map((t): [string, string] => [t, t])];
+---
+
+<BaseLayout
+  footerEdge={false}
+  title="بینش‌ها و وبلاگ — ISDS"
+  description="یادداشت‌های فنی تیم ISDS دربارهٔ معماری، ارزیابی، حاکمیت داده و بهره‌برداری از هوش مصنوعی سازمانی."
+>
+  <PageHero
+    label="Insights"
+    title="یادداشت‌های فنی، بدون شعار."
+    lead="آنچه در پروژه‌های واقعی یاد گرفتیم: معماری، ارزیابی کیفیت، حاکمیت داده و بهره‌برداری."
+    stats={[
+      [`${posts.length}`, 'یادداشت منتشرشده'],
+      [`${tags.length - 1}`, 'محور دانشی'],
+      ['فارسی', 'زبان اصلی منابع'],
+    ]}
+    primary={['دریافت خبرنامهٔ فنی', '/contact']}
+    secondary={['مشاهدهٔ رویدادها', '/events']}
+  />
+
+  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-blog-featured">
+    <div class="mx-auto max-w-[90rem] px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
+      <SectionHead label="Featured" title="تازه‌ترین یادداشت" />
+      <a
+        href={`/blog/${featured.slug}`}
+        class={`group mt-8 grid gap-8 border border-(--color-navy,#102D6D)/14 bg-(--color-bg,#ffffff) p-6 no-underline transition-colors duration-300 hover:border-(--color-accent,#4263FC) lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:p-8 ${reveal}`}
+        data-enter
+        data-stagger="featured"
+      >
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="border border-(--color-navy,#102D6D)/16 px-2 py-1 text-[0.6875rem] leading-none text-(--color-slate,#5B6478)">{featured.tag}</span>
+            <span class="text-[0.75rem] leading-none text-(--color-steel,#A3AABA)">{featured.date} · مطالعهٔ {featured.read}</span>
+          </div>
+          <h3 class="draw-line mt-6 mb-0 w-fit text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.45] font-extrabold text-(--color-navy,#102D6D) transition-colors duration-300 group-hover:text-(--color-isds-blue,#4263FC)">{featured.title}</h3>
+          <p class="mt-4 mb-0 max-w-[40rem] text-[1rem] leading-[1.9] text-(--color-slate,#5B6478)">{featured.summary}</p>
+        </div>
+        <div class="flex items-end justify-between gap-4 border-t border-(--color-navy,#102D6D)/12 pt-4 lg:flex-col lg:items-start lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0">
+          <div>
+            <p class="m-0 text-[0.75rem] leading-none text-(--color-steel,#A3AABA)">نویسنده</p>
+            <p class="mt-2 mb-0 text-[0.875rem] leading-[1.6] font-semibold">{featured.author}</p>
+          </div>
+          <span class="inline-flex items-center gap-2 text-[0.8125rem] leading-none text-(--color-isds-blue,#4263FC)">
+            خواندن یادداشت
+            <svg class="size-3.5 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-blog-list">
+    <div class="mx-auto max-w-[90rem] px-4 pb-16 sm:px-6 lg:px-10 lg:pb-20">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHead label="Archive" title="همهٔ یادداشت‌ها" />
+        <p class="m-0 text-[0.8125rem] leading-none text-(--color-slate,#5B6478)"><span data-count aria-live="polite">{posts.length}</span> یادداشت</p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-2" data-filter="#blog-list" data-count="[data-count]">
+        {tags.map(([key, label], i) => (
+          <button
+            type="button"
+            data-filter-btn={key}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            class="cursor-pointer border border-(--color-navy,#102D6D)/20 bg-transparent px-3.5 py-2 text-[0.8125rem] leading-none text-(--color-slate,#5B6478) transition-colors duration-200 hover:border-(--color-navy,#102D6D)/45 hover:text-(--color-navy,#102D6D) aria-pressed:border-(--color-accent,#4263FC) aria-pressed:bg-(--color-accent,#4263FC) aria-pressed:text-(--color-accent-ink,#ffffff)"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <ul id="blog-list" class="m-0 mt-8 grid list-none gap-px border-t border-(--color-navy,#102D6D)/14 p-0">
+        {posts.map((p, i) => (
+          <li data-tags={p.tag} class={`border-b border-(--color-navy,#102D6D)/14 ${reveal}`} data-enter data-stagger="archive">
+            <a href={`/blog/${p.slug}`} class="group grid gap-4 py-7 no-underline lg:grid-cols-[6rem_minmax(0,1fr)_minmax(0,22rem)_5rem] lg:items-baseline lg:gap-8">
+              <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.16em] text-(--color-steel,#A3AABA)">{fa[i + 1]} / {p.tag}</span>
+              <h2 class="draw-line m-0 w-fit text-[1.125rem] leading-[1.6] font-bold text-(--color-navy,#102D6D) transition-colors duration-300 group-hover:text-(--color-isds-blue,#4263FC)">{p.title}</h2>
+              <p class="m-0 text-[0.875rem] leading-[1.9] text-(--color-slate,#5B6478)">{p.summary}</p>
+              <span class="text-[0.75rem] leading-none text-(--color-steel,#A3AABA) lg:text-end">{p.read}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    label="Newsletter"
+    title="ماهانه یک یادداشت فنی، بدون تبلیغ."
+    lead="خلاصهٔ یادداشت‌ها، نتایج ارزیابی و برنامهٔ رویدادها؛ برای تیم‌های فنی و مدیران محصول."
+    primary={['عضویت در خبرنامه', '/contact']}
+    secondary={['مشاهدهٔ محصولات', '/products']}
+  />
+</BaseLayout>
+
+<script>
+  import '../../scripts/filter';
+</script>

@@ -1,0 +1,30 @@
+---
+interface Props {
+  label: string;
+  lead: string;
+  muted: string;
+  note?: string;
+}
+const { label, lead, muted, note } = Astro.props;
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+---
+
+<section class="rule relative bg-(--color-paper,#F6F7FA) font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-(--color-navy,#102D6D)" data-section="isds-statement">
+  <div class="mx-auto grid max-w-[90rem] gap-10 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-16 lg:px-10 lg:pt-20 lg:pb-24">
+    <div>
+      <p class={`m-0 inline-flex h-8 w-fit items-center gap-2.5 border border-(--color-navy,#102D6D)/25 px-3 text-[0.75rem] leading-none ${reveal}`} data-enter data-stagger="intro">
+        <span class="size-1.5 flex-none bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>{label}
+      </p>
+      <h2 class="mt-8 mb-0 max-w-[46rem] text-[clamp(1.625rem,3.1vw,2.75rem)] leading-[1.38] font-extrabold tracking-[-0.01em] text-balance">
+        <span class={`block ${reveal}`} data-enter data-stagger="intro">{lead}</span>
+        <span class={`block text-(--color-steel,#A3AABA) ${reveal}`} data-enter data-stagger="intro">{muted}</span>
+      </h2>
+    </div>
+    {note && (
+      <div class={`border-t border-(--color-navy,#102D6D)/16 pt-5 lg:pb-2 ${reveal}`} data-enter data-stagger="intro">
+        <p class="m-0 text-[0.9375rem] leading-[1.95] text-(--color-slate,#5B6478)">{note}</p>
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { events } from '../data/site';
+
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+
+const sorted = [...events].sort((a, b) => a.iso.localeCompare(b.iso));
+const upcoming = sorted.filter((e) => e.status === 'upcoming');
+const past = sorted.filter((e) => e.status === 'past');
+---
+
+<BaseLayout
+  footerEdge={false}
+  title="رویدادها — ISDS"
+  description="نشست‌ها، کارگاه‌ها و میزگردهای ISDS: هوش مصنوعی سازمانی، RAG و حاکمیت داده."
+>
+  <PageHero
+    label="Events"
+    title="رویدادهایی برای تصمیم‌گیران و تیم‌های فنی."
+    lead="نشست سالانه، کارگاه‌های عملی و میزگردهای بسته؛ هر رویداد یک خروجی مشخص دارد."
+    stats={[
+      [`${upcoming.length}`, 'رویداد پیش‌رو'],
+      [`${past.length}`, 'رویداد برگزارشده'],
+      ['۳۰', 'نفر میانگین کارگاه'],
+      ['۲', 'قالب: حضوری و آنلاین'],
+    ]}
+    primary={['دریافت دعوت‌نامه', '/contact']}
+    secondary={['مشاهدهٔ دوره‌ها', '/courses']}
+  />
+
+  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-event-list">
+    <div class="mx-auto max-w-[90rem] px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHead label="Calendar" title="تقویم رویدادها" />
+        <p class="m-0 text-[0.8125rem] leading-none text-(--color-slate,#5B6478)"><span data-count aria-live="polite">۴</span> رویداد نمایش داده می‌شود</p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-2" data-filter="#event-list" data-count="[data-count]">
+        {([['all', 'همه'], ['upcoming', 'پیش‌رو'], ['past', 'برگزارشده']] as [string, string][]).map(([key, label], i) => (
+          <button
+            type="button"
+            data-filter-btn={key}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            class="cursor-pointer border border-(--color-navy,#102D6D)/20 bg-transparent px-3.5 py-2 text-[0.8125rem] leading-none text-(--color-slate,#5B6478) transition-colors duration-200 hover:border-(--color-navy,#102D6D)/45 hover:text-(--color-navy,#102D6D) aria-pressed:border-(--color-accent,#4263FC) aria-pressed:bg-(--color-accent,#4263FC) aria-pressed:text-(--color-accent-ink,#ffffff)"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <ol id="event-list" class="m-0 mt-8 grid list-none gap-0 border-t border-(--color-navy,#102D6D)/14 p-0">
+        {sorted.map((e) => (
+          <li data-tags={e.status} class={`border-b border-(--color-navy,#102D6D)/14 ${reveal}`} data-enter data-stagger="events">
+            <a href={`/events/${e.slug}`} class="group grid gap-4 py-7 no-underline lg:grid-cols-[10rem_minmax(0,1fr)_minmax(0,20rem)_9rem] lg:items-start lg:gap-8">
+              <div class="flex items-center gap-3">
+                <span class="text-[1.0625rem] leading-none font-bold">{e.date}</span>
+                {e.status === 'past' && <span class="border border-(--color-navy,#102D6D)/16 px-2 py-1 text-[0.625rem] leading-none text-(--color-steel,#A3AABA)">برگزار شد</span>}
+              </div>
+              <h2 class="draw-line m-0 w-fit text-[1.125rem] leading-[1.55] font-bold text-(--color-navy,#102D6D) transition-colors duration-300 group-hover:text-(--color-isds-blue,#4263FC)">{e.title}</h2>
+              <p class="m-0 text-[0.875rem] leading-[1.9] text-(--color-slate,#5B6478)">{e.summary}</p>
+              <span class="text-[0.75rem] leading-[1.7] text-(--color-steel,#A3AABA) lg:text-end">{e.format}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rule relative overflow-hidden bg-(--color-night,#081F4E) text-(--color-on-night,#ffffff)" data-section="isds-event-invite">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute inset-0 bg-[radial-gradient(80%_100%_at_100%_100%,#19419C_0%,transparent_62%)] opacity-70"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[100%_88px]"></div>
+    </div>
+    <div class="relative mx-auto grid max-w-[90rem] gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-center lg:gap-16 lg:px-10 lg:py-20">
+      <div class={reveal} data-enter data-stagger="invite">
+        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-on-night-muted,#DCE2EE)">
+          <span class="size-1.5 bg-(--color-accent,#4263FC)" aria-hidden="true"></span>Stay informed
+        </p>
+        <h2 class="mt-6 mb-0 text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.35] font-extrabold">دعوت‌نامه‌ها را زودتر دریافت کنید</h2>
+        <p class="mt-5 mb-0 max-w-[36rem] text-[0.9375rem] leading-[1.9] text-(--color-on-night-muted,#DCE2EE)">ظرفیت کارگاه‌ها محدود است؛ نام سازمان و حوزهٔ کاری خود را بفرستید تا دعوت‌نامه و برنامهٔ کامل برایتان ارسال شود.</p>
+      </div>
+      <a href="/contact" class="group inline-flex items-center justify-between gap-4 border border-(--color-on-night,#ffffff)/25 px-6 py-5 no-underline transition-colors duration-200 hover:border-(--color-accent,#4263FC)">
+        <span class="flex flex-col gap-1.5">
+          <span class="text-[1rem] leading-none font-semibold">درخواست دعوت‌نامه</span>
+          <span class="text-[0.75rem] leading-none text-(--color-on-night-muted,#DCE2EE)">پاسخ در روز کاری بعد</span>
+        </span>
+        <svg class="size-4 flex-none text-(--color-accent,#4263FC) transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/filter';
+</script>

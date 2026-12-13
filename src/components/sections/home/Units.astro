@@ -1,0 +1,36 @@
+---
+const units = ['پژوهشگاه الکترونیک', 'دانشکده علوم ریاضی', 'دانشکده مهندسی برق', 'مرکز فناوری اطلاعات'];
+---
+
+<section
+  id="team"
+  class="rule relative overflow-hidden bg-(--color-midnight,#081F4E) font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-(--color-on-night,#ffffff)"
+  data-section="isds-units"
+>
+  <div
+    aria-hidden="true"
+    data-dotfield
+    data-dot-anim="surge-built-with-lit"
+    class="absolute inset-0 bg-[radial-gradient(circle,color-mix(in_srgb,#ffffff_26%,transparent)_1px,transparent_1.5px)] bg-size-[72px_72px] bg-position-[36px_36px] opacity-70"
+  >
+  </div>
+  <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+    <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-on-night-muted,#DCE2EE)">
+      <span class="size-1.5 bg-(--color-accent,#4263FC)" aria-hidden="true"></span>Sharif ecosystem
+    </p>
+    <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:items-end">
+      <h2 class="m-0 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.4] font-extrabold text-balance">
+        دانش تخصصی دانشگاه صنعتی شریف، در قالب خدمت قابل اتکا.
+      </h2>
+      <ul class="m-0 grid list-none gap-px border border-(--color-on-night,#ffffff)/16 bg-(--color-on-night,#ffffff)/16 p-0 sm:grid-cols-2">
+        {units.map((u) => (
+          <li class="bg-(--color-midnight,#081F4E) px-4 py-4 text-[0.9375rem] leading-tight">{u}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../../scripts/dot-field';
+</script>

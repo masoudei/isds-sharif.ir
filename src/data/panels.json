@@ -1,0 +1,738 @@
+{
+ "index": {
+  "why-cold-starts": {
+   "panel": "LatencyPanel",
+   "props": {
+    "toggleLabel": "Model",
+    "tabs": [
+     {
+      "label": "Chat 8B",
+      "rows": [
+       {
+        "label": "Surge (with snapshots)",
+        "seconds": 3.6,
+        "ours": true
+       },
+       {
+        "label": "Surge",
+        "seconds": 40,
+        "ours": true
+       },
+       {
+        "label": "Cloud A",
+        "seconds": 74
+       },
+       {
+        "label": "Self-run cluster",
+        "seconds": 152
+       }
+      ]
+     },
+     {
+      "label": "Image Gen XL",
+      "rows": [
+       {
+        "label": "Surge (with snapshots)",
+        "seconds": 3.2,
+        "ours": true
+       },
+       {
+        "label": "Surge",
+        "seconds": 8.6,
+        "ours": true
+       },
+       {
+        "label": "Cloud A",
+        "seconds": 58
+       },
+       {
+        "label": "Self-run cluster",
+        "seconds": 94
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "why-gpu-scaling": {
+   "panel": "MapPanel",
+   "props": {
+    "badge": "Capacity : 2400+",
+    "regions": "Regions : us-east, eu-west, eu-north, ap-south",
+    "pinSets": [
+     [
+      {
+       "lon": -96,
+       "lat": 38,
+       "label": "600+"
+      },
+      {
+       "lon": 118,
+       "lat": 33,
+       "label": "800+"
+      },
+      {
+       "lon": -52,
+       "lat": -12,
+       "label": "300+"
+      },
+      {
+       "lon": 26,
+       "lat": -28,
+       "label": "250+"
+      },
+      {
+       "lon": 134,
+       "lat": -26,
+       "label": "650+"
+      }
+     ],
+     [
+      {
+       "lon": -80,
+       "lat": 38,
+       "label": "850+"
+      },
+      {
+       "lon": -102,
+       "lat": 22,
+       "label": "300+"
+      },
+      {
+       "lon": -48,
+       "lat": -10,
+       "label": "250+"
+      },
+      {
+       "lon": 12,
+       "lat": 50,
+       "label": "700+"
+      },
+      {
+       "lon": 104,
+       "lat": 32,
+       "label": "950+"
+      }
+     ]
+    ],
+    "label": "World map of GPU capacity by region"
+   }
+  },
+  "why-any-code": {
+   "panel": "TerminalPanel",
+   "props": {
+    "chip": "Terminal",
+    "command": "dev@workstation speech-model % surge run train.py::main --gpu A80:8",
+    "steps": [
+     "Packed 2 files",
+     "Created run: 3-cpu-small (Compute: 8x A80)",
+     "Built archive (5.2 KB)",
+     "Upload complete"
+    ],
+    "logsLabel": "Logs",
+    "epochs": [
+     {
+      "label": "Epoch 1/3",
+      "progress": 0.28,
+      "stats": "28% loss=1.38 lr=3e-4 00:11"
+     },
+     {
+      "label": "Epoch 1/3",
+      "progress": 0.54,
+      "stats": "54% loss=1.09 lr=3e-4 00:23"
+     },
+     {
+      "label": "Epoch 1/3",
+      "progress": 0.83,
+      "stats": "83% loss=0.94 lr=3e-4 00:35"
+     },
+     {
+      "label": "Epoch 1/3",
+      "progress": 1,
+      "stats": "100% loss=0.86 lr=3e-4 00:42"
+     }
+    ],
+    "done": {
+     "label": "Checkpoint saved:",
+     "value": "/volumes/checkpoints/epoch1.pt"
+    }
+   }
+  },
+  "why-telemetry": {
+   "panel": "UsagePanel",
+   "props": {
+    "toggleLabel": "Metric",
+    "tabs": [
+     {
+      "label": "GPU",
+      "axis": "Max memory (GB)",
+      "max": 80,
+      "series": [
+       [
+        26.7,
+        26.7,
+        26.6,
+        26.6,
+        24.5,
+        24.5,
+        18.2,
+        18.2,
+        19.4,
+        19.4,
+        26.9,
+        26.9,
+        26.2,
+        26.2,
+        24.6,
+        24.6,
+        15.8,
+        15.8,
+        23.2,
+        23.2,
+        24.2,
+        24.2,
+        29.6,
+        29.6
+       ],
+       [
+        42.2,
+        42.2,
+        37.9,
+        37.9,
+        32.2,
+        32.2,
+        31.9,
+        31.9,
+        42.4,
+        42.4,
+        40.2,
+        40.2,
+        39.3,
+        39.3,
+        28.1,
+        28.1,
+        37.3,
+        37.3,
+        38.6,
+        38.6,
+        44.6,
+        44.6,
+        33.2,
+        33.2
+       ],
+       [
+        52,
+        52,
+        49.8,
+        49.8,
+        47.5,
+        47.5,
+        55.8,
+        55.8,
+        53.9,
+        53.9,
+        54.1,
+        54.1,
+        46.3,
+        46.3,
+        51.5,
+        51.5,
+        53.4,
+        53.4,
+        56.5,
+        56.5,
+        50.8,
+        50.8,
+        48,
+        48
+       ]
+      ]
+     },
+     {
+      "label": "CPU",
+      "axis": "Max CPU (%)",
+      "max": 100,
+      "series": [
+       [
+        20,
+        20,
+        18.4,
+        18.4,
+        9.9,
+        9.9,
+        18.4,
+        18.4,
+        22.5,
+        22.5,
+        22.1,
+        22.1,
+        15.3,
+        15.3,
+        11,
+        11,
+        20.1,
+        20.1,
+        21.5,
+        21.5,
+        23.7,
+        23.7,
+        10.8,
+        10.8
+       ],
+       [
+        43.3,
+        43.3,
+        38.8,
+        38.8,
+        36.4,
+        36.4,
+        23.1,
+        23.1,
+        30.9,
+        30.9,
+        40.6,
+        40.6,
+        40.6,
+        40.6,
+        33.7,
+        33.7,
+        22,
+        22,
+        35.4,
+        35.4,
+        37.5,
+        37.5,
+        45,
+        45
+       ],
+       [
+        71.4,
+        71.4,
+        62.7,
+        62.7,
+        60.7,
+        60.7,
+        49.3,
+        49.3,
+        64.9,
+        64.9,
+        65.4,
+        65.4,
+        67.7,
+        67.7,
+        53.5,
+        53.5,
+        55.1,
+        55.1,
+        62.7,
+        62.7,
+        68.1,
+        68.1,
+        65.2,
+        65.2
+       ]
+      ]
+     },
+     {
+      "label": "Boot Time",
+      "axis": "Boot time (s)",
+      "max": 8,
+      "series": [
+       [
+        2.6,
+        2.6,
+        2.2,
+        2.2,
+        2,
+        2,
+        1.6,
+        1.6,
+        2.4,
+        2.4,
+        2.3,
+        2.3,
+        2.4,
+        2.4,
+        1.6,
+        1.6,
+        1.9,
+        1.9,
+        2.2,
+        2.2,
+        2.5,
+        2.5,
+        2.2,
+        2.2
+       ],
+       [
+        3.2,
+        3.2,
+        3.1,
+        3.1,
+        2.4,
+        2.4,
+        3.6,
+        3.6,
+        3.5,
+        3.5,
+        3.6,
+        3.6,
+        2.5,
+        2.5,
+        2.9,
+        2.9,
+        3.4,
+        3.4,
+        3.8,
+        3.8,
+        3.4,
+        3.4,
+        2.5,
+        2.5
+       ],
+       [
+        4.9,
+        4.9,
+        5.2,
+        5.2,
+        4.8,
+        4.8,
+        4.1,
+        4.1,
+        3.9,
+        3.9,
+        5.1,
+        5.1,
+        5,
+        5,
+        5,
+        5,
+        3.6,
+        3.6,
+        4.5,
+        4.5,
+        4.7,
+        4.7,
+        5.5,
+        5.5
+       ]
+      ]
+     }
+    ],
+    "times": [
+     "07:27",
+     "07:31",
+     "07:34",
+     "07:38"
+    ],
+    "legend": [
+     "P50",
+     "P90",
+     "Max"
+    ],
+    "xLabel": "Time"
+   }
+  }
+ },
+ "voice": {
+  "features-side-by-side": {
+   "panel": "WorkloadsPanel",
+   "props": {
+    "hub": "CPU",
+    "nodes": [
+     "GPU",
+     "GPU",
+     "GPU"
+    ],
+    "latency": "1ms",
+    "label": "A CPU wired to three GPUs in the same rack, about one millisecond apart"
+   }
+  },
+  "features-instant-boot": {
+   "panel": "ContainersPanel",
+   "props": {
+    "label": "A grid of containers with new ones lighting up as they start"
+   }
+  },
+  "features-regions": {
+   "panel": "MapPanel",
+   "props": {
+    "badge": "Capacity : 2400+",
+    "regions": "Regions : us-east, eu-west, eu-north, ap-south",
+    "pinSets": [
+     [
+      {
+       "lon": -80,
+       "lat": 38,
+       "label": "850+"
+      },
+      {
+       "lon": -102,
+       "lat": 22,
+       "label": "300+"
+      },
+      {
+       "lon": -48,
+       "lat": -10,
+       "label": "250+"
+      },
+      {
+       "lon": 12,
+       "lat": 50,
+       "label": "700+"
+      },
+      {
+       "lon": 104,
+       "lat": 32,
+       "label": "950+"
+      }
+     ],
+     [
+      {
+       "lon": -96,
+       "lat": 38,
+       "label": "600+"
+      },
+      {
+       "lon": 118,
+       "lat": 33,
+       "label": "800+"
+      },
+      {
+       "lon": -52,
+       "lat": -12,
+       "label": "300+"
+      },
+      {
+       "lon": 26,
+       "lat": -28,
+       "label": "250+"
+      },
+      {
+       "lon": 134,
+       "lat": -26,
+       "label": "650+"
+      }
+     ]
+    ],
+    "label": "World map of voice capacity by region"
+   }
+  },
+  "features-partners": {
+   "panel": "LogosPanel",
+   "props": {
+    "label": "Voice frameworks and model partners",
+    "logos": [
+     {
+      "name": "PARLANCE",
+      "glyph": "grid"
+     },
+     {
+      "name": "cadence",
+      "glyph": "wave"
+     },
+     {
+      "name": "Signal Nine",
+      "glyph": "spark"
+     },
+     {
+      "name": "Northlight",
+      "glyph": "ring"
+     },
+     {
+      "name": "fathom",
+      "glyph": "leaf"
+     },
+     {
+      "name": "Kitebird",
+      "glyph": "bars"
+     }
+    ]
+   }
+  }
+ },
+ "pricing": {
+  "RateCard": {
+   "title": "Hardware rates",
+   "groups": [
+    {
+     "label": "Hardware",
+     "priceLabel": "Rate",
+     "rows": [
+      {
+       "name": "Z9",
+       "perSecond": 0.00172
+      },
+      {
+       "name": "Z8",
+       "perSecond": 0.00121
+      },
+      {
+       "name": "Z7",
+       "perSecond": 0.000972
+      },
+      {
+       "name": "Z7 Studio",
+       "perSecond": 0.000716
+      },
+      {
+       "name": "Y6 (80GB)",
+       "perSecond": 0.000598
+      },
+      {
+       "name": "Y6 (40GB)",
+       "perSecond": 0.000564
+      },
+      {
+       "name": "Y5s",
+       "perSecond": 0.000531
+      },
+      {
+       "name": "X4",
+       "perSecond": 0.000312
+      },
+      {
+       "name": "X3",
+       "perSecond": 0.000228
+      },
+      {
+       "name": "X2",
+       "perSecond": 0.000158
+      },
+      {
+       "name": "CPU only",
+       "perSecond": 0.0000068,
+       "per": "vCPU"
+      }
+     ]
+    },
+    {
+     "label": "Extras",
+     "priceLabel": "Rate",
+     "rows": [
+      {
+       "name": "Memory",
+       "perSecond": 0.00000235,
+       "per": "GB"
+      },
+      {
+       "name": "Storage",
+       "flat": "0.04",
+       "unit": "/GB/mo"
+      }
+     ]
+    }
+   ],
+   "footnote": "*First 50GB of storage is free",
+   "periodLabels": [
+    "Per second",
+    "Per hour"
+   ],
+   "periodGroupLabel": "Show rates"
+  },
+  "PlanTabs": {
+   "plans": [
+    "Starter",
+    "Growth",
+    "Scale"
+   ],
+   "label": "Plan to show",
+   "initial": 1
+  },
+  "Calculator": {
+   "rates": {
+    "vcpuPerSecond": 0.0000068,
+    "memoryPerSecond": 0.00000235
+   },
+   "hardware": [
+    {
+     "name": "CPU only",
+     "perSecond": 0
+    },
+    {
+     "name": "X2",
+     "perSecond": 0.000158,
+     "vram": 16
+    },
+    {
+     "name": "X3",
+     "perSecond": 0.000228,
+     "vram": 24
+    },
+    {
+     "name": "X4",
+     "perSecond": 0.000312,
+     "vram": 24
+    },
+    {
+     "name": "Y5s",
+     "perSecond": 0.000531,
+     "vram": 48
+    },
+    {
+     "name": "Y6 (40GB)",
+     "perSecond": 0.000564,
+     "vram": 40
+    },
+    {
+     "name": "Y6 (80GB)",
+     "perSecond": 0.000598,
+     "vram": 80
+    },
+    {
+     "name": "Z7 Studio",
+     "perSecond": 0.000716,
+     "vram": 96
+    },
+    {
+     "name": "Z7",
+     "perSecond": 0.000972,
+     "vram": 80
+    },
+    {
+     "name": "Z8",
+     "perSecond": 0.00121,
+     "vram": 141
+    },
+    {
+     "name": "Z9",
+     "perSecond": 0.00172,
+     "vram": 192
+    }
+   ],
+   "defaults": {
+    "requests": 100000,
+    "runtime": 2,
+    "hardware": "X4",
+    "gpus": 1,
+    "vcpus": 1,
+    "memory": 8
+   },
+   "labels": {
+    "cardTitle": "Estimated cost per month",
+    "totalNote": "",
+    "detailsLabel": "Line item",
+    "costLabel": "Estimated cost",
+    "gpuCost": "GPU time",
+    "cpuCost": "CPU time",
+    "memoryCost": "Memory",
+    "totalCost": "Total",
+    "requests": "Requests per month",
+    "requestsHint": "*Monthly average",
+    "runtime": "Runtime per request",
+    "runtimeUnit": "seconds",
+    "runtimeUp": "Increase runtime",
+    "runtimeDown": "Decrease runtime",
+    "hardware": "Hardware",
+    "gpus": "GPUs",
+    "gpusHint": "{vram} GB of VRAM each",
+    "gpusNone": "No GPU on this hardware",
+    "vcpus": "vCPUs",
+    "vcpusHint": "Billed only while running",
+    "memory": "Memory",
+    "memoryHint": "How much your app needs",
+    "memoryUnit": "GB"
+   }
+  }
+ }
+}

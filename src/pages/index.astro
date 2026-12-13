@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroBrand from '../components/sections/home/HeroBrand.astro';
+import StatementBand from '../components/sections/StatementBand.astro';
+import Capabilities from '../components/sections/home/Capabilities.astro';
+import Products from '../components/sections/home/Products.astro';
+import Cases from '../components/sections/home/Cases.astro';
+import Units from '../components/sections/home/Units.astro';
+import Insights from '../components/sections/home/Insights.astro';
+import ContactCta from '../components/sections/home/ContactCta.astro';
+---
+
+<BaseLayout
+  footerEdge={false}
+  title="ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف"
+  description="هوشمندسازی یکپارچه و امن، هم‌سو با مرزهای علم و فناوری جهان: زیرساخت هوش مصنوعی، خدمات مدیریت‌شده با SLA شفاف و راه‌حل‌های هوشمند سازمانی."
+>
+  <HeroBrand />
+  <StatementBand
+    label="چرا ISDS"
+    lead="سازمان‌هایی که هوش مصنوعی را جدی می‌گیرند،"
+    muted="به شریکی نیاز دارند که علم و عملیات را با هم بلد باشد."
+    note="مرکز سیستم‌های اطلاعات و علوم داده شریف، جایی که پژوهش به محصول می‌رسد: تیمی از پژوهشگران و مهندسان که یک راه‌حل را از تعریف مسئله تا بهره‌برداری پایدار همراهی می‌کنند."
+  />
+  <Capabilities />
+  <Products />
+  <Cases />
+  <Units />
+  <Insights />
+  <ContactCta />
+</BaseLayout>

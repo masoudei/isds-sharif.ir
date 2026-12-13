@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ContactCta from '../components/sections/home/ContactCta.astro';
+import { services } from '../data/site';
+
+const fa = '۰۱۲۳۴۵۶۷۸۹';
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+
+const rows = [
+  ['پشتیبانی', 'ایمیل، روزهای کاری', 'کانال اختصاصی ۲۴/۷'],
+  ['زمان پاسخ', 'تا ۲ روز کاری', 'کمتر از ۱۵ دقیقه'],
+  ['پایش', 'فقط گزارش ماهانه', 'پایش پیوسته با هشدار فعال'],
+  ['به‌روزرسانی مدل', 'بر اساس درخواست', 'دوره‌ای و خودکار'],
+  ['گزارش کیفیت', '—', 'گزارش دوره‌ای با سنجه‌های توافق‌شده'],
+];
+---
+
+<BaseLayout
+  footerEdge={false}
+  title="خدمات و طرح‌ها — ISDS"
+  description="خدمات مدیریت‌شده ISDS: استقرار، یکپارچه‌سازی، ساخت دستیار سازمانی، ارزیابی کیفیت و پشتیبانی با SLA شفاف."
+>
+  <PageHero
+    label="Services & Plans"
+    title="خدمت مدیریت‌شده، از استقرار تا بهره‌برداری."
+    lead="هر خدمت با دامنهٔ روشن، تحویل‌شدنی مشخص و تعهد سطح خدمت شروع می‌شود؛ بدون ابهام در مرز مسئولیت."
+    stats={[
+      ['۹۹٫۹٪', 'Uptime تعهدشده'],
+      ['< ۱۵′', 'زمان پاسخ'],
+      ['۶', 'خدمت مدیریت‌شده'],
+    ]}
+    primary={['درخواست جلسهٔ فنی', '/contact']}
+    secondary={['مشاهدهٔ محصولات', '/products']}
+  />
+
+  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-services-grid">
+    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <SectionHead label="Service catalogue" title="شش خدمت، یک استاندارد تحویل" lead="هر خدمت قابل تقسیم به فازهای کوچک‌تر است؛ دامنه و هزینه پیش از شروع روشن می‌شود." />
+      <div class="mt-10 grid gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((s, i) => (
+          <a
+            href={`/services/${s.slug}`}
+            class={`group flex flex-col gap-5 bg-(--color-paper,#F6F7FA) p-6 no-underline transition-colors duration-300 hover:bg-(--color-bg,#ffffff) lg:p-8 ${reveal}`}
+            data-enter
+            data-stagger="services"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <span class="grid size-9 place-items-center rounded-full border border-(--color-navy,#102D6D)/35 text-[0.8125rem] leading-none">{fa[i + 1]}</span>
+              <span class="border border-(--color-navy,#102D6D)/16 px-2.5 py-1.5 text-[0.6875rem] leading-none text-(--color-slate,#5B6478)">{s.meta}</span>
+            </div>
+            <h2 class="m-0 text-[1.125rem] leading-[1.5] font-bold text-(--color-navy,#102D6D) transition-colors duration-300 group-hover:text-(--color-isds-blue,#4263FC)">{s.title}</h2>
+            <p class="m-0 flex-1 text-[0.875rem] leading-[1.9] text-(--color-slate,#5B6478)">{s.summary}</p>
+            <span class="inline-flex items-center gap-2 border-t border-(--color-navy,#102D6D)/12 pt-4 text-[0.8125rem] leading-none text-(--color-navy,#102D6D)">
+              دامنه و تعهدات
+              <svg class="size-3.5 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-services-sla">
+    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <SectionHead label="Managed vs self-run" title="تفاوت پشتیبانی مدیریت‌شده" lead="در خدمت مدیریت‌شده، مسئولیت کیفیت و پایداری با ISDS است؛ تیم داخلی شما روی مسئله و کاربر نهایی تمرکز می‌کند." />
+      <div class="mt-10 overflow-x-auto">
+        <table class="w-full min-w-[36rem] border-collapse text-start text-[0.875rem] leading-[1.7]">
+          <caption class="sr-only">مقایسهٔ پشتیبانی مدیریت‌شده با اجرای داخلی</caption>
+          <thead>
+            <tr class="border-b border-(--color-navy,#102D6D)/16">
+              <th scope="col" class="py-3 pe-4 text-start text-[0.75rem] font-medium text-(--color-slate,#5B6478)">موضوع</th>
+              <th scope="col" class="py-3 pe-4 text-start text-[0.75rem] font-medium text-(--color-steel,#A3AABA)">اجرای داخلی</th>
+              <th scope="col" class="py-3 text-start text-[0.75rem] font-medium text-(--color-isds-blue,#4263FC)">مدیریت‌شده ISDS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([k, a, b]) => (
+              <tr class="border-b border-(--color-navy,#102D6D)/12">
+                <th scope="row" class="py-4 pe-4 text-start font-semibold">{k}</th>
+                <td class="py-4 pe-4 text-(--color-steel,#A3AABA)">{a}</td>
+                <td class="py-4 font-medium text-(--color-navy,#102D6D)">{b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

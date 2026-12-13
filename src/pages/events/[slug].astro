@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { events } from '../../data/site';
+
+export function getStaticPaths() {
+  return events.map((e) => ({ params: { slug: e.slug }, props: { event: e } }));
+}
+
+const { event: e } = Astro.props;
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+const facts: [string, string][] = [
+  ['تاریخ', e.date],
+  ['ساعت', e.time],
+  ['محل', e.place],
+  ['قالب', e.format],
+  ['ظرفیت', e.seats],
+];
+---
+
+<BaseLayout footerEdge={false} title={`${e.title} — رویدادهای ISDS`} description={e.summary}>
+  <PageHero
+    label={`Event / ${e.status === 'upcoming' ? 'Upcoming' : 'Archive'}`}
+    title={e.title}
+    lead={e.summary}
+    crumbs={[['خانه', '/'], ['رویدادها', '/events'], [e.title, '']]}
+    chips={[e.date, e.time, e.place]}
+    primary={e.status === 'upcoming' ? ['ثبت‌نام در رویداد', '/contact'] : ['درخواست دعوت‌نامه', '/contact']}
+    secondary={['تقویم رویدادها', '/events']}
+  />
+
+  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-event-detail">
+    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16 lg:px-10 lg:py-20">
+      <div>
+        <SectionHead label="Agenda" title="برنامهٔ جلسات" lead="زمان‌بندی برای پرسش و گفت‌وگو باز است؛ هر بخش با جمع‌بندی کوتاه بسته می‌شود." />
+        <ol class="m-0 mt-10 grid list-none p-0">
+          {e.agenda.map(([time, text], i) => (
+            <li class={`relative flex gap-6 pb-7 last:pb-0 ${reveal}`} data-enter data-stagger="agenda">
+              <div class="flex flex-col items-center">
+                <span class="grid size-2.5 flex-none place-items-center rounded-full bg-(--color-accent,#4263FC)"></span>
+                {i < e.agenda.length - 1 && <span class="mt-1 w-px flex-1 bg-(--color-navy,#102D6D)/16" aria-hidden="true"></span>}
+              </div>
+              <div class="pb-1">
+                <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.75rem] leading-none tracking-[0.14em] tabular-nums text-(--color-slate,#5B6478)">{time}</span>
+                <p class="mt-2 mb-0 text-[1rem] leading-[1.8]">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <aside class="self-start border border-(--color-navy,#102D6D)/14 bg-(--color-bg,#ffffff) p-6">
+        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
+          <span class="size-1.5 bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>Details
+        </p>
+        <dl class="m-0 mt-5 border-t border-(--color-navy,#102D6D)/14">
+          {facts.map(([k, v]) => (
+            <div class="border-b border-(--color-navy,#102D6D)/12 py-4">
+              <dt class="text-[0.75rem] leading-none text-(--color-steel,#A3AABA)">{k}</dt>
+              <dd class="m-0 mt-1.5 text-[0.9375rem] leading-[1.7] font-semibold">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href="/contact" class="group mt-6 inline-flex w-full items-center justify-between gap-3 bg-(--color-accent,#4263FC) px-4 py-3.5 text-[0.875rem] leading-none text-(--color-accent-ink,#ffffff) no-underline transition-[filter] duration-200 hover:brightness-110">
+          {e.status === 'upcoming' ? 'ثبت‌نام' : 'دریافت گزارش رویداد'}
+          <svg class="size-3.5 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="rule relative overflow-hidden bg-(--color-night,#081F4E) text-(--color-on-night,#ffffff)" data-section="isds-event-speakers">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
+    </div>
+    <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <SectionHead tone="dark" label="Speakers" title="سخنرانان" lead="کارشناسان دامنه از ISDS و دانشگاه شریف." />
+      <ul class="m-0 mt-10 grid list-none gap-px border border-(--color-on-night,#ffffff)/16 bg-(--color-on-night,#ffffff)/16 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {e.speakers.map(([name, role]) => (
+          <li class={`flex items-center gap-4 bg-(--color-night,#081F4E) p-6 ${reveal}`} data-enter data-stagger="speakers">
+            <span class="grid size-12 flex-none place-items-center rounded-full border border-(--color-on-night,#ffffff)/30 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.875rem] leading-none text-(--color-on-night-muted,#DCE2EE)">
+              {name.split(' ').slice(-1)[0].charAt(0)}
+            </span>
+            <div>
+              <p class="m-0 text-[1rem] leading-[1.5] font-semibold">{name}</p>
+              <p class="mt-1.5 mb-0 text-[0.8125rem] leading-[1.6] text-(--color-on-night-muted,#DCE2EE)">{role}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    label="Next event"
+    title="رویداد بعدی را از دست ندهید."
+    lead="برنامهٔ رویدادهای فصل آینده به همراه ظرفیت هر کارگاه برای ثبت‌نام‌کنندگان ارسال می‌شود."
+    primary={['دریافت برنامهٔ رویدادها', '/contact']}
+    secondary={['همهٔ رویدادها', '/events']}
+  />
+</BaseLayout>

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { courses } from '../data/site';
+
+const fa = '۰۱۲۳۴۵۶۷۸۹';
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+
+const filters: [string, string][] = [
+  ['all', 'همهٔ دوره‌ها'],
+  ['مقدماتی', 'مقدماتی'],
+  ['تخصصی', 'تخصصی'],
+  ['پیشرفته', 'پیشرفته'],
+  ['مدیران', 'برای مدیران'],
+  ['مهندسی', 'برای مهندسان'],
+];
+
+const method = [
+  ['۱', 'روی مسئلهٔ خودتان', 'تمرین‌ها روی داده و اسناد سازمان شما اجرا می‌شود، نه نمونهٔ عمومی.'],
+  ['۲', 'گروه کوچک', 'حداکثر ۲۰ نفر در هر کارگاه؛ زمان کافی برای پرسش و رفع اشکال.'],
+  ['۳', 'خروجی قابل استفاده', 'هر دوره یک خروجی عملی دارد: صورت مسئله، خط لوله یا داشبورد.'],
+];
+---
+
+<BaseLayout
+  footerEdge={false}
+  title="آموزش و دوره‌ها — ISDS"
+  description="دوره‌های تخصصی ISDS: مبانی هوش مصنوعی سازمانی، RAG برای اسناد فارسی و بهره‌برداری از محصول هوش مصنوعی."
+>
+  <PageHero
+    label="Learning"
+    title="آموزشی که به محیط کار برمی‌گردد."
+    lead="دوره‌های ISDS روی داده و اسناد واقعی سازمان اجرا می‌شوند؛ خروجی هر دوره یک تصمیم یا یک سامانهٔ کوچک است."
+    stats={[
+      ['۳', 'دورهٔ تخصصی'],
+      ['۲۰', 'نفر در هر کارگاه'],
+      ['۱۶–۲۴', 'ساعت آموزش'],
+      ['۳', 'سطح: مقدماتی تا پیشرفته'],
+    ]}
+    primary={['مشاورهٔ آموزش سازمانی', '/contact']}
+    secondary={['تقویم رویدادها', '/events']}
+  />
+
+  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-course-list">
+    <div class="mx-auto max-w-[90rem] px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHead label="Courses" title="دوره‌های در دست ثبت‌نام" />
+        <p class="m-0 text-[0.8125rem] leading-none text-(--color-slate,#5B6478)">
+          <span data-count aria-live="polite">۳</span> دوره نمایش داده می‌شود
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-2" data-filter="#course-list" data-count="[data-count]">
+        {filters.map(([key, label], i) => (
+          <button
+            type="button"
+            data-filter-btn={key}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            class="cursor-pointer border border-(--color-navy,#102D6D)/20 bg-transparent px-3.5 py-2 text-[0.8125rem] leading-none text-(--color-slate,#5B6478) transition-colors duration-200 hover:border-(--color-navy,#102D6D)/45 hover:text-(--color-navy,#102D6D) aria-pressed:border-(--color-accent,#4263FC) aria-pressed:bg-(--color-accent,#4263FC) aria-pressed:text-(--color-accent-ink,#ffffff)"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <ul id="course-list" class="m-0 mt-8 grid list-none gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 p-0 lg:grid-cols-3">
+        {courses.map((c, i) => (
+          <li data-tags={`${c.level} ${c.tags.join(' ')}`} class={`bg-(--color-paper,#F6F7FA) ${reveal}`} data-enter data-stagger="courses">
+            <a href={`/courses/${c.slug}`} class="group flex h-full flex-col p-6 no-underline transition-colors duration-300 hover:bg-(--color-bg,#ffffff) lg:p-7">
+              <div class="flex items-start justify-between gap-4">
+                <span class="border border-(--color-navy,#102D6D)/16 px-2 py-1 text-[0.6875rem] leading-none text-(--color-slate,#5B6478)">{c.level}</span>
+                <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.16em] text-(--color-steel,#A3AABA)">{fa[i + 1]}</span>
+              </div>
+              <h2 class="draw-line mt-6 mb-0 w-fit text-[1.125rem] leading-[1.55] font-bold text-(--color-navy,#102D6D) transition-colors duration-300 group-hover:text-(--color-isds-blue,#4263FC)">{c.title}</h2>
+              <p class="mt-3 mb-0 flex-1 text-[0.875rem] leading-[1.9] text-(--color-slate,#5B6478)">{c.summary}</p>
+              <dl class="m-0 mt-7 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-(--color-navy,#102D6D)/12 pt-4 text-[0.75rem] leading-none">
+                <div><dt class="text-(--color-steel,#A3AABA)">مدت</dt><dd class="m-0 mt-1.5 font-semibold">{c.duration}</dd></div>
+                <div><dt class="text-(--color-steel,#A3AABA)">شروع</dt><dd class="m-0 mt-1.5 font-semibold">{c.start}</dd></div>
+              </dl>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="rule relative overflow-hidden bg-(--color-night,#081F4E) text-(--color-on-night,#ffffff)" data-section="isds-course-method">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[100%_88px]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(70%_90%_at_0%_0%,#19419C_0%,transparent_60%)] opacity-60"></div>
+    </div>
+    <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <SectionHead tone="dark" label="Method" title="روش تدریس" lead="آموزشی که در سازمان می‌ماند، روی دادهٔ خود سازمان تمرین می‌شود." />
+      <ul class="m-0 mt-10 grid list-none gap-px border border-(--color-on-night,#ffffff)/16 bg-(--color-on-night,#ffffff)/16 p-0 md:grid-cols-3">
+        {method.map(([n, t, d]) => (
+          <li class={`flex flex-col gap-4 bg-(--color-night,#081F4E) p-6 lg:p-7 ${reveal}`} data-enter data-stagger="method">
+            <span class="grid size-9 place-items-center rounded-full border border-(--color-on-night,#ffffff)/35 text-[0.8125rem] leading-none">{n}</span>
+            <h3 class="m-0 text-[1.0625rem] leading-[1.5] font-bold">{t}</h3>
+            <p class="m-0 text-[0.875rem] leading-[1.9] text-(--color-on-night-muted,#DCE2EE)">{d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    label="Corporate training"
+    title="دورهٔ اختصاصی برای تیم شما"
+    lead="سرفصل، سطح و تمرین‌ها بر اساس نقش‌ها و دادهٔ سازمان شما تنظیم می‌شود."
+    primary={['درخواست دورهٔ اختصاصی', '/contact']}
+    secondary={['مشاهدهٔ رویدادها', '/events']}
+  />
+</BaseLayout>
+
+<script>
+  import '../scripts/filter';
+</script>
