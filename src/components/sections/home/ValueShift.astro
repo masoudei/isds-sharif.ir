@@ -1,0 +1,75 @@
+---
+import SectionHead from '../../SectionHead.astro';
+
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+---
+
+<section
+  id="value"
+  class="rule relative overflow-hidden bg-(--color-bg,#ffffff) font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-(--color-navy,#102D6D)"
+  data-section="isds-value-shift"
+>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute inset-0 bg-[radial-gradient(60%_60%_at_100%_0%,color-mix(in_srgb,#4263FC_6%,transparent)_0%,transparent_62%)]"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+    <SectionHead
+      label="Value proposition"
+      title="از هزینه سرمایه‌ای به هزینه عملیاتی"
+      lead="با خدمات هوش مصنوعی مدیریت‌شده، هزینهٔ سرمایه‌ای سنگین به هزینهٔ عملیاتی اشتراکی تبدیل می‌شود و ریسک سرمایه‌گذاری برای سازمان کاهش می‌یابد."
+    />
+
+    <div class="mt-12 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)]">
+      <article class={`flex flex-col gap-4 border border-(--color-navy,#102D6D)/14 bg-(--color-bg,#ffffff) p-6 lg:p-8 ${reveal}`} data-enter data-stagger="value">
+        <div class="flex items-center justify-between gap-4">
+          <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none tracking-[0.18em] uppercase text-(--color-slate,#5B6478)" dir="ltr">Before / CAPEX</span>
+          <span class="grid size-9 place-items-center border border-(--color-signal-orange,#FF6B2C)/35 bg-(--color-signal-orange,#FF6B2C)/8 text-(--color-signal-orange,#FF6B2C)" aria-hidden="true">
+            <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4.5h6v7h-6zM9.5 6.5h4v5h-4zM4.5 2.5v2M6.5 2.5v2"></path></svg>
+          </span>
+        </div>
+        <h3 class="m-0 text-[1.25rem] leading-[1.5] font-bold">هزینهٔ سرمایه‌ای سنگین (CAPEX)</h3>
+        <p class="m-0 text-[0.9375rem] leading-[1.9] text-(--color-slate,#5B6478)">مدل سنتی سرمایه‌گذاری: خرید زیرساخت، مجوز و تیم نگهداری پیش از دیدن نتیجه.</p>
+        <ul class="m-0 mt-auto grid list-none gap-2 border-t border-(--color-navy,#102D6D)/12 p-0 pt-5 text-[0.875rem] leading-[1.8] text-(--color-slate,#5B6478)">
+          <li class="flex gap-2.5"><span class="mt-2 size-1 flex-none bg-(--color-navy,#102D6D)/35" aria-hidden="true"></span>سرمایه‌گذاری اولیه و depreciation</li>
+          <li class="flex gap-2.5"><span class="mt-2 size-1 flex-none bg-(--color-navy,#102D6D)/35" aria-hidden="true"></span>وابستگی به تیم داخلی برای نگهداری</li>
+          <li class="flex gap-2.5"><span class="mt-2 size-1 flex-none bg-(--color-navy,#102D6D)/35" aria-hidden="true"></span>ریسک فناوری روی دوش سازمان</li>
+        </ul>
+      </article>
+
+      <div class="relative hidden place-items-center lg:grid" aria-hidden="true">
+        <span class="grid size-11 place-items-center rounded-full border border-(--color-navy,#102D6D)/20 bg-(--color-bg,#ffffff) text-(--color-isds-blue,#4263FC)">
+          <svg class="size-4 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 8H3M7 4 3 8l4 4"></path></svg>
+        </span>
+      </div>
+
+      <article class={`relative flex flex-col gap-4 overflow-hidden bg-(--color-night,#081F4E) p-6 text-(--color-on-night,#ffffff) lg:p-8 ${reveal}`} data-enter data-stagger="value">
+        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div class="absolute inset-0 bg-[radial-gradient(90%_100%_at_0%_0%,#19419C_0%,transparent_62%)]"></div>
+          <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#ffffff_6%,transparent)_1px,transparent_1px)] bg-size-[64px_100%]"></div>
+        </div>
+        <div class="relative flex items-center justify-between gap-4">
+          <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none tracking-[0.18em] uppercase text-(--color-navy-300,#8796B6)" dir="ltr">After / OPEX</span>
+          <span class="grid size-9 place-items-center border border-(--color-signal-green,#18C38A)/45 bg-(--color-signal-green,#18C38A)/10 text-(--color-signal-green,#18C38A)" aria-hidden="true">
+            <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg>
+          </span>
+        </div>
+        <h3 class="relative m-0 text-[1.25rem] leading-[1.5] font-bold">هزینهٔ عملیاتی اشتراکی (OPEX)</h3>
+        <p class="relative m-0 text-[0.9375rem] leading-[1.9] text-(--color-on-night-muted,#DCE2EE)">مدل ISDS — ریسک کمتر، چابکی بیشتر: خدمت مدیریت‌شده با SLA شفاف و هزینهٔ قابل پیش‌بینی.</p>
+        <ul class="relative m-0 mt-auto grid list-none gap-2 border-t border-(--color-on-night,#ffffff)/16 p-0 pt-5 text-[0.875rem] leading-[1.8] text-(--color-on-night-muted,#DCE2EE)">
+          <li class="flex gap-2.5"><span class="mt-2 size-1 flex-none bg-(--color-signal-green,#18C38A)" aria-hidden="true"></span>هزینهٔ عملیاتی ماهانه و قابل پیش‌بینی</li>
+          <li class="flex gap-2.5"><span class="mt-2 size-1 flex-none bg-(--color-signal-green,#18C38A)" aria-hidden="true"></span>پایش، نگهداری و بهینه‌سازی با ISDS</li>
+          <li class="flex gap-2.5"><span class="mt-2 size-1 flex-none bg-(--color-signal-green,#18C38A)" aria-hidden="true"></span>توسعهٔ تدریجی و توقف بدون هزینهٔ غرق‌شده</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="mt-8 mb-0 flex items-start gap-3 text-[0.875rem] leading-[1.9] text-(--color-slate,#5B6478)">
+      <span class="mt-1 grid size-5 flex-none place-items-center border border-(--color-signal-green,#18C38A)/45 text-(--color-signal-green,#18C38A)" aria-hidden="true">
+        <svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6.4 4.6 9 10 3.2"></path></svg>
+      </span>
+      کاهش ریسک سرمایه‌گذاری؛ خدمات هوش مصنوعی مدیریت‌شده و راه‌حل‌های هوشمندسازی امن و یکپارچه.
+    </p>
+  </div>
+</section>

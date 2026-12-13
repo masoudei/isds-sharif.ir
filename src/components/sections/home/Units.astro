@@ -1,5 +1,8 @@
 ---
-const units = ['پژوهشگاه الکترونیک', 'دانشکده علوم ریاضی', 'دانشکده مهندسی برق', 'مرکز فناوری اطلاعات'];
+import { units } from '../../../data/site';
+const reveal =
+  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+const fa = '۰۱۲۳۴۵۶۷۸۹';
 ---
 
 <section
@@ -7,27 +10,57 @@ const units = ['پژوهشگاه الکترونیک', 'دانشکده علوم �
   class="rule relative overflow-hidden bg-(--color-paper,#F6F7FA) font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-(--color-navy,#102D6D)"
   data-section="isds-units"
 >
+  <div class="aurora pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div
     aria-hidden="true"
     data-dotfield
     data-dot-anim="surge-built-with-lit"
-    class="absolute inset-0 bg-[radial-gradient(circle,color-mix(in_srgb,#102D6D_22%,transparent)_1px,transparent_1.5px)] bg-size-[72px_72px] bg-position-[36px_36px] opacity-70"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,color-mix(in_srgb,#102D6D_18%,transparent)_1px,transparent_1.5px)] bg-size-[72px_72px] bg-position-[36px_36px] opacity-60"
   >
   </div>
-  <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-    <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-      <span class="size-1.5 bg-(--color-accent,#4263FC)" aria-hidden="true"></span>Sharif ecosystem
-    </p>
-    <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:items-end">
-      <h2 class="m-0 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.4] font-extrabold text-balance">
-        دانش تخصصی دانشگاه صنعتی شریف، در قالب خدمت قابل اتکا.
-      </h2>
-      <ul class="m-0 grid list-none gap-px border border-(--color-navy,#102D6D)/14 bg-(--color-navy,#102D6D)/14 p-0 sm:grid-cols-2">
-        {units.map((u) => (
-          <li class="bg-(--color-bg,#ffffff) px-4 py-4 text-[0.9375rem] leading-tight">{u}</li>
-        ))}
-      </ul>
+
+  <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class={`${reveal}`} data-enter data-stagger="units-head">
+        <p class="m-0 flex w-fit items-center gap-2.5 border-b border-(--color-navy,#102D6D)/20 pb-3 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
+          <span class="size-1.5 bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>Sharif ecosystem
+        </p>
+        <h2 class="mt-6 mb-0 max-w-[38rem] text-[clamp(1.625rem,3.2vw,2.75rem)] leading-[1.3] font-extrabold tracking-[-0.01em] text-balance">
+          دانش تخصصی دانشگاه صنعتی شریف، در قالب <span class="grad-text">خدمت قابل اتکا.</span>
+        </h2>
+      </div>
+
+      <div class={`flex items-center gap-4 border border-(--color-navy,#102D6D)/14 bg-(--color-bg,#ffffff) p-4 ${reveal}`} data-enter data-stagger="units-head">
+        <img
+          src="/brand/sharif-emblem.png"
+          alt="نشان دانشگاه صنعتی شریف"
+          width="96"
+          height="96"
+          class="size-12 flex-none object-contain"
+        />
+        <span class="flex flex-col gap-1.5">
+          <span class="text-[0.9375rem] leading-none font-semibold">دانشگاه صنعتی شریف</span>
+          <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.5625rem] leading-none tracking-[0.2em] uppercase text-(--color-navy-300,#8796B6)" dir="ltr">Sharif University of Technology</span>
+        </span>
+      </div>
     </div>
+
+    <ul class="m-0 mt-10 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-5">
+      {units.map(([name, desc], i) => (
+        <li
+          class={`group card-soft flex flex-col gap-3 bg-(--color-bg,#ffffff) px-4 py-5 ${reveal}`}
+          data-enter
+          data-stagger="units"
+        >
+          <span class="flex items-center justify-between gap-2">
+            <img src="/brand/sharif-emblem.png" alt="" width="96" height="96" class="size-7 flex-none object-contain opacity-60 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
+            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.5625rem] leading-none tabular-nums text-(--color-steel,#A3AABA)" dir="ltr">Unit / {fa[i + 1]}</span>
+          </span>
+          <span class="text-[0.9375rem] leading-tight font-semibold">{name}</span>
+          <span class="text-[0.75rem] leading-[1.7] text-(--color-slate,#5B6478)">{desc}</span>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 

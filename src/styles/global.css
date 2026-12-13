@@ -347,3 +347,29 @@ html[data-nav] .site-header[data-pin="on"] .site-logo-dark { display: none; }
   from { rotate: 0deg; }
   to { rotate: 360deg; }
 }
+
+/* ── StackAI-leaning surfaces (kept square per brand book) ─────────────────── */
+.aurora {
+  background:
+    radial-gradient(58% 52% at 12% 0%, color-mix(in srgb, var(--color-accent, #4263FC) 11%, transparent) 0%, transparent 68%),
+    radial-gradient(52% 60% at 88% 4%, color-mix(in srgb, var(--color-navy, #102D6D) 8%, transparent) 0%, transparent 70%);
+}
+.grad-text {
+  background: linear-gradient(96deg, var(--color-navy, #102D6D) 12%, var(--color-accent, #4263FC) 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.card-soft {
+  border: 1px solid color-mix(in srgb, var(--color-navy, #102D6D) 12%, transparent);
+  box-shadow: 0 24px 60px -42px color-mix(in srgb, var(--color-navy, #102D6D) 55%, transparent);
+  transition: box-shadow 320ms var(--ease-glide, cubic-bezier(0.22, 1, 0.36, 1)), translate 320ms var(--ease-glide, cubic-bezier(0.22, 1, 0.36, 1)), border-color 320ms ease;
+}
+.card-soft:hover {
+  translate: 0 -3px;
+  border-color: color-mix(in srgb, var(--color-accent, #4263FC) 34%, transparent);
+  box-shadow: 0 32px 70px -40px color-mix(in srgb, var(--color-navy, #102D6D) 60%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-soft, .card-soft:hover { transition: none; translate: none; }
+}

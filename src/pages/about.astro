@@ -121,6 +121,30 @@ const principles = [
     </div>
   </section>
 
+  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-about-brand">
+    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <SectionHead
+        label="Brand architecture"
+        title="جایگاه سازمانی"
+        lead="ISDS برند زیرمجموعهٔ مرکز سیستم‌های اطلاعات و علوم داده شریف است؛ با پیوند سازمانی به پژوهشگاه علوم و فناوری همگرا و پشتوانهٔ برند مادر، دانشگاه صنعتی شریف."
+      />
+      <ol class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 p-0 lg:grid-cols-3">
+        {[
+          ['برند مادر / Parent brand', 'دانشگاه صنعتی شریف', 'پشتوانهٔ علمی، اعتبار و زیرساخت پژوهش و آموزش.'],
+          ['پیوند سازمانی / Affiliation', 'پژوهشگاه علوم و فناوری همگرا', 'چارچوب سازمانی پژوهش‌های همگرا و همکاری میان‌رشته‌ای.'],
+          ['برند زیرمجموعه / Sub-brand', 'مرکز سیستم‌های اطلاعات و علوم داده شریف', 'هوشمندسازی یکپارچه و امن برای سازمان‌ها؛ از پژوهش تا بهره‌برداری.'],
+        ].map(([role, title, text], i) => (
+          <li class={`flex flex-col gap-3 bg-(--color-bg,#ffffff) p-6 lg:p-8 ${reveal}`} data-enter data-stagger="brand">
+            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none tracking-[0.16em] uppercase text-(--color-steel,#A3AABA)" dir="ltr">{role}</span>
+            <h3 class="m-0 text-[1.0625rem] leading-[1.5] font-bold">{title}</h3>
+            <p class="m-0 text-[0.875rem] leading-[1.85] text-(--color-slate,#5B6478)">{text}</p>
+            <span class="mt-auto pt-4 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tabular-nums text-(--color-steel,#A3AABA)" dir="ltr">0{i + 1}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <CtaBand
     label="Work with us"
     title="مسئله‌تان را با ما در میان بگذارید."
