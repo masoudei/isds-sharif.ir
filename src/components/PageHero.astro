@@ -14,71 +14,146 @@ const { label, title, lead, stats = [], crumbs = [], chips = [], primary, second
 const statCols = stats.length >= 4 ? 'sm:grid-cols-4' : stats.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
 const reveal =
   'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+
+const CX = 250;
+const CY = 330;
+const rings = [96, 168, 248, 336, 430];
+const nodes = Array.from({ length: 18 }, (_, i) => {
+  const ring = rings[i % 4];
+  const angle = (i / 18) * Math.PI * 2 + (i % 3) * 0.5;
+  return {
+    x: +(CX + Math.cos(angle) * ring).toFixed(1),
+    y: +(CY + Math.sin(angle) * ring * 0.82).toFixed(1),
+    hot: i % 4 === 0,
+    delay: +((i * 0.41) % 5).toFixed(2),
+  };
+});
+const mono = 'font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none tracking-[0.2em] uppercase';
 ---
 
 <section
-  class="relative overflow-hidden bg-(--color-night,#081F4E) pt-[7.5rem] pb-10 text-(--color-on-night,#ffffff) lg:pt-[9.5rem] lg:pb-12"
+  class="relative overflow-hidden bg-(--color-paper,#F6F7FA) pt-[10.5rem] pb-12 text-(--color-navy,#102D6D) lg:pt-[10rem] lg:pb-16"
   data-section="isds-page-hero"
 >
-  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    <div class="absolute inset-0 bg-[radial-gradient(90%_80%_at_100%_0%,#19419C_0%,transparent_60%)] opacity-80"></div>
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
-    <img src="/brand/isds-emblem-light.svg" alt="" width="198" height="198" class="absolute -top-28 -end-20 w-[30rem] opacity-[0.05]" />
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-[radial-gradient(90%_80%_at_100%_-10%,#ffffff_0%,transparent_62%)]"></div>
+    <div class="hgrid-x absolute inset-0 opacity-80"></div>
+    <img src="/brand/isds-emblem.svg" alt="" width="198" height="198" class="absolute -top-32 -start-28 w-[30rem] opacity-[0.035]" />
+
+    <svg
+      data-parallax
+      class="absolute -end-32 bottom-[-10rem] w-[38rem] max-w-[105%] opacity-70 sm:-end-16 sm:w-[40rem] sm:opacity-90"
+      viewBox="0 0 640 640"
+      fill="none"
+      aria-hidden="true"
+    >
+      <g stroke="#102D6D">
+        {rings.map((r, i) => (
+          <ellipse cx={CX} cy={CY} rx={r} ry={r * 0.82} stroke-opacity={0.13 - i * 0.015} stroke-dasharray={i % 2 === 0 ? '1 6' : undefined}></ellipse>
+        ))}
+        <path d={`M${CX - 470} ${CY}h940M${CX} ${CY - 470}v940`} stroke-opacity="0.05"></path>
+      </g>
+
+      <g class="mock-flow" stroke="#4263FC" stroke-opacity="0.45">
+        <path d={`M${CX - 420} ${CY + 120}h840`} stroke-dasharray="4 8"></path>
+      </g>
+
+      <g fill="#102D6D">
+        {nodes.filter((n) => !n.hot).map((n) => (
+          <circle cx={n.x} cy={n.y} r="2.2" fill-opacity="0.28"></circle>
+        ))}
+      </g>
+      <g fill="#4263FC">
+        {nodes.filter((n) => n.hot).map((n) => (
+          <circle cx={n.x} cy={n.y} r="3.2" class="motion-safe:animate-[isds-node-pulse_3.6s_ease-in-out_infinite]" style={`animation-delay:-${n.delay}s`}></circle>
+        ))}
+      </g>
+
+      {/* slow orbit: dashed track + one satellite */}
+      <g class="motion-safe:animate-[isds-orbit_72s_linear_infinite]" style={`transform-origin:${CX}px ${CY}px`}>
+        <ellipse cx={CX} cy={CY} rx={rings[3]} ry={rings[3] * 0.82} stroke="#4263FC" stroke-opacity="0.22" stroke-dasharray="2 9"></ellipse>
+        <circle cx={CX + rings[3]} cy={CY} r="2.6" fill="#4263FC"></circle>
+      </g>
+
+      <g stroke="#102D6D" stroke-opacity="0.22">
+        <path d={`M${CX - 12} ${CY}h24M${CX} ${CY - 12}v24`}></path>
+      </g>
+    </svg>
+
+    <div class="absolute inset-y-0 start-[var(--rail)] w-px bg-(--color-navy,#102D6D)/8"></div>
+    <div class="absolute inset-y-0 end-[var(--rail)] w-px bg-(--color-navy,#102D6D)/8"></div>
+    <div class="absolute inset-x-0 bottom-0 h-px bg-(--color-navy,#102D6D)/10"></div>
   </div>
 
   <div class="relative mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-10">
-    {crumbs.length > 0 && (
-      <nav aria-label="مسیر صفحه" class="mb-6">
-        <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.14em] uppercase text-(--color-on-night-muted,#DCE2EE)">
-          {crumbs.map(([t, h], i) => (
-            <li class="flex items-center gap-2">
-              {i > 0 && <span class="text-(--color-on-night,#ffffff)/30" aria-hidden="true">/</span>}
-              {h ? <a href={h} class="no-underline transition-colors duration-200 hover:text-(--color-accent,#4263FC)">{t}</a> : <span>{t}</span>}
-            </li>
-          ))}
-        </ol>
-      </nav>
-    )}
+    <!-- top rail: breadcrumb + coordinates -->
+    <div class={`flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-(--color-navy,#102D6D)/12 pb-4 ${reveal}`} data-enter data-stagger="hero">
+      {crumbs.length > 0 ? (
+        <nav aria-label="مسیر صفحه">
+          <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-[0.6875rem] leading-none tracking-[0.12em] uppercase text-(--color-slate,#5B6478)">
+            {crumbs.map(([t, h], i) => (
+              <li class="flex items-center gap-2">
+                {i > 0 && <span class="text-(--color-navy,#102D6D)/25" aria-hidden="true">/</span>}
+                {h ? <a href={h} class="no-underline transition-colors duration-200 hover:text-(--color-isds-blue,#4263FC)">{t}</a> : <span class="text-(--color-navy,#102D6D)">{t}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      ) : (
+        <span class="text-[0.6875rem] leading-none text-(--color-slate,#5B6478)">مرکز سیستم‌های اطلاعات و علوم داده شریف</span>
+      )}
+      <span class="hidden items-center gap-2.5 text-(--color-steel,#A3AABA) sm:inline-flex" dir="ltr">
+        <span class="mock-blink size-1 bg-(--color-signal-green,#18C38A)" aria-hidden="true"></span>
+        <span class={mono}>35.7008° N / 51.3890° E</span>
+      </span>
+    </div>
 
-    <p class={`m-0 inline-flex items-center gap-2.5 border border-(--color-on-night,#ffffff)/25 px-3 py-2 ${reveal}`} data-enter data-stagger="hero">
+    <!-- label + headline -->
+    <p class={`m-0 mt-7 inline-flex items-center gap-2.5 border border-(--color-navy,#102D6D)/22 bg-(--color-bg,#ffffff)/70 px-3 py-2 backdrop-blur-[2px] ${reveal}`} data-enter data-stagger="hero">
       <span class="size-1.5 flex-none bg-(--color-accent,#4263FC)" aria-hidden="true"></span>
-      <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-on-night-muted,#DCE2EE)">{label}</span>
+      <span class={`${mono} text-(--color-slate,#5B6478)`}>{label}</span>
     </p>
-    <div class="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16">
-      <h1 class="m-0 max-w-[40rem] text-[clamp(1.875rem,4.2vw,3.5rem)] leading-[1.25] font-extrabold tracking-[-0.01em]">{title}</h1>
-      <p class="m-0 text-[1.0625rem] leading-[1.9] text-(--color-on-night-muted,#DCE2EE) lg:pb-2">{lead}</p>
+
+    <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,25rem)] lg:items-start lg:gap-16">
+      <h1 class={`m-0 max-w-[38rem] text-[clamp(1.875rem,4.4vw,3.5rem)] leading-[1.24] font-extrabold tracking-[-0.015em] text-balance ${reveal}`} data-enter data-stagger="hero">{title}</h1>
+
+      <div class={`flex flex-col gap-6 lg:pt-1 ${reveal}`} data-enter data-stagger="hero">
+        <p class="m-0 max-w-[30rem] text-[1.0625rem] leading-[1.9] text-(--color-slate,#5B6478)">{lead}</p>
+        {(primary || secondary) && (
+          <div class="flex flex-wrap gap-3">
+            {primary && (
+              <a href={primary[1]} class="group inline-flex h-12 items-center gap-2.5 bg-(--color-accent,#4263FC) px-6 text-[0.9375rem] leading-none text-(--color-accent-ink,#ffffff) no-underline transition-[filter,translate] duration-200 hover:-translate-y-0.5 hover:brightness-110">
+                {primary[0]}
+                <svg class="size-4 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+              </a>
+            )}
+            {secondary && (
+              <a href={secondary[1]} class="inline-flex h-12 items-center gap-2.5 border border-(--color-navy,#102D6D)/30 px-6 text-[0.9375rem] leading-none text-(--color-navy,#102D6D) no-underline transition-colors duration-200 hover:border-(--color-navy,#102D6D)/60 hover:bg-(--color-bg,#ffffff)">
+                {secondary[0]}
+              </a>
+            )}
+          </div>
+        )}
+      </div>
     </div>
 
     {chips.length > 0 && (
-      <ul class={`m-0 mt-8 flex list-none flex-wrap gap-2 p-0 ${reveal}`} data-enter data-stagger="hero">
+      <ul class={`m-0 mt-7 flex list-none flex-wrap gap-2 p-0 ${reveal}`} data-enter data-stagger="hero">
         {chips.map((chip) => (
-          <li class="border border-(--color-on-night,#ffffff)/20 px-2.5 py-1.5 text-[0.75rem] leading-none text-(--color-on-night-muted,#DCE2EE)">{chip}</li>
+          <li class="border border-(--color-navy,#102D6D)/18 bg-(--color-bg,#ffffff)/55 px-2.5 py-1.5 text-[0.75rem] leading-none text-(--color-slate,#5B6478)">{chip}</li>
         ))}
       </ul>
     )}
 
-    {(primary || secondary) && (
-      <div class={`mt-8 flex flex-wrap gap-3 ${reveal}`} data-enter data-stagger="hero">
-        {primary && (
-          <a href={primary[1]} class="group inline-flex h-12 items-center gap-2.5 bg-(--color-accent,#4263FC) px-6 text-[0.9375rem] leading-none text-(--color-accent-ink,#ffffff) no-underline transition-[filter] duration-200 hover:brightness-110">
-            {primary[0]}
-            <svg class="size-4 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
-          </a>
-        )}
-        {secondary && (
-          <a href={secondary[1]} class="inline-flex h-12 items-center gap-2.5 border border-(--color-on-night,#ffffff)/30 px-6 text-[0.9375rem] leading-none text-(--color-on-night,#ffffff) no-underline transition-colors duration-200 hover:border-(--color-on-night,#ffffff)/70">
-            {secondary[0]}
-          </a>
-        )}
-      </div>
-    )}
-
     {stats.length > 0 && (
-      <dl class={`m-0 mt-14 grid grid-cols-2 border-t border-(--color-on-night,#ffffff)/18 ${statCols} ${reveal}`} data-enter data-stagger="hero">
+      <dl class={`m-0 mt-12 grid grid-cols-2 border-t border-(--color-navy,#102D6D)/14 ${statCols} ${reveal}`} data-enter data-stagger="hero">
         {stats.map(([value, label], i) => (
-          <div class={`flex flex-col gap-2 py-5 ${i > 0 ? 'sm:border-s sm:border-(--color-on-night,#ffffff)/18 sm:ps-6' : ''}`}>
-            <dt class="text-[0.75rem] leading-none text-(--color-on-night-muted,#DCE2EE)">{label}</dt>
-            <dd class="order-first m-0 text-[clamp(1.375rem,2vw,1.75rem)] leading-none font-extrabold">{value}</dd>
+          <div class={`group flex flex-col gap-2 py-5 ${i > 0 ? 'sm:border-s sm:border-(--color-navy,#102D6D)/14 sm:ps-6' : ''}`}>
+            <dt class="flex items-center gap-2 text-[0.75rem] leading-none text-(--color-slate,#5B6478)">
+              <span class="size-1 flex-none bg-(--color-navy,#102D6D)/25 transition-colors duration-300 group-hover:bg-(--color-accent,#4263FC)" aria-hidden="true"></span>
+              {label}
+            </dt>
+            <dd class="order-first m-0 text-[clamp(1.375rem,2vw,1.75rem)] leading-none font-extrabold text-(--color-navy,#102D6D)">{value}</dd>
           </div>
         ))}
       </dl>
@@ -86,9 +161,7 @@ const reveal =
 
     {Astro.slots.has('showcase') && (
       <div class={`mx-auto mt-12 w-full max-w-[58rem] lg:mt-16 ${stats.length === 0 ? reveal : ''}`} data-enter={stats.length === 0 ? true : undefined} data-stagger={stats.length === 0 ? 'hero' : undefined}>
-        <div class="text-(--color-navy,#102D6D)">
-          <slot name="showcase" />
-        </div>
+        <slot name="showcase" />
       </div>
     )}
   </div>

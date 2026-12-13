@@ -64,18 +64,18 @@ const reveal =
     </div>
   </section>
 
-  <section class="rule relative overflow-hidden bg-(--color-night,#081F4E) text-(--color-on-night,#ffffff)" data-section="isds-product-steps">
+  <section class="rule relative overflow-hidden bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-product-steps">
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#102D6D_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
     </div>
     <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-      <SectionHead tone="dark" label="Deployment path" title="از اتصال تا انتشار" lead="چهار مرحلهٔ روشن؛ هر مرحله خروجی قابل بررسی دارد." />
-      <ol class="m-0 mt-10 grid list-none gap-px border border-(--color-on-night,#ffffff)/16 bg-(--color-on-night,#ffffff)/16 p-0 md:grid-cols-2 xl:grid-cols-4">
+      <SectionHead label="Deployment path" title="از اتصال تا انتشار" lead="چهار مرحلهٔ روشن؛ هر مرحله خروجی قابل بررسی دارد." />
+      <ol class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/14 bg-(--color-navy,#102D6D)/14 p-0 md:grid-cols-2 xl:grid-cols-4">
         {p.steps.map(([t, d], i) => (
-          <li class={`relative flex flex-col gap-4 bg-(--color-night,#081F4E) p-6 ${reveal}`} data-enter data-stagger="steps">
+          <li class={`relative flex flex-col gap-4 bg-(--color-bg,#ffffff) p-6 ${reveal}`} data-enter data-stagger="steps">
             <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] text-(--color-accent,#4263FC)">Step / 0{i + 1}</span>
             <h3 class="m-0 text-[1.0625rem] leading-[1.5] font-bold">{t}</h3>
-            <p class="m-0 text-[0.875rem] leading-[1.85] text-(--color-on-night-muted,#DCE2EE)">{d}</p>
+            <p class="m-0 text-[0.875rem] leading-[1.85] text-(--color-slate,#5B6478)">{d}</p>
           </li>
         ))}
       </ol>

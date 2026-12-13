@@ -70,20 +70,20 @@ const layers = [
     </div>
   </section>
 
-  <section class="rule relative overflow-hidden bg-(--color-night,#081F4E) text-(--color-on-night,#ffffff)" data-section="isds-product-architecture">
+  <section class="rule relative overflow-hidden bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-product-architecture">
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute inset-0 bg-[radial-gradient(80%_100%_at_0%_100%,#19419C_0%,transparent_62%)] opacity-60"></div>
-      <div class="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[100%_88px]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(80%_100%_at_0%_100%,color-mix(in_srgb,#102D6D_6%,transparent)_0%,transparent_62%)]"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,#102D6D_8%,transparent)_1px,transparent_1px)] bg-size-[100%_88px]"></div>
     </div>
     <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-      <SectionHead tone="dark" label="Architecture" title="چهار لایه روی یک ستون" />
-      <ol class="m-0 mt-10 grid list-none gap-px border border-(--color-on-night,#ffffff)/16 bg-(--color-on-night,#ffffff)/16 p-0">
+      <SectionHead label="Architecture" title="چهار لایه روی یک ستون" />
+      <ol class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/14 bg-(--color-navy,#102D6D)/14 p-0">
         {layers.map(([n, title, product, text], i) => (
-          <li class={`group flex flex-wrap items-center gap-4 bg-(--color-night,#081F4E) px-5 py-6 transition-colors duration-300 hover:bg-(--color-midnight,#081F4E) ${i === layers.length - 1 ? '' : ''} ${reveal}`} data-enter data-stagger="layers">
-            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.16em] text-(--color-on-night-muted,#DCE2EE)">{n}</span>
+          <li class={`group flex flex-wrap items-center gap-4 bg-(--color-bg,#ffffff) px-5 py-6 transition-colors duration-300 hover:bg-(--color-paper,#F6F7FA) ${i === layers.length - 1 ? '' : ''} ${reveal}`} data-enter data-stagger="layers">
+            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.16em] text-(--color-slate,#5B6478)">{n}</span>
             <span class="text-[1.0625rem] leading-none font-bold">{title}</span>
             <span class="ms-auto font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.8125rem] leading-none tracking-[0.08em] text-(--color-accent,#4263FC)">{product}</span>
-            <p class="m-0 w-full max-w-[46rem] text-[0.875rem] leading-[1.8] text-(--color-on-night-muted,#DCE2EE) lg:w-auto lg:flex-1">{text}</p>
+            <p class="m-0 w-full max-w-[46rem] text-[0.875rem] leading-[1.8] text-(--color-slate,#5B6478) lg:w-auto lg:flex-1">{text}</p>
           </li>
         ))}
       </ol>

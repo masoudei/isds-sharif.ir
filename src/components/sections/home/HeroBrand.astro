@@ -74,19 +74,19 @@ const reveal =
 
 <section
   id="home"
-  class="relative overflow-hidden bg-(--color-night,#081F4E) font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-(--color-on-night,#ffffff)"
+  class="relative overflow-hidden bg-(--color-bg,#ffffff) font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-(--color-navy,#102D6D)"
   data-section="isds-hero"
 >
   <!-- brand wash + dot grid -->
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    <div class="absolute inset-0 bg-[radial-gradient(120%_90%_at_82%_-10%,#19419C_0%,transparent_58%),radial-gradient(80%_70%_at_0%_100%,#102D6D_0%,transparent_60%)]"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(circle,color-mix(in_srgb,#ffffff_22%,transparent)_1px,transparent_1.5px)] bg-size-[44px_44px] opacity-40"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(120%_90%_at_82%_-10%,color-mix(in_srgb,#4263FC_8%,transparent)_0%,transparent_58%),radial-gradient(80%_70%_at_0%_100%,color-mix(in_srgb,#102D6D_6%,transparent)_0%,transparent_60%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle,color-mix(in_srgb,#102D6D_14%,transparent)_1px,transparent_1.5px)] bg-size-[44px_44px] opacity-40"></div>
     <img
-      src="/brand/isds-emblem-light.svg"
+      src="/brand/isds-emblem.svg"
       alt=""
       width="198"
       height="198"
-      class="absolute -top-24 start-[-6rem] w-[34rem] opacity-[0.05] lg:w-[46rem]"
+      class="absolute -top-24 start-[-6rem] w-[34rem] opacity-[0.04] lg:w-[46rem]"
     />
   </div>
 
@@ -99,7 +99,7 @@ const reveal =
     aria-hidden="true"
     focusable="false"
   >
-    <g fill="none" stroke="var(--color-on-night,#ffffff)">
+    <g fill="none" stroke="var(--color-navy,#102D6D)">
       {rings.map((r, i) => (
         <ellipse
           cx={CX}
@@ -125,7 +125,7 @@ const reveal =
         <circle cx={n.x} cy={n.y} r={n.r + 1.2} opacity="0.9" class="motion-safe:animate-[isds-node-pulse_3.4s_ease-in-out_infinite]" style={`animation-delay:-${n.delay}s`}></circle>
       ))}
     </g>
-    <g fill="var(--color-on-night,#ffffff)">
+    <g fill="var(--color-navy,#102D6D)">
       {nodes.filter((n) => !n.hot).map((n) => <circle cx={n.x} cy={n.y} r={n.r} opacity="0.5"></circle>)}
     </g>
   </svg>
@@ -133,19 +133,19 @@ const reveal =
   <div class="relative mx-auto w-full max-w-[90rem] px-4 pt-[9.5rem] pb-14 sm:px-6 lg:px-10 lg:pt-[11.5rem]">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16">
       <div>
-        <p class={`m-0 inline-flex items-center gap-2.5 border border-(--color-on-night,#ffffff)/25 px-3 py-2 ${reveal}`} data-enter data-stagger="hero">
+        <p class={`m-0 inline-flex items-center gap-2.5 border border-(--color-navy,#102D6D)/22 bg-(--color-paper,#F6F7FA) px-3 py-2 ${reveal}`} data-enter data-stagger="hero">
           <span class="size-1.5 flex-none bg-(--color-accent,#4263FC)" aria-hidden="true"></span>
-          <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-on-night-muted,#DCE2EE)">ISDS — Sharif Information Systems &amp; Data Science Center</span>
+          <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">ISDS — Sharif Information Systems &amp; Data Science Center</span>
         </p>
         <h1 class={`mt-7 mb-0 text-[clamp(2rem,4.4vw,4rem)] leading-[1.2] font-extrabold tracking-[-0.01em] text-balance ${reveal}`} data-enter data-stagger="hero">
           هوشمندسازی یکپارچه <span class="text-(--color-accent,#4263FC)">و امن</span>،<br class="hidden lg:block" />
           هم‌سو با مرزهای علم<br class="hidden lg:block" />
           و فناوری جهان
         </h1>
-        <p class={`mt-6 mb-0 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.8125rem] leading-none tracking-[0.18em] uppercase text-(--color-on-night-muted,#DCE2EE) ${reveal}`} data-enter data-stagger="hero" dir="ltr">
+        <p class={`mt-6 mb-0 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.8125rem] leading-none tracking-[0.18em] uppercase text-(--color-slate,#5B6478) ${reveal}`} data-enter data-stagger="hero" dir="ltr">
           Secure and Integrated Intelligence at Global S&amp;T Frontiers
         </p>
-        <p class={`mt-6 mb-0 max-w-[38rem] text-[1.0625rem] leading-[1.9] text-(--color-on-night-muted,#DCE2EE) ${reveal}`} data-enter data-stagger="hero">
+        <p class={`mt-6 mb-0 max-w-[38rem] text-[1.0625rem] leading-[1.9] text-(--color-slate,#5B6478) ${reveal}`} data-enter data-stagger="hero">
           زیرساخت یکپارچه هوش مصنوعی، خدمات مدیریت‌شده با SLA شفاف و راه‌حل‌های هوشمند سازمانی؛ بر پایهٔ دانش عمیق و به‌روز دانشگاه صنعتی شریف.
         </p>
         <div class={`mt-9 flex flex-wrap gap-3 ${reveal}`} data-enter data-stagger="hero">
@@ -153,32 +153,32 @@ const reveal =
             مشاهده محصولات
             <svg class="size-4 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
           </a>
-          <a href="/blog" class="inline-flex h-12 items-center gap-2.5 border border-(--color-on-night,#ffffff)/30 px-6 text-[0.9375rem] leading-none text-(--color-on-night,#ffffff) no-underline transition-colors duration-200 hover:border-(--color-on-night,#ffffff)/70 sm:h-[3.25rem]">
+          <a href="/blog" class="inline-flex h-12 items-center gap-2.5 border border-(--color-navy,#102D6D)/30 px-6 text-[0.9375rem] leading-none text-(--color-navy,#102D6D) no-underline transition-colors duration-200 hover:border-(--color-navy,#102D6D)/70 hover:bg-(--color-paper,#F6F7FA) sm:h-[3.25rem]">
             دوره‌های آموزشی
           </a>
         </div>
       </div>
 
       <!-- platform panel -->
-      <div class={`relative border border-(--color-on-night,#ffffff)/18 bg-(--color-on-night,#ffffff)/[0.04] p-4 backdrop-blur-md ${reveal}`} data-enter data-stagger="hero">
-        <div class="flex items-center justify-between border-b border-(--color-on-night,#ffffff)/12 pb-3">
+      <div class={`relative border border-(--color-navy,#102D6D)/14 bg-(--color-paper,#F6F7FA) p-4 ${reveal}`} data-enter data-stagger="hero">
+        <div class="flex items-center justify-between border-b border-(--color-navy,#102D6D)/12 pb-3">
           <span class="flex items-center gap-2 text-[0.9375rem] leading-none">
             دستیار هوشمند شریف
             <span class="size-1.5 bg-(--color-signal-green,#18C38A)" aria-hidden="true"></span>
           </span>
-          <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.18em] uppercase text-(--color-on-night-muted,#DCE2EE)">ISDS Platform</span>
+          <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.18em] uppercase text-(--color-slate,#5B6478)">ISDS Platform</span>
         </div>
-        <div class="mt-3 flex items-center gap-3 border border-(--color-on-night,#ffffff)/22 px-3 py-3">
+        <div class="mt-3 flex items-center gap-3 border border-(--color-navy,#102D6D)/22 bg-(--color-bg,#ffffff) px-3 py-3">
           <span class="grid size-8 flex-none place-items-center bg-(--color-accent,#4263FC)" aria-hidden="true">
             <svg class="size-4 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13.5 8h-11M6.5 4l-4 4 4 4"></path></svg>
           </span>
           <p class="m-0 text-[0.9375rem] leading-[1.6]">سازمان شما، هوشمندسازی چه چیزی نیاز دارد؟</p>
         </div>
-        <p class="mt-4 mb-2 text-[0.75rem] leading-none text-(--color-on-night-muted,#DCE2EE)">یا مستقیماً به یکی از بخش‌ها بروید:</p>
+        <p class="mt-4 mb-2 text-[0.75rem] leading-none text-(--color-slate,#5B6478)">یا مستقیماً به یکی از بخش‌ها بروید:</p>
         <ul class="m-0 grid list-none gap-1.5 p-0">
           {chips.map(([label, d]) => (
             <li>
-              <a href="/services" class="flex items-center gap-2.5 border border-(--color-on-night,#ffffff)/18 px-3 py-2.5 text-[0.875rem] leading-tight text-(--color-on-night,#ffffff) no-underline transition-colors duration-200 hover:border-(--color-on-night,#ffffff)/45 hover:bg-(--color-on-night,#ffffff)/[0.06]">
+              <a href="/services" class="flex items-center gap-2.5 border border-(--color-navy,#102D6D)/16 bg-(--color-bg,#ffffff) px-3 py-2.5 text-[0.875rem] leading-tight text-(--color-navy,#102D6D) no-underline transition-colors duration-200 hover:border-(--color-isds-blue,#4263FC)/55 hover:bg-(--color-bg,#ffffff)/60">
                 <svg class="size-3.5 flex-none text-(--color-accent,#4263FC)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d}></path></svg>
                 {label}
               </a>
@@ -189,11 +189,11 @@ const reveal =
     </div>
 
     <!-- stats -->
-    <dl class={`rule mt-14 mb-0 grid grid-cols-2 gap-y-8 border-t border-(--color-on-night,#ffffff)/16 pt-8 sm:grid-cols-4 ${reveal}`} data-enter data-stagger="hero">
+    <dl class={`rule mt-14 mb-0 grid grid-cols-2 gap-y-8 border-t border-(--color-navy,#102D6D)/14 pt-8 sm:grid-cols-4 ${reveal}`} data-enter data-stagger="hero">
       {stats.map(([num, label]) => (
-        <div class="border-s border-(--color-on-night,#ffffff)/16 ps-5 first:border-s-0">
-          <dd class="m-0 text-[clamp(2.25rem,3.1vw,3.25rem)] leading-none font-extrabold text-(--color-on-night,#ffffff)">{num}</dd>
-          <dt class="mt-3 text-[0.8125rem] leading-[1.6] text-(--color-on-night-muted,#DCE2EE)">{label}</dt>
+        <div class="border-s border-(--color-navy,#102D6D)/14 ps-5 first:border-s-0">
+          <dd class="m-0 text-[clamp(2.25rem,3.1vw,3.25rem)] leading-none font-extrabold text-(--color-navy,#102D6D)">{num}</dd>
+          <dt class="mt-3 text-[0.8125rem] leading-[1.6] text-(--color-slate,#5B6478)">{label}</dt>
         </div>
       ))}
     </dl>
@@ -208,11 +208,11 @@ const reveal =
           aria-hidden={dup === 1 ? 'true' : undefined}
         >
           {marquee.map(([name, sub], i) => (
-            <li class="flex flex-none items-center gap-3 whitespace-nowrap text-(--color-on-night,#ffffff)">
-              <span class="grid size-7 flex-none place-items-center rounded-full border border-(--color-on-night,#ffffff)/35 text-[0.75rem] leading-none">{fa[(i % 9) + 1]}</span>
+            <li class="flex flex-none items-center gap-3 whitespace-nowrap text-(--color-navy,#102D6D)">
+              <span class="grid size-7 flex-none place-items-center rounded-full border border-(--color-navy,#102D6D)/25 text-[0.75rem] leading-none">{fa[(i % 9) + 1]}</span>
               <span class="flex flex-col gap-1">
                 <span class="text-[1.0625rem] leading-none font-semibold">{name}</span>
-                <span class="text-[0.75rem] leading-none text-(--color-on-night-muted,#DCE2EE)">{sub}</span>
+                <span class="text-[0.75rem] leading-none text-(--color-slate,#5B6478)">{sub}</span>
               </span>
             </li>
           ))}

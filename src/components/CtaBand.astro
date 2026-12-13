@@ -13,29 +13,29 @@ const reveal =
   'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
 ---
 
-<section class="rule relative overflow-hidden bg-(--color-night,#081F4E) text-(--color-on-night,#ffffff)" data-section="isds-cta-band">
+<section class="rule relative overflow-hidden bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-cta-band">
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    <div class="absolute inset-0 bg-[radial-gradient(80%_120%_at_0%_0%,#19419C_0%,transparent_62%)] opacity-70"></div>
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#ffffff_7%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(80%_120%_at_0%_0%,color-mix(in_srgb,#4263FC_7%,transparent)_0%,transparent_62%)]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#102D6D_7%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
   </div>
   <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16">
       <div class={reveal} data-enter data-stagger="cta">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-on-night-muted,#DCE2EE)">
+        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
           <span class="size-1.5 bg-(--color-accent,#4263FC)" aria-hidden="true"></span>{label}
         </p>
         <h2 class="mt-6 mb-0 max-w-[36rem] text-[clamp(1.625rem,3.4vw,2.75rem)] leading-[1.32] font-extrabold tracking-[-0.01em] text-balance">{title}</h2>
       </div>
       <div class={reveal} data-enter data-stagger="cta">
-        {lead && <p class="m-0 mb-7 text-[0.9375rem] leading-[1.9] text-(--color-on-night-muted,#DCE2EE)">{lead}</p>}
+        {lead && <p class="m-0 mb-7 text-[0.9375rem] leading-[1.9] text-(--color-slate,#5B6478)">{lead}</p>}
         <div class="flex flex-wrap gap-3">
           <a href={primary[1]} class="group inline-flex h-12 items-center gap-2.5 bg-(--color-accent,#4263FC) px-6 text-[0.9375rem] leading-none text-(--color-accent-ink,#ffffff) no-underline transition-[filter] duration-200 hover:brightness-110">
             {primary[0]}
             <svg class="size-4 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
           </a>
-          <a href={secondary[1]} class="inline-flex h-12 items-center gap-2.5 border border-(--color-on-night,#ffffff)/30 px-6 text-[0.9375rem] leading-none text-(--color-on-night,#ffffff) no-underline transition-colors duration-200 hover:border-(--color-on-night,#ffffff)/70">{secondary[0]}</a>
+          <a href={secondary[1]} class="inline-flex h-12 items-center gap-2.5 border border-(--color-navy,#102D6D)/30 px-6 text-[0.9375rem] leading-none text-(--color-navy,#102D6D) no-underline transition-colors duration-200 hover:border-(--color-navy,#102D6D)/70 hover:bg-(--color-paper,#F6F7FA)">{secondary[0]}</a>
         </div>
-        {note && <p class="m-0 mt-5 text-[0.75rem] leading-none text-(--color-on-night-muted,#DCE2EE)">{note}</p>}
+        {note && <p class="m-0 mt-5 text-[0.75rem] leading-none text-(--color-slate,#5B6478)">{note}</p>}
       </div>
     </div>
   </div>

@@ -1,7 +1,7 @@
 ---
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (href === path ? 'page' : undefined);
-const navItem = 'inline-flex h-[2.625rem] cursor-pointer items-center gap-1.5 border-none bg-transparent px-3 text-(--color-on-night,#ffffff) no-underline transition-colors duration-200 hover:bg-(--color-on-night,#ffffff)/10 aria-expanded:bg-(--color-on-night,#ffffff)/10 aria-[current=page]:bg-(--color-on-night,#ffffff)/10 font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-[0.9375rem] leading-none';
+const navItem = 'site-nav-item inline-flex h-[2.625rem] cursor-pointer items-center gap-1.5 border-none bg-transparent px-3 no-underline font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-[0.9375rem] leading-none';
 const popPanel = 'pointer-events-none invisible absolute top-0 left-0 z-[2] w-max opacity-0 [transform:translateX(calc(var(--enter,0)*24px))] [transition:opacity_200ms_ease,transform_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),visibility_0s_linear_200ms] data-active:pointer-events-auto data-active:visible data-active:opacity-100 data-active:[transform:none] data-active:[transition:opacity_240ms_ease_60ms,transform_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),visibility_0s] data-leave:[transform:translateX(calc(var(--leave,0)*-24px))] motion-reduce:[transition:none]!';
 const popRow = 'group/row flex items-center gap-4 p-2 pe-4 text-(--color-ink,#102D6D) no-underline transition-colors duration-200 hover:bg-(--color-canvas,#F1F3F8) focus-visible:bg-(--color-canvas,#F1F3F8)';
 const popIcon = 'grid size-10 flex-none place-items-center bg-(--color-canvas,#F1F3F8) text-(--color-ink,#102D6D) transition-colors duration-200 group-hover/row:bg-(--color-bg,#ffffff)';
@@ -58,7 +58,7 @@ const socials = [
 ];
 ---
 
-<header class="group/header absolute inset-x-0 top-0 z-50 font-(family-name:--font-sans,ui-sans-serif,sans-serif)" data-section="surge-site-header" data-pin="off" data-dir="up">
+<header class="site-header group/header absolute inset-x-0 top-0 z-50 font-(family-name:--font-sans,ui-sans-serif,sans-serif)" data-section="surge-site-header" data-pin="off" data-dir="up">
 <div class="relative z-[1] flex min-h-12 items-center justify-center gap-3 border-b border-(--color-on-night,#ffffff)/12 bg-(--color-night,#102D6D) px-4 py-2.5 text-center text-(--color-on-night,#ffffff) max-sm:flex-col max-sm:gap-1 sm:gap-4">
 <img src="/brand/isds-emblem-light.svg" alt="" width="198" height="198" class="h-[1.125rem] w-[1.125rem] flex-none opacity-80" />
 <p class="m-0 text-[0.875rem] leading-none">نسخهٔ سازمانی دستیار هوشمند شریف اکنون در دسترس است.</p>
@@ -66,8 +66,9 @@ const socials = [
 </div>
 <div data-row class="relative z-[62] h-[4.5rem] lg:h-[5.125rem] group-data-[pin=on]/header:fixed group-data-[pin=on]/header:inset-x-0 group-data-[pin=on]/header:top-0 group-data-[pin=on]/header:bg-(--color-night,#102D6D)/95 group-data-[pin=on]/header:backdrop-blur-md group-data-[pin=on]/header:[transition:translate_400ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1))] group-data-[pin=on]/header:group-data-[dir=down]/header:-translate-y-full motion-reduce:transition-none!">
 <div class="mx-auto flex h-full max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-<a href="/" aria-label="مرکز سیستم‌های اطلاعات و علوم داده شریف — خانه" class="inline-flex items-center text-(--color-on-night,#ffffff) no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent,#ff4f79)">
-<img src="/brand/isds-logo-light.svg" alt="" width="799" height="276" class="h-[2.25rem] w-auto flex-none lg:h-[2.5rem]" />
+<a href="/" aria-label="مرکز سیستم‌های اطلاعات و علوم داده شریف — خانه" class="inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent,#4263FC)">
+<img src="/brand/isds-logo-light.svg" alt="" width="799" height="276" class="site-logo-light h-[2.25rem] w-auto flex-none lg:h-[2.5rem]" />
+            <img src="/brand/isds-logo.svg" alt="" width="799" height="276" class="site-logo-dark h-[2.25rem] w-auto flex-none lg:h-[2.5rem]" />
 </a>
 <div class="flex items-center gap-3 max-lg:hidden">
 <nav class="relative" aria-label="منوی اصلی" data-nav>

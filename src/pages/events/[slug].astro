@@ -72,21 +72,21 @@ const facts: [string, string][] = [
     </div>
   </section>
 
-  <section class="rule relative overflow-hidden bg-(--color-night,#081F4E) text-(--color-on-night,#ffffff)" data-section="isds-event-speakers">
+  <section class="rule relative overflow-hidden bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-event-speakers">
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#102D6D_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
     </div>
     <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-      <SectionHead tone="dark" label="Speakers" title="سخنرانان" lead="کارشناسان دامنه از ISDS و دانشگاه شریف." />
-      <ul class="m-0 mt-10 grid list-none gap-px border border-(--color-on-night,#ffffff)/16 bg-(--color-on-night,#ffffff)/16 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      <SectionHead label="Speakers" title="سخنرانان" lead="کارشناسان دامنه از ISDS و دانشگاه شریف." />
+      <ul class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/14 bg-(--color-navy,#102D6D)/14 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {e.speakers.map(([name, role]) => (
-          <li class={`flex items-center gap-4 bg-(--color-night,#081F4E) p-6 ${reveal}`} data-enter data-stagger="speakers">
-            <span class="grid size-12 flex-none place-items-center rounded-full border border-(--color-on-night,#ffffff)/30 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.875rem] leading-none text-(--color-on-night-muted,#DCE2EE)">
+          <li class={`flex items-center gap-4 bg-(--color-bg,#ffffff) p-6 ${reveal}`} data-enter data-stagger="speakers">
+            <span class="grid size-12 flex-none place-items-center rounded-full border border-(--color-navy,#102D6D)/22 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.875rem] leading-none text-(--color-slate,#5B6478)">
               {name.split(' ').slice(-1)[0].charAt(0)}
             </span>
             <div>
               <p class="m-0 text-[1rem] leading-[1.5] font-semibold">{name}</p>
-              <p class="mt-1.5 mb-0 text-[0.8125rem] leading-[1.6] text-(--color-on-night-muted,#DCE2EE)">{role}</p>
+              <p class="mt-1.5 mb-0 text-[0.8125rem] leading-[1.6] text-(--color-slate,#5B6478)">{role}</p>
             </div>
           </li>
         ))}

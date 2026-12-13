@@ -37,27 +37,27 @@ const cases = [
 
 <section
   id="cases"
-  class="rule relative overflow-hidden bg-(--color-night,#081F4E) font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-(--color-on-night,#ffffff)"
+  class="rule relative overflow-hidden bg-(--color-bg,#ffffff) font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-(--color-navy,#102D6D)"
   data-section="isds-cases"
 >
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    <div class="absolute inset-0 bg-[radial-gradient(70%_100%_at_0%_0%,#19419C_0%,transparent_60%)] opacity-60"></div>
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(70%_100%_at_0%_0%,color-mix(in_srgb,#102D6D_6%,transparent)_0%,transparent_60%)]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#102D6D_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
   </div>
 
   <div class="relative mx-auto max-w-[90rem] px-4 pt-16 pb-20 sm:px-6 lg:px-10 lg:pt-24 lg:pb-24">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-on-night-muted,#DCE2EE)">
+        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
           <span class="size-1.5 bg-(--color-accent,#4263FC)" aria-hidden="true"></span>Use cases
         </p>
         <h2 class="mt-6 mb-0 text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.3] font-extrabold">کاربرد در عمل</h2>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" data-prev class="grid size-11 cursor-pointer place-items-center border border-(--color-on-night,#ffffff)/25 bg-transparent text-(--color-on-night,#ffffff) transition-colors duration-200 hover:border-(--color-on-night,#ffffff)/60 disabled:opacity-30" aria-label="قبلی">
+        <button type="button" data-prev class="grid size-11 cursor-pointer place-items-center border border-(--color-navy,#102D6D)/22 bg-transparent text-(--color-navy,#102D6D) transition-colors duration-200 hover:border-(--color-navy,#102D6D)/60 hover:bg-(--color-paper,#F6F7FA) disabled:opacity-30" aria-label="قبلی">
           <svg class="size-4 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 8h-11M6.5 4l-4 4 4 4"></path></svg>
         </button>
-        <button type="button" data-next class="grid size-11 cursor-pointer place-items-center border border-(--color-on-night,#ffffff)/25 bg-transparent text-(--color-on-night,#ffffff) transition-colors duration-200 hover:border-(--color-on-night,#ffffff)/60 disabled:opacity-30" aria-label="بعدی">
+        <button type="button" data-next class="grid size-11 cursor-pointer place-items-center border border-(--color-navy,#102D6D)/22 bg-transparent text-(--color-navy,#102D6D) transition-colors duration-200 hover:border-(--color-navy,#102D6D)/60 hover:bg-(--color-paper,#F6F7FA) disabled:opacity-30" aria-label="بعدی">
           <svg class="size-4 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
         </button>
       </div>
@@ -68,15 +68,15 @@ const cases = [
       data-track
     >
       {cases.map((c, i) => (
-        <li class={`w-[min(84vw,22rem)] flex-none snap-start edge-hover border border-(--color-on-night,#ffffff)/16 bg-(--color-night,#081F4E)/60 p-6 backdrop-blur-sm lg:w-auto lg:flex-1 ${reveal}`} data-enter data-stagger="cases">
-          <div class="flex items-center justify-between gap-3 border-b border-(--color-on-night,#ffffff)/16 pb-4">
-            <span class="text-[0.8125rem] leading-none text-(--color-on-night-muted,#DCE2EE)">{c.sector}</span>
-            <span class="grid size-7 flex-none place-items-center rounded-full border border-(--color-on-night,#ffffff)/35 text-[0.6875rem] leading-none">{fa[i + 1]}</span>
+        <li class={`w-[min(84vw,22rem)] flex-none snap-start edge-hover border border-(--color-navy,#102D6D)/14 bg-(--color-paper,#F6F7FA) p-6 lg:w-auto lg:flex-1 ${reveal}`} data-enter data-stagger="cases">
+          <div class="flex items-center justify-between gap-3 border-b border-(--color-navy,#102D6D)/14 pb-4">
+            <span class="text-[0.8125rem] leading-none text-(--color-slate,#5B6478)">{c.sector}</span>
+            <span class="grid size-7 flex-none place-items-center rounded-full border border-(--color-navy,#102D6D)/25 text-[0.6875rem] leading-none">{fa[i + 1]}</span>
           </div>
           <h3 class="mt-6 mb-0 text-[1.125rem] leading-[1.55] font-bold">{c.title}</h3>
-          <p class="mt-3 mb-0 text-[0.875rem] leading-[1.9] text-(--color-on-night-muted,#DCE2EE)">{c.desc}</p>
+          <p class="mt-3 mb-0 text-[0.875rem] leading-[1.9] text-(--color-slate,#5B6478)">{c.desc}</p>
           <dl class="m-0 mt-8 flex items-end justify-between gap-4">
-            <dt class="text-[0.75rem] leading-none text-(--color-on-night-muted,#DCE2EE)">{c.metricLabel}</dt>
+            <dt class="text-[0.75rem] leading-none text-(--color-slate,#5B6478)">{c.metricLabel}</dt>
             <dd class="m-0 text-[1.75rem] leading-none font-extrabold text-(--color-accent,#4263FC)">{c.metric}</dd>
           </dl>
         </li>

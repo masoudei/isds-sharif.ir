@@ -9,16 +9,18 @@ interface Props {
   description: string;
   noindex?: boolean;
   footerEdge?: boolean;
+  navTheme?: 'dark' | 'light';
 }
 
-const { title, description, noindex = false, footerEdge = true } = Astro.props;
+const { title, description, noindex = false, footerEdge = true, navTheme } = Astro.props;
+const navTone = navTheme ?? 'light';
 const SITE_NAME = 'مرکز سیستم‌های اطلاعات و علوم داده شریف';
 const canonical = new URL(Astro.url.pathname, 'https://isds-sharif.ir').href;
 const ogImage = 'https://isds-sharif.ir/og-default.png';
 ---
 
 <!doctype html>
-<html lang="fa" dir="rtl" data-smooth-scroll="true">
+<html lang="fa" dir="rtl" data-smooth-scroll="true" data-nav={navTone}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -68,10 +70,26 @@ const ogImage = 'https://isds-sharif.ir/og-default.png';
       رفتن به محتوای اصلی
     </a>
     <SiteHeader />
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-right scale-x-0 bg-(--color-accent,#4263FC) transition-[scale] duration-75 [transition-timing-function:linear]" data-scroll-progress aria-hidden="true"></div>
     <PageRails />
     <main id="main" tabindex="-1" class="relative flex-1 outline-none">
       <slot />
     </main>
     <SiteFooter edge={footerEdge} />
+    <script>
+      const bar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+      if (bar) {
+        let frame = 0;
+        const update = () => {
+          frame = 0;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+          bar.style.scale = `${p} 1`;
+        };
+        update();
+        addEventListener('scroll', () => (frame ||= requestAnimationFrame(update)), { passive: true });
+        addEventListener('resize', () => (frame ||= requestAnimationFrame(update)));
+      }
+    </script>
   </body>
 </html>

@@ -87,19 +87,19 @@ const method = [
     </div>
   </section>
 
-  <section class="rule relative overflow-hidden bg-(--color-night,#081F4E) text-(--color-on-night,#ffffff)" data-section="isds-course-method">
+  <section class="rule relative overflow-hidden bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-course-method">
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,#ffffff_8%,transparent)_1px,transparent_1px)] bg-size-[100%_88px]"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(70%_90%_at_0%_0%,#19419C_0%,transparent_60%)] opacity-60"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,#102D6D_8%,transparent)_1px,transparent_1px)] bg-size-[100%_88px]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(70%_90%_at_0%_0%,color-mix(in_srgb,#102D6D_6%,transparent)_0%,transparent_60%)]"></div>
     </div>
     <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-      <SectionHead tone="dark" label="Method" title="روش تدریس" lead="آموزشی که در سازمان می‌ماند، روی دادهٔ خود سازمان تمرین می‌شود." />
-      <ul class="m-0 mt-10 grid list-none gap-px border border-(--color-on-night,#ffffff)/16 bg-(--color-on-night,#ffffff)/16 p-0 md:grid-cols-3">
+      <SectionHead label="Method" title="روش تدریس" lead="آموزشی که در سازمان می‌ماند، روی دادهٔ خود سازمان تمرین می‌شود." />
+      <ul class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/14 bg-(--color-navy,#102D6D)/14 p-0 md:grid-cols-3">
         {method.map(([n, t, d]) => (
-          <li class={`flex flex-col gap-4 bg-(--color-night,#081F4E) p-6 lg:p-7 ${reveal}`} data-enter data-stagger="method">
-            <span class="grid size-9 place-items-center rounded-full border border-(--color-on-night,#ffffff)/35 text-[0.8125rem] leading-none">{n}</span>
+          <li class={`flex flex-col gap-4 bg-(--color-bg,#ffffff) p-6 lg:p-7 ${reveal}`} data-enter data-stagger="method">
+            <span class="grid size-9 place-items-center rounded-full border border-(--color-navy,#102D6D)/25 text-[0.8125rem] leading-none">{n}</span>
             <h3 class="m-0 text-[1.0625rem] leading-[1.5] font-bold">{t}</h3>
-            <p class="m-0 text-[0.875rem] leading-[1.9] text-(--color-on-night-muted,#DCE2EE)">{d}</p>
+            <p class="m-0 text-[0.875rem] leading-[1.9] text-(--color-slate,#5B6478)">{d}</p>
           </li>
         ))}
       </ul>

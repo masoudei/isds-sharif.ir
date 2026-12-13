@@ -37,6 +37,25 @@ function initSection(section: HTMLElement) {
   );
   for (const el of targets) io.observe(el);
 
+  /* Safety sweep: instant jumps, anchor links and reloads leave targets that
+     never "cross" the viewport, so IO never reports them. Reveal anything the
+     user has effectively already passed. */
+  let sweepFrame = 0;
+  const sweep = () => {
+    sweepFrame = 0;
+    for (const el of targets) {
+      if (el.dataset.enter !== 'hidden') continue;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.94) el.dataset.enter = 'shown';
+    }
+  };
+  const queueSweep = () => {
+    sweepFrame ||= requestAnimationFrame(sweep);
+  };
+  sweep();
+  window.addEventListener('scroll', queueSweep, { passive: true });
+  window.addEventListener('resize', queueSweep);
+
   if (section.querySelector('[data-parallax]')) {
     let frame = 0;
     const update = () => {
