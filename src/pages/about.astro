@@ -3,153 +3,124 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { units, milestones } from '../data/site';
-
-const fa = '۰۱۲۳۴۵۶۷۸۹';
-const reveal =
-  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
+import { units, milestones, coreValues, audiences } from '../data/site';
 
 const principles = [
-  ['پژوهش، پیش از محصول', 'هر محصول از یک مسئلهٔ پژوهشی حل‌شده شروع می‌شود، نه از یک اسلاید فروش.'],
-  ['داده در مرز سازمان', 'استقرار داخلی پیش‌فرض است؛ خروج داده تصمیم سازمان است، نه پیش‌فرض معماری.'],
-  ['کیفیت قابل سنجش', 'انتشار بدون مجموعه آزمون و داوری انسانی، انتشار نیست.'],
-  ['تحویل قابل بهره‌برداری', 'مستند، آموزش و پایش بخشی از محصول‌اند، نه خدمات پس از فروش.'],
+  ['استقرار داخلی پیش‌فرض', 'داده و مدل در مرز شبکهٔ سازمان می‌ماند؛ خروجی فقط با سیاست شما از سازمان خارج می‌شود.'],
+  ['ارجاع‌پذیری پاسخ', 'هر پاسخ تحلیلی باید به منبع داده یا بند دانش مستند باشد؛ پاسخ بی‌پشتوانه، قابل اتکا نیست.'],
+  ['سنجش پیش از انتشار', 'هیچ مدلی بدون مجموعه آزمون و آستانهٔ توافق‌شده به کاربر واقعی نمی‌رسد.'],
+  ['مالکیت سازمان بر دانش', 'دانش، داده و روابط فرایندی دارایی سازمان است؛ ما ابزار و مسیر بهره‌برداری را پایدار نگه می‌داریم.'],
 ];
 ---
 
 <BaseLayout
-  footerEdge={false}
-  title="دربارهٔ مرکز — ISDS"
-  description="مرکز سیستم‌های اطلاعات و علوم داده شریف: تیمی از پژوهشگران و مهندسان که مسئلهٔ سازمان را از تعریف تا بهره‌برداری همراهی می‌کنند."
+  title="دربارهٔ ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف"
+  description="ISDS بازوی فناوری دانشگاه صنعتی شریف برای هوش مصنوعی سازمانی؛ از پژوهش کاربردی تا محصول و خدمت مدیریت‌شده."
 >
   <PageHero
-    label="The center"
-    title="پژوهش و محصول، در یک تیم."
-    lead="مرکز سیستم‌های اطلاعات و علوم داده شریف، بازوی فناوری دانشگاه صنعتی شریف برای هوش مصنوعی سازمانی است: پژوهش کاربردی، محصول قابل بهره‌برداری و خدمات مدیریت‌شده."
-    stats={[
-      ['۴', 'حوزهٔ تخصصی'],
-      ['۳', 'واحد دانشگاهی همکار'],
-      ['۸', 'سال پژوهش کاربردی'],
-      ['۲', 'محور: علم و عملیات'],
-    ]}
-    primary={['گفت‌وگو با تیم', '/contact']}
-    secondary={['مشاهدهٔ محصولات', '/products']}
+    label="About ISDS"
+    title="پژوهش کاربردی، در قالب محصول و خدمت قابل اتکا."
+    lead="مرکز سیستم‌های اطلاعات و علوم داده شریف (ISDS) جایی است که پژوهش دانشگاهی به محصول سازمانی می‌رسد؛ با استقرار امن، سنجه‌های شفاف و مسئولیت‌پذیری عملیاتی."
+    crumbs={[['خانه', '/'], ['دربارهٔ ما', '/about']]}
+    stats={[['۱۳۹۶', 'آغاز فعالیت پژوهش‌های زبان فارسی'], ['۵', 'واحد دانشگاهی همکار'], ['۵', 'محصول سازمانی'], ['۶', 'خدمت مدیریت‌شده']]}
+    primary={['مشاهدهٔ محصولات', '/products']}
+    secondary={['تماس با تیم', '/contact']}
   />
 
-  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-about-mission">
-    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-16 lg:px-10 lg:py-20">
-      <div class={reveal} data-enter data-stagger="mission">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>Mission
-        </p>
-        <h2 class="mt-6 mb-0 max-w-[44rem] text-[clamp(1.625rem,3vw,2.5rem)] leading-[1.4] font-extrabold text-balance">
-          فاصلهٔ میان پژوهش و بهره‌برداری را کم می‌کنیم.
-        </h2>
-        <p class="mt-6 mb-0 max-w-[40rem] text-[1rem] leading-[1.95] text-(--color-slate,#5B6478)">
-          در دانشگاه، مسئله‌ها عمیق بررسی می‌شوند؛ در سازمان، باید تا روز کاری بعد کار کنند. کار ما ساختن پلی است که هر دو را جدی می‌گیرد: روش علمی برای انتخاب راه‌حل، و مهندسی عملیاتی برای نگه‌داشتن آن در تولید.
-        </p>
+  <section class="section bg-bg" data-section="isds-about-mission">
+    <div class="wrap">
+      <div class="card grid gap-8 p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:p-10" data-enter data-stagger="mission">
+        <div>
+          <p class="eyebrow">Mission</p>
+          <h2 class="display display-md mt-5 text-ink">هوشمندسازی یکپارچه و امن، هم‌سو با مرزهای علم و فناوری جهان.</h2>
+          <p class="lead mt-5 max-w-2xl">هدف ما این است که سازمان‌های ایرانی بدون پرداخت هزینهٔ آزمون‌وخطا، هوش مصنوعی را جای مناسب فرایندهای خود بنشانند.</p>
+        </div>
+        <dl class="m-0 grid gap-3 sm:grid-cols-2">
+          {[['مأموریت', 'هوشمندسازی امن سازمان'], ['روش', 'پژوهش کاربردی + مهندسی'], ['خروجی', 'محصول و خدمت مدیریت‌شده'], ['مرز', 'استقرار داخلی پیش‌فرض']].map(([k, v]) => (
+            <div class="rounded-2xl border border-line bg-bg/70 p-4"><dt class="text-xs text-ink-faint">{k}</dt><dd class="m-0 mt-2 text-sm leading-relaxed font-bold text-ink">{v}</dd></div>
+          ))}
+        </dl>
       </div>
-      <dl class="m-0 grid gap-px border border-(--color-navy,#102D6D)/14 bg-(--color-navy,#102D6D)/14 sm:grid-cols-2">
-        {[['مأموریت', 'هوشمندسازی امن سازمان'], ['روش', 'پژوهش کاربردی + مهندسی'], ['خروجی', 'محصول و خدمت مدیریت‌شده'], ['مرز', 'استقرار داخلی پیش‌فرض']].map(([k, v]) => (
-          <div class="bg-(--color-paper,#F6F7FA) p-4">
-            <dt class="text-[0.6875rem] leading-none text-(--color-steel,#A3AABA)">{k}</dt>
-            <dd class="m-0 mt-2 text-[0.875rem] leading-[1.6] font-semibold">{v}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   </section>
 
-  <section class="rule relative overflow-hidden bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-about-units">
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute inset-0 bg-[radial-gradient(80%_100%_at_100%_0%,color-mix(in_srgb,#102D6D_6%,transparent)_0%,transparent_60%)]"></div>
-      <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#102D6D_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
-    </div>
-    <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+  <section class="section bg-surface" data-section="isds-about-units">
+    <div class="wrap">
       <SectionHead label="Sharif ecosystem" title="چه کسی پشت ISDS است" lead="تیمی از پژوهشگران و مهندسان در چهار حوزه، با پشتوانهٔ آزمایشگاه‌ها و دانشکده‌های دانشگاه شریف." />
-      <ul class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/14 bg-(--color-navy,#102D6D)/14 p-0 sm:grid-cols-2">
+      <ul class="m-0 mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {units.map(([name, desc], i) => (
-          <li class={`flex flex-col gap-3 bg-(--color-bg,#ffffff) p-6 lg:p-7 ${reveal}`} data-enter data-stagger="units">
-            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.16em] text-(--color-slate,#5B6478)">Unit / 0{i + 1}</span>
-            <h3 class="m-0 text-[1.0625rem] leading-[1.5] font-bold">{name}</h3>
-            <p class="m-0 text-[0.875rem] leading-[1.85] text-(--color-slate,#5B6478)">{desc}</p>
+          <li class="feature-card" data-enter data-stagger="units">
+            <span class="flex items-center justify-between gap-3"><span class="icon-box"><span class="font-latin text-sm font-extrabold">0{i + 1}</span></span><img src="/brand/sharif-emblem.png" alt="" width="96" height="96" class="size-8 opacity-60" aria-hidden="true" /></span>
+            <h3 class="m-0 text-base leading-relaxed font-extrabold text-ink">{name}</h3>
+            <p class="body-copy m-0">{desc}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-about-timeline">
-    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:py-20">
-      <div class="lg:sticky lg:top-[9rem] lg:self-start">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-current" aria-hidden="true"></span>Timeline
-        </p>
-        <h2 class="mt-6 mb-0 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.32] font-extrabold">مسیر تا امروز</h2>
+  <section class="section bg-bg" data-section="isds-about-timeline">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow">Timeline</p>
+        <h2 class="display display-sm mt-5 text-ink">مسیر تا امروز</h2>
       </div>
-      <ol class="m-0 grid list-none p-0">
-        {milestones.map(([year, text], i) => (
-          <li class={`relative flex gap-6 pb-8 last:pb-0 ${reveal}`} data-enter data-stagger="timeline">
-            <div class="flex flex-col items-center">
-              <span class="grid size-2.5 flex-none place-items-center rounded-full bg-(--color-accent,#4263FC)"></span>
-              {i < milestones.length - 1 && <span class="mt-1 w-px flex-1 bg-(--color-navy,#102D6D)/16" aria-hidden="true"></span>}
-            </div>
-            <div class="pb-1">
-              <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.75rem] leading-none tracking-[0.14em] text-(--color-slate,#5B6478)">{year}</span>
-              <p class="mt-2 mb-0 text-[1rem] leading-[1.85]">{text}</p>
-            </div>
+      <ol class="m-0 grid list-none gap-3 p-0">
+        {milestones.map(([year, text]) => (
+          <li class="card flex items-start gap-5 p-5 !rounded-2xl !shadow-none" data-enter data-stagger="timeline">
+            <span class="chip chip-primary flex-none !font-latin">{year}</span>
+            <p class="m-0 text-sm leading-loose text-ink-soft">{text}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-about-principles">
-    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+  <section class="section bg-surface" data-section="isds-about-principles">
+    <div class="wrap">
       <SectionHead label="Principles" title="چهار تصمیم ثابت" lead="این اصول در همهٔ پروژه‌ها یکسان‌اند؛ تغییر می‌کنند اما مذاکره نمی‌شوند." />
-      <div class="mt-10 grid gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 md:grid-cols-2">
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
         {principles.map(([t, d], i) => (
-          <article class={`flex gap-5 bg-(--color-paper,#F6F7FA) p-6 lg:p-8 ${reveal}`} data-enter data-stagger="principles">
-            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.75rem] leading-none tabular-nums text-(--color-steel,#A3AABA)">{fa[i + 1]}</span>
-            <div>
-              <h3 class="m-0 text-[1.0625rem] leading-[1.5] font-bold">{t}</h3>
-              <p class="mt-2 mb-0 text-[0.9375rem] leading-[1.9] text-(--color-slate,#5B6478)">{d}</p>
-            </div>
+          <article class="feature-card" data-enter data-stagger="principles">
+            <span class="icon-box"><span class="font-latin text-sm font-extrabold">0{i + 1}</span></span>
+            <h3 class="m-0 text-base leading-relaxed font-extrabold text-ink">{t}</h3>
+            <p class="body-copy m-0">{d}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-about-brand">
-    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-      <SectionHead
-        label="Brand architecture"
-        title="جایگاه سازمانی"
-        lead="ISDS برند زیرمجموعهٔ مرکز سیستم‌های اطلاعات و علوم داده شریف است؛ با پیوند سازمانی به پژوهشگاه علوم و فناوری همگرا و پشتوانهٔ برند مادر، دانشگاه صنعتی شریف."
-      />
-      <ol class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 p-0 lg:grid-cols-3">
-        {[
-          ['برند مادر / Parent brand', 'دانشگاه صنعتی شریف', 'پشتوانهٔ علمی، اعتبار و زیرساخت پژوهش و آموزش.'],
-          ['پیوند سازمانی / Affiliation', 'پژوهشگاه علوم و فناوری همگرا', 'چارچوب سازمانی پژوهش‌های همگرا و همکاری میان‌رشته‌ای.'],
-          ['برند زیرمجموعه / Sub-brand', 'مرکز سیستم‌های اطلاعات و علوم داده شریف', 'هوشمندسازی یکپارچه و امن برای سازمان‌ها؛ از پژوهش تا بهره‌برداری.'],
-        ].map(([role, title, text], i) => (
-          <li class={`flex flex-col gap-3 bg-(--color-bg,#ffffff) p-6 lg:p-8 ${reveal}`} data-enter data-stagger="brand">
-            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none tracking-[0.16em] uppercase text-(--color-steel,#A3AABA)" dir="ltr">{role}</span>
-            <h3 class="m-0 text-[1.0625rem] leading-[1.5] font-bold">{title}</h3>
-            <p class="m-0 text-[0.875rem] leading-[1.85] text-(--color-slate,#5B6478)">{text}</p>
-            <span class="mt-auto pt-4 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tabular-nums text-(--color-steel,#A3AABA)" dir="ltr">0{i + 1}</span>
+  <section class="section bg-bg" data-section="isds-about-audiences">
+    <div class="wrap">
+      <SectionHead label="Key audiences" title="برای چه کسانی کار می‌کنیم" lead="از پژوهشگر تا نهاد حاکمیتی؛ نقش ISDS در هر رابطه روشن و قابل سنجش است." />
+      <ul class="m-0 mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {audiences.map(([title, role, desc]) => (
+          <li class="feature-card" data-enter data-stagger="audiences">
+            <span class="chip chip-primary w-fit">{role}</span>
+            <h3 class="m-0 text-base font-extrabold text-ink">{title}</h3>
+            <p class="body-copy m-0">{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-surface" data-section="isds-about-values">
+    <div class="wrap">
+      <SectionHead label="Core values" title="پنج ارزش بنیادین" lead="این ارزش‌ها چارچوب تصمیم‌های روزمرهٔ ما هستند؛ در پژوهش، محصول و همکاری با سازمان‌ها." />
+      <ol class="m-0 mt-10 grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-5">
+        {coreValues.map(([title, en, desc], i) => (
+          <li class="card !rounded-2xl p-5 !shadow-none" data-enter data-stagger="values">
+            <span class="font-latin text-[0.66rem] font-bold text-ink-faint">0{i + 1} / 05</span>
+            <h3 class="m-0 mt-3 text-base font-extrabold text-ink">{title}</h3>
+            <p class="m-0 mt-1 font-latin text-[0.64rem] tracking-[0.1em] text-primary uppercase" dir="ltr">{en}</p>
+            <p class="m-0 mt-3 text-[0.78rem] leading-[1.85] text-ink-soft">{desc}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <CtaBand
-    label="Work with us"
-    title="مسئله‌تان را با ما در میان بگذارید."
-    lead="اگر مسئلهٔ سازمانی روشن دارید، در یک جلسهٔ فنی مسیر و گزینه‌ها را مرور می‌کنیم."
-    primary={['درخواست جلسهٔ فنی', '/contact']}
-    secondary={['مشاهدهٔ خدمات', '/services']}
-  />
+  <CtaBand label="Work with us" title="مسئله‌تان را با ما در میان بگذارید." lead="اگر مسئلهٔ سازمانی روشن دارید، در یک جلسهٔ فنی مسیر و گزینه‌ها را مرور می‌کنیم." primary={['درخواست جلسهٔ فنی', '/contact']} secondary={['مشاهدهٔ خدمات', '/services']} />
 </BaseLayout>

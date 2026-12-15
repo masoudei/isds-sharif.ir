@@ -1,0 +1,121 @@
+---
+import Activity from '@lucide/astro/icons/activity';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowUp from '@lucide/astro/icons/arrow-up';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import AudioLines from '@lucide/astro/icons/audio-lines';
+import Blocks from '@lucide/astro/icons/blocks';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Bot from '@lucide/astro/icons/bot';
+import BotMessageSquare from '@lucide/astro/icons/bot-message-square';
+import Boxes from '@lucide/astro/icons/boxes';
+import BrainCircuit from '@lucide/astro/icons/brain-circuit';
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import ChartColumnIncreasing from '@lucide/astro/icons/chart-column-increasing';
+import Check from '@lucide/astro/icons/check';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import Clock from '@lucide/astro/icons/clock';
+import Cloud from '@lucide/astro/icons/cloud';
+import Cpu from '@lucide/astro/icons/cpu';
+import Database from '@lucide/astro/icons/database';
+import Earth from '@lucide/astro/icons/earth';
+import FileSearch from '@lucide/astro/icons/file-search';
+import FileText from '@lucide/astro/icons/file-text';
+import Gauge from '@lucide/astro/icons/gauge';
+import Globe from '@lucide/astro/icons/globe';
+import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import Headset from '@lucide/astro/icons/headset';
+import Info from '@lucide/astro/icons/info';
+import Layers from '@lucide/astro/icons/layers';
+import LifeBuoy from '@lucide/astro/icons/life-buoy';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Menu from '@lucide/astro/icons/menu';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import Network from '@lucide/astro/icons/network';
+import Newspaper from '@lucide/astro/icons/newspaper';
+import Phone from '@lucide/astro/icons/phone';
+import Plug from '@lucide/astro/icons/plug';
+import Plus from '@lucide/astro/icons/plus';
+import Rocket from '@lucide/astro/icons/rocket';
+import Search from '@lucide/astro/icons/search';
+import Send from '@lucide/astro/icons/send';
+import ServerCog from '@lucide/astro/icons/server-cog';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Sparkles from '@lucide/astro/icons/sparkles';
+import Users from '@lucide/astro/icons/users';
+import Waypoints from '@lucide/astro/icons/waypoints';
+import Workflow from '@lucide/astro/icons/workflow';
+import X from '@lucide/astro/icons/x';
+import Zap from '@lucide/astro/icons/zap';
+
+const icons = {
+  activity: Activity,
+  'arrow-left': ArrowLeft,
+  'arrow-up': ArrowUp,
+  'arrow-up-right': ArrowUpRight,
+  'audio-lines': AudioLines,
+  blocks: Blocks,
+  'book-open': BookOpen,
+  bot: Bot,
+  'bot-message-square': BotMessageSquare,
+  boxes: Boxes,
+  'brain-circuit': BrainCircuit,
+  'calendar-days': CalendarDays,
+  'chart-column-increasing': ChartColumnIncreasing,
+  check: Check,
+  'chevron-down': ChevronDown,
+  'circle-check': CircleCheck,
+  clock: Clock,
+  cloud: Cloud,
+  cpu: Cpu,
+  database: Database,
+  earth: Earth,
+  'file-search': FileSearch,
+  'file-text': FileText,
+  gauge: Gauge,
+  globe: Globe,
+  'graduation-cap': GraduationCap,
+  headset: Headset,
+  info: Info,
+  layers: Layers,
+  'life-buoy': LifeBuoy,
+  'lock-keyhole': LockKeyhole,
+  mail: Mail,
+  'map-pin': MapPin,
+  menu: Menu,
+  'message-square': MessageSquare,
+  network: Network,
+  newspaper: Newspaper,
+  phone: Phone,
+  plug: Plug,
+  plus: Plus,
+  rocket: Rocket,
+  search: Search,
+  send: Send,
+  'server-cog': ServerCog,
+  'shield-check': ShieldCheck,
+  sparkles: Sparkles,
+  users: Users,
+  waypoints: Waypoints,
+  workflow: Workflow,
+  x: X,
+  zap: Zap,
+} as const;
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName | string;
+  size?: number;
+  strokeWidth?: number;
+  class?: string;
+}
+
+const { name, size = 18, strokeWidth = 1.75, class: cls } = Astro.props;
+const IconComponent = icons[name as IconName] ?? icons.sparkles;
+---
+
+<IconComponent size={size} strokeWidth={strokeWidth} class={cls} aria-hidden="true" />

@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 interface Props {
   label: string;
   title: string;
@@ -9,28 +10,19 @@ interface Props {
 }
 
 const { label, title, lead, href, hrefLabel, tone = 'light' } = Astro.props;
-const reveal =
-  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
 const dark = tone === 'dark';
 ---
 
-<div class="flex flex-wrap items-end justify-between gap-6">
-  <div class={`${reveal}`} data-enter data-stagger="head">
-    <p class={`m-0 flex w-fit items-center gap-2.5 border-b pb-3 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase ${dark ? 'border-(--color-on-night,#ffffff)/25 text-(--color-on-night-muted,#DCE2EE)' : 'border-(--color-navy,#102D6D)/20 text-(--color-slate,#5B6478)'}`}>
-      <span class={`size-1.5 ${dark ? 'bg-(--color-accent,#4263FC)' : 'bg-(--color-isds-blue,#4263FC)'}`} aria-hidden="true"></span>{label}
-    </p>
-    <h2 class={`mt-6 mb-0 text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.24] font-extrabold tracking-[-0.015em] text-balance ${dark ? '' : 'text-(--color-navy,#102D6D)'}`}>{title}</h2>
-    {lead && (
-      <p class={`mt-5 mb-0 max-w-[40rem] text-[1.0625rem] leading-[1.9] ${dark ? 'text-(--color-on-night-muted,#DCE2EE)' : 'text-(--color-slate,#5B6478)'}`}>{lead}</p>
-    )}
+<div class="section-head">
+  <div data-enter data-stagger="head">
+    <p class={`eyebrow ${dark ? '!border-white/15 !bg-white/5 !text-white/75' : ''}`}>{label}</p>
+    <h2 class={`display display-md mt-5 ${dark ? 'text-white' : 'text-ink'}`}>{title}</h2>
+    {lead && <p class={`lead mt-4 max-w-2xl ${dark ? '!text-white/70' : ''}`}>{lead}</p>}
   </div>
   {href && (
-    <a
-      href={href}
-      class={`group inline-flex items-center gap-2.5 border-b pb-1.5 text-[0.9375rem] leading-none no-underline transition-colors duration-200 ${dark ? 'border-(--color-on-night,#ffffff)/35 text-(--color-on-night,#ffffff) hover:border-(--color-accent,#4263FC) hover:text-(--color-accent,#4263FC)' : 'border-(--color-navy,#102D6D)/35 text-(--color-navy,#102D6D) hover:border-(--color-isds-blue,#4263FC) hover:text-(--color-isds-blue,#4263FC)'}`}
-    >
+    <a href={href} class={`link-arrow ${dark ? '!text-white' : ''}`} data-enter data-stagger="head">
       {hrefLabel ?? 'بیشتر'}
-      <svg class="size-3.5 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
+      <Icon name="arrow-left" />
     </a>
   )}
 </div>
