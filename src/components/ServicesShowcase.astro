@@ -1,0 +1,79 @@
+---
+import ServicePreview from './ServicePreview.astro';
+import Icon from './Icon.astro';
+
+const services = [
+  { slug: 'deployment', title: 'استقرار پلتفرم', icon: 'server-cog' },
+  { slug: 'integration', title: 'یکپارچه‌سازی', icon: 'network' },
+  { slug: 'assistant-build', title: 'ساخت دستیار', icon: 'bot' },
+  { slug: 'quality-assurance', title: 'تضمین کیفیت', icon: 'shield-check' },
+  { slug: 'managed-support', title: 'پشتیبانی ۲۴/۷', icon: 'activity' },
+  { slug: 'training', title: 'آموزش تیمی', icon: 'graduation-cap' },
+];
+---
+
+<div class="relative" data-services-showcase>
+  <div class="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-primary/20 via-cyan/10 to-transparent blur-2xl" aria-hidden="true"></div>
+  <div class="relative rounded-[1.9rem] border border-white/70 bg-white/65 p-2.5 shadow-[0_30px_80px_-38px_rgba(8,28,68,0.45)] backdrop-blur-xl sm:p-3.5">
+    <div class="grid grid-cols-3 gap-1.5" role="tablist" aria-label="پیش‌نمایش خدمات ISDS">
+      {services.map((s, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="group flex items-center gap-2 rounded-xl border border-transparent px-2.5 py-2.5 text-start text-[0.7rem] font-bold text-ink-soft transition-colors hover:bg-white hover:text-ink aria-selected:border-primary/20 aria-selected:bg-white aria-selected:text-primary-deep aria-selected:shadow-[0_8px_24px_-16px_rgba(8,28,68,0.5)]"
+          data-service-tab={s.slug}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`svc-panel-${s.slug}`}
+        >
+          <span class="grid size-6 flex-none place-items-center rounded-lg bg-primary/10 text-primary transition-colors group-aria-selected:bg-primary group-aria-selected:text-white">
+            <Icon name={s.icon} size={16} strokeWidth={1.75} />
+          </span>
+          <span class="truncate">{s.title}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="relative mt-2.5 grid">
+      {services.map((s, i) => (
+        <div
+          id={`svc-panel-${s.slug}`}
+          role="tabpanel"
+          class="col-start-1 row-start-1 scale-[0.985] opacity-0 invisible transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-out)] data-[active]:visible data-[active]:scale-100 data-[active]:opacity-100"
+          data-service-panel={s.slug}
+          data-active={i === 0 ? '' : undefined}
+          aria-hidden={i === 0 ? 'false' : 'true'}
+        >
+          <ServicePreview slug={s.slug} compact />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-services-showcase]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-service-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-service-panel]')];
+
+    const activate = (slug: string) => {
+      for (const tab of tabs) tab.setAttribute('aria-selected', String(tab.dataset.serviceTab === slug));
+      for (const panel of panels) {
+        const on = panel.dataset.servicePanel === slug;
+        panel.toggleAttribute('data-active', on);
+        panel.setAttribute('aria-hidden', String(!on));
+      }
+    };
+
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => activate(tab.dataset.serviceTab ?? ''));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const index = tabs.indexOf(tab);
+        const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next]?.focus();
+        activate(tabs[next]?.dataset.serviceTab ?? '');
+      });
+    }
+  }
+</script>

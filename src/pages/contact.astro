@@ -5,15 +5,11 @@ import SectionHead from '../components/SectionHead.astro';
 import ContactCta from '../components/sections/home/ContactCta.astro';
 import FaqList from '../components/FaqList.astro';
 
-const reveal =
-  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
-
 const channels: [string, string, string][] = [
   ['ایمیل', 'info@isds-sharif.ir', 'mailto:info@isds-sharif.ir'],
   ['تلفن', '+98 21 6600 0000', 'tel:+982166000000'],
   ['نشانی', 'تهران، دانشگاه صنعتی شریف، مرکز ISDS', ''],
 ];
-
 const faq: [string, string][] = [
   ['جلسهٔ اول چه مدت است و چه چیزی لازم دارد؟', 'یک جلسهٔ ۴۵ دقیقه‌ای با تیم فنی. کافی است مسئله، محدودیت داده و الزامات امنیتی را کوتاه توضیح دهید.'],
   ['آیا امکان استقرار در محیط ما وجود دارد؟', 'بله. استقرار داخلی، ابری یا ترکیبی؛ انتخاب با سیاست امنیتی سازمان شماست.'],
@@ -30,26 +26,22 @@ const faq: [string, string][] = [
     label="Contact"
     title="یک جلسهٔ فنی، پیش از هر تعهد."
     lead="مسئله را با تیم فنی ISDS در میان بگذارید: گزینه‌های استقرار، الزامات امنیتی و مسیر رسیدن به نخستین نسخهٔ عملیاتی را روی یک صفحه مرور می‌کنیم."
-    stats={[
-      ['< ۱۵′', 'زمان پاسخ در ساعات کاری'],
-      ['۱', 'روز کاری برای پاسخ اولیه'],
-      ['۴۵′', 'مدت جلسهٔ نخست'],
-    ]}
+    stats={[['< ۱۵′', 'زمان پاسخ در ساعات کاری'], ['۱', 'روز کاری برای پاسخ اولیه'], ['۴۵′', 'مدت جلسهٔ نخست']]}
     primary={['شروع گفت‌وگو', '#contact']}
     secondary={['مشاهدهٔ خدمات', '/services']}
   />
 
-  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-contact-channels">
-    <div class="mx-auto max-w-[90rem] px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
+  <section class="section-tight bg-bg" data-section="isds-contact-channels">
+    <div class="wrap">
       <SectionHead label="Channels" title="راه‌های ارتباط" />
-      <div class="mt-8 grid gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 md:grid-cols-3">
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
         {channels.map(([label, value, href]) => (
-          <div class={`flex flex-col gap-3 bg-(--color-paper,#F6F7FA) p-6 ${reveal}`} data-enter data-stagger="channels">
-            <span class="text-[0.75rem] leading-none text-(--color-steel,#A3AABA)">{label}</span>
+          <div class="card p-5" data-enter data-stagger="channels">
+            <span class="chip chip-primary">{label}</span>
             {href ? (
-              <a href={href} class="draw-line w-fit text-[1rem] leading-[1.6] font-semibold text-(--color-navy,#102D6D) no-underline transition-colors duration-200 hover:text-(--color-isds-blue,#4263FC)" dir={label === 'تلفن' || label === 'ایمیل' ? 'ltr' : undefined}>{value}</a>
+              <a href={href} class="mt-4 block text-base leading-relaxed font-bold text-ink no-underline transition-colors hover:text-primary" dir={label === 'تلفن' || label === 'ایمیل' ? 'ltr' : undefined}>{value}</a>
             ) : (
-              <span class="text-[1rem] leading-[1.6] font-semibold">{value}</span>
+              <span class="mt-4 block text-base leading-relaxed font-bold text-ink">{value}</span>
             )}
           </div>
         ))}
@@ -59,13 +51,11 @@ const faq: [string, string][] = [
 
   <ContactCta />
 
-  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-contact-faq">
-    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:py-20">
-      <div class="lg:sticky lg:top-[9rem] lg:self-start">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-current" aria-hidden="true"></span>Before we talk
-        </p>
-        <h2 class="mt-6 mb-0 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.32] font-extrabold">پرسش‌های پیش از جلسه</h2>
+  <section class="section bg-surface" data-section="isds-contact-faq">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow">Before we talk</p>
+        <h2 class="display display-sm mt-5 text-ink">پرسش‌های پیش از جلسه</h2>
       </div>
       <FaqList items={faq} />
     </div>

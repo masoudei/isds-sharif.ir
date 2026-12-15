@@ -1,16 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroBrand from '../components/sections/home/HeroBrand.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
 import StatementBand from '../components/sections/StatementBand.astro';
-import Capabilities from '../components/sections/home/Capabilities.astro';
-import ValueShift from '../components/sections/home/ValueShift.astro';
-import PlatformLevels from '../components/sections/home/PlatformLevels.astro';
-import Products from '../components/sections/home/Products.astro';
-import Cases from '../components/sections/home/Cases.astro';
-import Units from '../components/sections/home/Units.astro';
-import ValuesAudiences from '../components/sections/home/ValuesAudiences.astro';
-import Insights from '../components/sections/home/Insights.astro';
 import ContactCta from '../components/sections/home/ContactCta.astro';
+import { products, posts, units, coreValues } from '../data/site';
+
+const stats: [string, string][] = [
+  ['۵', 'محصول هوشمند سازمانی'],
+  ['۶', 'خدمت مدیریت‌شده'],
+  ['۹۹٫۹٪', 'دسترس‌پذیری تعهدشده'],
+  ['۳ هفته', 'نخستین استقرار'],
+];
+
+const levels = [
+  { n: '۰۱', title: 'زیرساخت یکپارچه هوش مصنوعی', text: 'برای سازمان‌هایی که توسعه و بهره‌برداری از هوش مصنوعی را در بستر داخلی و تحت کنترل خود می‌خواهند.', tags: ['GPU و HPC', 'مدیریت مدل', 'چند‌واحدی'], icon: 'server-cog' },
+  { n: '۰۲', title: 'سرویس‌های هوش مصنوعی', text: 'برای تیم‌هایی که به قابلیت‌هایی مانند پردازش متن، گفت‌وگو، تصویر، منابع زبانی یا تحلیل داده نیاز دارند.', tags: ['API', 'RAG', 'گفت‌وگو'], icon: 'blocks' },
+  { n: '۰۳', title: 'راه‌حل‌های هوشمند سازمانی', text: 'برای سازمان‌هایی که هوش مصنوعی را در فرایندهای مدیریت دانش، پشتیبانی، منابع انسانی، مالی و حقوقی به کار می‌گیرند.', tags: ['فرایند', 'دستیار', 'یکپارچه‌سازی'], icon: 'layers' },
+];
+
+const cases = [
+  { sector: 'بانک و بیمه', title: 'دستیار پاسخ‌گویی روی دانش سازمان', desc: 'پاسخ به پرسش‌های مشتری از میان آیین‌نامه‌ها با ارجاع به منبع و کنترل دسترسی نقش‌محور.', metric: '۶۲٪', label: 'کاهش زمان پاسخ' },
+  { sector: 'صنعت و تولید', title: 'پایش پیش‌بینانهٔ خط تولید', desc: 'اتصال دادهٔ حسگرها به مدل هشدار زودهنگام و داشبورد عملیاتی با آستانه‌های قابل تنظیم.', metric: '−۲۸٪', label: 'توقف برنامه‌ریزی‌نشده' },
+  { sector: 'سلامت', title: 'خلاصه‌سازی پرونده و گزارش بالینی', desc: 'تبدیل اسناد به خلاصهٔ ساختارمند با ارجاع به منبع و بازبینی انسانی پیش از تأیید.', metric: '۳ برابر', label: 'سرعت مستندسازی' },
+];
+
+const marquee = [
+  ['AXON', 'سکوی عملیات هوش مصنوعی'],
+  ['NEXUS STUDIO', 'استودیوی ساخت دستیار'],
+  ['ISDS InsightAI', 'تحلیل هوشمند داده'],
+  ['Enterprise AI Platform', 'پلتفرم یکپارچه سازمانی'],
+  ['دانشگاه صنعتی شریف', 'پشتوانهٔ علمی و پژوهشی'],
+];
 ---
 
 <BaseLayout
@@ -18,20 +39,307 @@ import ContactCta from '../components/sections/home/ContactCta.astro';
   title="ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف"
   description="هوشمندسازی یکپارچه و امن، هم‌سو با مرزهای علم و فناوری جهان: زیرساخت هوش مصنوعی، خدمات مدیریت‌شده با SLA شفاف و راه‌حل‌های هوشمند سازمانی."
 >
-  <HeroBrand />
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-line bg-surface" data-section="isds-hero">
+    <div class="aurora-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="grid-lines pointer-events-none absolute inset-0 opacity-80" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -top-32 start-1/4 size-[34rem] rounded-full bg-primary/10 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-48 end-[-8rem] size-[30rem] rounded-full bg-cyan/10 blur-3xl" aria-hidden="true"></div>
+
+    <div class="wrap relative pt-14 pb-16 lg:pt-24 lg:pb-20">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,28rem)] lg:items-center lg:gap-16">
+        <div>
+          <div class="flex flex-wrap items-center gap-3" data-enter data-stagger="hero">
+            <p class="eyebrow">ISDS — Sharif University of Technology</p>
+            <span class="chip chip-primary"><span class="mock-blink size-1.5 rounded-full bg-success" aria-hidden="true"></span>نسخهٔ سازمانی ۱۴۰۵</span>
+          </div>
+          <h1 class="display display-xl mt-7 text-ink" data-enter data-stagger="hero">
+            هوشمندسازی یکپارچه و امن،<br />
+            <span class="text-gradient">هم‌سو با مرزهای علم و فناوری جهان.</span>
+          </h1>
+          <p class="lead mt-7 max-w-2xl" data-enter data-stagger="hero">
+            زیرساخت یکپارچه هوش مصنوعی، خدمات مدیریت‌شده با SLA شفاف و راه‌حل‌های هوشمند سازمانی؛ بر پایهٔ دانش عمیق و به‌روز دانشگاه صنعتی شریف.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-3" data-enter data-stagger="hero">
+            <a href="/products" class="btn btn-primary">مشاهدهٔ محصولات<Icon name="arrow-left" /></a>
+            <a href="/contact" class="btn btn-soft">درخواست جلسهٔ فنی</a>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.78rem] text-ink-soft" data-enter data-stagger="hero">
+            {['استقرار داخلی یا ابری', 'پایش و پشتیبانی ۲۴/۷', 'حاکمیت و حسابرسی کامل'].map((t) => (
+              <span class="inline-flex items-center gap-1.5"><span class="text-primary">✓</span>{t}</span>
+            ))}
+          </div>
+        </div>
+
+        <!-- assistant glass panel -->
+        <div class="relative" data-enter data-stagger="hero">
+          <div class="pointer-events-none absolute -inset-8 rounded-full bg-gradient-to-br from-primary/20 via-cyan/10 to-transparent blur-2xl" aria-hidden="true"></div>
+          <div class="card-glass relative p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-3 border-b border-line/80 pb-3">
+              <span class="flex items-center gap-2.5 text-sm font-extrabold text-ink">
+                <span class="grid size-8 place-items-center rounded-xl bg-gradient-to-br from-primary to-cyan text-white">
+                  <Icon name="bot" size={16} strokeWidth={1.75} />
+                </span>
+                دستیار هوشمند شریف
+              </span>
+              <span class="text-[0.62rem] font-semibold tracking-[0.12em] text-ink-faint uppercase">ISDS Platform</span>
+            </div>
+
+            <div class="mt-4 rounded-2xl bg-gradient-to-l from-primary to-primary-deep p-4 text-white shadow-[0_18px_40px_-24px_rgba(30,112,255,0.9)]">
+              <p class="m-0 text-[0.82rem] leading-relaxed">سازمان شما، هوشمندسازی چه چیزی نیاز دارد؟</p>
+            </div>
+
+            <p class="mt-4 mb-2 text-[0.72rem] text-ink-faint">یا مستقیماً به یکی از بخش‌ها بروید:</p>
+            <ul class="m-0 grid list-none gap-2 p-0">
+              {[
+                ['دستیار صوتی هوشمند', 'audio-lines'],
+                ['خلاصه‌سازی اسناد و گزارش', 'file-text'],
+                ['اتصال هوش مصنوعی به دانش سازمان', 'database'],
+                ['اتوماسیون فرایندهای کسب‌وکار', 'workflow'],
+              ].map(([label, d]) => (
+                <li>
+                  <a href="/services" class="group flex items-center gap-3 rounded-2xl border border-line bg-white/75 px-3.5 py-3 text-[0.84rem] font-semibold text-ink no-underline transition-all hover:border-primary/35 hover:bg-white">
+                    <span class="icon-box !size-8 !rounded-lg"><Icon name={d} size={16} strokeWidth={1.75} /></span>
+                    <span class="flex-1">{label}</span>
+                    <span class="text-primary transition-transform group-hover:-translate-x-1">←</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-4 flex items-center gap-2 rounded-2xl border border-line bg-white/70 px-3.5 py-2.5">
+              <span class="size-2 rounded-full bg-success"></span>
+              <span class="text-[0.72rem] text-ink-soft">آمادهٔ پاسخ‌گویی روی دانش سازمان شما</span>
+              <span class="ms-auto font-latin text-[0.66rem] text-ink-faint">۲۴/۷</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <dl class="m-0 mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4" data-enter data-stagger="hero">
+        {stats.map(([value, label]) => (
+          <div class="card !rounded-2xl p-4 !shadow-none">
+            <dd class="stat-value text-ink">{value}</dd>
+            <dt class="stat-label">{label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="marquee relative overflow-hidden border-t border-line bg-bg/70 py-5">
+      <div class="marquee-track gap-10">
+        {[0, 1].map((dup) => (
+          <ul class="m-0 flex list-none items-center gap-10 p-0" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {marquee.map(([name, sub], i) => (
+              <li class="flex flex-none items-center gap-3 whitespace-nowrap">
+                <span class="grid size-8 place-items-center rounded-xl border border-line bg-white text-[0.7rem] font-bold text-primary">{i + 1}</span>
+                <span class="flex flex-col gap-0.5">
+                  <span class="text-[0.9rem] leading-none font-bold text-ink">{name}</span>
+                  <span class="text-[0.7rem] leading-none text-ink-faint">{sub}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <StatementBand
     label="چرا ISDS"
     lead="سازمان‌هایی که هوش مصنوعی را جدی می‌گیرند،"
     muted="به شریکی نیاز دارند که علم و عملیات را با هم بلد باشد."
     note="مرکز سیستم‌های اطلاعات و علوم داده شریف، جایی که پژوهش به محصول می‌رسد: تیمی از پژوهشگران و مهندسان که یک راه‌حل را از تعریف مسئله تا بهره‌برداری پایدار همراهی می‌کنند."
   />
-  <ValueShift />
-  <PlatformLevels />
-  <Capabilities />
-  <Products />
-  <Cases />
-  <Units />
-  <ValuesAudiences />
-  <Insights />
+
+  <!-- Platform levels -->
+  <section class="section bg-surface" data-section="isds-platform-levels">
+    <div class="wrap">
+      <SectionHead label="AI Platform" title="سه سطح بهره‌برداری" lead="سکو بر اساس نیاز سازمان، در سه سطح قابل استفاده است؛ از زیرساخت تا راه‌حل، با یک قرارداد و یک لایهٔ حاکمیت." href="/products/enterprise-ai-platform" hrefLabel="مشاهدهٔ جزئیات سکو" />
+      <ul class="m-0 mt-12 grid list-none gap-4 p-0 md:grid-cols-3">
+        {levels.map((level) => (
+          <li class="feature-card" data-enter data-stagger="levels">
+            <div class="flex items-center justify-between gap-4">
+              <span class="icon-box"><Icon name={level.icon} size={20} /></span>
+              <span class="font-latin text-[0.72rem] font-bold text-ink-faint">{level.n}</span>
+            </div>
+            <h3 class="m-0 text-lg leading-relaxed font-extrabold text-ink">{level.title}</h3>
+            <p class="body-copy m-0">{level.text}</p>
+            <ul class="m-0 mt-auto flex list-none flex-wrap gap-2 p-0 pt-2">
+              {level.tags.map((tag) => <li class="chip">{tag}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="section bg-bg" data-section="isds-products">
+    <div class="wrap">
+      <SectionHead label="Products" title="یک سبد، چهار لایهٔ مکمل" lead="محصولات ISDS جدا از هم نیستند: داده و دانش سازمان یک بار متصل می‌شود و در همهٔ لایه‌ها — از دستیار تا تحلیل — قابل استفاده است." />
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((p, i) => (
+          <article class={`feature-card ${i === 0 ? 'lg:col-span-2 lg:flex-row lg:items-center bg-gradient-to-l from-white to-bg' : ''}`} data-enter data-stagger="products">
+            <div class="flex flex-1 flex-col gap-4">
+              <div class="flex items-start justify-between gap-4">
+                <span class="icon-box"><Icon name={p.icon} size={20} /></span>
+                <span class="font-latin text-[0.68rem] font-bold text-ink-faint">Product / 0{i + 1}</span>
+              </div>
+              <div>
+                <h3 class="m-0 font-latin text-xl leading-tight font-extrabold tracking-tight text-ink" dir="ltr">{p.name}</h3>
+                <p class="m-0 mt-1.5 text-sm font-semibold text-primary">{p.fa}</p>
+              </div>
+              <p class="body-copy m-0 flex-1">{p.tagline}</p>
+              <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+                {p.tags.map((tag) => <li class="chip">{tag}</li>)}
+              </ul>
+              <a href={`/products/${p.slug}`} class="link-arrow">جزئیات محصول<Icon name="arrow-left" /></a>
+            </div>
+            {i === 0 && (
+              <div class="hidden flex-1 rounded-2xl border border-line bg-white/80 p-4 lg:block">
+                <div class="flex items-center justify-between"><span class="text-xs font-bold text-ink">AXON Console</span><span class="chip chip-primary !text-[0.62rem]">Live</span></div>
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                  {[['۹۹٫۹٪', 'Uptime'], ['۸۴۲', 'Req/min']].map(([v, l]) => <div class="rounded-xl border border-line bg-bg/70 p-3"><p class="m-0 font-latin text-base font-extrabold text-ink">{v}</p><p class="m-0 mt-0.5 text-[0.62rem] text-ink-faint">{l}</p></div>)}
+                </div>
+                <div class="mt-3 flex h-20 items-end gap-1.5 rounded-xl border border-line bg-bg/70 p-3">
+                  {[38, 56, 44, 72, 60, 84, 68, 90].map((h, j) => <span class="flex-1 rounded-t bg-gradient-to-t from-primary/35 to-cyan/70" style={`height:${h}%`}></span>)}
+                </div>
+              </div>
+            )}
+          </article>
+        ))}
+        <a href="/products" class="feature-card group items-center justify-center !bg-navy text-center text-white" data-enter data-stagger="products">
+          <span class="icon-box !border-white/15 !bg-white/10 !text-white"><Icon name="plus" size={20} /></span>
+          <span class="m-0 text-lg font-extrabold">همهٔ محصولات را ببینید</span>
+          <span class="text-[0.82rem] leading-relaxed text-white/60">مقایسهٔ محصولات و معماری چهارلایه</span>
+          <span class="link-arrow !text-white">مشاهدهٔ کاتالوگ<Icon name="arrow-left" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value shift -->
+  <section class="section bg-surface" data-section="isds-value-shift">
+    <div class="wrap">
+      <SectionHead label="Value proposition" title="از هزینهٔ سرمایه‌ای به هزینهٔ عملیاتی" lead="با خدمات هوش مصنوعی مدیریت‌شده، هزینهٔ سرمایه‌ای سنگین به هزینهٔ عملیاتی اشتراکی تبدیل می‌شود و ریسک سرمایه‌گذاری برای سازمان کاهش می‌یابد." />
+      <div class="mt-12 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)]">
+        <article class="card p-6 lg:p-8" data-enter data-stagger="value">
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-[0.68rem] font-semibold tracking-[0.14em] text-ink-faint uppercase">Before / CAPEX</span>
+            <span class="grid size-10 place-items-center rounded-xl bg-warning/10 text-warning">×</span>
+          </div>
+          <h3 class="m-0 mt-5 text-xl font-extrabold text-ink">هزینهٔ سرمایه‌ای سنگین (CAPEX)</h3>
+          <p class="body-copy mt-3">مدل سنتی سرمایه‌گذاری: خرید زیرساخت، مجوز و تیم نگهداری پیش از دیدن نتیجه.</p>
+          <ul class="m-0 mt-6 grid list-none gap-2.5 border-t border-line p-0 pt-5 text-sm leading-relaxed text-ink-soft">
+            {['سرمایه‌گذاری اولیه و depreciation', 'وابستگی به تیم داخلی برای نگهداری', 'ریسک فناوری روی دوش سازمان'].map((t) => <li class="flex gap-2.5"><span class="mt-2 size-1.5 flex-none rounded-full bg-ink-faint/50"></span>{t}</li>)}
+          </ul>
+        </article>
+        <div class="hidden place-items-center lg:grid" aria-hidden="true">
+          <span class="grid size-11 place-items-center rounded-full border border-line bg-white text-primary shadow-sm">←</span>
+        </div>
+        <article class="dark-band rounded-[var(--radius-card)] p-6 lg:p-8" data-enter data-stagger="value">
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-[0.68rem] font-semibold tracking-[0.14em] text-white/50 uppercase">After / OPEX</span>
+            <span class="grid size-10 place-items-center rounded-xl bg-success/15 text-success">✓</span>
+          </div>
+          <h3 class="m-0 mt-5 text-xl font-extrabold text-white">هزینهٔ عملیاتی اشتراکی (OPEX)</h3>
+          <p class="body-copy mt-3">مدل ISDS — ریسک کمتر، چابکی بیشتر: خدمت مدیریت‌شده با SLA شفاف و هزینهٔ قابل پیش‌بینی.</p>
+          <ul class="m-0 mt-6 grid list-none gap-2.5 border-t border-white/10 p-0 pt-5 text-sm leading-relaxed text-white/70">
+            {['هزینهٔ عملیاتی ماهانه و قابل پیش‌بینی', 'پایش، نگهداری و بهینه‌سازی با ISDS', 'توسعهٔ تدریجی و توقف بدون هزینهٔ غرق‌شده'].map((t) => <li class="flex gap-2.5"><span class="mt-2 size-1.5 flex-none rounded-full bg-success"></span>{t}</li>)}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases -->
+  <section class="section bg-bg" data-section="isds-cases">
+    <div class="wrap">
+      <SectionHead label="Use cases" title="کاربرد در عمل" lead="چهار نمونه از مسیرهایی که از تعریف مسئله شروع شد و به خدمت عملیاتی رسید." href="/cases" hrefLabel="همهٔ کاربردها" />
+      <div class="mt-12 grid gap-4 lg:grid-cols-3">
+        {cases.map((c, i) => (
+          <article class="feature-card" data-enter data-stagger="cases">
+            <div class="flex items-center justify-between gap-3">
+              <span class="chip chip-primary">{c.sector}</span>
+              <span class="font-latin text-[0.68rem] font-bold text-ink-faint">0{i + 1}</span>
+            </div>
+            <h3 class="m-0 text-lg leading-relaxed font-extrabold text-ink">{c.title}</h3>
+            <p class="body-copy m-0 flex-1">{c.desc}</p>
+            <dl class="m-0 mt-2 flex items-end justify-between gap-4 border-t border-line pt-4">
+              <dt class="text-[0.78rem] text-ink-soft">{c.label}</dt>
+              <dd class="m-0 font-latin text-2xl font-extrabold text-primary">{c.metric}</dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosystem + values -->
+  <section class="section bg-surface" data-section="isds-units">
+    <div class="wrap">
+      <div class="section-head">
+        <div data-enter data-stagger="units-head">
+          <p class="eyebrow">Sharif ecosystem</p>
+          <h2 class="display display-md mt-5 max-w-2xl text-ink">دانش تخصصی دانشگاه صنعتی شریف، در قالب <span class="text-gradient">خدمت قابل اتکا.</span></h2>
+        </div>
+        <div class="card !rounded-2xl flex items-center gap-4 p-4 !shadow-none" data-enter data-stagger="units-head">
+          <img src="/brand/sharif-emblem.png" alt="نشان دانشگاه صنعتی شریف" width="96" height="96" class="size-12 flex-none object-contain" />
+          <span class="flex flex-col gap-1">
+            <span class="text-sm font-bold text-ink">دانشگاه صنعتی شریف</span>
+            <span class="text-[0.62rem] tracking-[0.14em] text-ink-faint uppercase" dir="ltr">Sharif University of Technology</span>
+          </span>
+        </div>
+      </div>
+      <ul class="m-0 mt-10 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-5">
+        {units.map(([name, desc], i) => (
+          <li class="card !rounded-2xl p-5 !shadow-none" data-enter data-stagger="units">
+            <span class="flex items-center justify-between gap-2">
+              <img src="/brand/sharif-emblem.png" alt="" width="96" height="96" class="size-7 opacity-60" aria-hidden="true" />
+              <span class="font-latin text-[0.62rem] font-bold text-ink-faint">Unit / 0{i + 1}</span>
+            </span>
+            <p class="m-0 mt-4 text-[0.94rem] leading-relaxed font-bold text-ink">{name}</p>
+            <p class="m-0 mt-2 text-[0.78rem] leading-relaxed text-ink-soft">{desc}</p>
+          </li>
+        ))}
+      </ul>
+
+      <ul class="m-0 mt-12 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-5">
+        {coreValues.map(([title, en, desc], i) => (
+          <li class="rounded-2xl border border-line bg-bg/70 p-5" data-enter data-stagger="values">
+            <span class="font-latin text-[0.65rem] font-bold text-ink-faint">0{i + 1} / 05</span>
+            <h3 class="m-0 mt-3 text-base font-extrabold text-ink">{title}</h3>
+            <p class="m-0 mt-1 font-latin text-[0.64rem] tracking-[0.1em] text-primary uppercase" dir="ltr">{en}</p>
+            <p class="m-0 mt-3 text-[0.78rem] leading-[1.85] text-ink-soft">{desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Insights -->
+  <section class="section bg-bg" data-section="isds-insights">
+    <div class="wrap">
+      <SectionHead label="Insights" title="بینش‌ها" href="/blog" hrefLabel="همهٔ یادداشت‌ها" />
+      <div class="mt-10 grid gap-4 md:grid-cols-3">
+        {posts.slice(0, 3).map((p, i) => (
+          <a href={`/blog/${p.slug}`} class="feature-card no-underline" data-enter data-stagger="insights">
+            <div class="flex items-center justify-between gap-4">
+              <span class="chip chip-primary">{p.tag}</span>
+              <span class="font-latin text-[0.66rem] font-bold text-ink-faint">0{i + 1}</span>
+            </div>
+            <h3 class="m-0 text-lg leading-relaxed font-extrabold text-ink">{p.title}</h3>
+            <p class="body-copy m-0 flex-1">{p.summary}</p>
+            <div class="mt-2 flex items-center justify-between gap-4 border-t border-line pt-4 text-[0.74rem] text-ink-faint">
+              <span>{p.date}</span>
+              <span>مطالعهٔ {p.read}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <ContactCta />
 </BaseLayout>

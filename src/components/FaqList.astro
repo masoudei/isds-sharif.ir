@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   items: [string, string][];
   tone?: 'light' | 'dark';
@@ -6,32 +8,19 @@ interface Props {
 
 const { items, tone = 'light' } = Astro.props;
 const dark = tone === 'dark';
-const reveal =
-  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
 ---
 
-<div class={`border-t ${dark ? 'border-(--color-on-night,#ffffff)/18' : 'border-(--color-navy,#102D6D)/14'}`}>
+<div class={`faq-list ${dark ? 'dark-band !bg-transparent !p-0 rounded-none' : ''}`}>
   {items.map(([q, a], i) => (
-    <details
-      class={`group border-b ${dark ? 'border-(--color-on-night,#ffffff)/18' : 'border-(--color-navy,#102D6D)/14'} ${reveal}`}
-      data-enter
-      data-stagger="faq"
-      open={i === 0}
-    >
-      <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-        <span class="flex items-start gap-4">
-          <span class={`mt-0.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tabular-nums ${dark ? 'text-(--color-on-night-muted,#DCE2EE)' : 'text-(--color-steel,#A3AABA)'}`}>
-            {(i + 1).toLocaleString('fa-IR').padStart(2, '۰')}
-          </span>
-          <span class={`text-[1.0625rem] leading-[1.7] font-semibold ${dark ? 'text-(--color-on-night,#ffffff)' : 'text-(--color-navy,#102D6D)'}`}>{q}</span>
+    <details class={`faq-item ${dark ? '!border-white/10 !bg-white/5 !shadow-none' : ''}`} open={i === 0} data-enter data-stagger="faq">
+      <summary class={dark ? '!text-white' : ''}>
+        <span class="flex items-start gap-3">
+          <span class={`mt-1 font-latin text-[0.7rem] tabular-nums ${dark ? 'text-white/40' : 'text-primary'}`}>{(i + 1).toLocaleString('fa-IR').padStart(2, '۰')}</span>
+          <span>{q}</span>
         </span>
-        <span class={`relative mt-1 grid size-6 flex-none place-items-center border ${dark ? 'border-(--color-on-night,#ffffff)/25' : 'border-(--color-navy,#102D6D)/20'}`} aria-hidden="true">
-          <svg class="size-3 transition-transform duration-300 group-open:rotate-45" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1v10M1 6h10"></path></svg>
-        </span>
+        <span class="faq-icon" aria-hidden="true"><Icon name="plus" size={14} strokeWidth={1.75} /></span>
       </summary>
-      <div class={`pb-6 ps-[2.1rem] pe-10 text-[0.9375rem] leading-[1.95] ${dark ? 'text-(--color-on-night-muted,#DCE2EE)' : 'text-(--color-slate,#5B6478)'}`}>
-        {a}
-      </div>
+      <div class={`faq-body ${dark ? '!text-white/65' : ''}`}>{a}</div>
     </details>
   ))}
 </div>

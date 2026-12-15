@@ -1,0 +1,484 @@
+---
+interface Props {
+  slug: string;
+  class?: string;
+  compact?: boolean;
+}
+
+const { slug, class: cls = '', compact = false } = Astro.props;
+const meta: Record<string, { path: string; label: string }> = {
+  deployment: { path: 'isds / deploy / production', label: 'پیش‌نمایش استقرار پلتفرم در محیط سازمان' },
+  integration: { path: 'isds / data-pipeline / sync', label: 'پیش‌نمایش یکپارچه‌سازی سامانه‌ها و جریان داده' },
+  'assistant-build': { path: 'isds / nexus-studio / assistant', label: 'پیش‌نمایش دستیار سازمانی با ارجاع به منبع' },
+  'quality-assurance': { path: 'isds / quality / evaluation', label: 'پیش‌نمایش داشبورد ارزیابی و تضمین کیفیت' },
+  'managed-support': { path: 'isds / operations / monitoring', label: 'پیش‌نمایش پایش ۲۴/۷ و پشتیبانی مدیریت‌شده' },
+  training: { path: 'isds / academy / workshop', label: 'پیش‌نمایش کارگاه آموزشی و مسیر یادگیری' },
+};
+const info = meta[slug] ?? meta.deployment;
+---
+
+<div class={`sp-window sp-${slug} ${compact ? 'sp-compact' : ''} ${cls}`} role="img" aria-label={info.label}>
+  <div class="sp-top" dir="ltr">
+    <span class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="sp-path">{info.path}</span>
+    <span class="sp-live"><i aria-hidden="true"></i>live</span>
+  </div>
+
+  {slug === 'deployment' && (
+    <div class="sp-body sp-deploy">
+      <div class="sp-deploy-head">
+        <div>
+          <p class="sp-kicker">Environment / Production</p>
+          <p class="sp-h">استقرار کلاستر ISDS</p>
+        </div>
+        <span class="sp-status sp-status-ok"><i></i>Healthy</span>
+      </div>
+      <div class="sp-deploy-grid">
+        <div class="sp-phases">
+          {[
+            ['۰۱', 'ممیزی محیط', 'done'],
+            ['۰۲', 'آماده‌سازی شبکه', 'done'],
+            ['۰۳', 'استقرار لایه‌ها', 'active'],
+            ['۰۴', 'آزمون پذیرش', 'next'],
+          ].map(([n, t, state]) => (
+            <div class={`sp-phase sp-phase-${state}`}>
+              <span class="sp-phase-dot">{state === 'done' ? '✓' : n}</span>
+              <span>{t}</span>
+            </div>
+          ))}
+        </div>
+        <div class="sp-terminal" dir="ltr">
+          <div class="sp-term-line"><span class="sp-dim">$</span> isds deploy --profile org</div>
+          <div class="sp-term-line sp-dim">→ validating k8s cluster ... <b>ok</b></div>
+          <div class="sp-term-line sp-dim">→ wiring object storage ... <b>ok</b></div>
+          <div class="sp-term-line sp-dim">→ applying security policy ... <b>ok</b></div>
+          <div class="sp-term-line sp-accent">→ platform rollout <span class="sp-progress"><i></i></span></div>
+          <div class="sp-term-line sp-success">✓ gateway ready · 4/6 services healthy</div>
+        </div>
+      </div>
+      <div class="sp-nodes">
+        {[['Gateway', '99.9%'], ['Workers', '12/12'], ['Vector DB', 'synced'], ['Object Store', 'ready']].map(([n, s], i) => (
+          <div class="sp-node" style={`--i:${i}`}><i></i><span>{n}</span><b>{s}</b></div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {slug === 'integration' && (
+    <div class="sp-body sp-integration">
+      <div class="sp-deploy-head">
+        <div>
+          <p class="sp-kicker">Data pipeline / Live flows</p>
+          <p class="sp-h">اتصال سامانه‌های سازمان</p>
+        </div>
+        <span class="sp-status sp-status-ok"><i></i>Syncing</span>
+      </div>
+      <div class="sp-flow">
+        <div class="sp-sources">
+          {[['ERP', '۴٫۲k رکورد'], ['CRM', '۱٫۸k رکورد'], ['PostgreSQL', 'stream'], ['File share', '۹۲ سند']].map(([n, s], i) => (
+            <div class="sp-source" style={`--i:${i}`}><span class="sp-source-ico"></span><span><b>{n}</b><small>{s}</small></span><i></i></div>
+          ))}
+        </div>
+        <svg class="sp-links" viewBox="0 0 120 220" fill="none" aria-hidden="true">
+          <path d="M2 24C52 24 44 110 118 110" pathLength="100"></path>
+          <path d="M2 80C52 80 48 110 118 110" pathLength="100"></path>
+          <path d="M2 138C52 138 48 110 118 110" pathLength="100"></path>
+          <path d="M2 196C52 196 44 110 118 110" pathLength="100"></path>
+        </svg>
+        <div class="sp-gateway">
+          <span class="sp-gateway-ring"></span>
+          <span class="sp-gateway-core">API<br />Gateway</span>
+          <span class="sp-gateway-pulse"></span>
+        </div>
+        <div class="sp-platform">
+          <div class="sp-platform-head"><span>ISDS Platform</span><b>Normalized</b></div>
+          {[['employee.updated', '۱٫۲k'], ['invoice.created', '۴۸۶'], ['doc.indexed', '۹۲'], ['ticket.synced', '۳۱۰']].map(([k, v], i) => (
+            <div class="sp-feed-row" style={`--i:${i}`}><span class="sp-feed-dot"></span><span dir="ltr">{k}</span><b>{v}</b></div>
+          ))}
+        </div>
+      </div>
+      <div class="sp-foot-row">
+        <span>۱۲ اتصال فعال</span><span>میانگین تأخیر همگام‌سازی: <b>۲٫۴s</b></span><span class="sp-ok">۰ خطای بحرانی</span>
+      </div>
+    </div>
+  )}
+
+  {slug === 'assistant-build' && (
+    <div class="sp-body sp-assistant">
+      <div class="sp-deploy-head">
+        <div>
+          <p class="sp-kicker">Nexus Studio / Persian RAG</p>
+          <p class="sp-h">دستیار سازمانی روی دانش شما</p>
+        </div>
+        <span class="sp-status sp-status-ok"><i></i>Online</span>
+      </div>
+      <div class="sp-chat-grid">
+        <div class="sp-chat">
+          <div class="sp-bubble sp-user">شرایط مرخصی استحقاقی سالانه چیست؟</div>
+          <div class="sp-bubble sp-assistant">
+            <span class="sp-typing"><i></i><i></i><i></i></span>
+            <p>بر اساس ماده ۲۴ آیین‌نامه، ۲۶ روز کاری در سال است؛ برای سابقه کمتر از یک سال به نسبت محاسبه می‌شود.</p>
+            <div class="sp-cites"><span>[۱] آیین‌نامه</span><span>[۲] بخشنامه</span></div>
+          </div>
+          <div class="sp-input"><span>پرسش بعدی دربارهٔ دانش سازمان…</span><i>↑</i></div>
+        </div>
+        <div class="sp-sources-panel">
+          <p class="sp-kicker">Sources / Retrieved</p>
+          {['آیین‌نامهٔ منابع انسانی', 'بخشنامهٔ مرخصی ۱۴۰۴', 'قرارداد کار سازمان'].map((s, i) => (
+            <div class="sp-source-card" style={`--i:${i}`}><span class="sp-source-file"></span><span><b>{s}</b><small>بند ۲۴ · relevance {94 - i * 7}%</small></span></div>
+          ))}
+          <div class="sp-guard"><i></i>پاسخ با ارجاع به منبع</div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {slug === 'quality-assurance' && (
+    <div class="sp-body sp-quality">
+      <div class="sp-deploy-head">
+        <div>
+          <p class="sp-kicker">Quality / Evaluation run</p>
+          <p class="sp-h">ارزیابی کیفیت دستیار سازمانی</p>
+        </div>
+        <span class="sp-status sp-status-ok"><i></i>Run #۱۴۸</span>
+      </div>
+      <div class="sp-quality-grid">
+        <div class="sp-kpis">
+          {[['دقت پاسخ', '۹۴٪', '94'], ['ارجاع‌پذیری', '۹۱٪', '91'], ['نرخ امتناع', '۴٪', '4']].map(([k, v, p], i) => (
+            <div class="sp-kpi" style={`--i:${i}`}>
+              <div><span>{k}</span><b>{v}</b></div>
+              <span class="sp-bar"><i style={`--p:${p}%`}></i></span>
+            </div>
+          ))}
+        </div>
+        <div class="sp-ring-card">
+          <svg viewBox="0 0 120 120" class="sp-ring" aria-hidden="true">
+            <circle cx="60" cy="60" r="48" class="sp-ring-bg"></circle>
+            <circle cx="60" cy="60" r="48" class="sp-ring-val"></circle>
+          </svg>
+          <div class="sp-ring-label"><b>۹۴٪</b><span>آمادهٔ انتشار</span></div>
+        </div>
+      </div>
+      <div class="sp-review">
+        <div class="sp-review-head"><span>صف بازبینی انسانی</span><span>۲۴ نمونه · ۳ داور</span></div>
+        {[['پرسش مرزی ترکیب دو بند', 'داوری شد', 'ok'], ['ارجاع نادرست به منبع قدیمی', 'در حال بررسی', 'warn'], ['پرسش خارج از دامنهٔ دانش', 'امتناع صحیح', 'ok']].map(([q, s, t], i) => (
+          <div class="sp-review-row" style={`--i:${i}`}><span class="sp-review-id">0{i + 1}</span><span class="sp-review-q">{q}</span><span class={`sp-tag sp-tag-${t}`}>{s}</span></div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {slug === 'managed-support' && (
+    <div class="sp-body sp-support">
+      <div class="sp-deploy-head">
+        <div>
+          <p class="sp-kicker">Operations / 24×7 monitoring</p>
+          <p class="sp-h">پایش پیوسته و پاسخ فعال</p>
+        </div>
+        <span class="sp-status sp-status-ok"><i></i>99.9% SLA</span>
+      </div>
+      <div class="sp-support-grid">
+        <div class="sp-graph-card">
+          <div class="sp-graph-head"><span>Latency <small>p95</small></span><b>۲۱۰ms</b></div>
+          <svg viewBox="0 0 240 86" class="sp-graph" fill="none" aria-hidden="true" preserveAspectRatio="none">
+            {[22, 44, 66].map((y) => <line x1="0" y1={y} x2="240" y2={y} stroke="currentColor" stroke-opacity="0.08" />)}
+            <path class="sp-graph-fill" d="M0 66 24 58 48 62 72 46 96 52 120 34 144 40 168 28 192 34 216 20 240 26V86H0Z"></path>
+            <path class="sp-graph-line" d="M0 66 24 58 48 62 72 46 96 52 120 34 144 40 168 28 192 34 216 20 240 26"></path>
+          </svg>
+          <div class="sp-uptime-bars" aria-hidden="true">
+            {Array.from({ length: 16 }, (_, i) => <i class={i === 10 ? 'is-warn' : ''}></i>)}
+          </div>
+        </div>
+        <div class="sp-incidents">
+          <div class="sp-incidents-head"><span>Incident timeline</span><b>همه رفع شد</b></div>
+          {[['۰۹:۱۴', 'هشدار تأخیر صف پردازش', 'تشخیص خودکار'], ['۰۹:۱۵', 'افزایش ظرفیت خودکار', 'انجام شد'], ['۰۹:۱۸', 'تأخیر پایدار · ۱۹۰ms', 'بازگشت به وضعیت عادی']].map(([t, a, b], i) => (
+            <div class="sp-incident" style={`--i:${i}`}><span class="sp-incident-time">{t}</span><span><b>{a}</b><small>{b}</small></span><i></i></div>
+          ))}
+        </div>
+      </div>
+      <div class="sp-foot-row"><span>زمان پاسخ: <b>&lt; ۱۵ دقیقه</b></span><span>آخرین بررسی: <b>۲ دقیقه پیش</b></span><span class="sp-ok">گزارش ماهانه آماده</span></div>
+    </div>
+  )}
+
+  {slug === 'training' && (
+    <div class="sp-body sp-training">
+      <div class="sp-deploy-head">
+        <div>
+          <p class="sp-kicker">ISDS Academy / Cohort ۱۴۰۵</p>
+          <p class="sp-h">کارگاه عملی روی دادهٔ سازمان</p>
+        </div>
+        <span class="sp-status sp-status-ok"><i></i>In progress</span>
+      </div>
+      <div class="sp-training-grid">
+        <div class="sp-sessions">
+          {[['جلسهٔ ۱', 'معماری RAG و اجزا', 'done'], ['جلسهٔ ۲', 'قطعه‌بندی سند فارسی', 'done'], ['جلسهٔ ۳', 'بازیابی ترکیبی', 'active'], ['جلسهٔ ۴', 'ارزیابی و ارجاع', 'next']].map(([s, t, state]) => (
+            <div class={`sp-session sp-session-${state}`}><span class="sp-session-mark">{state === 'done' ? '✓' : s}</span><span><b>{t}</b><small>{s} · ۴ ساعت</small></span></div>
+          ))}
+        </div>
+        <div class="sp-cert">
+          <div class="sp-cert-top"><span class="sp-cert-emblem">ISDS</span><span class="sp-cert-line"></span></div>
+          <div class="sp-cert-ring">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" class="sp-ring-bg"></circle><circle cx="50" cy="50" r="40" class="sp-ring-val sp-ring-68"></circle></svg>
+            <b>۶۸٪</b>
+          </div>
+          <p class="sp-cert-title">مسیر یادگیری</p>
+          <div class="sp-avatars"><i>م</i><i>ر</i><i>س</i><i>ن</i><span>+۱۶ نفر</span></div>
+        </div>
+      </div>
+      <div class="sp-foot-row"><span>خروجی: دستیار آزمایشی روی اسناد سازمان</span><span class="sp-ok">گواهی ISDS</span></div>
+    </div>
+  )}
+</div>
+
+<style is:global>
+  .sp-window {
+    --sp-blue: #1e70ff;
+    --sp-cyan: #0bb9e6;
+    --sp-ink: #0a1733;
+    --sp-muted: #6d7b93;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    border: 1px solid rgba(227, 233, 243, 0.95);
+    background: #fff;
+    box-shadow: 0 36px 90px -46px rgba(8, 28, 68, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    font-family: var(--font-sans);
+    color: var(--sp-ink);
+    isolation: isolate;
+  }
+  .sp-window::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(55% 45% at 100% 0%, rgba(30, 112, 255, 0.09), transparent 70%);
+  }
+  .sp-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    border-bottom: 1px solid #eaf0f8;
+    background: rgba(255, 255, 255, 0.86);
+    padding: 0.72rem 1rem;
+    font-family: var(--font-latin);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #8490a6;
+  }
+  .sp-dots { display: flex; gap: 0.3rem; }
+  .sp-dots i { width: 0.46rem; height: 0.46rem; border-radius: 999px; background: #d6dfec; }
+  .sp-dots i:first-child { background: #ff7a8a; }
+  .sp-dots i:nth-child(2) { background: #ffc46b; }
+  .sp-dots i:nth-child(3) { background: #59d9a4; }
+  .sp-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sp-live {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    border-radius: 999px;
+    background: rgba(18, 185, 129, 0.09);
+    padding: 0.28rem 0.55rem;
+    color: #0b9b6d;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .sp-live i { width: 0.36rem; height: 0.36rem; border-radius: 999px; background: #12b981; animation: sp-blink 2.4s ease-in-out infinite; }
+  .sp-body { position: relative; z-index: 1; padding: 1.15rem; }
+  .sp-compact .sp-body { padding: 0.95rem; }
+  .sp-kicker { margin: 0; font-family: var(--font-latin); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: #8490a6; }
+  .sp-h { margin: 0.32rem 0 0; font-size: 0.98rem; font-weight: 500; color: var(--sp-ink); }
+  .sp-deploy-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.95rem; }
+  .sp-status { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.38rem 0.65rem; font-family: var(--font-latin); font-size: 0.64rem; font-weight: 500; white-space: nowrap; }
+  .sp-status-ok { background: rgba(18, 185, 129, 0.1); color: #0a9e6f; }
+  .sp-status i { width: 0.36rem; height: 0.36rem; border-radius: 999px; background: currentColor; animation: sp-blink 2.2s ease-in-out infinite; }
+  .sp-deploy-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.7rem; }
+  .sp-phases { display: grid; gap: 0.38rem; align-content: start; }
+  .sp-phase { display: flex; align-items: center; gap: 0.55rem; border-radius: 0.85rem; border: 1px solid #edf2f9; background: #fbfdff; padding: 0.5rem 0.6rem; font-size: 0.72rem; color: #8490a6; }
+  .sp-phase-dot { display: grid; width: 1.35rem; height: 1.35rem; flex: none; place-items: center; border-radius: 999px; background: #eef3fb; font-family: var(--font-latin); font-size: 0.55rem; font-weight: 500; color: #8490a6; }
+  .sp-phase-done { color: #44526b; }
+  .sp-phase-done .sp-phase-dot { background: rgba(18, 185, 129, 0.12); color: #0a9e6f; }
+  .sp-phase-active { border-color: rgba(30, 112, 255, 0.28); background: rgba(30, 112, 255, 0.06); color: var(--sp-ink); font-weight: 500; }
+  .sp-phase-active .sp-phase-dot { background: linear-gradient(135deg, var(--sp-blue), var(--sp-cyan)); color: white; animation: sp-pulse 2.2s ease-in-out infinite; }
+  .sp-terminal { direction: ltr; border-radius: 0.95rem; background: #07162f; padding: 0.68rem 0.75rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.61rem; line-height: 1.85; color: #cfe0ff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); overflow: hidden; text-align: left; }
+  .sp-term-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(4px); animation: sp-line-in 0.5s var(--ease-out) forwards; }
+  .sp-term-line:nth-child(1) { animation-delay: 0.15s; }
+  .sp-term-line:nth-child(2) { animation-delay: 0.55s; }
+  .sp-term-line:nth-child(3) { animation-delay: 0.95s; }
+  .sp-term-line:nth-child(4) { animation-delay: 1.35s; }
+  .sp-term-line:nth-child(5) { animation-delay: 1.75s; }
+  .sp-term-line:nth-child(6) { animation-delay: 2.15s; }
+  .sp-dim { color: #7b91b8; }
+  .sp-theme .sp-dim { color: #7b91b8; }
+  .sp-terminal b { color: #59d9a4; font-weight: 500; }
+  .sp-accent { color: #93c5ff; }
+  .sp-success { color: #59d9a4; }
+  .sp-progress { display: inline-block; vertical-align: middle; width: 5rem; height: 0.35rem; margin-inline-start: 0.35rem; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+  .sp-progress i { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--sp-blue), var(--sp-cyan)); transform-origin: left; animation: sp-progress 3.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .sp-nodes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; margin-top: 0.7rem; }
+  .sp-node { display: flex; flex-direction: column; gap: 0.28rem; border-radius: 0.85rem; border: 1px solid #edf2f9; background: #fbfdff; padding: 0.5rem 0.55rem; font-size: 0.62rem; color: #8490a6; animation: sp-rise 0.5s var(--ease-out) both; animation-delay: calc(0.3s + var(--i) * 0.12s); }
+  .sp-node i { width: 0.38rem; height: 0.38rem; border-radius: 999px; background: #12b981; box-shadow: 0 0 0 3px rgba(18, 185, 129, 0.12); }
+  .sp-node span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #44526b; font-weight: 500; }
+  .sp-node b { font-family: var(--font-latin); font-size: 0.68rem; color: var(--sp-ink); }
+
+  /* integration */
+  .sp-flow { display: grid; grid-template-columns: minmax(0, 1fr) 2.8rem auto minmax(0, 1fr); align-items: center; gap: 0; }
+  .sp-sources { display: grid; gap: 0.38rem; }
+  .sp-source { display: flex; align-items: center; gap: 0.5rem; border-radius: 0.8rem; border: 1px solid #edf2f9; background: #fbfdff; padding: 0.42rem 0.55rem; animation: sp-rise 0.45s var(--ease-out) both; animation-delay: calc(var(--i) * 0.1s); }
+  .sp-source > span:nth-child(2) { display: flex; flex-direction: column; min-width: 0; }
+  .sp-source b { font-family: var(--font-latin); font-size: 0.66rem; color: var(--sp-ink); }
+  .sp-source small { font-size: 0.56rem; color: #8490a6; }
+  .sp-source-ico { width: 1.15rem; height: 1.15rem; flex: none; border-radius: 0.38rem; background: linear-gradient(135deg, rgba(30, 112, 255, 0.16), rgba(11, 185, 230, 0.18)); border: 1px solid rgba(30, 112, 255, 0.14); }
+  .sp-source > i { width: 0.34rem; height: 0.34rem; margin-inline-start: auto; border-radius: 999px; background: #12b981; animation: sp-blink 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.2s); }
+  .sp-links { width: 100%; height: 100%; overflow: visible; }
+  .sp-links path { stroke: rgba(30, 112, 255, 0.35); stroke-width: 1.2; stroke-dasharray: 5 5; animation: sp-dash 2.2s linear infinite; }
+  .sp-links path:nth-child(2) { animation-delay: -0.5s; }
+  .sp-links path:nth-child(3) { animation-delay: -1s; }
+  .sp-links path:nth-child(4) { animation-delay: -1.5s; }
+  .sp-gateway { position: relative; display: grid; width: 3.25rem; height: 3.25rem; place-items: center; }
+  .sp-gateway-core { position: relative; z-index: 1; display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 0.9rem; background: linear-gradient(135deg, var(--sp-blue), var(--sp-cyan)); color: white; font-family: var(--font-latin); font-size: 0.44rem; font-weight: 500; line-height: 1.25; text-align: center; box-shadow: 0 10px 24px -10px rgba(30, 112, 255, 0.8); }
+  .sp-gateway-ring, .sp-gateway-pulse { position: absolute; inset: 0; border-radius: 999px; border: 1px solid rgba(30, 112, 255, 0.25); }
+  .sp-gateway-pulse { animation: sp-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  .sp-platform { border-radius: 0.95rem; border: 1px solid #e8eff8; background: #fbfdff; padding: 0.55rem; }
+  .sp-platform-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.3rem; font-size: 0.6rem; font-weight: 500; color: #44526b; }
+  .sp-platform-head b { font-family: var(--font-latin); font-size: 0.52rem; color: var(--sp-blue); letter-spacing: 0.08em; text-transform: uppercase; }
+  .sp-feed-row { display: flex; align-items: center; gap: 0.4rem; border-top: 1px solid #edf2f9; padding: 0.36rem 0.1rem; font-family: var(--font-latin); font-size: 0.58rem; color: #557092; animation: sp-slide 0.5s var(--ease-out) both; animation-delay: calc(0.45s + var(--i) * 0.16s); }
+  .sp-feed-row b { margin-inline-start: auto; color: var(--sp-ink); }
+  .sp-feed-dot { width: 0.32rem; height: 0.32rem; border-radius: 999px; background: var(--sp-cyan); }
+  .sp-foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 0.75rem; border-top: 1px solid #edf2f9; padding-top: 0.65rem; font-size: 0.65rem; color: #6d7b93; }
+  .sp-foot-row b { color: var(--sp-ink); }
+  .sp-ok { color: #0a9e6f; font-weight: 500; }
+
+  /* assistant */
+  .sp-chat-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 0.7rem; }
+  .sp-chat { display: flex; flex-direction: column; gap: 0.55rem; }
+  .sp-bubble { border-radius: 1rem; padding: 0.6rem 0.75rem; font-size: 0.72rem; line-height: 1.75; }
+  .sp-user { align-self: flex-end; max-width: 85%; border-end-end-radius: 0.3rem; background: linear-gradient(135deg, var(--sp-blue), var(--sp-cyan)); color: white; box-shadow: 0 12px 24px -16px rgba(30, 112, 255, 0.8); animation: sp-rise 0.55s var(--ease-out) both 0.1s; }
+  .sp-assistant { max-width: 92%; border: 1px solid #e8eff8; border-end-start-radius: 0.3rem; background: #fbfdff; animation: sp-rise 0.55s var(--ease-out) both 0.55s; }
+  .sp-assistant p { margin: 0; color: #44526b; }
+  .sp-typing { display: inline-flex; gap: 0.22rem; margin-bottom: 0.4rem; }
+  .sp-typing i { width: 0.32rem; height: 0.32rem; border-radius: 999px; background: #9db4d8; animation: sp-typing 1.2s ease-in-out infinite; }
+  .sp-typing i:nth-child(2) { animation-delay: 0.15s; }
+  .sp-typing i:nth-child(3) { animation-delay: 0.3s; }
+  .sp-cites { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+  .sp-cites span { border-radius: 999px; border: 1px solid rgba(30, 112, 255, 0.18); background: rgba(30, 112, 255, 0.07); padding: 0.18rem 0.45rem; font-size: 0.56rem; color: #1254d8; }
+  .sp-input { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; border: 1px solid #dfe8f5; border-radius: 0.9rem; background: #fbfdff; padding: 0.45rem 0.55rem; font-size: 0.62rem; color: #98a4b8; }
+  .sp-input i { display: grid; width: 1.35rem; height: 1.35rem; place-items: center; border-radius: 0.5rem; background: var(--sp-blue); color: white; font-style: normal; font-size: 0.7rem; }
+  .sp-sources-panel { border-radius: 0.95rem; border: 1px solid #e8eff8; background: #fbfdff; padding: 0.6rem; }
+  .sp-source-card { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.42rem; border-radius: 0.75rem; border: 1px solid #edf2f9; background: white; padding: 0.42rem; animation: sp-slide 0.5s var(--ease-out) both; animation-delay: calc(0.4s + var(--i) * 0.14s); }
+  .sp-source-card > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+  .sp-source-card b { font-size: 0.62rem; color: var(--sp-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sp-source-card small { font-family: var(--font-latin); font-size: 0.52rem; color: #8490a6; }
+  .sp-source-file { width: 1.15rem; height: 1.35rem; flex: none; border-radius: 0.28rem; border: 1px solid rgba(30, 112, 255, 0.22); background: rgba(30, 112, 255, 0.08); }
+  .sp-guard { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.55rem; border-top: 1px solid #edf2f9; padding-top: 0.5rem; font-size: 0.61rem; color: #0a9e6f; font-weight: 500; }
+  .sp-guard i { width: 0.38rem; height: 0.38rem; border-radius: 999px; background: #12b981; box-shadow: 0 0 0 3px rgba(18, 185, 129, 0.12); }
+
+  /* quality */
+  .sp-quality-grid { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem; gap: 0.7rem; align-items: center; }
+  .sp-kpis { display: grid; gap: 0.5rem; }
+  .sp-kpi { border: 1px solid #edf2f9; border-radius: 0.85rem; background: #fbfdff; padding: 0.5rem 0.62rem; animation: sp-rise 0.45s var(--ease-out) both; animation-delay: calc(var(--i) * 0.1s); }
+  .sp-kpi > div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; font-size: 0.68rem; color: #6d7b93; }
+  .sp-kpi b { font-family: var(--font-latin); font-size: 0.82rem; color: var(--sp-ink); }
+  .sp-bar { display: block; height: 0.34rem; margin-top: 0.45rem; border-radius: 999px; background: #edf2f9; overflow: hidden; }
+  .sp-bar i { display: block; width: var(--p); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--sp-blue), var(--sp-cyan)); transform-origin: right; animation: sp-bar-grow 1.2s var(--ease-out) both 0.25s; }
+  .sp-ring-card { position: relative; display: grid; place-items: center; border: 1px solid #edf2f9; border-radius: 0.95rem; background: #fbfdff; padding: 0.6rem; }
+  .sp-ring { width: 6.5rem; height: 6.5rem; transform: rotate(-90deg); }
+  .sp-ring circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+  .sp-ring-bg { stroke: #e8eff8; }
+  .sp-ring-val { stroke: var(--sp-blue); stroke-dasharray: 302; stroke-dashoffset: 18; animation: sp-ring-in 1.4s var(--ease-out) both 0.2s; }
+  .sp-ring-label { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 0.05rem; }
+  .sp-ring-label b { font-family: var(--font-latin); font-size: 1.05rem; font-weight: 500; }
+  .sp-ring-label span { font-size: 0.55rem; color: #6d7b93; }
+  .sp-review { margin-top: 0.7rem; border: 1px solid #edf2f9; border-radius: 0.95rem; background: #fbfdff; padding: 0.55rem 0.62rem; }
+  .sp-review-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-bottom: 0.35rem; font-size: 0.64rem; font-weight: 500; color: #44526b; }
+  .sp-review-head span:last-child { font-family: var(--font-latin); font-size: 0.55rem; color: #8490a6; font-weight: 500; }
+  .sp-review-row { display: flex; align-items: center; gap: 0.45rem; border-top: 1px solid #edf2f9; padding: 0.38rem 0; font-size: 0.63rem; color: #44526b; animation: sp-slide 0.5s var(--ease-out) both; animation-delay: calc(0.5s + var(--i) * 0.15s); }
+  .sp-review-id { font-family: var(--font-latin); font-size: 0.55rem; color: #8490a6; }
+  .sp-review-q { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sp-tag { flex: none; border-radius: 999px; padding: 0.22rem 0.48rem; font-size: 0.55rem; font-weight: 500; }
+  .sp-tag-ok { background: rgba(18, 185, 129, 0.1); color: #0a9e6f; }
+  .sp-tag-warn { background: rgba(255, 122, 69, 0.12); color: #d95f16; animation: sp-blink 2s ease-in-out infinite; }
+
+  /* support */
+  .sp-support-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 0.7rem; }
+  .sp-graph-card { border: 1px solid #edf2f9; border-radius: 0.95rem; background: #fbfdff; padding: 0.6rem 0.65rem; }
+  .sp-graph-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; font-size: 0.64rem; color: #6d7b93; }
+  .sp-graph-head b { font-family: var(--font-latin); font-size: 0.78rem; color: var(--sp-ink); }
+  .sp-graph-head small { font-family: var(--font-latin); font-size: 0.55rem; color: #8490a6; }
+  .sp-graph { width: 100%; height: 4.4rem; margin-top: 0.3rem; color: var(--sp-blue); }
+  .sp-graph-line { stroke: var(--sp-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 340; stroke-dashoffset: 340; animation: sp-draw 2.2s var(--ease-out) both 0.2s; }
+  .sp-graph-fill { fill: rgba(30, 112, 255, 0.1); stroke: none; }
+  .sp-uptime-bars { display: flex; gap: 0.16rem; margin-top: 0.45rem; align-items: end; }
+  .sp-uptime-bars i { flex: 1; height: 0.48rem; border-radius: 999px; background: rgba(18, 185, 129, 0.55); transform-origin: bottom; animation: sp-bar-in 0.5s var(--ease-out) both; }
+  .sp-uptime-bars i.is-warn { height: 0.9rem; background: #ffab6b; animation: sp-blink 1.6s ease-in-out infinite; }
+  .sp-incidents { border: 1px solid #edf2f9; border-radius: 0.95rem; background: #fbfdff; padding: 0.6rem 0.65rem; }
+  .sp-incidents-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.3rem; font-size: 0.64rem; font-weight: 500; color: #44526b; }
+  .sp-incidents-head b { font-size: 0.55rem; color: #0a9e6f; }
+  .sp-incident { display: flex; align-items: flex-start; gap: 0.45rem; border-top: 1px solid #edf2f9; padding: 0.42rem 0; animation: sp-slide 0.5s var(--ease-out) both; animation-delay: calc(0.35s + var(--i) * 0.16s); }
+  .sp-incident-time { font-family: var(--font-latin); font-size: 0.56rem; color: #8490a6; padding-top: 0.05rem; }
+  .sp-incident > span:nth-child(2) { display: flex; flex-direction: column; min-width: 0; }
+  .sp-incident b { font-size: 0.63rem; color: var(--sp-ink); }
+  .sp-incident small { font-size: 0.55rem; color: #8490a6; }
+  .sp-incident > i { width: 0.36rem; height: 0.36rem; margin-inline-start: auto; border-radius: 999px; background: #12b981; }
+
+  /* training */
+  .sp-training-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 0.7rem; }
+  .sp-sessions { display: grid; gap: 0.38rem; }
+  .sp-session { display: flex; align-items: center; gap: 0.5rem; border: 1px solid #edf2f9; border-radius: 0.85rem; background: #fbfdff; padding: 0.48rem 0.55rem; }
+  .sp-session-mark { display: grid; width: 1.55rem; height: 1.55rem; flex: none; place-items: center; border-radius: 0.55rem; background: #eef3fb; font-family: var(--font-latin); font-size: 0.52rem; font-weight: 500; color: #8490a6; }
+  .sp-session > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+  .sp-session b { font-size: 0.68rem; color: var(--sp-ink); }
+  .sp-session small { font-size: 0.56rem; color: #8490a6; }
+  .sp-session-done .sp-session-mark { background: rgba(18, 185, 129, 0.12); color: #0a9e6f; }
+  .sp-session-active { border-color: rgba(30, 112, 255, 0.3); background: rgba(30, 112, 255, 0.06); }
+  .sp-session-active .sp-session-mark { background: linear-gradient(135deg, var(--sp-blue), var(--sp-cyan)); color: white; animation: sp-pulse 2.2s ease-in-out infinite; }
+  .sp-cert { border: 1px solid #edf2f9; border-radius: 0.95rem; background: #fbfdff; padding: 0.65rem; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+  .sp-cert-top { display: flex; align-items: center; gap: 0.5rem; width: 100%; }
+  .sp-cert-emblem { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 0.65rem; background: linear-gradient(135deg, var(--sp-blue), var(--sp-cyan)); font-family: var(--font-latin); font-size: 0.52rem; font-weight: 500; color: white; }
+  .sp-cert-line { flex: 1; height: 1px; background: #e8eff8; }
+  .sp-cert-ring { position: relative; display: grid; place-items: center; width: 5.6rem; height: 5.6rem; }
+  .sp-cert-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .sp-cert-ring circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+  .sp-ring-68 { stroke-dasharray: 251; stroke-dashoffset: 80; stroke: var(--sp-cyan); animation: sp-ring-in 1.4s var(--ease-out) both 0.25s; }
+  .sp-cert-ring b { position: absolute; font-family: var(--font-latin); font-size: 0.86rem; font-weight: 500; }
+  .sp-cert-title { margin: 0; font-size: 0.68rem; font-weight: 500; color: #44526b; }
+  .sp-avatars { display: flex; align-items: center; padding-inline-start: 0.35rem; }
+  .sp-avatars i { display: grid; width: 1.35rem; height: 1.35rem; margin-inline-start: -0.35rem; place-items: center; border-radius: 999px; border: 2px solid white; background: linear-gradient(135deg, #dbeafe, #bfdbfe); font-style: normal; font-size: 0.54rem; font-weight: 500; color: #1254d8; }
+  .sp-avatars span { margin-inline-start: 0.4rem; font-size: 0.55rem; color: #8490a6; }
+
+  @keyframes sp-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @keyframes sp-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  @keyframes sp-line-in { to { opacity: 1; transform: none; } }
+  @keyframes sp-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes sp-slide { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  @keyframes sp-progress { 0% { transform: scaleX(0.1); } 45%, 100% { transform: scaleX(1); } }
+  @keyframes sp-dash { to { stroke-dashoffset: -20; } }
+  @keyframes sp-ping { 0% { transform: scale(0.85); opacity: 0.65; } 75%, 100% { transform: scale(1.6); opacity: 0; } }
+  @keyframes sp-typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-3px); opacity: 1; } }
+  @keyframes sp-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes sp-ring-in { from { stroke-dashoffset: 302; } }
+  @keyframes sp-draw { to { stroke-dashoffset: 0; } }
+  @keyframes sp-bar-in { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+
+  @media (max-width: 480px) {
+    .sp-deploy-grid, .sp-chat-grid, .sp-quality-grid, .sp-support-grid, .sp-training-grid { grid-template-columns: 1fr; }
+    .sp-flow { grid-template-columns: minmax(0, 1fr) 2rem auto; }
+    .sp-platform { grid-column: 1 / -1; margin-top: 0.4rem; }
+    .sp-ring-card { display: none; }
+    .sp-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sp-window *, .sp-window *::before, .sp-window *::after { animation: none !important; }
+    .sp-term-line, .sp-node, .sp-source, .sp-feed-row, .sp-user, .sp-assistant, .sp-source-card, .sp-kpi, .sp-review-row, .sp-incident, .sp-session { opacity: 1 !important; transform: none !important; }
+    .sp-progress i { transform: scaleX(0.78); }
+    .sp-ring-val { stroke-dashoffset: 18; }
+    .sp-graph-line { stroke-dashoffset: 0; }
+    .sp-bar i { transform: scaleX(1); }
+    .sp-uptime-bars i { transform: none; opacity: 1; }
+  }
+</style>

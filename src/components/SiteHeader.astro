@@ -1,56 +1,31 @@
 ---
+import Icon from './Icon.astro';
+
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (href === path ? 'page' : undefined);
-const navItem = 'site-nav-item inline-flex h-[2.625rem] cursor-pointer items-center gap-1.5 border-none bg-transparent px-3 no-underline font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-[0.9375rem] leading-none';
-const popPanel = 'pointer-events-none invisible absolute top-0 left-0 z-[2] w-max opacity-0 [transform:translateX(calc(var(--enter,0)*24px))] [transition:opacity_200ms_ease,transform_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),visibility_0s_linear_200ms] data-active:pointer-events-auto data-active:visible data-active:opacity-100 data-active:[transform:none] data-active:[transition:opacity_240ms_ease_60ms,transform_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),visibility_0s] data-leave:[transform:translateX(calc(var(--leave,0)*-24px))] motion-reduce:[transition:none]!';
-const popRow = 'group/row flex items-center gap-4 p-2 pe-4 text-(--color-ink,#102D6D) no-underline transition-colors duration-200 hover:bg-(--color-canvas,#F1F3F8) focus-visible:bg-(--color-canvas,#F1F3F8)';
-const popIcon = 'grid size-10 flex-none place-items-center bg-(--color-canvas,#F1F3F8) text-(--color-ink,#102D6D) transition-colors duration-200 group-hover/row:bg-(--color-bg,#ffffff)';
-const popLabel = 'text-[0.9375rem] leading-tight';
-const cta = 'inline-flex h-[3.375rem] items-center px-5 no-underline transition-colors duration-200 font-(family-name:--font-sans,ui-sans-serif,sans-serif) text-[0.9375rem] leading-none';
 
 const products = [
-  ['AXON', 'سکوی عملیات هوش مصنوعی', '/products/axon', 'M4 4h16v16H4zM8 9h8M8 13h5'],
-  ['NEXUS STUDIO', 'استودیوی ساخت دستیار', '/products/nexus-studio', 'M12 3.5 4.5 7.5v9L12 20.5l7.5-4v-9zM12 12l7.5-4.5M12 12 4.5 7.5M12 12v8.5'],
-  ['ISDS InsightAI', 'تحلیل هوشمند داده', '/products/isds-insightai', 'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6'],
-  ['ISDS CEO AI Assistant', 'دستیار هوشمند مدیرعامل', '/products/ceo-ai-assistant', 'M12 3.5a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0v-4a4 4 0 0 1 4-4ZM5.5 12.5a6.5 6.5 0 0 0 13 0M12 19v2.5'],
-  ['Enterprise AI Platform', 'پلتفرم یکپارچه سازمانی', '/products/enterprise-ai-platform', 'M4 5.5h16v10H9.5L5.5 19v-3.5H4zM8 9.5h8M8 12.5h5'],
+  ['AXON', 'سکوی عملیات هوش مصنوعی', '/products/axon', 'workflow'],
+  ['NEXUS STUDIO', 'استودیوی ساخت دستیار', '/products/nexus-studio', 'bot'],
+  ['ISDS InsightAI', 'تحلیل هوشمند داده', '/products/isds-insightai', 'chart-column-increasing'],
+  ['ISDS CEO AI Assistant', 'دستیار هوشمند مدیرعامل', '/products/ceo-ai-assistant', 'sparkles'],
+  ['Enterprise AI Platform', 'پلتفرم یکپارچه سازمانی', '/products/enterprise-ai-platform', 'layers'],
 ];
 const services = [
-  ['استقرار پلتفرم', 'نصب و راه‌اندازی در محیط سازمان', '/services/deployment', 'M8 4H4v16h16v-4M14 4h6v6M20 4l-9 9'],
-  ['یکپارچه‌سازی سامانه‌ها', 'اتصال به سامانه‌های موجود', '/services/integration', 'M7 7h6v6H7zM11 11h6v6h-6zM13 4v3M4 13h3'],
-  ['ساخت دستیار سازمانی', 'RAG روی دانش سازمان', '/services/assistant-build', 'M12 3.5a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0v-4a4 4 0 0 1 4-4ZM5.5 12.5a6.5 6.5 0 0 0 13 0M12 19v2.5'],
-  ['پشتیبانی مدیریت‌شده', 'SLA شفاف و پایش ۲۴/۷', '/services/managed-support', 'M12 3.5 5 6v6c0 4 3 7.5 7 8.5 4-1 7-4.5 7-8.5V6zM9 12l2 2 4-4'],
+  ['استقرار پلتفرم', 'نصب و راه‌اندازی در محیط سازمان', '/services/deployment', 'server-cog'],
+  ['یکپارچه‌سازی سامانه‌ها', 'اتصال به سامانه‌های موجود', '/services/integration', 'network'],
+  ['ساخت دستیار سازمانی', 'RAG روی دانش سازمان', '/services/assistant-build', 'bot'],
+  ['پشتیبانی مدیریت‌شده', 'SLA شفاف و پایش ۲۴/۷', '/services/managed-support', 'headset'],
 ];
 const courses = [
-  ['دوره‌های تخصصی', 'مبانی، RAG و بهره‌برداری', '/courses', 'M4 6.5 12 3l8 3.5-8 3.5zM7 10v4c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-4'],
-  ['رویدادها و کارگاه‌ها', 'نشست، کارگاه و میزگرد', '/events', 'M4 6.5h16v13H4zM8 3.5v5M16 3.5v5M4 11h16'],
-  ['بینش‌ها و وبلاگ', 'یادداشت‌های فنی تیم', '/blog', 'M5 4.5h14v15H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4'],
+  ['دوره‌های تخصصی', 'مبانی، RAG و بهره‌برداری', '/courses', 'graduation-cap'],
+  ['رویدادها و کارگاه‌ها', 'نشست، کارگاه و میزگرد', '/events', 'calendar-days'],
+  ['بینش‌ها و وبلاگ', 'یادداشت‌های فنی تیم', '/blog', 'newspaper'],
 ];
 const groups = [
-  {
-    key: '0',
-    label: 'محصولات',
-    href: '/products',
-    items: products,
-    note: 'یک لایهٔ داده، چهار محصول روی آن',
-    feature: { title: 'پلتفرم یکپارچه', text: 'هویت واحد، دسترسی نقش‌محور و لاگ حسابرسی برای همهٔ محصولات.', href: '/services' },
-  },
-  {
-    key: '1',
-    label: 'خدمات',
-    href: '/services',
-    items: services,
-    note: 'از استقرار تا پشتیبانی با SLA',
-    feature: { title: 'خدمت مدیریت‌شده', text: 'مسئولیت کیفیت و پایداری با ISDS؛ تمرکز تیم شما روی مسئله.', href: '/services' },
-  },
-  {
-    key: '2',
-    label: 'آموزش',
-    href: '/courses',
-    items: courses,
-    note: 'انتقال دانش فنی به تیم سازمان',
-    feature: { title: 'دوره‌های تخصصی', text: 'برنامه‌های آموزشی کاربردی برای تیم فنی و کاربران سازمانی.', href: '/courses' },
-  },
+  { key: '0', label: 'محصولات', href: '/products', items: products, note: 'یک لایهٔ داده، چهار محصول روی آن', feature: { title: 'پلتفرم یکپارچه', text: 'هویت واحد، دسترسی نقش‌محور و لاگ حسابرسی برای همهٔ محصولات.', href: '/products/enterprise-ai-platform' } },
+  { key: '1', label: 'خدمات', href: '/services', items: services, note: 'از استقرار تا پشتیبانی با SLA', feature: { title: 'خدمت مدیریت‌شده', text: 'مسئولیت کیفیت و پایداری با ISDS؛ تمرکز تیم شما روی مسئله.', href: '/services' } },
+  { key: '2', label: 'آموزش', href: '/courses', items: courses, note: 'انتقال دانش فنی به تیم سازمان', feature: { title: 'دوره‌های تخصصی', text: 'برنامه‌های آموزشی کاربردی برای تیم فنی و کاربران سازمانی.', href: '/courses' } },
 ];
 const socials = [
   ['https://www.linkedin.com/', 'LinkedIn', 'M4 3.5h16a.5.5 0 0 1 .5.5v16a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5Zm2.2 6.8V18h2.5v-7.7Zm1.3-3.8a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9Zm3.3 3.8V18h2.4v-3.8c0-1 .2-2 1.5-2s1.3 1.2 1.3 2.1V18h2.4v-4.3c0-2.1-.5-3.6-2.9-3.6-1.2 0-1.9.6-2.3 1.2v-1Z'],
@@ -59,174 +34,126 @@ const socials = [
 ];
 ---
 
-<header class="site-header group/header absolute inset-x-0 top-0 z-50 font-(family-name:--font-sans,ui-sans-serif,sans-serif)" data-section="surge-site-header" data-pin="off" data-dir="up">
-<div class="relative z-[1] flex min-h-12 items-center justify-center gap-3 border-b border-(--color-on-night,#ffffff)/12 bg-(--color-night,#102D6D) px-4 py-2.5 text-center text-(--color-on-night,#ffffff) max-sm:flex-col max-sm:gap-1 sm:gap-4">
-<img src="/brand/isds-emblem-light.svg" alt="" width="198" height="198" class="h-[1.125rem] w-[1.125rem] flex-none opacity-80" />
-<p class="m-0 text-[0.875rem] leading-none">نسخهٔ سازمانی دستیار هوشمند شریف اکنون در دسترس است.</p>
-<a href="/blog" class="text-[0.875rem] leading-none text-(--color-on-night,#ffffff) underline decoration-1 underline-offset-[0.25rem] hover:text-(--color-accent,#ff4f79) max-sm:text-[0.8125rem]">بیشتر بدانید</a>
-</div>
-<div data-row class="relative z-[62] h-[4.5rem] lg:h-[5.125rem] group-data-[pin=on]/header:fixed group-data-[pin=on]/header:inset-x-0 group-data-[pin=on]/header:top-0 group-data-[pin=on]/header:bg-(--color-night,#102D6D)/95 group-data-[pin=on]/header:backdrop-blur-md group-data-[pin=on]/header:[transition:translate_400ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1))] group-data-[pin=on]/header:group-data-[dir=down]/header:-translate-y-full motion-reduce:transition-none!">
-<div class="mx-auto flex h-full max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-<a href="/" aria-label="مرکز سیستم‌های اطلاعات و علوم داده شریف — خانه" class="inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent,#4263FC)">
-<img src="/brand/isds-logo-light.svg" alt="" width="799" height="276" class="site-logo-light h-[2.25rem] w-auto flex-none lg:h-[2.5rem]" />
-            <img src="/brand/isds-logo.svg" alt="" width="799" height="276" class="site-logo-dark h-[2.25rem] w-auto flex-none lg:h-[2.5rem]" />
-</a>
-<div class="flex items-center gap-3 max-lg:hidden">
-<nav class="relative" aria-label="منوی اصلی" data-nav>
-<ul class="m-0 flex h-[3.375rem] list-none items-center gap-1 bg-transparent px-1.5">
-<li>
-<a class={navItem} href="/" aria-current={current('/')}>خانه</a>
-</li>
-{groups.map((g) => (
-<li>
-<button class={navItem} type="button" aria-expanded="false" aria-controls={`sh-p${g.key}`} data-trigger={g.key}>{g.label}<span class="size-1 bg-current transition-transform duration-300 [[aria-expanded=true]>&]:scale-150" aria-hidden="true"></span>
-</button>
-</li>
-))}
-<li>
-<a class={navItem} href="/team">تیم</a>
-</li>
-<li>
-<a class={navItem} href="/contact">تماس با ما</a>
-</li>
-</ul>
-<div class="pointer-events-none invisible absolute top-[calc(100%+0.625rem)] left-0 h-(--pop-h,12rem) w-(--pop-w,58rem) origin-top opacity-0 [transform:translateX(var(--pop-x,0px))_translateY(6px)] [transition:opacity_180ms_ease,transform_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),width_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),height_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),visibility_0s_linear_180ms] before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] data-open:pointer-events-auto data-open:visible data-open:opacity-100 data-open:[transform:translateX(var(--pop-x,0px))] data-open:[transition:opacity_180ms_ease,transform_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),width_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),height_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),visibility_0s] data-instant:[transition:opacity_180ms_ease,visibility_0s] motion-reduce:[transition:none]!" data-pop>
-<div class="absolute inset-0 border border-(--color-line,#DCE2EE) bg-(--color-bg,#ffffff) shadow-[0_30px_80px_-30px_rgba(8,31,78,0.34)]" aria-hidden="true">
-</div>
-<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-<div class="absolute inset-0 bg-[radial-gradient(70%_120%_at_100%_0%,#F1F3F8_0%,transparent_60%)]"></div>
-<div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#102D6D_7%,transparent)_1px,transparent_1px)] bg-size-[72px_100%]"></div>
-<img src="/brand/isds-emblem.svg" alt="" width="198" height="198" class="absolute -bottom-16 -start-10 w-56 opacity-[0.05]" />
-</div>
-{groups.map((g) => (
-<div class={popPanel} id={`sh-p${g.key}`} data-panel={g.key}>
-<div class="relative grid w-[58rem] grid-cols-[minmax(0,1fr)_17rem]">
-<div class="p-6">
-<p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-<span class="size-1.5 bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>{g.label} / ISDS
-</p>
-<ul class="m-0 mt-5 grid list-none gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 p-0 sm:grid-cols-2">
-{g.items.map(([title, desc, href, d]) => (
-<li class="bg-(--color-bg,#ffffff)">
-<a class="group/row flex h-full items-start gap-3.5 p-4 no-underline transition-colors duration-200 hover:bg-(--color-paper,#F6F7FA) focus-visible:bg-(--color-paper,#F6F7FA)" href={href}>
-<span class="grid size-9 flex-none place-items-center border border-(--color-navy,#102D6D)/16 text-(--color-navy,#102D6D) transition-colors duration-200 group-hover/row:border-(--color-isds-blue,#4263FC) group-hover/row:text-(--color-isds-blue,#4263FC)">
-<svg class="size-4" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d={d}></path></svg>
-</span>
-<span class="flex flex-col gap-1.5">
-<span class="text-[0.9375rem] leading-none text-(--color-navy,#102D6D)">{title}</span>
-<span class="text-[0.8125rem] leading-[1.5] text-(--color-slate,#5B6478)">{desc}</span>
-</span>
-<svg class="mt-1 ms-auto size-3.5 flex-none text-(--color-steel,#A3AABA) transition-transform duration-200 group-hover/row:-translate-x-1 group-hover/row:text-(--color-isds-blue,#4263FC) rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
-</a>
-</li>
-))}
-</ul>
-<div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-(--color-navy,#102D6D)/12 pt-4">
-<span class="text-[0.8125rem] leading-none text-(--color-slate,#5B6478)">{g.note}</span>
-<a href={g.href} class="group inline-flex items-center gap-2 text-[0.8125rem] leading-none text-(--color-navy,#102D6D) no-underline transition-colors duration-200 hover:text-(--color-isds-blue,#4263FC)">
-همهٔ {g.label}
-<svg class="size-3 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
-</a>
-</div>
-</div>
-<aside class="relative overflow-hidden border-s border-(--color-navy,#102D6D)/12 bg-(--color-night,#081F4E) p-6 text-(--color-on-night,#ffffff)">
-<div class="pointer-events-none absolute inset-0" aria-hidden="true">
-<div class="absolute inset-0 bg-[radial-gradient(90%_100%_at_100%_0%,#19419C_0%,transparent_62%)]"></div>
-<svg class="absolute -end-10 -bottom-12 w-52 opacity-60" viewBox="0 0 200 200" fill="none" stroke="currentColor">
-{[46, 72, 98].map((r, i) => (<ellipse cx="100" cy="100" rx={r} ry={r * 0.78} stroke-opacity={0.3 - i * 0.07} stroke-dasharray={i % 2 ? '1 5' : undefined}></ellipse>))}
-<circle cx="100" cy="100" r="2.5" fill="var(--color-accent,#4263FC)" stroke="none"></circle>
-</svg>
-</div>
-<div class="relative flex h-full flex-col">
-<span class="grid size-8 place-items-center rounded-full border border-(--color-on-night,#ffffff)/35 text-[0.75rem] leading-none">{g.key === '0' ? '۱' : g.key === '1' ? '۲' : '۳'}</span>
-<h3 class="mt-5 mb-0 text-[1rem] leading-[1.5] font-bold">{g.feature.title}</h3>
-<p class="mt-2 mb-0 text-[0.8125rem] leading-[1.8] text-(--color-on-night-muted,#DCE2EE)">{g.feature.text}</p>
-<a href={g.feature.href} class="mt-auto inline-flex items-center gap-2 border-b border-(--color-on-night,#ffffff)/35 pb-1.5 text-[0.8125rem] leading-none text-(--color-on-night,#ffffff) no-underline transition-colors duration-200 hover:border-(--color-accent,#4263FC) hover:text-(--color-accent,#4263FC)">
-بیشتر بدانید
-<svg class="size-3 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
-</a>
-</div>
-</aside>
-</div>
-</div>
-))}
-</div>
-</nav>
-<a href="/contact" class={`${cta} bg-(--color-accent,#4263FC) text-(--color-accent-ink,#ffffff) hover:brightness-95`}>شروع همکاری</a>
-</div>
-<button class="group/burger inline-flex h-11 cursor-pointer items-center gap-3 border-none bg-(--color-night-2,#19419C)/85 px-4 text-(--color-on-night,#ffffff) backdrop-blur-md lg:hidden" type="button" aria-expanded="false" aria-controls="sh-drawer" data-burger>
-<span class="absolute size-px overflow-hidden [clip:rect(0_0_0_0)] whitespace-nowrap" data-burger-label>باز کردن منو</span>
-<span class="group-aria-expanded/burger:hidden" aria-hidden="true">منو</span>
-<span class="hidden group-aria-expanded/burger:inline" aria-hidden="true">بستن</span>
-<svg class="size-3.5 transition-transform duration-300 group-aria-expanded/burger:rotate-45 motion-reduce:transition-none" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-<rect x="2" y="2" width="4" height="4" rx="1"></rect>
-<rect x="8" y="2" width="4" height="4" rx="1"></rect>
-<rect x="2" y="8" width="4" height="4" rx="1"></rect>
-<rect x="8" y="8" width="4" height="4" rx="1"></rect>
-</svg>
-</button>
-</div>
-</div>
-<div class="fixed inset-0 z-[60] bg-(--color-night,#102D6D)/55 opacity-0 transition-opacity duration-300 data-open:opacity-100 motion-reduce:transition-none lg:hidden" data-scrim hidden>
-</div>
-<div class="fixed top-0 right-0 bottom-0 z-[61] flex w-[min(25rem,100%)] translate-x-full flex-col overflow-y-auto overscroll-contain bg-(--color-night,#102D6D) pt-(--drawer-top,5.125rem) text-(--color-on-night,#ffffff) [transition:translate_340ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1))] data-open:translate-x-0 motion-reduce:transition-none lg:hidden" id="sh-drawer" role="dialog" aria-label="منو" data-drawer hidden>
-<nav aria-label="منوی موبایل" class="px-6">
-<ul class="m-0 list-none divide-y divide-(--color-on-night,#ffffff)/12 p-0">
-<li>
-<a class="flex min-h-14 w-full items-center justify-between text-(--color-on-night,#ffffff) no-underline text-[0.9375rem] aria-[current=page]:text-(--color-accent,#ff4f79)" href="/" aria-current={current('/')}>خانه</a>
-</li>
-{groups.map((g) => (
-<li>
-<button class="flex min-h-14 w-full cursor-pointer items-center justify-between border-none bg-transparent p-0 text-start text-(--color-on-night,#ffffff) no-underline text-[0.9375rem]" type="button" aria-expanded="false" aria-controls={`sh-m${g.key}`} data-acc>{g.label}<svg class="size-3 flex-none fill-none stroke-current stroke-[1.5] transition-transform duration-300 [[aria-expanded=true]>&]:rotate-180 motion-reduce:transition-none" viewBox="0 0 12 12" aria-hidden="true">
-<path d="M2.5 4.5 6 8l3.5-3.5"></path>
-</svg>
-</button>
-<div class="invisible grid grid-rows-[0fr] [transition:grid-template-rows_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),visibility_0s_linear_320ms] data-open:visible data-open:grid-rows-[1fr] data-open:[transition:grid-template-rows_320ms_var(--ease-glide,cubic-bezier(0.22,1,0.36,1)),visibility_0s] motion-reduce:[transition:none]!" id={`sh-m${g.key}`} data-acc-panel>
-<div class="min-h-0 overflow-hidden">
-<ul class="m-0 grid list-none gap-1 p-0 pb-4">
-{g.items.map(([title, desc, href, d]) => (
-<li>
-<a href={href} class="flex items-center gap-3 py-1.5 text-(--color-on-night,#ffffff) no-underline aria-[current=page]:text-(--color-accent,#ff4f79)">
-<span class="grid size-9 place-items-center bg-(--color-night-2,#19419C)">
-<svg class="size-[1.125rem]" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-<path d={d}></path>
-</svg>
-</span>
-<span class="flex flex-col gap-0.5"><span class="text-[0.9375rem]">{title}</span><span class="text-[0.75rem] leading-tight text-(--color-on-night-muted,#8796B6)">{desc}</span></span>
-</a>
-</li>
-))}
-</ul>
-</div>
-</div>
-</li>
-))}
-<li>
-<a class="flex min-h-14 w-full items-center justify-between text-(--color-on-night,#ffffff) no-underline text-[0.9375rem]" href="/team">تیم</a>
-</li>
-<li>
-<a class="flex min-h-14 w-full items-center justify-between text-(--color-on-night,#ffffff) no-underline text-[0.9375rem]" href="/contact">تماس با ما</a>
-</li>
-<li>
-<ul class="m-0 flex list-none gap-2 py-3 p-0">
-{socials.map(([href, label, d]) => (
-<li>
-<a href={href} aria-label={label} class="grid size-10 place-items-center bg-(--color-night-2,#19419C) text-(--color-on-night,#ffffff)">
-<svg class="size-[1.125rem]" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
-<path d={d}></path>
-</svg>
-</a>
-</li>
-))}
-</ul>
-</li>
-</ul>
-</nav>
-<div class="mt-auto grid gap-3 px-6 pt-8 pb-8">
-<a href="/contact" class={`${cta} justify-center bg-(--color-accent,#4263FC) text-(--color-accent-ink,#ffffff)`}>شروع همکاری</a>
-</div>
-</div>
-<!-- client:load: the header is above the fold and its menus must answer the first hover or tap. -->
+<header class="site-header sticky top-0 z-[80] font-sans" data-section="surge-site-header" data-pin="off" data-dir="up">
+  <div class="announce relative z-10 flex min-h-9 items-center justify-center gap-3 px-4 py-2 text-center text-[0.78rem]">
+    <span class="hidden size-1.5 rounded-full bg-cyan sm:inline-block" aria-hidden="true"></span>
+    <p class="m-0">نسخهٔ سازمانی دستیار هوشمند شریف اکنون در دسترس است.</p>
+    <a href="/products/nexus-studio" class="text-white/90 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white">بیشتر بدانید</a>
+  </div>
+
+  <div data-row class="relative z-[62]">
+    <div class="header-row">
+      <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
+        <a href="/" aria-label="مرکز سیستم‌های اطلاعات و علوم داده شریف — خانه" class="inline-flex items-center">
+          <img src="/brand/isds-logo.svg" alt="" width="799" height="276" class="h-9 w-auto lg:h-10" />
+        </a>
+
+        <div class="hidden items-center gap-2 lg:flex">
+          <nav class="relative" aria-label="منوی اصلی" data-nav>
+            <ul class="m-0 flex list-none items-center gap-0.5 p-0">
+              <li><a class="nav-link" href="/" aria-current={current('/')}>خانه</a></li>
+              {groups.map((g) => (
+                <li><button class="nav-link" type="button" aria-expanded="false" aria-controls={`sh-p${g.key}`} data-trigger={g.key}>{g.label}</button></li>
+              ))}
+              <li><a class="nav-link" href="/cases" aria-current={current('/cases')}>کاربردها</a></li>
+              <li><a class="nav-link" href="/blog" aria-current={current('/blog')}>بینش‌ها</a></li>
+              <li><a class="nav-link" href="/team" aria-current={current('/team')}>تیم</a></li>
+            </ul>
+
+            <div class="nav-pop" data-pop>
+              <div class="nav-pop-shell" aria-hidden="true"></div>
+              {groups.map((g) => (
+                <div class="nav-panel" id={`sh-p${g.key}`} data-panel={g.key}>
+                  <div class="nav-pop-grid">
+                    <div class="p-6">
+                      <p class="m-0 flex items-center gap-2 text-[0.68rem] font-semibold tracking-[0.16em] text-ink-faint uppercase">{g.label} / ISDS</p>
+                      <ul class="m-0 mt-4 grid list-none grid-cols-2 gap-2 p-0">
+                        {g.items.map(([title, desc, href, d]) => (
+                          <li>
+                            <a href={href} class="group flex h-full items-start gap-3 rounded-2xl p-3 no-underline transition-colors hover:bg-bg">
+                              <span class="icon-box !size-10 !rounded-xl">
+                                <Icon name={d} size={16} strokeWidth={1.75} />
+                              </span>
+                              <span class="flex flex-col gap-1">
+                                <span class="text-[0.9rem] leading-tight font-bold text-ink">{title}</span>
+                                <span class="text-[0.76rem] leading-relaxed text-ink-soft">{desc}</span>
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <div class="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
+                        <span class="text-[0.78rem] text-ink-soft">{g.note}</span>
+                        <a href={g.href} class="link-arrow">همهٔ {g.label}<Icon name="arrow-left" /></a>
+                      </div>
+                    </div>
+                    <aside class="relative overflow-hidden bg-navy p-6 text-white">
+                      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_90%_at_100%_0%,rgba(30,112,255,0.65),transparent_64%)]" aria-hidden="true"></div>
+                      <div class="relative flex h-full flex-col">
+                        <span class="chip !border-white/15 !bg-white/10 !text-white/80">ISDS</span>
+                        <h3 class="mt-5 mb-0 text-base leading-relaxed font-bold">{g.feature.title}</h3>
+                        <p class="mt-2 mb-0 text-[0.82rem] leading-[1.9] text-white/70">{g.feature.text}</p>
+                        <a href={g.feature.href} class="link-arrow mt-auto pt-5 !text-white">بیشتر بدانید<Icon name="arrow-left" /></a>
+                      </div>
+                    </aside>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </nav>
+          <a href="/contact" class="btn btn-primary btn-sm me-1">شروع همکاری</a>
+        </div>
+
+        <button class="group/burger inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-bold text-ink lg:hidden" type="button" aria-expanded="false" aria-controls="sh-drawer" data-burger>
+          <span class="absolute size-px overflow-hidden [clip:rect(0_0_0_0)] whitespace-nowrap" data-burger-label>باز کردن منو</span>
+          <span class="group-aria-expanded/burger:hidden" aria-hidden="true">منو</span>
+          <span class="hidden group-aria-expanded/burger:inline" aria-hidden="true">بستن</span>
+          <Icon name="menu" size={18} />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-scrim lg:hidden" data-scrim hidden></div>
+  <div class="header-drawer lg:hidden" id="sh-drawer" role="dialog" aria-label="منو" data-drawer hidden>
+    <div class="flex items-center justify-between border-b border-line pb-4">
+      <img src="/brand/isds-logo.svg" alt="" width="799" height="276" class="h-9 w-auto" />
+      <a href="/contact" class="btn btn-primary btn-sm">شروع همکاری</a>
+    </div>
+    <nav aria-label="منوی موبایل" class="py-3">
+      <ul class="m-0 list-none p-0">
+        <li><a class="flex min-h-12 items-center rounded-xl px-3 text-[0.95rem] font-semibold text-ink no-underline" href="/" aria-current={current('/')}>خانه</a></li>
+        {groups.map((g) => (
+          <li class="border-t border-line/70">
+            <button class="acc-trigger flex min-h-12 w-full cursor-pointer items-center justify-between border-0 bg-transparent px-3 text-start text-[0.95rem] font-semibold text-ink" type="button" aria-expanded="false" aria-controls={`sh-m${g.key}`} data-acc>
+              {g.label}
+              <Icon name="chevron-down" size={14} strokeWidth={1.75} />
+            </button>
+            <div class="acc-panel" id={`sh-m${g.key}`} data-acc-panel>
+              <div>
+                <ul class="m-0 grid list-none gap-1 p-0 px-2 pb-3">
+                  {g.items.map(([title, desc, href]) => (
+                    <li><a href={href} class="flex flex-col gap-1 rounded-xl px-3 py-2.5 no-underline hover:bg-bg"><span class="text-[0.9rem] font-semibold text-ink">{title}</span><span class="text-[0.74rem] text-ink-soft">{desc}</span></a></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </li>
+        ))}
+        <li class="border-t border-line/70"><a class="flex min-h-12 items-center px-3 text-[0.95rem] font-semibold text-ink no-underline" href="/cases">کاربردها</a></li>
+        <li class="border-t border-line/70"><a class="flex min-h-12 items-center px-3 text-[0.95rem] font-semibold text-ink no-underline" href="/blog">بینش‌ها</a></li>
+        <li class="border-t border-line/70"><a class="flex min-h-12 items-center px-3 text-[0.95rem] font-semibold text-ink no-underline" href="/team">تیم</a></li>
+        <li class="border-t border-line/70"><a class="flex min-h-12 items-center px-3 text-[0.95rem] font-semibold text-ink no-underline" href="/contact">تماس با ما</a></li>
+      </ul>
+    </nav>
+    <div class="mt-auto flex items-center gap-2 border-t border-line pt-4">
+      {socials.map(([href, label, d]) => (
+        <a href={href} aria-label={label} class="grid size-10 place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-primary/40 hover:text-primary">
+          <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={d}></path></svg>
+        </a>
+      ))}
+    </div>
+  </div>
 </header>
 
 <script>

@@ -1,201 +1,107 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import Showcase from '../../components/Showcase.astro';
 import { services } from '../../data/site';
+import Icon from '../../components/Icon.astro';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
 }
-
 const { service: s } = Astro.props;
-const fa = '۰۱۲۳۴۵۶۷۸۹';
-
-const variants: Record<string, 'console' | 'canvas' | 'report'> = {
-  deployment: 'console',
-  integration: 'report',
-  'assistant-build': 'canvas',
-  'quality-assurance': 'report',
-  'managed-support': 'console',
-  training: 'canvas',
-};
-const variant = variants[s.slug] ?? 'console';
-
 const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
-const reveal =
-  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
-
-const chain: [string, string][] = [
-  ['سازمان', 'سامانه‌ها و سندها'],
-  ['لایهٔ اتصال', 'API و همگام‌سازی'],
-  ['پلتفرم ISDS', 'دانش، مدل و سیاست'],
-  ['کاربر', 'پاسخ، گزارش، اقدام'],
-];
+const chain: [string, string][] = [['سازمان', 'سامانه‌ها و سندها'], ['لایهٔ اتصال', 'API و همگام‌سازی'], ['پلتفرم ISDS', 'دانش، مدل و سیاست'], ['کاربر', 'پاسخ، گزارش، اقدام']];
 ---
 
 <BaseLayout footerEdge={false} title={`${s.title} — خدمات ISDS`} description={s.summary}>
-  <PageHero
-    label={`Service / ${s.meta}`}
-    title={s.title}
-    lead={s.lead}
-    crumbs={[['خانه', '/'], ['خدمات', '/services'], [s.title, '']]}
-    stats={[
-      [`${s.process.length}`, 'فاز اجرا'],
-      [`${s.deliverables.length}`, 'تحویل‌شدنی مشخص'],
-      [s.meta, 'زمان شروع'],
-    ]}
-    primary={['درخواست این خدمت', '/contact']}
-    secondary={['همهٔ خدمات', '/services']}
-  >
-    <Fragment slot="showcase">
-      <Showcase variant={variant} chrome={`${s.slug} / overview`} />
-    </Fragment>
-  </PageHero>
+  <ServiceHero service={s} />
 
-  <section class="rule relative overflow-hidden bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-service-scope">
-    <div class="hgrid-x pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -top-24 -start-24 size-[26rem] border border-(--color-navy,#102D6D)/8" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -bottom-32 -end-32 size-[30rem] border border-(--color-navy,#102D6D)/8" aria-hidden="true"></div>
-
-    <div class="relative mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16 lg:px-10 lg:py-24">
+  <section class="section bg-bg" data-section="isds-service-scope">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
       <div>
         <SectionHead label="Scope" title="چه چیزی تحویل می‌گیرید" lead={s.summary} />
-        <ul class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 p-0 sm:grid-cols-2">
+        <ul class="m-0 mt-10 grid list-none gap-3 p-0 sm:grid-cols-2">
           {s.deliverables.map((d, i) => (
-            <li class={`group relative flex items-start gap-4 bg-(--color-bg,#ffffff) p-5 transition-colors duration-300 hover:bg-(--color-paper,#F6F7FA) ${reveal}`} data-enter data-stagger="deliverables">
-              <span class="grid size-7 flex-none place-items-center border border-(--color-navy,#102D6D)/22 text-(--color-isds-blue,#4263FC)" aria-hidden="true">
-                <svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6.4 4.6 9 10 3.2"></path></svg>
-              </span>
-              <span class="flex flex-col gap-2">
-                <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none tracking-[0.16em] text-(--color-navy-300,#8796B6)" dir="ltr">0{i + 1}</span>
-                <span class="text-[0.9375rem] leading-[1.85]">{d}</span>
-              </span>
+            <li class="card flex items-start gap-4 p-5 !rounded-2xl !shadow-none" data-enter data-stagger="deliverables">
+              <span class="icon-box !size-8 !rounded-lg"><span class="font-latin text-xs font-extrabold">0{i + 1}</span></span>
+              <span class="text-sm leading-loose text-ink">{d}</span>
             </li>
           ))}
         </ul>
-
-        <p class="m-0 mt-8 flex items-center gap-2.5 text-[0.8125rem] leading-[1.8] text-(--color-slate,#5B6478)">
-          <span class="size-1.5 flex-none bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>
-          دامنهٔ دقیق، خروجی هر فاز و مرز مسئولیت پیش از شروع در سند توافق ثبت می‌شود.
-        </p>
+        <p class="mt-7 mb-0 flex items-center gap-2.5 text-sm leading-relaxed text-ink-soft"><span class="size-2 rounded-full bg-primary"></span>دامنهٔ دقیق، خروجی هر فاز و مرز مسئولیت پیش از شروع در سند توافق ثبت می‌شود.</p>
       </div>
 
-      <aside class="self-start border border-(--color-navy,#102D6D)/14 bg-(--color-paper,#F6F7FA) p-6" data-enter data-stagger="sla">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>Commitment
-        </p>
-        <dl class="m-0 mt-5 border-t border-(--color-navy,#102D6D)/14">
-          {s.sla.map(([k, v], i) => (
-            <div class="group flex flex-col gap-1.5 border-b border-(--color-navy,#102D6D)/14 py-4">
-              <dt class="flex items-center gap-2 text-[0.75rem] leading-none text-(--color-slate,#5B6478)">
-                <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.5625rem] tabular-nums text-(--color-steel,#A3AABA)">{fa[i + 1]}</span>
-                {k}
-              </dt>
-              <dd class="m-0 text-[0.9375rem] leading-[1.6] font-semibold">{v}</dd>
+      <aside class="card self-start p-5 lg:sticky lg:top-28" data-enter data-stagger="sla">
+        <p class="eyebrow">Commitment</p>
+        <dl class="m-0 mt-5 border-t border-line">
+          {s.sla.map(([k, v]) => (
+            <div class="border-b border-line py-4">
+              <dt class="text-xs text-ink-faint">{k}</dt>
+              <dd class="m-0 mt-1.5 text-sm leading-relaxed font-bold text-ink">{v}</dd>
             </div>
           ))}
         </dl>
-        <a href="/contact" class="group mt-6 inline-flex w-full items-center justify-between gap-3 bg-(--color-accent,#4263FC) px-4 py-3.5 text-[0.875rem] leading-none text-(--color-accent-ink,#ffffff) no-underline transition-[filter] duration-200 hover:brightness-110">
-          گفت‌وگو با تیم فنی
-          <svg class="size-3.5 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
-        </a>
-        <p class="m-0 mt-4 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.5625rem] leading-none tracking-[0.18em] uppercase text-(--color-navy-300,#8796B6)" dir="ltr">Contract-bound commitment</p>
+        <a href="/contact" class="btn btn-primary mt-6 w-full">گفت‌وگو با تیم فنی<Icon name="arrow-left" /></a>
+        <p class="mt-4 mb-0 text-[0.65rem] tracking-[0.12em] text-ink-faint uppercase" dir="ltr">Contract-bound commitment</p>
       </aside>
     </div>
   </section>
 
-  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-service-metrics">
-    <div class="mx-auto max-w-[90rem] px-4 py-12 sm:px-6 lg:px-10 lg:py-14">
-      <dl class="m-0 grid grid-cols-2 gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 lg:grid-cols-4">
-        {[
-          [`${s.process.length}`, 'فاز اجرا', 'هر فاز خروجی قابل بررسی'],
-          [`${s.deliverables.length}`, 'تحویل‌شدنی', 'فهرست‌شده در دامنهٔ خدمت'],
-          [`${s.sla.length}`, 'تعهد سطح خدمت', 'شفاف و قابل سنجش'],
-          [s.meta, 'زمان شروع', 'پس از تأیید دامنه'],
-        ].map(([value, label, note], i) => (
-          <div class={`group flex flex-col gap-3 bg-(--color-paper,#F6F7FA) p-5 transition-colors duration-300 hover:bg-(--color-bg,#ffffff) lg:p-6 ${reveal}`} data-enter data-stagger="metrics">
-            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none tracking-[0.18em] tabular-nums text-(--color-navy-300,#8796B6)" dir="ltr">0{i + 1}</span>
-            <dd class="order-first m-0 text-[clamp(1.5rem,2.6vw,2rem)] leading-none font-extrabold">{value}</dd>
-            <dt class="text-[0.875rem] leading-none font-semibold">{label}</dt>
-            <span class="mt-auto border-t border-(--color-navy,#102D6D)/12 pt-3 text-[0.75rem] leading-[1.7] text-(--color-slate,#5B6478)">{note}</span>
+  <section class="section-tight bg-surface" data-section="isds-service-metrics">
+    <div class="wrap">
+      <dl class="m-0 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[[`${s.process.length}`, 'فاز اجرا', 'هر فاز خروجی قابل بررسی'], [`${s.deliverables.length}`, 'تحویل‌شدنی', 'فهرست‌شده در دامنهٔ خدمت'], [`${s.sla.length}`, 'تعهد سطح خدمت', 'شفاف و قابل سنجش'], [s.meta, 'زمان شروع', 'پس از تأیید دامنه']].map(([value, label, note]) => (
+          <div class="card p-5 !rounded-2xl !shadow-none">
+            <dd class="stat-value text-ink">{value}</dd>
+            <dt class="mt-2 text-sm font-bold text-ink">{label}</dt>
+            <p class="m-0 mt-2 text-xs leading-relaxed text-ink-soft">{note}</p>
           </div>
         ))}
       </dl>
     </div>
   </section>
 
-  <section class="rule relative overflow-hidden bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-service-flow">
-    <div class="dot-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+  <section class="section bg-bg" data-section="isds-service-flow">
+    <div class="wrap">
       <SectionHead label="Data path" title="مسیر داده در این خدمت" lead="از سامانه‌های موجود تا کاربر نهایی؛ هر اتصال یک قرارداد و یک نقطهٔ پایش دارد." />
-
-      <div class="mt-12 overflow-hidden border border-(--color-navy,#102D6D)/12 bg-(--color-bg,#ffffff)/80 p-4 backdrop-blur-[1px] sm:p-8">
-        <div class="relative flex flex-col gap-px bg-(--color-navy,#102D6D)/12 sm:grid sm:grid-cols-4">
+      <div class="card mt-10 p-5 sm:p-8">
+        <div class="grid gap-3 sm:grid-cols-4">
           {chain.map(([title, note], i) => (
-            <div class={`group relative flex flex-col gap-3 bg-(--color-bg,#ffffff) p-5 ${reveal}`} data-enter data-stagger="chain">
-              <div class="flex items-center justify-between gap-3">
-                <span class="grid size-8 place-items-center border border-(--color-navy,#102D6D)/20 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none text-(--color-isds-blue,#4263FC)">{fa[i + 1]}</span>
-                <span class="size-1.5 bg-(--color-isds-blue,#4263FC)/60 transition-colors duration-300 group-hover:bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>
-              </div>
-              <p class="m-0 mt-3 text-[1rem] leading-[1.5] font-bold">{title}</p>
-              <p class="m-0 text-[0.8125rem] leading-[1.8] text-(--color-slate,#5B6478)">{note}</p>
+            <div class="rounded-2xl border border-line bg-bg/70 p-5" data-enter data-stagger="chain">
+              <span class="icon-box !size-8 !rounded-lg"><span class="font-latin text-xs font-extrabold">0{i + 1}</span></span>
+              <p class="m-0 mt-4 text-base font-extrabold text-ink">{title}</p>
+              <p class="m-0 mt-1.5 text-xs leading-relaxed text-ink-soft">{note}</p>
             </div>
           ))}
         </div>
-
-        <svg class="mt-2 h-10 w-full" viewBox="0 0 800 40" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path class="mock-flow" d="M770 20H30" stroke="#4263FC" stroke-width="1" vector-effect="non-scaling-stroke"></path>
-          {[700, 500, 300, 100].map((x) => (
-            <g>
-              <circle cx={x} cy="20" r="2.5" fill="#4263FC"></circle>
-              <circle cx={x} cy="20" r="7" stroke="#4263FC" stroke-opacity="0.25"></circle>
-            </g>
-          ))}
-        </svg>
-
-        <div class="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-(--color-navy,#102D6D)/12 pt-4">
-          <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.5625rem] leading-none tracking-[0.2em] uppercase text-(--color-navy-300,#8796B6)" dir="ltr">Source → Gateway → Platform → User</span>
-          <span class="border border-(--color-navy,#102D6D)/16 px-2 py-1 text-[0.6875rem] leading-none text-(--color-slate,#5B6478)">{s.meta}</span>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-xs text-ink-faint">
+          <span dir="ltr">Source → Gateway → Platform → User</span>
+          <span class="chip">{s.meta}</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-service-process">
-    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:py-24">
-      <div class="lg:sticky lg:top-[9rem] lg:self-start">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-current" aria-hidden="true"></span>Process
-        </p>
-        <h2 class="mt-6 mb-0 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.32] font-extrabold">مسیر اجرا</h2>
-        <p class="mt-5 mb-0 max-w-[22rem] text-[0.9375rem] leading-[1.9] text-(--color-slate,#5B6478)">
-          هر فاز خروجی قابل بررسی دارد؛ تصمیم ادامه یا توقف در پایان هر فاز گرفته می‌شود.
-        </p>
-        <div class="mt-8 border border-(--color-navy,#102D6D)/14 bg-(--color-bg,#ffffff) p-4">
-          <p class="m-0 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.5625rem] leading-none tracking-[0.2em] uppercase text-(--color-navy-300,#8796B6)" dir="ltr">Gate / each phase</p>
-          <p class="mt-2 mb-0 text-[0.8125rem] leading-[1.8] text-(--color-slate,#5B6478)">عبور به فاز بعد، تنها با تأیید خروجی فاز فعلی.</p>
+  <section class="section bg-surface" data-section="isds-service-process">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow">Process</p>
+        <h2 class="display display-sm mt-5 text-ink">مسیر اجرا</h2>
+        <p class="lead mt-4 text-base">هر فاز خروجی قابل بررسی دارد؛ تصمیم ادامه یا توقف در پایان هر فاز گرفته می‌شود.</p>
+        <div class="card mt-6 p-4 !rounded-2xl !shadow-none">
+          <p class="m-0 text-[0.65rem] tracking-[0.12em] text-ink-faint uppercase" dir="ltr">Gate / each phase</p>
+          <p class="m-0 mt-2 text-xs leading-relaxed text-ink-soft">عبور به فاز بعد، تنها با تأیید خروجی فاز فعلی.</p>
         </div>
       </div>
-
-      <ol class="m-0 grid list-none p-0">
+      <ol class="m-0 grid list-none gap-4 p-0">
         {s.process.map(([t, d], i) => (
-          <li class={`relative flex gap-6 pb-8 last:pb-0 ${reveal}`} data-enter data-stagger="process">
-            <div class="flex flex-col items-center">
-              <span class="relative grid size-9 flex-none place-items-center border border-(--color-navy,#102D6D)/22 bg-(--color-paper,#F6F7FA) font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tabular-nums text-(--color-navy,#102D6D)">
-                {fa[i + 1]}
-                {i === 0 && <span class="absolute -inset-1 border border-(--color-isds-blue,#4263FC)/30" aria-hidden="true"></span>}
-              </span>
-              {i < s.process.length - 1 && <span class="mt-1 w-px flex-1 bg-(--color-navy,#102D6D)/16" aria-hidden="true"></span>}
-            </div>
-            <div class={`min-w-0 flex-1 pb-6 ${i < s.process.length - 1 ? 'border-b border-(--color-navy,#102D6D)/12' : ''}`}>
-              <div class="flex flex-wrap items-center gap-3">
-                <h3 class="m-0 text-[1.0625rem] leading-[1.5] font-bold">{t}</h3>
-                <span class="border border-(--color-navy,#102D6D)/16 px-2 py-1 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.5625rem] leading-none tracking-[0.16em] text-(--color-slate,#5B6478)" dir="ltr">Phase 0{i + 1}</span>
-              </div>
-              <p class="mt-2 mb-0 text-[0.9375rem] leading-[1.9] text-(--color-slate,#5B6478)">{d}</p>
+          <li class="card flex gap-5 p-5 !rounded-2xl !shadow-none" data-enter data-stagger="process">
+            <span class="icon-box !size-9 !rounded-xl"><span class="font-latin text-sm font-extrabold">0{i + 1}</span></span>
+            <div>
+              <h3 class="m-0 text-base leading-relaxed font-extrabold text-ink">{t}</h3>
+              <p class="body-copy mt-2">{d}</p>
             </div>
           </li>
         ))}
@@ -203,116 +109,31 @@ const chain: [string, string][] = [
     </div>
   </section>
 
-  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-service-surface">
-    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-10 lg:py-24">
-      <div>
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>Interface
-        </p>
-        <h2 class="mt-6 mb-0 text-[clamp(1.5rem,2.8vw,2.375rem)] leading-[1.32] font-extrabold text-balance">کار روزمره روی یک سطح روشن</h2>
-        <p class="mt-5 mb-0 text-[0.9375rem] leading-[1.95] text-(--color-slate,#5B6478)">
-          وضعیت فازها، سنجه‌های کیفیت و نقطهٔ تصمیم بعدی در یک صفحه دیده می‌شود؛ بدون جست‌وجو در گزارش‌های پراکنده.
-        </p>
-        <ul class="m-0 mt-8 grid list-none gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 p-0">
-          {s.deliverables.slice(0, 3).map((d, i) => (
-            <li class={`flex items-start gap-3 bg-(--color-bg,#ffffff) px-4 py-3 text-[0.875rem] leading-[1.8] ${reveal}`} data-enter data-stagger="surface">
-              <span class="mt-0.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none tabular-nums text-(--color-isds-blue,#4263FC)">{fa[i + 1]}</span>
-              {d}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <Showcase
-        variant={variant === 'report' ? 'console' : 'report'}
-        chrome={`${s.slug} / review`}
-        caption={`${s.slug} / second surface`}
-        points={s.deliverables.slice(0, 3).map((d, i) => [`0${i + 1}`, d] as [string, string])}
-      />
-    </div>
-  </section>
-
-  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-service-guarantee">
-    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center lg:gap-16 lg:px-10 lg:py-24">
-      <div class="order-2 lg:order-1">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>Assurance
-        </p>
-        <h2 class="mt-6 mb-0 text-[clamp(1.5rem,2.8vw,2.375rem)] leading-[1.32] font-extrabold">تعهد، روی کاغذ و در پایش</h2>
-        <p class="mt-5 mb-0 max-w-[38rem] text-[0.9375rem] leading-[1.95] text-(--color-slate,#5B6478)">
-          سنجه‌های این خدمت در قرارداد ثبت می‌شوند و در گزارش دوره‌ای با همان واحد اندازه‌گیری بازخوانی می‌شوند.
-        </p>
-        <dl class="m-0 mt-8 grid gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 sm:grid-cols-3">
-          {s.sla.map(([k, v]) => (
-            <div class="bg-(--color-paper,#F6F7FA) p-4">
-              <dt class="text-[0.6875rem] leading-none text-(--color-steel,#A3AABA)">{k}</dt>
-              <dd class="m-0 mt-2 text-[0.875rem] leading-[1.6] font-semibold">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <div class="relative order-1 grid place-items-center border border-(--color-navy,#102D6D)/12 bg-(--color-bg,#ffffff) p-4 lg:order-2">
-        <svg viewBox="0 0 240 240" class="h-auto w-full max-w-[17rem]" fill="none" aria-hidden="true">
-          <circle cx="120" cy="120" r="104" stroke="#102D6D" stroke-opacity="0.1"></circle>
-          <circle cx="120" cy="120" r="78" stroke="#102D6D" stroke-opacity="0.12"></circle>
-          <circle cx="120" cy="120" r="52" stroke="#102D6D" stroke-opacity="0.16"></circle>
-          <circle class="mock-flow" cx="120" cy="120" r="91" stroke="#4263FC" stroke-width="1"></circle>
-          <circle class="mock-flow" cx="120" cy="120" r="65" stroke="#4263FC" stroke-opacity="0.55" stroke-width="1"></circle>
-          <path d="M120 28v24M120 188v24M28 120h24M188 120h24" stroke="#102D6D" stroke-opacity="0.25"></path>
-          <g fill="#4263FC">
-            <circle cx="120" cy="29" r="3"></circle>
-            <circle cx="211" cy="120" r="3"></circle>
-            <circle cx="120" cy="211" r="3"></circle>
-            <circle cx="29" cy="120" r="3"></circle>
-          </g>
-          <circle class="mock-blink" cx="184" cy="56" r="2.5" fill="#18C38A"></circle>
-          <text x="120" y="112" text-anchor="middle" fill="#102D6D" font-family="Source Sans 3 Variable, sans-serif" font-size="26" font-weight="700">{s.process.length}</text>
-          <text x="120" y="132" text-anchor="middle" fill="#5B6478" font-family="Vazirmatn Variable, sans-serif" font-size="9">PHASES</text>
-          <text x="120" y="152" text-anchor="middle" fill="#8796B6" font-family="Source Sans 3 Variable, sans-serif" font-size="8" letter-spacing="1.6">SLA MONITORED</text>
-        </svg>
-        <span class="corner-ticks pointer-events-none absolute inset-0" aria-hidden="true"></span>
-      </div>
-    </div>
-  </section>
-
-  <section class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-service-faq">
-    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:py-24">
-      <div class="lg:sticky lg:top-[9rem] lg:self-start">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-current" aria-hidden="true"></span>FAQ
-        </p>
-        <h2 class="mt-6 mb-0 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.32] font-extrabold">پرسش‌های این خدمت</h2>
-        <a href="/contact" class="mt-6 inline-flex items-center gap-2.5 border-b border-(--color-navy,#102D6D)/35 pb-1.5 text-[0.875rem] leading-none text-(--color-navy,#102D6D) no-underline transition-colors duration-200 hover:border-(--color-isds-blue,#4263FC) hover:text-(--color-isds-blue,#4263FC)">
-          پرسش دیگری دارید؟
-          <svg class="size-3.5 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
-        </a>
+  <section class="section bg-surface" data-section="isds-service-faq">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="display display-sm mt-5 text-ink">پرسش‌های این خدمت</h2>
+        <a href="/contact" class="link-arrow mt-5">پرسش دیگری دارید؟<Icon name="arrow-left" /></a>
       </div>
       <FaqList items={s.faq} />
     </div>
   </section>
 
-  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-service-others">
-    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+  <section class="section-tight bg-bg" data-section="isds-service-others">
+    <div class="wrap">
       <SectionHead label="More services" title="خدمات مرتبط" href="/services" hrefLabel="همهٔ خدمات" />
-      <div class="mt-10 grid gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 md:grid-cols-3">
-        {others.map((o, i) => (
-          <a href={`/services/${o.slug}`} class={`edge-hover group flex flex-col gap-3 border border-transparent bg-(--color-paper,#F6F7FA) p-6 no-underline transition-colors duration-300 hover:bg-(--color-bg,#ffffff) ${reveal}`} data-enter data-stagger="others">
-            <div class="flex items-center justify-between gap-3">
-              <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.16em] text-(--color-steel,#A3AABA)">{o.meta}</span>
-              <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.625rem] leading-none tabular-nums text-(--color-navy-300,#8796B6)">{fa[i + 1]}</span>
-            </div>
-            <span class="draw-line w-fit text-[1rem] leading-[1.5] font-bold transition-colors duration-300 group-hover:text-(--color-isds-blue,#4263FC)">{o.title}</span>
-            <span class="text-[0.8125rem] leading-[1.8] text-(--color-slate,#5B6478)">{o.summary}</span>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {others.map((o) => (
+          <a href={`/services/${o.slug}`} class="feature-card no-underline" data-enter data-stagger="others">
+            <span class="chip w-fit">{o.meta}</span>
+            <span class="text-base leading-relaxed font-extrabold text-ink">{o.title}</span>
+            <span class="text-sm leading-loose text-ink-soft">{o.summary}</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <CtaBand
-    title="دامنه، زمان و تعهدات را روی یک صفحه ببینید."
-    lead="در جلسهٔ فنی، مرز خدمت و خروجی هر فاز مشخص می‌شود."
-    primary={['درخواست جلسهٔ فنی', '/contact']}
-    secondary={['مشاهدهٔ کاربردها', '/cases']}
-  />
+  <CtaBand title="دامنه، زمان و تعهدات را روی یک صفحه ببینید." lead="در جلسهٔ فنی، مرز خدمت و خروجی هر فاز مشخص می‌شود." primary={['درخواست جلسهٔ فنی', '/contact']} secondary={['مشاهدهٔ کاربردها', '/cases']} />
 </BaseLayout>

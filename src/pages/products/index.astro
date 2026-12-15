@@ -2,11 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { products } from '../../data/site';
-
-const reveal =
-  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
 
 const layers = [
   ['۰۱', 'دستیار و تجربه', 'NEXUS STUDIO', 'گفت‌وگو با دانش سازمان، با ارجاع به منبع.'],
@@ -25,44 +23,27 @@ const layers = [
     label="Products"
     title="یک سبد، چهار لایهٔ مکمل"
     lead="محصولات ISDS جدا از هم نیستند: داده و دانش سازمان یک بار متصل می‌شود و در همهٔ لایه‌ها — از دستیار تا تحلیل — قابل استفاده است."
-    stats={[
-      ['۴', 'محصول سازمانی'],
-      ['۱', 'لایهٔ داده مشترک'],
-      ['۲۴/۷', 'پایش عملیاتی'],
-      ['۳ هفته', 'نخستین استقرار'],
-    ]}
+    stats={[['۴', 'محصول سازمانی'], ['۱', 'لایهٔ داده مشترک'], ['۲۴/۷', 'پایش عملیاتی'], ['۳ هفته', 'نخستین استقرار']]}
     primary={['درخواست دمو', '/contact']}
     secondary={['مقایسهٔ محصولات', '#compare']}
   />
 
-  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-product-grid">
-    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+  <section class="section bg-bg" data-section="isds-product-grid">
+    <div class="wrap">
       <SectionHead label="Catalogue" title="انتخاب از کجا شروع می‌شود؟" lead="با مسئله شروع کنید، نه با محصول. اگر پرسش کاربر است، دستیار؛ اگر داده است، تحلیل؛ اگر هر دو، پلتفرم." />
-      <div class="mt-10 grid gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 sm:grid-cols-2">
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
         {products.map((p, i) => (
-          <a
-            href={`/products/${p.slug}`}
-            class={`group relative flex flex-col bg-(--color-paper,#F6F7FA) p-6 no-underline transition-colors duration-300 hover:bg-(--color-bg,#ffffff) sm:p-8 ${reveal}`}
-            data-enter
-            data-stagger="catalog"
-          >
+          <a href={`/products/${p.slug}`} class="feature-card no-underline" data-enter data-stagger="catalog">
             <div class="flex items-start justify-between gap-4">
-              <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">Product / 0{i + 1}</span>
-              <span class="grid size-11 flex-none place-items-center border border-(--color-navy,#102D6D)/16 text-(--color-navy,#102D6D) transition-colors duration-300 group-hover:border-(--color-isds-blue,#4263FC) group-hover:text-(--color-isds-blue,#4263FC)">
-                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={p.icon}></path></svg>
-              </span>
+              <span class="icon-box"><Icon name={p.icon} size={20} /></span>
+              <span class="font-latin text-[0.68rem] font-bold text-ink-faint">Product / 0{i + 1}</span>
             </div>
-            <h2 class="mt-8 mb-0 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[clamp(1.25rem,2vw,1.625rem)] leading-tight font-bold tracking-[-0.01em]" dir="ltr">{p.name}</h2>
-            <p class="mt-2 mb-0 text-[0.875rem] leading-none text-(--color-isds-blue,#4263FC)">{p.fa}</p>
-            <p class="mt-5 mb-0 max-w-[32rem] flex-1 text-[0.9375rem] leading-[1.9] text-(--color-slate,#5B6478)">{p.tagline}</p>
-            <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-(--color-navy,#102D6D)/12 pt-4">
-              <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-                {p.tags.map((t) => <li class="border border-(--color-navy,#102D6D)/16 px-2 py-1 text-[0.6875rem] leading-none text-(--color-slate,#5B6478)">{t}</li>)}
-              </ul>
-              <span class="inline-flex items-center gap-2 text-[0.8125rem] leading-none text-(--color-navy,#102D6D) transition-colors duration-200 group-hover:text-(--color-isds-blue,#4263FC)">
-                جزئیات محصول
-                <svg class="size-3.5 transition-transform duration-200 group-hover:-translate-x-1 rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"></path></svg>
-              </span>
+            <h2 class="m-0 mt-3 font-latin text-xl leading-tight font-extrabold text-ink" dir="ltr">{p.name}</h2>
+            <p class="m-0 -mt-1 text-sm font-semibold text-primary">{p.fa}</p>
+            <p class="body-copy m-0 flex-1">{p.tagline}</p>
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+              <ul class="m-0 flex list-none flex-wrap gap-2 p-0">{p.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+              <span class="link-arrow">جزئیات محصول<Icon name="arrow-left" /></span>
             </div>
           </a>
         ))}
@@ -70,52 +51,43 @@ const layers = [
     </div>
   </section>
 
-  <section class="rule relative overflow-hidden bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-product-architecture">
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute inset-0 bg-[radial-gradient(80%_100%_at_0%_100%,color-mix(in_srgb,#102D6D_6%,transparent)_0%,transparent_62%)]"></div>
-      <div class="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,#102D6D_8%,transparent)_1px,transparent_1px)] bg-size-[100%_88px]"></div>
-    </div>
-    <div class="relative mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+  <section class="section bg-surface" data-section="isds-product-architecture">
+    <div class="wrap">
       <SectionHead label="Architecture" title="چهار لایه روی یک ستون" />
-      <ol class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/14 bg-(--color-navy,#102D6D)/14 p-0">
-        {layers.map(([n, title, product, text], i) => (
-          <li class={`group flex flex-wrap items-center gap-4 bg-(--color-bg,#ffffff) px-5 py-6 transition-colors duration-300 hover:bg-(--color-paper,#F6F7FA) ${i === layers.length - 1 ? '' : ''} ${reveal}`} data-enter data-stagger="layers">
-            <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.16em] text-(--color-slate,#5B6478)">{n}</span>
-            <span class="text-[1.0625rem] leading-none font-bold">{title}</span>
-            <span class="ms-auto font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.8125rem] leading-none tracking-[0.08em] text-(--color-accent,#4263FC)">{product}</span>
-            <p class="m-0 w-full max-w-[46rem] text-[0.875rem] leading-[1.8] text-(--color-slate,#5B6478) lg:w-auto lg:flex-1">{text}</p>
+      <ol class="m-0 mt-10 grid list-none gap-3 p-0">
+        {layers.map(([n, title, product, text]) => (
+          <li class="card flex flex-wrap items-center gap-4 p-5 !rounded-2xl !shadow-none transition-colors hover:border-primary/30" data-enter data-stagger="layers">
+            <span class="font-latin text-xs font-bold text-ink-faint">{n}</span>
+            <span class="text-base font-extrabold text-ink">{title}</span>
+            <span class="font-latin text-xs font-bold text-primary" dir="ltr">{product}</span>
+            <p class="m-0 w-full text-sm leading-loose text-ink-soft lg:ms-auto lg:w-auto lg:flex-1">{text}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section id="compare" class="rule bg-(--color-bg,#ffffff) text-(--color-navy,#102D6D)" data-section="isds-product-compare">
-    <div class="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+  <section id="compare" class="section bg-bg" data-section="isds-product-compare">
+    <div class="wrap">
       <SectionHead label="Compare" title="کدام محصول برای کدام مسئله" />
-      <div class="mt-10 overflow-x-auto">
-        <table class="w-full min-w-[42rem] border-collapse text-start text-[0.9375rem] leading-[1.7]">
+      <div class="card mt-10 overflow-x-auto !rounded-2xl">
+        <table class="w-full min-w-[42rem] border-collapse text-start text-sm leading-relaxed">
           <caption class="sr-only">مقایسهٔ محصولات ISDS</caption>
-          <thead>
-            <tr class="border-b border-(--color-navy,#102D6D)/16">
-              <th scope="col" class="py-3 pe-4 text-start text-[0.75rem] font-medium text-(--color-slate,#5B6478)">محصول</th>
-              <th scope="col" class="py-3 pe-4 text-start text-[0.75rem] font-medium text-(--color-slate,#5B6478)">کاربر اصلی</th>
-              <th scope="col" class="py-3 pe-4 text-start text-[0.75rem] font-medium text-(--color-slate,#5B6478)">مسئله‌ای که حل می‌کند</th>
-              <th scope="col" class="py-3 text-start text-[0.75rem] font-medium text-(--color-isds-blue,#4263FC)">نقطهٔ شروع</th>
+          <thead class="bg-surface">
+            <tr>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">محصول</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">کاربر اصلی</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">مسئله‌ای که حل می‌کند</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-primary">نقطهٔ شروع</th>
             </tr>
           </thead>
           <tbody>
-            {[
-              ['AXON', 'تیم فنی و عملیات', 'پراکندگی مدل‌ها و نبود کنترل انتشار', 'نسخه‌بندی مدل موجود'],
-              ['NEXUS STUDIO', 'کارشناسان و پشتیبانی', 'پاسخ‌های تکراری از اسناد پراکنده', 'اتصال یک منبع دانش'],
-              ['ISDS InsightAI', 'مدیران و تحلیل‌گران', 'دسترسی کند به داده و گزارش', 'اتصال یک منبع داده'],
-              ['Enterprise Platform', 'مدیران فناوری و امنیت', 'نبود حاکمیت واحد و حسابرسی', 'نقشهٔ دسترسی واحدها'],
-            ].map(([name, user, problem, start]) => (
-              <tr class="border-b border-(--color-navy,#102D6D)/12">
-                <th scope="row" class="py-4 pe-4 text-start font-(family-name:--font-latin,ui-sans-serif,sans-serif) font-semibold" dir="ltr">{name}</th>
-                <td class="py-4 pe-4 text-(--color-slate,#5B6478)">{user}</td>
-                <td class="py-4 pe-4 text-(--color-slate,#5B6478)">{problem}</td>
-                <td class="py-4 font-medium">{start}</td>
+            {[['AXON', 'تیم فنی و عملیات', 'پراکندگی مدل‌ها و نبود کنترل انتشار', 'نسخه‌بندی مدل موجود'], ['NEXUS STUDIO', 'کارشناسان و پشتیبانی', 'پاسخ‌های تکراری از اسناد پراکنده', 'اتصال یک منبع دانش'], ['ISDS InsightAI', 'مدیران و تحلیل‌گران', 'دسترسی کند به داده و گزارش', 'اتصال یک منبع داده'], ['Enterprise Platform', 'مدیران فناوری و امنیت', 'نبود حاکمیت واحد و حسابرسی', 'نقشهٔ دسترسی واحدها']].map(([name, user, problem, start]) => (
+              <tr class="border-t border-line">
+                <th scope="row" class="px-5 py-4 text-start font-latin font-bold text-ink" dir="ltr">{name}</th>
+                <td class="px-5 py-4 text-ink-soft">{user}</td>
+                <td class="px-5 py-4 text-ink-soft">{problem}</td>
+                <td class="px-5 py-4 font-semibold text-ink">{start}</td>
               </tr>
             ))}
           </tbody>
@@ -124,10 +96,5 @@ const layers = [
     </div>
   </section>
 
-  <CtaBand
-    title="محصول را روی مسئلهٔ خودتان ببینید."
-    lead="در یک جلسهٔ فنی، دامنهٔ داده، الزامات امنیتی و مسیر رسیدن به نخستین نسخهٔ عملیاتی را مرور می‌کنیم."
-    primary={['درخواست جلسهٔ فنی', '/contact']}
-    secondary={['مشاهدهٔ خدمات', '/services']}
-  />
+  <CtaBand title="محصول را روی مسئلهٔ خودتان ببینید." lead="در یک جلسهٔ فنی، دامنهٔ داده، الزامات امنیتی و مسیر رسیدن به نخستین نسخهٔ عملیاتی را مرور می‌کنیم." primary={['درخواست جلسهٔ فنی', '/contact']} secondary={['مشاهدهٔ خدمات', '/services']} />
 </BaseLayout>

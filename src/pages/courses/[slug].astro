@@ -5,15 +5,12 @@ import SectionHead from '../../components/SectionHead.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { courses } from '../../data/site';
+import Icon from '../../components/Icon.astro';
 
 export function getStaticPaths() {
   return courses.map((c) => ({ params: { slug: c.slug }, props: { course: c } }));
 }
-
 const { course: c } = Astro.props;
-const fa = '۰۱۲۳۴۵۶۷۸۹';
-const reveal =
-  'data-[enter=hidden]:translate-y-8 data-[enter=hidden]:opacity-0 in-data-[motion=on]:[transition:opacity_0.8s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms),translate_0.9s_cubic-bezier(0.22,1,0.36,1)_calc(var(--reveal-index,0)*90ms)]';
 ---
 
 <BaseLayout footerEdge={false} title={`${c.title} — دوره‌های ISDS`} description={c.summary}>
@@ -22,67 +19,51 @@ const reveal =
     title={c.title}
     lead={c.summary}
     crumbs={[['خانه', '/'], ['آموزش', '/courses'], [c.title, '']]}
-    chips={[`مدت: ${c.duration}`, `شروع: ${c.start}`, `ظرفیت: ${c.seats}`, c.format]}
+    chips={c.tags}
+    stats={[['سطح', c.level], ['مدت', c.duration], ['ظرفیت', c.seats], ['شروع', c.start]]}
     primary={['ثبت‌نام در دوره', '/contact']}
-    secondary={['تقویم رویدادها', '/events']}
+    secondary={['همهٔ دوره‌ها', '/courses']}
   />
 
-  <section class="rule bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-course-outcomes">
-    <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16 lg:px-10 lg:py-20">
+  <section class="section bg-bg" data-section="isds-course-outcomes">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
       <div>
-        <SectionHead label="Outcomes" title="پس از دوره چه بلد می‌شوید" />
-        <ol class="m-0 mt-10 grid list-none gap-px border border-(--color-navy,#102D6D)/12 bg-(--color-navy,#102D6D)/12 p-0">
+        <SectionHead label="Outcomes" title="چه چیزی یاد می‌گیرید" lead="خروجی هر دوره یک کار قابل استفاده در محیط سازمان است." />
+        <ol class="m-0 mt-10 grid list-none gap-3 p-0">
           {c.outcomes.map((o, i) => (
-            <li class={`flex items-start gap-5 bg-(--color-paper,#F6F7FA) p-5 lg:p-6 ${reveal}`} data-enter data-stagger="outcomes">
-              <span class="font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.8125rem] leading-none tabular-nums text-(--color-isds-blue,#4263FC)">۰{i + 1}</span>
-              <span class="text-[1rem] leading-[1.85]">{o}</span>
+            <li class="card flex items-start gap-4 p-5 !rounded-2xl !shadow-none" data-enter data-stagger="outcomes">
+              <span class="icon-box !size-8 !rounded-lg"><span class="font-latin text-xs font-extrabold">0{i + 1}</span></span>
+              <span class="text-sm leading-loose text-ink">{o}</span>
             </li>
           ))}
         </ol>
       </div>
-      <aside class="self-start border border-(--color-navy,#102D6D)/14 bg-(--color-bg,#ffffff) p-6">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-(--color-isds-blue,#4263FC)" aria-hidden="true"></span>Audience
-        </p>
-        <ul class="m-0 mt-5 flex list-none flex-col gap-3 p-0 text-[0.9375rem] leading-[1.7]">
-          {c.audience.map((a) => (
-            <li class="flex items-start gap-3 border-b border-(--color-navy,#102D6D)/12 pb-3 last:border-b-0 last:pb-0">
-              <span class="mt-2 size-1.5 flex-none bg-(--color-navy-300,#8796B6)" aria-hidden="true"></span>{a}
-            </li>
-          ))}
+      <aside class="card self-start p-5 lg:sticky lg:top-28">
+        <p class="eyebrow">Audience</p>
+        <ul class="m-0 mt-5 flex list-none flex-col gap-3 p-0 text-sm leading-loose text-ink-soft">
+          {c.audience.map((a) => <li class="flex items-start gap-2.5 border-b border-line pb-3 last:border-b-0 last:pb-0"><span class="mt-2 size-1.5 flex-none rounded-full bg-primary"></span>{a}</li>)}
         </ul>
-        <dl class="m-0 mt-6 grid grid-cols-2 gap-4 border-t border-(--color-navy,#102D6D)/14 pt-5 text-[0.75rem] leading-none">
-          <div><dt class="text-(--color-steel,#A3AABA)">سطح</dt><dd class="m-0 mt-1.5 text-[0.875rem] font-semibold">{c.level}</dd></div>
-          <div><dt class="text-(--color-steel,#A3AABA)">ظرفیت</dt><dd class="m-0 mt-1.5 text-[0.875rem] font-semibold">{c.seats}</dd></div>
-          <div><dt class="text-(--color-steel,#A3AABA)">مدت</dt><dd class="m-0 mt-1.5 text-[0.875rem] font-semibold">{c.duration}</dd></div>
-          <div><dt class="text-(--color-steel,#A3AABA)">شروع</dt><dd class="m-0 mt-1.5 text-[0.875rem] font-semibold">{c.start}</dd></div>
+        <dl class="m-0 mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5 text-xs">
+          <div><dt class="text-ink-faint">سطح</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.level}</dd></div>
+          <div><dt class="text-ink-faint">ظرفیت</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.seats}</dd></div>
+          <div><dt class="text-ink-faint">مدت</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.duration}</dd></div>
+          <div><dt class="text-ink-faint">شروع</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.start}</dd></div>
         </dl>
+        <a href="/contact" class="btn btn-primary mt-6 w-full">ثبت‌نام در دوره<Icon name="arrow-left" /></a>
       </aside>
     </div>
   </section>
 
-  <section class="rule relative overflow-hidden bg-(--color-paper,#F6F7FA) text-(--color-navy,#102D6D)" data-section="isds-course-syllabus">
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,#102D6D_8%,transparent)_1px,transparent_1px)] bg-size-[88px_100%]"></div>
-    </div>
-    <div class="relative mx-auto grid max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:py-20">
-      <div class="lg:sticky lg:top-[9rem] lg:self-start">
-        <p class="m-0 flex items-center gap-2.5 font-(family-name:--font-latin,ui-sans-serif,sans-serif) text-[0.6875rem] leading-none tracking-[0.2em] uppercase text-(--color-slate,#5B6478)">
-          <span class="size-1.5 bg-(--color-accent,#4263FC)" aria-hidden="true"></span>Syllabus
-        </p>
-        <h2 class="mt-6 mb-0 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.32] font-extrabold">سرفصل جلسات</h2>
-        <p class="mt-5 mb-0 text-[0.9375rem] leading-[1.9] text-(--color-slate,#5B6478)">هر جلسه شامل توضیح، تمرین و بازخورد است؛ جلسهٔ آخر به پروژهٔ کوچک اختصاص دارد.</p>
+  <section class="section bg-surface" data-section="isds-course-syllabus">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow">Syllabus</p>
+        <h2 class="display display-sm mt-5 text-ink">سرفصل جلسات</h2>
+        <p class="lead mt-4 text-base">هر جلسه شامل توضیح، تمرین و بازخورد است؛ جلسهٔ آخر به پروژهٔ کوچک اختصاص دارد.</p>
       </div>
       <FaqList items={c.syllabus} />
     </div>
   </section>
 
-  <CtaBand
-    label="Enrol"
-    title="ظرفیت هر دوره محدود است."
-    lead="برای ثبت‌نام یا دریافت برنامهٔ دوره، نام و نقش خود را بفرستید؛ جزئیات پرداخت و زمان‌بندی پاسخ داده می‌شود."
-    primary={['ثبت‌نام در دوره', '/contact']}
-    secondary={['همهٔ دوره‌ها', '/courses']}
-    note={`ظرفیت: ${c.seats} · شروع: ${c.start}`}
-  />
+  <CtaBand label="Enrol" title="ظرفیت هر دوره محدود است." lead="برای ثبت‌نام یا دریافت برنامهٔ دوره، نام و نقش خود را بفرستید؛ جزئیات پرداخت و زمان‌بندی پاسخ داده می‌شود." primary={['ثبت‌نام در دوره', '/contact']} secondary={['همهٔ دوره‌ها', '/courses']} note={`ظرفیت: ${c.seats} · شروع: ${c.start}`} />
 </BaseLayout>
