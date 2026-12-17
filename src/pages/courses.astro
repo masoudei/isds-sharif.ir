@@ -53,6 +53,9 @@ const method = [
         {courses.map((c, i) => (
           <li data-tags={`${c.level} ${c.tags.join(' ')}`} data-enter data-stagger="courses">
             <a href={`/courses/${c.slug}`} class="feature-card h-full no-underline">
+              <div class="course-media">
+                <img src={`/images/courses/${c.slug}.svg`} alt={`نمودار آموزشی: ${c.title}`} loading="lazy" decoding="async" />
+              </div>
               <div class="flex items-start justify-between gap-4">
                 <span class="chip">{c.level}</span>
                 <span class="chip">{c.seats}</span>
