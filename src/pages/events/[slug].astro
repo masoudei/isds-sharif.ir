@@ -10,6 +10,10 @@ export function getStaticPaths() {
   return events.map((e) => ({ params: { slug: e.slug }, props: { event: e } }));
 }
 const { event: e } = Astro.props;
+const initials = (name: string) => {
+  const parts = name.trim().split(/\s+/);
+  return `${parts[0]?.[0] ?? ''}${parts[parts.length - 1]?.[0] ?? ''}`.toUpperCase();
+};
 const facts: [string, string][] = [['تاریخ', e.date], ['ساعت', e.time], ['محل', e.place], ['قالب', e.format], ['ظرفیت', e.seats]];
 ---
 
@@ -55,7 +59,7 @@ const facts: [string, string][] = [['تاریخ', e.date], ['ساعت', e.time],
       <ul class="m-0 mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {e.speakers.map(([name, role]) => (
           <li class="feature-card flex-row items-center" data-enter data-stagger="speakers">
-            <span class="icon-box !rounded-full"><span class="text-sm font-extrabold">{name.split(' ').slice(-1)[0].charAt(0)}</span></span>
+             <span class="icon-box !rounded-full"><span class="text-sm font-extrabold">{initials(name)}</span></span>
             <span><p class="m-0 text-base font-extrabold text-ink">{name}</p><p class="m-0 mt-1 text-xs leading-relaxed text-ink-soft">{role}</p></span>
           </li>
         ))}

@@ -15,6 +15,11 @@ function init(root: HTMLElement) {
       const tags = (item.dataset.tags ?? '').split(/\s+/);
       const visible = key === 'all' || tags.includes(key);
       item.style.display = visible ? '' : 'none';
+      if (visible) {
+        item.classList.add('filter-in');
+      } else {
+        item.classList.remove('filter-in');
+      }
       if (visible) shown++;
     }
     for (const button of buttons) {
