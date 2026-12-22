@@ -1,5 +1,7 @@
 ---
 import Icon from './Icon.astro';
+import { getLocaleFromUrl, localizePath, type Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 interface Props {
   label?: string;
   title: string;
@@ -7,9 +9,17 @@ interface Props {
   primary?: [string, string];
   secondary?: [string, string];
   note?: string;
+  lang?: Locale;
 }
 
-const { label = 'Next step', title, lead, primary = ['شروع همکاری', '/contact'], secondary = ['مشاهده خدمات', '/services'], note } = Astro.props;
+const { title, lead, note } = Astro.props;
+const lang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(lang);
+const label = Astro.props.label ?? ui.ctaBand.defaultLabel;
+const rawPrimary = Astro.props.primary ?? [ui.ctaBand.defaultPrimary, ui.ctaBand.contactHref];
+const rawSecondary = Astro.props.secondary ?? [ui.ctaBand.defaultSecondary, ui.ctaBand.servicesHref];
+const primary: [string, string] = [rawPrimary[0], localizePath(rawPrimary[1], lang)];
+const secondary: [string, string] = [rawSecondary[0], localizePath(rawSecondary[1], lang)];
 ---
 
 <section class="section-tight relative bg-bg" data-section="isds-cta-band">

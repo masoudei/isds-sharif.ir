@@ -1,13 +1,19 @@
 ---
+import { getLocaleFromUrl, type Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 interface Props {
   variant?: 'console' | 'canvas' | 'report';
   chrome?: string;
   caption?: string;
   points?: [string, string][];
   class?: string;
+  lang?: Locale;
 }
 
 const { variant = 'console', chrome, caption, points = [], class: cls = '' } = Astro.props;
+const lang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(lang);
+const c = ui.showcase;
 const path = chrome ?? (variant === 'canvas' ? 'nexus-studio / assistant' : variant === 'report' ? 'insightai / reports' : 'axon / operations');
 const bars = [42, 58, 34, 72, 48, 86, 54, 66, 38, 78, 60, 46];
 ---
@@ -22,7 +28,7 @@ const bars = [42, 58, 34, 72, 48, 86, 54, 66, 38, 78, 60, 46];
       </span>
       <span class="font-latin text-[0.68rem] font-semibold tracking-[0.08em] text-ink-faint">{path}</span>
       <span class="ms-auto hidden items-center gap-1.5 text-[0.6rem] tracking-[0.15em] text-ink-faint uppercase sm:flex">
-        <span class="mock-blink size-1.5 rounded-full bg-success"></span>live preview
+        <span class="mock-blink size-1.5 rounded-full bg-success"></span>{c.livePreview}
       </span>
     </div>
 
@@ -41,11 +47,11 @@ const bars = [42, 58, 34, 72, 48, 86, 54, 66, 38, 78, 60, 46];
           </div>
           <div class="flex min-w-0 flex-col gap-3">
             <div class="flex items-center justify-between gap-3">
-              <div><p class="m-0 text-sm font-extrabold text-ink">پایش عملیاتی مدل‌ها</p><p class="m-0 mt-1 text-[0.72rem] text-ink-faint">AXON / استقرار سازمانی</p></div>
+              <div><p class="m-0 text-sm font-extrabold text-ink">{c.console.title}</p><p class="m-0 mt-1 text-[0.72rem] text-ink-faint">{c.console.subtitle}</p></div>
               <span class="chip chip-primary !text-[0.65rem]">v2.4</span>
             </div>
             <div class="grid grid-cols-3 gap-2.5">
-              {[['۵', 'محصول و ماژول'], ['۶', 'حوزهٔ خدمت'], ['RAG', 'دانش سازمانی']].map(([v, l]) => (
+              {c.console.metrics.map(([v, l]) => (
                 <div class="rounded-2xl border border-line bg-white/85 p-3">
                   <p class="m-0 font-latin text-base font-extrabold text-ink">{v}</p>
                   <p class="m-0 mt-1 text-[0.62rem] text-ink-faint">{l}</p>
@@ -70,18 +76,18 @@ const bars = [42, 58, 34, 72, 48, 86, 54, 66, 38, 78, 60, 46];
           <div class="flex min-w-0 flex-col gap-3">
             <div class="flex items-center gap-2 rounded-2xl border border-line bg-white/85 p-3">
               <span class="grid size-8 place-items-center rounded-xl bg-gradient-to-br from-primary to-cyan text-white"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M4 12h16"></path></svg></span>
-              <div><p class="m-0 text-xs font-bold text-ink">دستیار سازمانی</p><p class="m-0 text-[0.65rem] text-ink-faint">استودیو اپلیکیشن‌های هوشمند</p></div>
+              <div><p class="m-0 text-xs font-bold text-ink">{c.canvas.assistant}</p><p class="m-0 text-[0.65rem] text-ink-faint">{c.canvas.studio}</p></div>
             </div>
-            <div class="ms-auto max-w-[82%] rounded-2xl rounded-br-md bg-primary px-3.5 py-2.5 text-[0.78rem] leading-relaxed text-white">شرایط مرخصی استحقاقی سالانه چیست؟</div>
+            <div class="ms-auto max-w-[82%] rounded-2xl rounded-br-md bg-primary px-3.5 py-2.5 text-[0.78rem] leading-relaxed text-white">{c.canvas.question}</div>
             <div class="max-w-[88%] rounded-2xl rounded-bl-md border border-line bg-white/90 px-3.5 py-3">
-              <p class="m-0 text-[0.76rem] leading-[1.9] text-ink-soft">پاسخ مبتنی بر دانش سازمانی، همراه با استناد به منابع داخلی و امکان بررسی توسط کاربر.</p>
-              <div class="mt-2 flex flex-wrap gap-1.5"><span class="chip chip-primary !text-[0.6rem]">[۱] آیین‌نامه</span><span class="chip chip-primary !text-[0.6rem]">[۲] بخشنامه</span></div>
+              <p class="m-0 text-[0.76rem] leading-[1.9] text-ink-soft">{c.canvas.annotation}</p>
+              <div class="mt-2 flex flex-wrap gap-1.5"><span class="chip chip-primary !text-[0.6rem]">{c.canvas.tags[0]}</span><span class="chip chip-primary !text-[0.6rem]">{c.canvas.tags[1]}</span></div>
             </div>
           </div>
           <div class="hidden flex-col gap-2 rounded-2xl border border-line bg-white/80 p-3 sm:flex">
-            <span class="text-[0.58rem] font-semibold tracking-[0.16em] text-ink-faint uppercase">Sources</span>
+            <span class="text-[0.58rem] font-semibold tracking-[0.16em] text-ink-faint uppercase">{c.canvas.sources}</span>
             {[1, 2, 3].map((n) => <span class="rounded-xl border border-line bg-bg/70 p-2"><span class="block h-1.5 w-12 rounded-full bg-ink/20"></span><span class="mt-1.5 block h-1 w-8 rounded-full bg-ink/10"></span></span>)}
-            <span class="mt-auto flex items-center gap-1.5 text-[0.62rem] text-ink-faint"><span class="mock-blink size-1.5 rounded-full bg-success"></span>متصل</span>
+            <span class="mt-auto flex items-center gap-1.5 text-[0.62rem] text-ink-faint"><span class="mock-blink size-1.5 rounded-full bg-success"></span>{c.canvas.connected}</span>
           </div>
         </div>
       )}
@@ -89,11 +95,11 @@ const bars = [42, 58, 34, 72, 48, 86, 54, 66, 38, 78, 60, 46];
       {variant === 'report' && (
         <div class="relative flex min-h-[15rem] flex-col gap-3">
           <div class="flex items-center gap-2">
-            <div><p class="m-0 text-sm font-extrabold text-ink">گزارش تحلیلی سازمان</p><p class="m-0 mt-1 text-[0.72rem] text-ink-faint">ISDS InsightAI / گزارش تحلیلی</p></div>
+            <div><p class="m-0 text-sm font-extrabold text-ink">{c.report.title}</p><p class="m-0 mt-1 text-[0.72rem] text-ink-faint">{c.report.subtitle}</p></div>
             <span class="ms-auto flex gap-1">{[1, 2, 3].map((n) => <span class={`h-5 w-10 rounded-lg border ${n === 1 ? 'border-primary/40 bg-primary/10' : 'border-line'}`}></span>)}</span>
           </div>
           <div class="grid grid-cols-4 gap-2">
-            {[['۳۲٪', 'رشد'], ['۱٫۴M', 'رکورد'], ['۸۶', 'شاخص'], ['۱۲', 'هشدار']].map(([v, l]) => (
+            {c.report.metrics.map(([v, l]) => (
               <div class="rounded-2xl border border-line bg-white/85 px-3 py-2"><p class="m-0 font-latin text-sm font-extrabold text-ink">{v}</p><p class="m-0 mt-0.5 text-[0.6rem] text-ink-faint">{l}</p></div>
             ))}
           </div>
@@ -105,8 +111,8 @@ const bars = [42, 58, 34, 72, 48, 86, 54, 66, 38, 78, 60, 46];
             </svg>
           </div>
           <div class="grid gap-1.5">
-            {['درآمد عملیاتی', 'هزینه جذب', 'نرخ نگه‌داشت'].map((l, i) => (
-              <div class="flex items-center gap-2 rounded-xl border border-line bg-white/80 px-3 py-2 text-[0.7rem] text-ink-soft"><span class="size-1.5 rounded-full bg-gradient-to-br from-primary to-cyan"></span>{l}<span class="ms-auto font-latin text-ink">{['۱۲٪', '۴٪', '۹۱٪'][i]}</span></div>
+            {c.report.legend.map((l, i) => (
+              <div class="flex items-center gap-2 rounded-xl border border-line bg-white/80 px-3 py-2 text-[0.7rem] text-ink-soft"><span class="size-1.5 rounded-full bg-gradient-to-br from-primary to-cyan"></span>{l}<span class="ms-auto font-latin text-ink">{c.report.values[i]}</span></div>
             ))}
           </div>
         </div>

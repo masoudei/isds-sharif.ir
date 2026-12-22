@@ -3,22 +3,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ServicesShowcase from '../components/ServicesShowcase.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ContactCta from '../components/sections/home/ContactCta.astro';
-import { services } from '../data/site';
 import Icon from '../components/Icon.astro';
+import { getLocaleFromPath, localizePath } from '../i18n/config';
+import { pt } from '../i18n/pages';
+import { getContent } from '../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { services } = getContent(lang);
 
 const rows = [
-  ['شروع همکاری', '—', 'نیازسنجی و امکان‌سنجی'],
-  ['معماری و طراحی', 'طراحی اختصاصی', 'طراحی معماری راهکار'],
-  ['ساخت و توسعه', 'ابزارهای پراکنده', 'توسعهٔ اختصاصی با استودیو و مدل‌ها'],
-  ['استقرار', 'وابسته به زیرساخت بیرونی', 'پیاده‌سازی در زیرساخت داخلی'],
-  ['دانش و بهره‌برداری', '—', 'آموزش و انتقال دانش فنی'],
+  [pt(lang, "شروع همکاری"), '—', pt(lang, "نیازسنجی و امکان‌سنجی")],
+  [pt(lang, "معماری و طراحی"), pt(lang, "طراحی اختصاصی"), pt(lang, "طراحی معماری راهکار")],
+  [pt(lang, "ساخت و توسعه"), pt(lang, "ابزارهای پراکنده"), pt(lang, "توسعهٔ اختصاصی با استودیو و مدل‌ها")],
+  [pt(lang, "استقرار"), pt(lang, "وابسته به زیرساخت بیرونی"), pt(lang, "پیاده‌سازی در زیرساخت داخلی")],
+  [pt(lang, "دانش و بهره‌برداری"), '—', pt(lang, "آموزش و انتقال دانش فنی")],
 ];
 ---
 
 <BaseLayout
   footerEdge={false}
-  title="خدمات و طرح‌ها — ISDS"
-  description="خدمات همکاری ISDS: از نیازسنجی و طراحی معماری تا استقرار در زیرساخت داخلی، آموزش و انتقال دانش فنی."
+  title={pt(lang, "خدمات و طرح‌ها — ISDS")}
+  description={pt(lang, "خدمات همکاری ISDS: از نیازسنجی و طراحی معماری تا استقرار در زیرساخت داخلی، آموزش و انتقال دانش فنی.")}
 >
   <section class="relative overflow-hidden border-b border-line bg-surface" data-section="isds-services-hero">
     <div class="aurora-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
@@ -28,27 +33,27 @@ const rows = [
 
     <div class="wrap relative pt-12 pb-14 lg:pt-16 lg:pb-20">
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line/80 pb-5">
-        <nav aria-label="مسیر صفحه">
+        <nav aria-label={pt(lang, "مسیر صفحه")}>
           <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-[0.74rem] text-ink-faint">
-            <li><a href="/" class="text-ink-soft no-underline transition-colors hover:text-primary">خانه</a></li>
+            <li><a href={L("/")} class="text-ink-soft no-underline transition-colors hover:text-primary">{pt(lang, "خانه")}</a></li>
             <li aria-hidden="true">/</li>
-            <li class="font-semibold text-ink">خدمات</li>
+            <li class="font-semibold text-ink">{pt(lang, "خدمات")}</li>
           </ol>
         </nav>
-        <span class="chip !text-[0.68rem]"><span class="mock-blink size-1.5 rounded-full bg-success" aria-hidden="true"></span>۶ حوزهٔ خدمت و همکاری</span>
+        <span class="chip !text-[0.68rem]"><span class="mock-blink size-1.5 rounded-full bg-success" aria-hidden="true"></span>{pt(lang, "۶ حوزهٔ خدمت و همکاری")}</span>
       </div>
 
       <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:items-center lg:gap-14">
         <div>
           <p class="eyebrow">Services &amp; Plans</p>
-          <h1 class="display display-lg mt-6 text-ink" data-enter data-stagger="hero">مدل همکاری، از نیازسنجی تا توانمندسازی.</h1>
-          <p class="lead mt-6 max-w-2xl" data-enter data-stagger="hero">مسیر همکاری گام‌به‌گام است: نیازسنجی، طراحی معماری، پیاده‌سازی، آموزش و توانمندسازی سازمان.</p>
+          <h1 class="display display-lg mt-6 text-ink" data-enter data-stagger="hero">{pt(lang, "مدل همکاری، از نیازسنجی تا توانمندسازی.")}</h1>
+          <p class="lead mt-6 max-w-2xl" data-enter data-stagger="hero">{pt(lang, "مسیر همکاری گام‌به‌گام است: نیازسنجی، طراحی معماری، پیاده‌سازی، آموزش و توانمندسازی سازمان.")}</p>
           <div class="mt-8 flex flex-wrap gap-3" data-enter data-stagger="hero">
-            <a href="/contact" class="btn btn-primary">درخواست جلسهٔ فنی<Icon name="arrow-left" /></a>
-            <a href="/products" class="btn btn-soft">مشاهدهٔ محصولات</a>
+            <a href={L("/contact")} class="btn btn-primary">{pt(lang, "درخواست جلسهٔ فنی")}<Icon name="arrow-left" /></a>
+            <a href={L("/products")} class="btn btn-soft">{pt(lang, "مشاهدهٔ محصولات")}</a>
           </div>
           <dl class="m-0 mt-9 grid grid-cols-3 gap-3" data-enter data-stagger="hero">
-            {[['۶', 'حوزهٔ خدمت و همکاری'], ['RAG', 'دانش سازمانی'], ['API', 'دسترسی یکپارچه']].map(([value, label]) => (
+            {[[pt(lang, '۶'), pt(lang, "حوزهٔ خدمت و همکاری")], ['RAG', pt(lang, "دانش سازمانی")], ['API', pt(lang, "دسترسی یکپارچه")]].map(([value, label]) => (
               <div class="rounded-2xl border border-line bg-white/75 p-4 backdrop-blur-sm">
                 <dd class="stat-value text-ink">{value}</dd>
                 <dt class="mt-2 text-[0.74rem] leading-relaxed text-ink-soft">{label}</dt>
@@ -65,17 +70,17 @@ const rows = [
 
   <section class="section bg-bg" data-section="isds-services-grid">
     <div class="wrap">
-      <SectionHead label="Service catalogue" title="شش حوزهٔ خدمت و همکاری" lead="هر حوزه در قالب گام‌های روشن همکاری انجام می‌شود؛ از نیازسنجی تا استقرار، آموزش و بهبود مستمر." />
+      <SectionHead label="Service catalogue" title={pt(lang, "شش حوزهٔ خدمت و همکاری")} lead={pt(lang, "هر حوزه در قالب گام‌های روشن همکاری انجام می‌شود؛ از نیازسنجی تا استقرار، آموزش و بهبود مستمر.")} />
       <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {services.map((s, i) => (
-          <a href={`/services/${s.slug}`} class="feature-card no-underline" data-enter data-stagger="services">
+          <a href={L(`/services/${s.slug}`)} class="feature-card no-underline" data-enter data-stagger="services">
             <div class="flex items-start justify-between gap-4">
               <span class="icon-box"><span class="font-latin text-sm font-extrabold">0{i + 1}</span></span>
               <span class="chip chip-primary">{s.meta}</span>
             </div>
             <h2 class="m-0 mt-2 text-lg leading-relaxed font-extrabold text-ink">{s.title}</h2>
             <p class="body-copy m-0 flex-1">{s.summary}</p>
-            <span class="link-arrow mt-2">دامنه و تعهدات<Icon name="arrow-left" /></span>
+            <span class="link-arrow mt-2">{pt(lang, "دامنه و تعهدات")}<Icon name="arrow-left" /></span>
           </a>
         ))}
       </div>
@@ -84,15 +89,15 @@ const rows = [
 
   <section class="section bg-surface" data-section="isds-services-sla">
     <div class="wrap">
-      <SectionHead label="Managed vs self-run" title="مدل همکاری ISDS" lead="در مدل همکاری ISDS، تیم مرکز از نیازسنجی و طراحی معماری تا استقرار، آموزش و انتقال دانش فنی همراه سازمان است." />
+      <SectionHead label="Managed vs self-run" title={pt(lang, "مدل همکاری ISDS")} lead={pt(lang, "در مدل همکاری ISDS، تیم مرکز از نیازسنجی و طراحی معماری تا استقرار، آموزش و انتقال دانش فنی همراه سازمان است.")} />
       <div class="card mt-10 overflow-x-auto !rounded-2xl">
         <table class="w-full min-w-[36rem] border-collapse text-start text-sm leading-relaxed">
-          <caption class="sr-only">مقایسهٔ رویکرد پایه با همکاری ISDS</caption>
+          <caption class="sr-only">{pt(lang, "مقایسهٔ رویکرد پایه با همکاری ISDS")}</caption>
           <thead class="bg-bg">
             <tr>
-              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">موضوع</th>
-              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-faint">رویکرد پایه</th>
-              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-primary">همکاری با ISDS</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">{pt(lang, "موضوع")}</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-faint">{pt(lang, "رویکرد پایه")}</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-primary">{pt(lang, "همکاری با ISDS")}</th>
             </tr>
           </thead>
           <tbody>

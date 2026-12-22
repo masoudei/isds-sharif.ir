@@ -1,5 +1,5 @@
 const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
-const toFa = (value: number) => String(value).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
+const toFa = (value: number) => document.documentElement.lang === 'en' ? String(value) : String(value).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
 
 function init(root: HTMLElement) {
   const list = document.querySelector<HTMLElement>(root.dataset.filter ?? '');

@@ -3,6 +3,8 @@ import '../styles/global.css';
 import '../styles/visual-rich.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { LOCALE_META, getLocaleFromUrl, localeAlternates } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -10,39 +12,44 @@ interface Props {
   noindex?: boolean;
   footerEdge?: boolean;
   navTheme?: 'dark' | 'light';
+  lang?: 'fa' | 'en';
 }
 
-const { title, description, noindex = false } = Astro.props;
-const SITE_NAME = 'مرکز سیستم‌های اطلاعات و علوم داده شریف';
+const { title, description, noindex = false, lang: langProp } = Astro.props;
+const lang = langProp ?? getLocaleFromUrl(Astro.url);
+const meta = LOCALE_META[lang];
+const ui = getUi(lang);
+const SITE_NAME = ui.site.name;
 const canonical = new URL(Astro.url.pathname, 'https://isds-sharif.ir').href;
+const alternates = localeAlternates(Astro.url.pathname);
 const ogImage = 'https://isds-sharif.ir/og-default.png';
+const skipLabel = lang === 'fa' ? 'پرش به محتوای اصلی' : 'Skip to main content';
 ---
 
 <!doctype html>
-<html lang="fa" dir="rtl" data-smooth-scroll="true">
+<html lang={meta.htmlLang} dir={meta.dir} data-smooth-scroll="true">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Medium.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Bold.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Heavy.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Fat.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fa" href={`https://isds-sharif.ir${alternates.fa}`} />
+    <link rel="alternate" hreflang="en" href={`https://isds-sharif.ir${alternates.en}`} />
+    <link rel="alternate" hreflang="x-default" href={`https://isds-sharif.ir${alternates.fa}`} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8fd" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07162f" />
+    <meta name="theme-color" content="#f6f8fd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07162f" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:locale" content={ui.site.ogLocale} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -52,36 +59,31 @@ const ogImage = 'https://isds-sharif.ir/og-default.png';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={SITE_NAME} />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: SITE_NAME,
-        alternateName: 'ISDS',
-        description,
-        url: 'https://isds-sharif.ir/',
-      })}
-    />
-    <script>
-      import '../scripts/smooth-scroll';
-      import '../scripts/section-motion';
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      description,
+      url: canonical,
+      inLanguage: meta.htmlLang,
+    })} />
   </head>
   <body class="flex min-h-dvh flex-col bg-bg text-ink antialiased">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[300] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[999] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white"
     >
-      رفتن به محتوای اصلی
+      {skipLabel}
     </a>
-    <SiteHeader />
+    <SiteHeader lang={lang} />
     <canvas class="asciify-canvas" data-asciify aria-hidden="true"></canvas>
     <main id="main" tabindex="-1" class="relative flex-1 outline-none">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter lang={lang} />
     <script>
+      import '../scripts/smooth-scroll';
+      import '../scripts/section-motion';
       import '../scripts/asciify';
     </script>
   </body>

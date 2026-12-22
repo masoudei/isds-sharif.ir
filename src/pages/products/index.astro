@@ -4,36 +4,41 @@ import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { products } from '../../data/site';
+import { getLocaleFromPath, localizePath } from '../../i18n/config';
+import { pt } from '../../i18n/pages';
+import { getContent } from '../../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { products } = getContent(lang);
 
 const layers = [
-  ['۰۱', 'سکوی یکپارچه و زیرساخت', 'سکوی یکپارچه هوش مصنوعی سازمانی', 'مدیریت داده، منابع پردازشی، امنیت و استقرار در زیرساخت سازمان.'],
-  ['۰۲', 'مدل‌ها و سرویس‌ها', 'مدل‌ها و سرویس‌های هوش مصنوعی', 'دسترسی یکپارچه به مدل‌های زبانی و سرویس‌های گفتار از طریق API.'],
-  ['۰۳', 'توسعه و پردازش', 'محیط توسعه و پردازش', 'نوت‌بوک، کد و منابع GPU/CPU در محیطی یکپارچه و تحت وب.'],
-  ['۰۴', 'اپلیکیشن‌های هوشمند', 'استودیو اپلیکیشن‌های هوشمند', 'طراحی بدون‌کد، اتصال به دانش سازمان و انتشار دستیارها و جریان‌های کاری.'],
+  [pt(lang, "۰۱"), pt(lang, "سکوی یکپارچه و زیرساخت"), pt(lang, "سکوی یکپارچه هوش مصنوعی سازمانی"), pt(lang, "مدیریت داده، منابع پردازشی، امنیت و استقرار در زیرساخت سازمان.")],
+  [pt(lang, "۰۲"), pt(lang, "مدل‌ها و سرویس‌ها"), pt(lang, "مدل‌ها و سرویس‌های هوش مصنوعی"), pt(lang, "دسترسی یکپارچه به مدل‌های زبانی و سرویس‌های گفتار از طریق API.")],
+  [pt(lang, "۰۳"), pt(lang, "توسعه و پردازش"), pt(lang, "محیط توسعه و پردازش"), pt(lang, "نوت‌بوک، کد و منابع GPU/CPU در محیطی یکپارچه و تحت وب.")],
+  [pt(lang, "۰۴"), pt(lang, "اپلیکیشن‌های هوشمند"), pt(lang, "استودیو اپلیکیشن‌های هوشمند"), pt(lang, "طراحی بدون‌کد، اتصال به دانش سازمان و انتشار دستیارها و جریان‌های کاری.")],
 ];
 ---
 
 <BaseLayout
   footerEdge={false}
-  title="محصولات — ISDS"
-  description="ماژول‌ها و محصولات سکوی یکپارچه هوش مصنوعی سازمانی شریف: محیط توسعه و پردازش، مدل‌ها و سرویس‌ها، استودیوی اپلیکیشن‌های هوشمند، دستیارهای هوشمند و خود سکوی یکپارچه."
+  title={pt(lang, "محصولات — ISDS")}
+  description={pt(lang, "ماژول‌ها و محصولات سکوی یکپارچه هوش مصنوعی سازمانی شریف: محیط توسعه و پردازش، مدل‌ها و سرویس‌ها، استودیوی اپلیکیشن‌های هوشمند، دستیارهای هوشمند و خود سکوی یکپارچه.")}
 >
   <PageHero
     label="Products"
-    title="یک سکو، ماژول‌های یکپارچه"
-    lead="ماژول‌های سکوی هوش مصنوعی شریف جدا از هم نیستند: داده، دانش و منابع پردازشی سازمان یک بار در سکوی یکپارچه سازمان‌دهی می‌شود و در همهٔ بخش‌ها — از توسعه و مدل‌ها تا استودیو و دستیارها — قابل استفاده است."
-    stats={[['۵', 'ماژول و محصول سکوی هوشمند'], ['۱', 'سکوی یکپارچه'], ['RAG', 'دانش سازمانی'], ['API', 'دسترسی یکپارچه']]}
-    primary={['درخواست دمو', '/contact']}
-    secondary={['مقایسهٔ محصولات', '#compare']}
+    title={pt(lang, "یک سکو، ماژول‌های یکپارچه")}
+    lead={pt(lang, "ماژول‌های سکوی هوش مصنوعی شریف جدا از هم نیستند: داده، دانش و منابع پردازشی سازمان یک بار در سکوی یکپارچه سازمان‌دهی می‌شود و در همهٔ بخش‌ها — از توسعه و مدل‌ها تا استودیو و دستیارها — قابل استفاده است.")}
+    stats={[[pt(lang, '۵'), pt(lang, "ماژول و محصول سکوی هوشمند")], [pt(lang, '۱'), pt(lang, "سکوی یکپارچه")], ['RAG', pt(lang, "دانش سازمانی")], ['API', pt(lang, "دسترسی یکپارچه")]]}
+    primary={[pt(lang, "درخواست دمو"), L('/contact')]}
+    secondary={[pt(lang, "مقایسهٔ محصولات"), '#compare']}
   />
 
   <section class="section bg-bg" data-section="isds-product-grid">
     <div class="wrap">
-      <SectionHead label="Catalogue" title="انتخاب از کجا شروع می‌شود؟" lead="با مسئله شروع کنید، نه با محصول. اگر پرسش کاربر است، دستیار؛ اگر داده است، تحلیل؛ اگر هر دو، پلتفرم." />
+      <SectionHead label="Catalogue" title={pt(lang, "انتخاب از کجا شروع می‌شود؟")} lead={pt(lang, "با مسئله شروع کنید، نه با محصول. اگر پرسش کاربر است، دستیار؛ اگر داده است، تحلیل؛ اگر هر دو، پلتفرم.")} />
       <div class="mt-10 grid gap-4 sm:grid-cols-2">
         {products.map((p, i) => (
-          <a href={`/products/${p.slug}`} class="feature-card no-underline" data-enter data-stagger="catalog">
+          <a href={L(`/products/${p.slug}`)} class="feature-card no-underline" data-enter data-stagger="catalog">
             <div class="flex items-start justify-between gap-4">
               <span class="icon-box"><Icon name={p.icon} size={20} /></span>
               <span class="font-latin text-[0.68rem] font-bold text-ink-faint">Product / 0{i + 1}</span>
@@ -43,7 +48,7 @@ const layers = [
             <p class="body-copy m-0 flex-1">{p.tagline}</p>
             <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
               <ul class="m-0 flex list-none flex-wrap gap-2 p-0">{p.tags.map((t) => <li class="chip">{t}</li>)}</ul>
-              <span class="link-arrow">جزئیات محصول<Icon name="arrow-left" /></span>
+              <span class="link-arrow">{pt(lang, "جزئیات محصول")}<Icon name="arrow-left" /></span>
             </div>
           </a>
         ))}
@@ -53,7 +58,7 @@ const layers = [
 
   <section class="section bg-surface" data-section="isds-product-architecture">
     <div class="wrap">
-      <SectionHead label="Architecture" title="ماژول‌ها روی یک سکوی یکپارچه" />
+      <SectionHead label="Architecture" title={pt(lang, "ماژول‌ها روی یک سکوی یکپارچه")} />
       <ol class="m-0 mt-10 grid list-none gap-3 p-0">
         {layers.map(([n, title, product, text]) => (
           <li class="card flex flex-wrap items-center gap-4 p-5 !rounded-2xl !shadow-none transition-colors hover:border-primary/30" data-enter data-stagger="layers">
@@ -69,20 +74,20 @@ const layers = [
 
   <section id="compare" class="section bg-bg" data-section="isds-product-compare">
     <div class="wrap">
-      <SectionHead label="Compare" title="کدام محصول برای کدام مسئله" />
+      <SectionHead label="Compare" title={pt(lang, "کدام محصول برای کدام مسئله")} />
       <div class="card mt-10 overflow-x-auto !rounded-2xl">
         <table class="w-full min-w-[42rem] border-collapse text-start text-sm leading-relaxed">
-          <caption class="sr-only">مقایسهٔ محصولات ISDS</caption>
+          <caption class="sr-only">{pt(lang, "مقایسهٔ محصولات ISDS")}</caption>
           <thead class="bg-surface">
             <tr>
-              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">محصول</th>
-              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">کاربر اصلی</th>
-              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">مسئله‌ای که حل می‌کند</th>
-              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-primary">نقطهٔ شروع</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">{pt(lang, "محصول")}</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">{pt(lang, "کاربر اصلی")}</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-ink-soft">{pt(lang, "مسئله‌ای که حل می‌کند")}</th>
+              <th scope="col" class="px-5 py-4 text-start text-xs font-semibold text-primary">{pt(lang, "نقطهٔ شروع")}</th>
             </tr>
           </thead>
           <tbody>
-            {[['محیط توسعه و پردازش', 'تیم‌های فنی و توسعه', 'پراکندگی محیط توسعه و منابع پردازشی', 'راه‌اندازی محیط و تخصیص منابع'], ['مدل‌ها و سرویس‌های هوش مصنوعی', 'تیم‌های محصول و داده', 'دسترسی پراکنده به مدل‌ها و رابط‌های برنامه‌نویسی', 'اتصال به درگاه یکپارچهٔ مدل‌ها'], ['استودیو اپلیکیشن‌های هوشمند', 'کارشناسان و تیم‌های محصول', 'ساخت کند و پرهزینهٔ اپلیکیشن‌های هوشمند', 'طراحی بدون‌کد یک اپلیکیشن یا جریان کاری'], ['دستیارها و عامل‌های هوشمند', 'کاربران و واحدهای سازمانی', 'پاسخ‌های بی‌ارجاع و دانش پراکنده', 'اتصال یک منبع دانش سازمانی'], ['سکوی یکپارچه هوش مصنوعی سازمانی', 'مدیریت فناوری و معماری سازمان', 'جزیره‌های داده و ابزارهای ناهمگون', 'ترسیم معماری و آغاز با یک ماژول']].map(([name, user, problem, start]) => (
+            {[[pt(lang, "محیط توسعه و پردازش"), pt(lang, "تیم‌های فنی و توسعه"), pt(lang, "پراکندگی محیط توسعه و منابع پردازشی"), pt(lang, "راه‌اندازی محیط و تخصیص منابع")], [pt(lang, "مدل‌ها و سرویس‌های هوش مصنوعی"), pt(lang, "تیم‌های محصول و داده"), pt(lang, "دسترسی پراکنده به مدل‌ها و رابط‌های برنامه‌نویسی"), pt(lang, "اتصال به درگاه یکپارچهٔ مدل‌ها")], [pt(lang, "استودیو اپلیکیشن‌های هوشمند"), pt(lang, "کارشناسان و تیم‌های محصول"), pt(lang, "ساخت کند و پرهزینهٔ اپلیکیشن‌های هوشمند"), pt(lang, "طراحی بدون‌کد یک اپلیکیشن یا جریان کاری")], [pt(lang, "دستیارها و عامل‌های هوشمند"), pt(lang, "کاربران و واحدهای سازمانی"), pt(lang, "پاسخ‌های بی‌ارجاع و دانش پراکنده"), pt(lang, "اتصال یک منبع دانش سازمانی")], [pt(lang, "سکوی یکپارچه هوش مصنوعی سازمانی"), pt(lang, "مدیریت فناوری و معماری سازمان"), pt(lang, "جزیره‌های داده و ابزارهای ناهمگون"), pt(lang, "ترسیم معماری و آغاز با یک ماژول")]].map(([name, user, problem, start]) => (
               <tr class="border-t border-line">
                 <th scope="row" class="px-5 py-4 text-start font-latin font-bold text-ink"><span dir="ltr">{name}</span></th>
                 <td class="px-5 py-4 text-ink-soft">{user}</td>
@@ -96,5 +101,5 @@ const layers = [
     </div>
   </section>
 
-  <CtaBand title="محصول را روی مسئلهٔ خودتان ببینید." lead="در یک جلسهٔ فنی، دامنهٔ داده، الزامات امنیتی و مسیر رسیدن به نخستین نسخهٔ عملیاتی را مرور می‌کنیم." primary={['درخواست جلسهٔ فنی', '/contact']} secondary={['مشاهدهٔ خدمات', '/services']} />
+  <CtaBand title={pt(lang, "محصول را روی مسئلهٔ خودتان ببینید.")} lead={pt(lang, "در یک جلسهٔ فنی، دامنهٔ داده، الزامات امنیتی و مسیر رسیدن به نخستین نسخهٔ عملیاتی را مرور می‌کنیم.")} primary={[pt(lang, "درخواست جلسهٔ فنی"), '/contact']} secondary={[pt(lang, "مشاهدهٔ خدمات"), '/services']} />
 </BaseLayout>

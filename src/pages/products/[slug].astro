@@ -5,41 +5,46 @@ import SectionHead from '../../components/SectionHead.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Showcase from '../../components/Showcase.astro';
-import { products } from '../../data/site';
 import Icon from '../../components/Icon.astro';
+import { getLocaleFromPath, localizePath } from '../../i18n/config';
+import { pt } from '../../i18n/pages';
+import { getContent } from '../../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { products } = getContent(lang);
 
 export function getStaticPaths() {
-  return products
+  return getContent('fa').products
     .filter((p) => p.slug !== 'jana')
-    .map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+    .map((p) => ({ params: { slug: p.slug } }));
 }
-const { product: p } = Astro.props;
+const p = products.find((item) => item.slug === Astro.params.slug)!;
 const related = products.filter((x) => x.slug !== p.slug).slice(0, 2);
 const variants = ['console', 'canvas', 'report'] as const;
 const tourCopy = [
   {
-    eyebrow: 'پرسش از داده',
-    title: 'بپرس، بررسی کن، تصمیم بگیر',
-    desc: 'پرسش را به زبان ساده بنویسید؛ جانا پاسخ را با توضیح، جدول و پرس‌وجوی ساخت‌یافته (SQL) قابل بررسی برمی‌گرداند تا مسیر رسیدن به هر عدد روشن باشد.',
-    points: ['پرسش فارسی و انگلیسی', 'پرس‌وجوی قابل راستی‌آزمایی', 'نمودار و جدول تعاملی'],
+    eyebrow: pt(lang, "پرسش از داده"),
+    title: pt(lang, "بپرس، بررسی کن، تصمیم بگیر"),
+    desc: pt(lang, "پرسش را به زبان ساده بنویسید؛ جانا پاسخ را با توضیح، جدول و پرس‌وجوی ساخت‌یافته (SQL) قابل بررسی برمی‌گرداند تا مسیر رسیدن به هر عدد روشن باشد."),
+    points: [pt(lang, "پرسش فارسی و انگلیسی"), pt(lang, "پرس‌وجوی قابل راستی‌آزمایی"), pt(lang, "نمودار و جدول تعاملی")],
   },
   {
-    eyebrow: 'داشبورد تحلیلی',
-    title: 'داستان داده را در یک نگاه ببینید',
-    desc: 'شاخص‌های کلیدی، روند فروش، سهم کانال‌ها و آخرین رخدادها را در یک نمای واحد دنبال کنید و داشبورد را با کمک هوش مصنوعی کامل و به‌روز نگه دارید.',
-    points: ['ویجت‌های آماده و قابل شخصی‌سازی', 'ساخت داشبورد با کمک هوش مصنوعی', 'نمای یکپارچه از عملکرد کسب‌وکار'],
+    eyebrow: pt(lang, "داشبورد تحلیلی"),
+    title: pt(lang, "داستان داده را در یک نگاه ببینید"),
+    desc: pt(lang, "شاخص‌های کلیدی، روند فروش، سهم کانال‌ها و آخرین رخدادها را در یک نمای واحد دنبال کنید و داشبورد را با کمک هوش مصنوعی کامل و به‌روز نگه دارید."),
+    points: [pt(lang, "ویجت‌های آماده و قابل شخصی‌سازی"), pt(lang, "ساخت داشبورد با کمک هوش مصنوعی"), pt(lang, "نمای یکپارچه از عملکرد کسب‌وکار")],
   },
   {
-    eyebrow: 'پایش شاخص‌ها',
-    title: 'از هدف‌گذاری تا اقدام به‌موقع',
-    desc: 'برای هر شاخص تعریف واحد، هدف و وضعیت را مشخص کنید؛ انحراف‌ها را زودتر ببینید، علت را پیدا کنید و از هشدار به اقدام برسید.',
-    points: ['مخزن شاخص‌های سازمانی', 'هشدار انحراف از هدف', 'پیوند مستقیم بینش به اقدام'],
+    eyebrow: pt(lang, "پایش شاخص‌ها"),
+    title: pt(lang, "از هدف‌گذاری تا اقدام به‌موقع"),
+    desc: pt(lang, "برای هر شاخص تعریف واحد، هدف و وضعیت را مشخص کنید؛ انحراف‌ها را زودتر ببینید، علت را پیدا کنید و از هشدار به اقدام برسید."),
+    points: [pt(lang, "مخزن شاخص‌های سازمانی"), pt(lang, "هشدار انحراف از هدف"), pt(lang, "پیوند مستقیم بینش به اقدام")],
   },
   {
-    eyebrow: 'منابع داده',
-    title: 'همهٔ داده‌ها، در یک نقطهٔ کنترل‌شده',
-    desc: 'فایل‌ها، پایگاه‌داده‌ها و اتصال‌های سازمانی را با پروتکل زمینهٔ مدل (MCP) وصل کنید؛ ساختار، کیفیت و دسترسی داده را یک‌جا مدیریت کنید.',
-    points: ['اتصال به انواع فایل و پایگاه‌داده', 'کنترل دسترسی و حکمرانی داده', 'آماده‌سازی سریع برای تحلیل'],
+    eyebrow: pt(lang, "منابع داده"),
+    title: pt(lang, "همهٔ داده‌ها، در یک نقطهٔ کنترل‌شده"),
+    desc: pt(lang, "فایل‌ها، پایگاه‌داده‌ها و اتصال‌های سازمانی را با پروتکل زمینهٔ مدل (MCP) وصل کنید؛ ساختار، کیفیت و دسترسی داده را یک‌جا مدیریت کنید."),
+    points: [pt(lang, "اتصال به انواع فایل و پایگاه‌داده"), pt(lang, "کنترل دسترسی و حکمرانی داده"), pt(lang, "آماده‌سازی سریع برای تحلیل")],
   },
 ];
 const tour = p.shots?.map(([src, alt, caption], i) => ({
@@ -58,10 +63,10 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
     label={`Product / ${p.name}`}
     title={`${p.name} — ${p.fa}`}
     lead={p.tagline}
-    crumbs={[['خانه', '/'], ['محصولات', '/products'], [p.name, '']]}
+    crumbs={[[pt(lang, "خانه"), L('/')], [pt(lang, "محصولات"), L('/products')], [p.name, '']]}
     chips={p.tags}
-    primary={['درخواست دمو', '/contact']}
-    secondary={['همهٔ محصولات', '/products']}
+    primary={[pt(lang, "درخواست دمو"), L('/contact')]}
+    secondary={[pt(lang, "همهٔ محصولات"), L('/products')]}
   >
     <Fragment slot="showcase">
       {p.shots?.[0] ? (
@@ -87,18 +92,18 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
         <div class="product-overview-top">
           <div class="product-overview-copy">
             <div class="product-overview-label-row">
-              <span class="product-overview-label">نگاه کلی</span>
+              <span class="product-overview-label">{pt(lang, "نگاه کلی")}</span>
               <span class="product-overview-label-en" dir="ltr">Overview</span>
             </div>
-            <h2 class="product-overview-title">هوش تجاری، از پرسش تا تصمیم</h2>
+            <h2 class="product-overview-title">{pt(lang, "هوش تجاری، از پرسش تا تصمیم")}</h2>
             <p class="product-overview-summary">{p.summary}</p>
             <div class="product-overview-tags">
               {p.tags.map((tag) => <span>{tag}</span>)}
             </div>
           </div>
-          <aside class="product-overview-specs" aria-label={`مشخصات ${p.name}`}>
+          <aside class="product-overview-specs" aria-label={pt(lang, 'مشخصات ${p.name}', { 'p.name': p.name })}>
             <div class="product-overview-specs-head">
-              <span>مشخصات محصول</span>
+              <span>{pt(lang, "مشخصات محصول")}</span>
               <span dir="ltr">At a glance</span>
             </div>
             <dl>
@@ -132,9 +137,9 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
         <div class="product-tour-head" data-enter data-stagger="tour-head">
           <div>
             <p class="eyebrow">Product tour</p>
-            <h2 class="display display-sm mt-4 text-ink">نگاهی به داخل محصول</h2>
+            <h2 class="display display-sm mt-4 text-ink">{pt(lang, "نگاهی به داخل محصول")}</h2>
           </div>
-          <p class="product-tour-lead">چهار نمای واقعی از {p.name}؛ از پرسش و داشبورد تا شاخص و منابع داده. روی هر تصویر بزنید تا در اندازهٔ بزرگ ببینید.</p>
+          <p class="product-tour-lead">{pt(lang, "چهار نمای واقعی از {p.name}؛ از پرسش و داشبورد تا شاخص و منابع داده. روی هر تصویر بزنید تا در اندازهٔ بزرگ ببینید.", { 'p.name': p.name })}</p>
         </div>
         <div class="product-tour-list">
           {tour.map((item, i) => (
@@ -157,7 +162,7 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
                 data-lightbox-src={item.src}
                 data-lightbox-alt={item.alt}
                 data-lightbox-caption={item.caption}
-                aria-label={`نمایش بزرگ تصویر: ${item.title}`}
+                aria-label={pt(lang, 'نمایش بزرگ تصویر: ${item.title}', { 'item.title': item.title })}
               >
                 <span class="product-tour-pattern" aria-hidden="true"></span>
                 <span class="product-tour-shot">
@@ -165,7 +170,7 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
                 </span>
                 <span class="product-tour-expand">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-                  <span>نمایش بزرگ</span>
+                  <span>{pt(lang, "نمایش بزرگ")}</span>
                 </span>
               </button>
             </article>
@@ -175,9 +180,9 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
     </section>
   )}
 
-  <dialog id="product-lightbox" class="product-lightbox" dir="rtl" aria-label="نمایش بزرگ تصویر محصول">
+  <dialog id="product-lightbox" class="product-lightbox" dir="rtl" aria-label={pt(lang, "نمایش بزرگ تصویر محصول")}>
     <div class="product-lightbox-shell">
-      <button type="button" class="product-lightbox-close" aria-label="بستن نمایش بزرگ">×</button>
+      <button type="button" class="product-lightbox-close" aria-label={pt(lang, "بستن نمایش بزرگ")}>×</button>
       <figure>
         <img alt="" width="1200" height="936" />
         <figcaption></figcaption>
@@ -187,7 +192,7 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
 
   <section class="section bg-surface" data-section="isds-product-features">
     <div class="wrap">
-      <SectionHead label="Capabilities" title="چه چیزی داخل محصول است" lead={`قابلیت‌هایی که ${p.name} را از یک نمونهٔ آزمایشی جدا می‌کند.`} />
+      <SectionHead label="Capabilities" title={pt(lang, "چه چیزی داخل محصول است")} lead={pt(lang, 'قابلیت‌هایی که ${p.name} را از یک نمونهٔ آزمایشی جدا می‌کند.', { 'p.name': p.name })} />
       <div class="mt-10 grid gap-4 md:grid-cols-2">
         {p.features.map(([t, d], i) => (
           <article class="feature-card" data-enter data-stagger="features">
@@ -202,7 +207,7 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
 
   <section class="section bg-bg" data-section="isds-product-steps">
     <div class="wrap">
-      <SectionHead label="Deployment path" title="از اتصال تا انتشار" lead="چهار مرحلهٔ روشن؛ هر مرحله خروجی قابل بررسی دارد." />
+      <SectionHead label="Deployment path" title={pt(lang, "از اتصال تا انتشار")} lead={pt(lang, "چهار مرحلهٔ روشن؛ هر مرحله خروجی قابل بررسی دارد.")} />
       <ol class="m-0 mt-10 grid list-none gap-4 p-0 md:grid-cols-2 xl:grid-cols-4">
         {p.steps.map(([t, d], i) => (
           <li class="feature-card" data-enter data-stagger="steps">
@@ -219,8 +224,8 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
       <div class="lg:sticky lg:top-28 lg:self-start">
         <p class="eyebrow">FAQ</p>
-        <h2 class="display display-sm mt-5 text-ink">پرسش‌های متداول</h2>
-        <a href="/contact" class="link-arrow mt-5">پرسش دیگری دارید؟<Icon name="arrow-left" /></a>
+        <h2 class="display display-sm mt-5 text-ink">{pt(lang, "پرسش‌های متداول")}</h2>
+        <a href={L("/contact")} class="link-arrow mt-5">{pt(lang, "پرسش دیگری دارید؟")}<Icon name="arrow-left" /></a>
       </div>
       <FaqList items={p.faq} />
     </div>
@@ -228,10 +233,10 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
 
   <section class="section-tight bg-bg" data-section="isds-product-related">
     <div class="wrap">
-      <SectionHead label="Related" title="در همان مسیر" href="/products" hrefLabel="همهٔ محصولات" />
+      <SectionHead label="Related" title={pt(lang, "در همان مسیر")} href={"/products"} hrefLabel={pt(lang, "همهٔ محصولات")} />
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
         {related.map((r) => (
-          <a href={`/products/${r.slug}`} class="feature-card flex-row items-center justify-between no-underline" data-enter data-stagger="related">
+          <a href={L(`/products/${r.slug}`)} class="feature-card flex-row items-center justify-between no-underline" data-enter data-stagger="related">
             <span><span class="block font-latin text-base font-extrabold text-ink"><span dir="ltr">{r.name}</span></span><span class="mt-1 block text-sm text-ink-soft">{r.fa}</span></span>
             <Icon name="arrow-left" class="size-5 flex-none text-primary" />
           </a>
@@ -240,7 +245,7 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
     </div>
   </section>
 
-  <CtaBand title={`${p.name} را روی دادهٔ خودتان ببینید.`} lead="یک محیط آزمون با دادهٔ واقعی سازمان، بهترین راه برای تصمیم‌گیری است." primary={['درخواست محیط آزمون', '/contact']} secondary={['مشاهدهٔ خدمات', '/services']} />
+  <CtaBand title={pt(lang, '${p.name} را روی دادهٔ خودتان ببینید.', { 'p.name': p.name })} lead={pt(lang, "یک محیط آزمون با دادهٔ واقعی سازمان، بهترین راه برای تصمیم‌گیری است.")} primary={[pt(lang, "درخواست محیط آزمون"), '/contact']} secondary={[pt(lang, "مشاهدهٔ خدمات"), '/services']} />
 </BaseLayout>
 
 <script>

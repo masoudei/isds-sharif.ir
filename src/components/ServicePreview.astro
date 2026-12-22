@@ -1,18 +1,24 @@
 ---
+import { getLocaleFromUrl, type Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 interface Props {
   slug: string;
   class?: string;
   compact?: boolean;
+  lang?: Locale;
 }
 
 const { slug, class: cls = '', compact = false } = Astro.props;
+const lang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(lang);
+const sp = ui.servicePreview.strings;
 const meta: Record<string, { path: string; label: string }> = {
-  deployment: { path: 'isds / deploy / production', label: 'پیش‌نمایش استقرار پلتفرم در محیط سازمان' },
-  integration: { path: 'isds / data-pipeline / sync', label: 'پیش‌نمایش یکپارچه‌سازی سامانه‌ها و جریان داده' },
-  'assistant-build': { path: 'isds / nexus-studio / assistant', label: 'پیش‌نمایش دستیار سازمانی با ارجاع به منبع' },
-  'quality-assurance': { path: 'isds / quality / evaluation', label: 'پیش‌نمایش داشبورد ارزیابی، امنیت و حاکمیت داده' },
-  'managed-support': { path: 'isds / operations / support', label: 'پیش‌نمایش پشتیبانی و انتقال دانش فنی' },
-  training: { path: 'isds / academy / workshop', label: 'پیش‌نمایش کارگاه آموزشی و مسیر یادگیری' },
+  'deployment': { path: 'isds / deploy / production', label: ui.servicePreview.labels.deployment },
+  'integration': { path: 'isds / data-pipeline / sync', label: ui.servicePreview.labels.integration },
+  'assistant-build': { path: 'isds / nexus-studio / assistant', label: ui.servicePreview.labels['assistant-build'] },
+  'quality-assurance': { path: 'isds / quality / evaluation', label: ui.servicePreview.labels['quality-assurance'] },
+  'managed-support': { path: 'isds / operations / support', label: ui.servicePreview.labels['managed-support'] },
+  'training': { path: 'isds / academy / workshop', label: ui.servicePreview.labels.training },
 };
 const info = meta[slug] ?? meta.deployment;
 ---
@@ -21,25 +27,25 @@ const info = meta[slug] ?? meta.deployment;
   <div class="sp-top" dir="ltr">
     <span class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="sp-path">{info.path}</span>
-    <span class="sp-live"><i aria-hidden="true"></i>live</span>
+    <span class="sp-live"><i aria-hidden="true"></i>{sp.s96}</span>
   </div>
 
   {slug === 'deployment' && (
     <div class="sp-body sp-deploy">
       <div class="sp-deploy-head">
         <div>
-          <p class="sp-kicker">Environment / Production</p>
-          <p class="sp-h">استقرار کلاستر ISDS</p>
+          <p class="sp-kicker">{sp.s97}</p>
+          <p class="sp-h">{sp.s01}</p>
         </div>
-        <span class="sp-status sp-status-ok"><i></i>Healthy</span>
+        <span class="sp-status sp-status-ok"><i></i>{sp.s98}</span>
       </div>
       <div class="sp-deploy-grid">
         <div class="sp-phases">
           {[
-            ['۰۱', 'ممیزی محیط', 'done'],
-            ['۰۲', 'آماده‌سازی شبکه', 'done'],
-            ['۰۳', 'استقرار لایه‌ها', 'active'],
-            ['۰۴', 'آزمون پذیرش', 'next'],
+            [sp.s02, sp.s03, 'done'],
+            [sp.s04, sp.s05, 'done'],
+            [sp.s06, sp.s07, 'active'],
+            [sp.s08, sp.s09, 'next'],
           ].map(([n, t, state]) => (
             <div class={`sp-phase sp-phase-${state}`}>
               <span class="sp-phase-dot">{state === 'done' ? '✓' : n}</span>
@@ -48,16 +54,16 @@ const info = meta[slug] ?? meta.deployment;
           ))}
         </div>
         <div class="sp-terminal" dir="ltr">
-          <div class="sp-term-line"><span class="sp-dim">$</span> isds deploy --profile org</div>
-          <div class="sp-term-line sp-dim">→ validating k8s cluster ... <b>ok</b></div>
-          <div class="sp-term-line sp-dim">→ wiring object storage ... <b>ok</b></div>
-          <div class="sp-term-line sp-dim">→ applying security policy ... <b>ok</b></div>
-          <div class="sp-term-line sp-accent">→ platform rollout <span class="sp-progress"><i></i></span></div>
-          <div class="sp-term-line sp-success">✓ gateway ready · 4/6 services healthy</div>
+          <div class="sp-term-line"><span class="sp-dim">$</span> {sp.s99}</div>
+          <div class="sp-term-line sp-dim">{sp.s100} <b>{sp.s101}</b></div>
+          <div class="sp-term-line sp-dim">{sp.s102} <b>{sp.s101}</b></div>
+          <div class="sp-term-line sp-dim">{sp.s103} <b>{sp.s101}</b></div>
+          <div class="sp-term-line sp-accent">{sp.s104} <span class="sp-progress"><i></i></span></div>
+          <div class="sp-term-line sp-success">{sp.s105}</div>
         </div>
       </div>
       <div class="sp-nodes">
-        {[['ارزیابی', 'اجرا شده'], ['دانش سازمانی', 'در حال انتقال'], ['سامانه‌ها', 'یکپارچه'], ['مستندات', 'به‌روز']].map(([n, s], i) => (
+        {[[sp.s10, sp.s11], [sp.s12, sp.s13], [sp.s14, sp.s15], [sp.s16, sp.s17]].map(([n, s], i) => (
           <div class="sp-node" style={`--i:${i}`}><i></i><span>{n}</span><b>{s}</b></div>
         ))}
       </div>
@@ -68,14 +74,14 @@ const info = meta[slug] ?? meta.deployment;
     <div class="sp-body sp-integration">
       <div class="sp-deploy-head">
         <div>
-          <p class="sp-kicker">Data pipeline / Live flows</p>
-          <p class="sp-h">اتصال سامانه‌های سازمان</p>
+          <p class="sp-kicker">{sp.s106}</p>
+          <p class="sp-h">{sp.s18}</p>
         </div>
-        <span class="sp-status sp-status-ok"><i></i>Syncing</span>
+        <span class="sp-status sp-status-ok"><i></i>{sp.s107}</span>
       </div>
       <div class="sp-flow">
         <div class="sp-sources">
-          {[['ERP', '۴٫۲k رکورد'], ['CRM', '۱٫۸k رکورد'], ['PostgreSQL', 'stream'], ['File share', '۹۲ سند']].map(([n, s], i) => (
+          {[['ERP', sp.s19], ['CRM', sp.s20], ['PostgreSQL', 'stream'], ['File share', sp.s21]].map(([n, s], i) => (
             <div class="sp-source" style={`--i:${i}`}><span class="sp-source-ico"></span><span><b>{n}</b><small>{s}</small></span><i></i></div>
           ))}
         </div>
@@ -87,18 +93,18 @@ const info = meta[slug] ?? meta.deployment;
         </svg>
         <div class="sp-gateway">
           <span class="sp-gateway-ring"></span>
-          <span class="sp-gateway-core">API<br />Gateway</span>
+          <span class="sp-gateway-core">{sp.s108}<br />{sp.s109}</span>
           <span class="sp-gateway-pulse"></span>
         </div>
         <div class="sp-platform">
-          <div class="sp-platform-head"><span>ISDS Platform</span><b>Normalized</b></div>
-          {[['employee.updated', '۱٫۲k'], ['invoice.created', '۴۸۶'], ['doc.indexed', '۹۲'], ['ticket.synced', '۳۱۰']].map(([k, v], i) => (
+          <div class="sp-platform-head"><span>{sp.s110}</span><b>{sp.s111}</b></div>
+          {[['employee.updated', sp.s22], ['invoice.created', sp.s23], ['doc.indexed', sp.s24], ['ticket.synced', sp.s25]].map(([k, v], i) => (
             <div class="sp-feed-row" style={`--i:${i}`}><span class="sp-feed-dot"></span><span dir="ltr">{k}</span><b>{v}</b></div>
           ))}
         </div>
       </div>
       <div class="sp-foot-row">
-        <span>۱۲ اتصال فعال</span><span>میانگین تأخیر همگام‌سازی: <b>۲٫۴s</b></span><span class="sp-ok">۰ خطای بحرانی</span>
+        <span>{sp.s26}</span><span>{sp.s27} <b>{sp.s28}</b></span><span class="sp-ok">{sp.s29}</span>
       </div>
     </div>
   )}
@@ -107,27 +113,27 @@ const info = meta[slug] ?? meta.deployment;
     <div class="sp-body sp-assistant">
       <div class="sp-deploy-head">
         <div>
-          <p class="sp-kicker">Nexus Studio / Persian RAG</p>
-          <p class="sp-h">دستیار سازمانی روی دانش شما</p>
+          <p class="sp-kicker">{sp.s112}</p>
+          <p class="sp-h">{sp.s30}</p>
         </div>
-        <span class="sp-status sp-status-ok"><i></i>Online</span>
+        <span class="sp-status sp-status-ok"><i></i>{sp.s113}</span>
       </div>
       <div class="sp-chat-grid">
         <div class="sp-chat">
-          <div class="sp-bubble sp-user">شرایط مرخصی استحقاقی سالانه چیست؟</div>
+          <div class="sp-bubble sp-user">{sp.s31}</div>
           <div class="sp-bubble sp-assistant">
             <span class="sp-typing"><i></i><i></i><i></i></span>
-            <p>دانش فنی و مستندات در طول همکاری به تیم‌های سازمان منتقل می‌شود تا مسیر بهبود مستمر ادامه یابد.</p>
-            <div class="sp-cites"><span>[۱] آیین‌نامه</span><span>[۲] بخشنامه</span></div>
+            <p>{sp.s32}</p>
+            <div class="sp-cites"><span>{sp.s33}</span><span>{sp.s34}</span></div>
           </div>
-          <div class="sp-input"><span>پرسش بعدی دربارهٔ دانش سازمان…</span><i>↑</i></div>
+          <div class="sp-input"><span>{sp.s35}</span><i>↑</i></div>
         </div>
         <div class="sp-sources-panel">
-          <p class="sp-kicker">Sources / Retrieved</p>
-          {['آیین‌نامهٔ منابع انسانی', 'بخشنامهٔ مرخصی ۱۴۰۴', 'قرارداد کار سازمان'].map((s, i) => (
-            <div class="sp-source-card" style={`--i:${i}`}><span class="sp-source-file"></span><span><b>{s}</b><small>بند ۲۴ · relevance {94 - i * 7}%</small></span></div>
+          <p class="sp-kicker">{sp.s114}</p>
+          {[sp.s36, sp.s37, sp.s38].map((s, i) => (
+            <div class="sp-source-card" style={`--i:${i}`}><span class="sp-source-file"></span><span><b>{s}</b><small>{sp.s39} {94 - i * 7}%</small></span></div>
           ))}
-          <div class="sp-guard"><i></i>پاسخ با ارجاع به منبع</div>
+          <div class="sp-guard"><i></i>{sp.s40}</div>
         </div>
       </div>
     </div>
@@ -137,14 +143,14 @@ const info = meta[slug] ?? meta.deployment;
     <div class="sp-body sp-quality">
       <div class="sp-deploy-head">
         <div>
-          <p class="sp-kicker">Quality / Evaluation run</p>
-          <p class="sp-h">ارزیابی کیفیت دستیار سازمانی</p>
+          <p class="sp-kicker">{sp.s115}</p>
+          <p class="sp-h">{sp.s41}</p>
         </div>
-        <span class="sp-status sp-status-ok"><i></i>Run #۱۴۸</span>
+        <span class="sp-status sp-status-ok"><i></i>{sp.s42}</span>
       </div>
       <div class="sp-quality-grid">
         <div class="sp-kpis">
-          {[['دقت پاسخ', '۹۴٪', '94'], ['ارجاع‌پذیری', '۹۱٪', '91'], ['نرخ امتناع', '۴٪', '4']].map(([k, v, p], i) => (
+          {[[sp.s43, sp.s44, '94'], [sp.s45, sp.s46, '91'], [sp.s47, sp.s48, '4']].map(([k, v, p], i) => (
             <div class="sp-kpi" style={`--i:${i}`}>
               <div><span>{k}</span><b>{v}</b></div>
               <span class="sp-bar"><i style={`--p:${p}%`}></i></span>
@@ -156,12 +162,12 @@ const info = meta[slug] ?? meta.deployment;
             <circle cx="60" cy="60" r="48" class="sp-ring-bg"></circle>
             <circle cx="60" cy="60" r="48" class="sp-ring-val"></circle>
           </svg>
-          <div class="sp-ring-label"><b>۹۴٪</b><span>آمادهٔ انتشار</span></div>
+          <div class="sp-ring-label"><b>{sp.s44}</b><span>{sp.s49}</span></div>
         </div>
       </div>
       <div class="sp-review">
-        <div class="sp-review-head"><span>صف بازبینی انسانی</span><span>۲۴ نمونه · ۳ داور</span></div>
-        {[['پرسش مرزی ترکیب دو بند', 'داوری شد', 'ok'], ['ارجاع نادرست به منبع قدیمی', 'در حال بررسی', 'warn'], ['پرسش خارج از دامنهٔ دانش', 'امتناع صحیح', 'ok']].map(([q, s, t], i) => (
+        <div class="sp-review-head"><span>{sp.s50}</span><span>{sp.s51}</span></div>
+        {[[sp.s52, sp.s53, 'ok'], [sp.s54, sp.s55, 'warn'], [sp.s56, sp.s57, 'ok']].map(([q, s, t], i) => (
           <div class="sp-review-row" style={`--i:${i}`}><span class="sp-review-id">0{i + 1}</span><span class="sp-review-q">{q}</span><span class={`sp-tag sp-tag-${t}`}>{s}</span></div>
         ))}
       </div>
@@ -172,14 +178,14 @@ const info = meta[slug] ?? meta.deployment;
     <div class="sp-body sp-support">
       <div class="sp-deploy-head">
         <div>
-          <p class="sp-kicker">Operations / 24×7 monitoring</p>
-          <p class="sp-h">پایش پیوسته و پاسخ فعال</p>
+          <p class="sp-kicker">{sp.s116}</p>
+          <p class="sp-h">{sp.s58}</p>
         </div>
-        <span class="sp-status sp-status-ok"><i></i>پشتیبانی و انتقال دانش</span>
+        <span class="sp-status sp-status-ok"><i></i>{sp.s59}</span>
       </div>
       <div class="sp-support-grid">
         <div class="sp-graph-card">
-          <div class="sp-graph-head"><span>Latency <small>p95</small></span><b>۲۱۰ms</b></div>
+          <div class="sp-graph-head"><span>{sp.s117} <small>p95</small></span><b>{sp.s60}</b></div>
           <svg viewBox="0 0 240 86" class="sp-graph" fill="none" aria-hidden="true" preserveAspectRatio="none">
             {[22, 44, 66].map((y) => <line x1="0" y1={y} x2="240" y2={y} stroke="currentColor" stroke-opacity="0.08" />)}
             <path class="sp-graph-fill" d="M0 66 24 58 48 62 72 46 96 52 120 34 144 40 168 28 192 34 216 20 240 26V86H0Z"></path>
@@ -190,13 +196,13 @@ const info = meta[slug] ?? meta.deployment;
           </div>
         </div>
         <div class="sp-incidents">
-          <div class="sp-incidents-head"><span>Incident timeline</span><b>همه رفع شد</b></div>
-          {[['۰۹:۱۴', 'هشدار تأخیر صف پردازش', 'تشخیص خودکار'], ['۰۹:۱۵', 'افزایش ظرفیت خودکار', 'انجام شد'], ['۰۹:۱۸', 'تأخیر پایدار · ۱۹۰ms', 'بازگشت به وضعیت عادی']].map(([t, a, b], i) => (
+          <div class="sp-incidents-head"><span>{sp.s118}</span><b>{sp.s61}</b></div>
+          {[[sp.s62, sp.s63, sp.s64], [sp.s65, sp.s66, sp.s67], [sp.s68, sp.s69, sp.s70]].map(([t, a, b], i) => (
             <div class="sp-incident" style={`--i:${i}`}><span class="sp-incident-time">{t}</span><span><b>{a}</b><small>{b}</small></span><i></i></div>
           ))}
         </div>
       </div>
-      <div class="sp-foot-row"><span>دامنه: <b>گام‌به‌گام</b></span><span>آخرین بررسی: <b>۲ دقیقه پیش</b></span><span class="sp-ok">گزارش استقرار آماده</span></div>
+      <div class="sp-foot-row"><span>{sp.s71} <b>{sp.s72}</b></span><span>{sp.s73} <b>{sp.s74}</b></span><span class="sp-ok">{sp.s75}</span></div>
     </div>
   )}
 
@@ -204,28 +210,28 @@ const info = meta[slug] ?? meta.deployment;
     <div class="sp-body sp-training">
       <div class="sp-deploy-head">
         <div>
-          <p class="sp-kicker">ISDS Academy / دورهٔ آموزشی</p>
-          <p class="sp-h">کارگاه عملی روی دادهٔ سازمان</p>
+          <p class="sp-kicker">{sp.s76}</p>
+          <p class="sp-h">{sp.s77}</p>
         </div>
-        <span class="sp-status sp-status-ok"><i></i>In progress</span>
+        <span class="sp-status sp-status-ok"><i></i>{sp.s119}</span>
       </div>
       <div class="sp-training-grid">
         <div class="sp-sessions">
-          {[['جلسهٔ ۱', 'معماری RAG و اجزا', 'done'], ['جلسهٔ ۲', 'قطعه‌بندی سند فارسی', 'done'], ['جلسهٔ ۳', 'بازیابی ترکیبی', 'active'], ['جلسهٔ ۴', 'ارزیابی و ارجاع', 'next']].map(([s, t, state]) => (
-            <div class={`sp-session sp-session-${state}`}><span class="sp-session-mark">{state === 'done' ? '✓' : s}</span><span><b>{t}</b><small>{s} · ۴ ساعت</small></span></div>
+          {[[sp.s78, sp.s79, 'done'], [sp.s80, sp.s81, 'done'], [sp.s82, sp.s83, 'active'], [sp.s84, sp.s85, 'next']].map(([s, t, state]) => (
+            <div class={`sp-session sp-session-${state}`}><span class="sp-session-mark">{state === 'done' ? '✓' : s}</span><span><b>{t}</b><small>{s} {sp.s86}</small></span></div>
           ))}
         </div>
         <div class="sp-cert">
-          <div class="sp-cert-top"><span class="sp-cert-emblem">ISDS</span><span class="sp-cert-line"></span></div>
+          <div class="sp-cert-top"><span class="sp-cert-emblem">{sp.s120}</span><span class="sp-cert-line"></span></div>
           <div class="sp-cert-ring">
             <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" class="sp-ring-bg"></circle><circle cx="50" cy="50" r="40" class="sp-ring-val sp-ring-68"></circle></svg>
-            <b>۶۸٪</b>
+            <b>{sp.s87}</b>
           </div>
-          <p class="sp-cert-title">مسیر یادگیری</p>
-          <div class="sp-avatars"><i>م</i><i>ر</i><i>س</i><i>ن</i><span>+۱۶ نفر</span></div>
+          <p class="sp-cert-title">{sp.s88}</p>
+          <div class="sp-avatars"><i>{sp.s89}</i><i>{sp.s90}</i><i>{sp.s91}</i><i>{sp.s92}</i><span>{sp.s93}</span></div>
         </div>
       </div>
-      <div class="sp-foot-row"><span>خروجی: دستیار آزمایشی روی اسناد سازمان</span><span class="sp-ok">گواهی ISDS</span></div>
+      <div class="sp-foot-row"><span>{sp.s94}</span><span class="sp-ok">{sp.s95}</span></div>
     </div>
   )}
 </div>

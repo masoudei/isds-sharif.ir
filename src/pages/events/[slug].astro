@@ -3,35 +3,40 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { events } from '../../data/site';
 import Icon from '../../components/Icon.astro';
+import { getLocaleFromPath, localizePath } from '../../i18n/config';
+import { pt } from '../../i18n/pages';
+import { getContent } from '../../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { events } = getContent(lang);
 
 export function getStaticPaths() {
-  return events.map((e) => ({ params: { slug: e.slug }, props: { event: e } }));
+  return getContent('fa').events.map((e) => ({ params: { slug: e.slug } }));
 }
-const { event: e } = Astro.props;
+const e = events.find((item) => item.slug === Astro.params.slug)!;
 const initials = (name: string) => {
   const parts = name.trim().split(/\s+/);
   return `${parts[0]?.[0] ?? ''}${parts[parts.length - 1]?.[0] ?? ''}`.toUpperCase();
 };
-const facts: [string, string][] = [['تاریخ', e.date], ['ساعت', e.time], ['محل', e.place], ['قالب', e.format], ['ظرفیت', e.seats]];
+const facts: [string, string][] = [[pt(lang, "تاریخ"), e.date], [pt(lang, "ساعت"), e.time], [pt(lang, "محل"), e.place], [pt(lang, "قالب"), e.format], [pt(lang, "ظرفیت"), e.seats]];
 ---
 
-<BaseLayout footerEdge={false} title={`${e.title} — رویدادهای ISDS`} description={e.summary}>
+<BaseLayout footerEdge={false} title={pt(lang, '${e.title} — رویدادهای ISDS', { 'e.title': e.title })} description={e.summary}>
   <PageHero
     label={`Event / ${e.status === 'upcoming' ? 'Upcoming' : 'Archive'}`}
     title={e.title}
     lead={e.summary}
-    crumbs={[['خانه', '/'], ['رویدادها', '/events'], [e.title, '']]}
+    crumbs={[[pt(lang, "خانه"), L('/')], [pt(lang, "رویدادها"), L('/events')], [e.title, '']]}
     chips={[e.date, e.time, e.place]}
-    primary={e.status === 'upcoming' ? ['ثبت‌نام در رویداد', '/contact'] : ['درخواست دعوت‌نامه', '/contact']}
-    secondary={['تقویم رویدادها', '/events']}
+    primary={e.status === 'upcoming' ? [pt(lang, "ثبت‌نام در رویداد"), L('/contact')] : [pt(lang, "درخواست دعوت‌نامه"), L('/contact')]}
+    secondary={[pt(lang, "تقویم رویدادها"), L('/events')]}
   />
 
   <section class="section bg-bg" data-section="isds-event-detail">
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
       <div>
-        <SectionHead label="Agenda" title="برنامهٔ جلسات" lead="زمان‌بندی برای پرسش و گفت‌وگو باز است؛ هر بخش با جمع‌بندی کوتاه بسته می‌شود." />
+        <SectionHead label="Agenda" title={pt(lang, "برنامهٔ جلسات")} lead={pt(lang, "زمان‌بندی برای پرسش و گفت‌وگو باز است؛ هر بخش با جمع‌بندی کوتاه بسته می‌شود.")} />
         <ol class="m-0 mt-10 grid list-none gap-3 p-0">
           {e.agenda.map(([time, text], i) => (
             <li class="card flex items-start gap-4 p-5 !rounded-2xl !shadow-none" data-enter data-stagger="agenda">
@@ -48,14 +53,14 @@ const facts: [string, string][] = [['تاریخ', e.date], ['ساعت', e.time],
             <div class="border-b border-line py-4"><dt class="text-xs text-ink-faint">{k}</dt><dd class="m-0 mt-1.5 text-sm leading-relaxed font-bold text-ink">{v}</dd></div>
           ))}
         </dl>
-        <a href="/contact" class="btn btn-primary mt-6 w-full">{e.status === 'upcoming' ? 'ثبت‌نام' : 'دریافت گزارش رویداد'}<Icon name="arrow-left" /></a>
+        <a href={L("/contact")} class="btn btn-primary mt-6 w-full">{e.status === 'upcoming' ? pt(lang, "ثبت‌نام") : pt(lang, "دریافت گزارش رویداد")}<Icon name="arrow-left" /></a>
       </aside>
     </div>
   </section>
 
   <section class="section bg-surface" data-section="isds-event-speakers">
     <div class="wrap">
-      <SectionHead label="Speakers" title="سخنرانان" lead="کارشناسان دامنه از ISDS و دانشگاه شریف." />
+      <SectionHead label="Speakers" title={pt(lang, "سخنرانان")} lead={pt(lang, "کارشناسان دامنه از ISDS و دانشگاه شریف.")} />
       <ul class="m-0 mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {e.speakers.map(([name, role]) => (
           <li class="feature-card flex-row items-center" data-enter data-stagger="speakers">
@@ -67,5 +72,5 @@ const facts: [string, string][] = [['تاریخ', e.date], ['ساعت', e.time],
     </div>
   </section>
 
-  <CtaBand label="Next event" title="رویداد بعدی را از دست ندهید." lead="برنامهٔ رویدادهای فصل آینده به همراه ظرفیت هر کارگاه برای ثبت‌نام‌کنندگان ارسال می‌شود." primary={['دریافت برنامهٔ رویدادها', '/contact']} secondary={['همهٔ رویدادها', '/events']} />
+  <CtaBand label="Next event" title={pt(lang, "رویداد بعدی را از دست ندهید.")} lead={pt(lang, "برنامهٔ رویدادهای فصل آینده به همراه ظرفیت هر کارگاه برای ثبت‌نام‌کنندگان ارسال می‌شود.")} primary={[pt(lang, "دریافت برنامهٔ رویدادها"), '/contact']} secondary={[pt(lang, "همهٔ رویدادها"), '/events']} />
 </BaseLayout>

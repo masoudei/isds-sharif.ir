@@ -2,25 +2,29 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCta from '../components/sections/home/ContactCta.astro';
+import { getLocaleFromPath, localizePath } from '../i18n/config';
+import { pt } from '../i18n/pages';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
 
 const cases = [
-  { sector: 'بانک و بیمه', title: 'دستیار پاسخ‌گویی روی دانش سازمان', challenge: 'پاسخ به پرسش‌های مشتری از میان آیین‌نامه‌ها و بخشنامه‌های پراکنده، زمان‌بر و ناهمگون بود.', build: 'دستیار RAG روی اسناد فارسی با ارجاع به منبع، کنترل دسترسی نقش‌محور و ارجاع موارد حساس به کارشناس.', result: [['دانش سازمانی', 'پاسخ قابل استناد'], ['سازمان', 'استقرار داخلی']] },
-  { sector: 'صنعت و تولید', title: 'پایش پیش‌بینانهٔ خط تولید', challenge: 'توقف‌های برنامه‌ریزی‌نشده، ظرفیت تولید را بدون هشدار قبلی کاهش می‌داد.', build: 'اتصال دادهٔ حسگرها به مدل هشدار زودهنگام و داشبورد عملیاتی با آستانه‌های قابل تنظیم.', result: [['دادهٔ حسگرها', 'پایش یکپارچه'], ['مدل پیش‌بینانه', 'هشدار زودهنگام']] },
-  { sector: 'سلامت', title: 'خلاصه‌سازی پرونده و گزارش بالینی', challenge: 'مستندسازی پراکنده، وقت کادر درمان را برای خواندن دوبارهٔ پرونده می‌گرفت.', build: 'تبدیل اسناد به خلاصهٔ ساختارمند با ارجاع به منبع و امکان بازبینی انسانی پیش از تأیید.', result: [['تبدیل اسناد', 'خلاصهٔ ساختارمند'], ['منابع', 'ارجاع قابل بررسی']] },
-  { sector: 'آموزش', title: 'دستیار آموزشی سازمان', challenge: 'پرسش‌های تکراری از محتوای دوره‌ها و آیین‌نامه‌ها، بار پشتیبانی را بالا می‌برد.', build: 'دستیار قابل پرسش روی محتوای دوره با پاسخ مستند به منبع و مسیر ارجاع به مدرس.', result: [['محتوای دوره‌ها', 'پاسخ‌گویی خودکار'], ['سازمان', 'انتقال دانش فنی']] },
+  { sector: pt(lang, "بانک و بیمه"), title: pt(lang, "دستیار پاسخ‌گویی روی دانش سازمان"), challenge: pt(lang, "پاسخ به پرسش‌های مشتری از میان آیین‌نامه‌ها و بخشنامه‌های پراکنده، زمان‌بر و ناهمگون بود."), build: pt(lang, "دستیار RAG روی اسناد فارسی با ارجاع به منبع، کنترل دسترسی نقش‌محور و ارجاع موارد حساس به کارشناس."), result: [[pt(lang, "دانش سازمانی"), pt(lang, "پاسخ قابل استناد")], [pt(lang, "سازمان"), pt(lang, "استقرار داخلی")]] },
+  { sector: pt(lang, "صنعت و تولید"), title: pt(lang, "پایش پیش‌بینانهٔ خط تولید"), challenge: pt(lang, "توقف‌های برنامه‌ریزی‌نشده، ظرفیت تولید را بدون هشدار قبلی کاهش می‌داد."), build: pt(lang, "اتصال دادهٔ حسگرها به مدل هشدار زودهنگام و داشبورد عملیاتی با آستانه‌های قابل تنظیم."), result: [[pt(lang, "دادهٔ حسگرها"), pt(lang, "پایش یکپارچه")], [pt(lang, "مدل پیش‌بینانه"), pt(lang, "هشدار زودهنگام")]] },
+  { sector: pt(lang, "سلامت"), title: pt(lang, "خلاصه‌سازی پرونده و گزارش بالینی"), challenge: pt(lang, "مستندسازی پراکنده، وقت کادر درمان را برای خواندن دوبارهٔ پرونده می‌گرفت."), build: pt(lang, "تبدیل اسناد به خلاصهٔ ساختارمند با ارجاع به منبع و امکان بازبینی انسانی پیش از تأیید."), result: [[pt(lang, "تبدیل اسناد"), pt(lang, "خلاصهٔ ساختارمند")], [pt(lang, "منابع"), pt(lang, "ارجاع قابل بررسی")]] },
+  { sector: pt(lang, "آموزش"), title: pt(lang, "دستیار آموزشی سازمان"), challenge: pt(lang, "پرسش‌های تکراری از محتوای دوره‌ها و آیین‌نامه‌ها، بار پشتیبانی را بالا می‌برد."), build: pt(lang, "دستیار قابل پرسش روی محتوای دوره با پاسخ مستند به منبع و مسیر ارجاع به مدرس."), result: [[pt(lang, "محتوای دوره‌ها"), pt(lang, "پاسخ‌گویی خودکار")], [pt(lang, "سازمان"), pt(lang, "انتقال دانش فنی")]] },
 ];
 ---
 
 <BaseLayout
   footerEdge={false}
-  title="کاربردها — ISDS"
-  description="نمونه‌های کاربرد سکوی هوش مصنوعی سازمانی ISDS در بانک و بیمه، صنعت، سلامت و آموزش."
+  title={pt(lang, "کاربردها — ISDS")}
+  description={pt(lang, "نمونه‌های کاربرد سکوی هوش مصنوعی سازمانی ISDS در بانک و بیمه، صنعت، سلامت و آموزش.")}
 >
   <PageHero
     label="Use cases"
-    title="نمونه‌های کاربرد"
-    lead="چهار سناریوی نمونه از مسیر همکاری ISDS؛ از تعریف مسئله تا استقرار و بهره‌برداری."
-    stats={[['۴', 'حوزهٔ کاربردی نمونه'], ['RAG', 'دانش سازمانی'], ['ISDS', 'مسیر همکاری']]}
+    title={pt(lang, "نمونه‌های کاربرد")}
+    lead={pt(lang, "چهار سناریوی نمونه از مسیر همکاری ISDS؛ از تعریف مسئله تا استقرار و بهره‌برداری.")}
+    stats={[[pt(lang, '۴'), pt(lang, "حوزهٔ کاربردی نمونه")], ['RAG', pt(lang, "دانش سازمانی")], ['ISDS', pt(lang, "مسیر همکاری")]]}
   />
 
   <section class="section bg-bg" data-section="isds-cases-detail">
@@ -36,8 +40,8 @@ const cases = [
               <h2 class="m-0 mt-5 text-xl leading-relaxed font-extrabold text-ink">{c.title}</h2>
             </div>
             <dl class="m-0 grid gap-5 sm:grid-cols-2">
-              <div><dt class="text-xs font-semibold text-ink-faint">مسئله</dt><dd class="m-0 mt-2 text-sm leading-loose text-ink-soft">{c.challenge}</dd></div>
-              <div><dt class="text-xs font-semibold text-ink-faint">راه‌حل</dt><dd class="m-0 mt-2 text-sm leading-loose text-ink-soft">{c.build}</dd></div>
+              <div><dt class="text-xs font-semibold text-ink-faint">{pt(lang, "مسئله")}</dt><dd class="m-0 mt-2 text-sm leading-loose text-ink-soft">{c.challenge}</dd></div>
+              <div><dt class="text-xs font-semibold text-ink-faint">{pt(lang, "راه‌حل")}</dt><dd class="m-0 mt-2 text-sm leading-loose text-ink-soft">{c.build}</dd></div>
             </dl>
             <dl class="m-0 grid gap-2 self-start">
               {c.result.map(([v, k]) => (

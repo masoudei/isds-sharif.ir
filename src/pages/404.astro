@@ -1,31 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocaleFromPath, localizePath } from '../i18n/config';
+import { pt } from '../i18n/pages';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
 ---
 
 <BaseLayout
   navTheme="dark"
   footerEdge={false}
   noindex
-  title="صفحه پیدا نشد — ISDS"
-  description="این نشانی در سایت ISDS وجود ندارد."
+  title={pt(lang, "صفحه پیدا نشد — ISDS")}
+  description={pt(lang, "این نشانی در سایت ISDS وجود ندارد.")}
 >
   <section class="dark-band flex min-h-[80svh] flex-col justify-center py-24" data-section="isds-not-found">
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-end">
       <div>
         <p class="eyebrow">Error 404</p>
-        <p class="mt-8 mb-0 font-latin text-[clamp(4rem,12vw,9rem)] leading-none font-extrabold text-white/10" aria-hidden="true">۴۰۴</p>
-        <h1 class="display display-md mt-2 max-w-2xl text-white">این نشانی وجود ندارد؛ اما مسیر بازگشت روشن است.</h1>
-        <p class="lead mt-5 max-w-xl">ممکن است نشانی تغییر کرده باشد یا صفحه حذف شده باشد. از خانه یا محصولات ادامه دهید.</p>
+        <p class="mt-8 mb-0 font-latin text-[clamp(4rem,12vw,9rem)] leading-none font-extrabold text-white/10" aria-hidden="true">{pt(lang, "۴۰۴")}</p>
+        <h1 class="display display-md mt-2 max-w-2xl text-white">{pt(lang, "این نشانی وجود ندارد؛ اما مسیر بازگشت روشن است.")}</h1>
+        <p class="lead mt-5 max-w-xl">{pt(lang, "ممکن است نشانی تغییر کرده باشد یا صفحه حذف شده باشد. از خانه یا محصولات ادامه دهید.")}</p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href="/" class="btn btn-primary">بازگشت به خانه</a>
-          <a href="/services" class="btn btn-soft">محصولات و خدمات</a>
+          <a href={L("/")} class="btn btn-primary">{pt(lang, "بازگشت به خانه")}</a>
+          <a href={L("/services")} class="btn btn-soft">{pt(lang, "محصولات و خدمات")}</a>
         </div>
       </div>
       <div>
         <p class="eyebrow">Quick links</p>
         <ul class="m-0 mt-5 grid list-none gap-2 p-0">
-          {[['بینش‌ها', '/blog'], ['کاربردها', '/cases'], ['محصولات', '/products'], ['تماس با ما', '/contact']].map(([t, h]) => (
-            <li><a class="card flex items-center justify-between px-4 py-3 text-sm font-bold text-white no-underline !border-white/10 !bg-white/5 !shadow-none transition-colors hover:!border-white/25 hover:!bg-white/10" href={h}>{t}<span class="text-cyan">←</span></a></li>
+          {[[pt(lang, "بینش‌ها"), '/blog'], [pt(lang, "کاربردها"), '/cases'], [pt(lang, "محصولات"), '/products'], [pt(lang, "تماس با ما"), '/contact']].map(([t, h]) => (
+            <li><a class="card flex items-center justify-between px-4 py-3 text-sm font-bold text-white no-underline !border-white/10 !bg-white/5 !shadow-none transition-colors hover:!border-white/25 hover:!bg-white/10" href={L(h)}>{t}<span class="text-cyan">←</span></a></li>
           ))}
         </ul>
       </div>

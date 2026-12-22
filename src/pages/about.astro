@@ -3,28 +3,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { units, milestones, coreValues, audiences } from '../data/site';
+import { getLocaleFromPath, localizePath } from '../i18n/config';
+import { pt } from '../i18n/pages';
+import { getContent } from '../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { units, milestones, coreValues, audiences } = getContent(lang);
 
 const principles = [
-  ['استقرار داخلی پیش‌فرض', 'داده و مدل در مرز شبکهٔ سازمان می‌ماند؛ خروجی فقط با سیاست شما از سازمان خارج می‌شود.'],
-  ['ارجاع‌پذیری پاسخ', 'هر پاسخ تحلیلی باید به منبع داده یا بند دانش مستند باشد؛ پاسخ بی‌پشتوانه، قابل اتکا نیست.'],
-  ['سنجش پیش از انتشار', 'هیچ مدلی بدون مجموعه آزمون و آستانهٔ توافق‌شده به کاربر واقعی نمی‌رسد.'],
-  ['مالکیت سازمان بر دانش', 'دانش، داده و روابط فرایندی دارایی سازمان است؛ ما ابزار و مسیر بهره‌برداری را پایدار نگه می‌داریم.'],
+  [pt(lang, "استقرار داخلی پیش‌فرض"), pt(lang, "داده و مدل در مرز شبکهٔ سازمان می‌ماند؛ خروجی فقط با سیاست شما از سازمان خارج می‌شود.")],
+  [pt(lang, "ارجاع‌پذیری پاسخ"), pt(lang, "هر پاسخ تحلیلی باید به منبع داده یا بند دانش مستند باشد؛ پاسخ بی‌پشتوانه، قابل اتکا نیست.")],
+  [pt(lang, "سنجش پیش از انتشار"), pt(lang, "هیچ مدلی بدون مجموعه آزمون و آستانهٔ توافق‌شده به کاربر واقعی نمی‌رسد.")],
+  [pt(lang, "مالکیت سازمان بر دانش"), pt(lang, "دانش، داده و روابط فرایندی دارایی سازمان است؛ ما ابزار و مسیر بهره‌برداری را پایدار نگه می‌داریم.")],
 ];
 ---
 
 <BaseLayout
-  title="دربارهٔ ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف"
-  description="ISDS بازوی فناوری دانشگاه صنعتی شریف برای هوش مصنوعی سازمانی؛ از پژوهش کاربردی تا محصول و خدمت سازمانی."
+  title={pt(lang, "دربارهٔ ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف")}
+  description={pt(lang, "ISDS بازوی فناوری دانشگاه صنعتی شریف برای هوش مصنوعی سازمانی؛ از پژوهش کاربردی تا محصول و خدمت سازمانی.")}
 >
   <PageHero
     label="About ISDS"
-    title="از پژوهش دانشگاهی تا سکوی هوش مصنوعی سازمانی."
-    lead="مرکز سیستم‌های اطلاعات و علوم داده شریف (ISDS)، زیرمجموعهٔ پژوهشکده جامع علوم و فناوری‌های همگرا، با پژوهش کاربردی و سکوی یکپارچهٔ هوش مصنوعی به هوشمندسازی سازمان‌ها کمک می‌کند."
-    crumbs={[['خانه', '/'], ['دربارهٔ ما', '/about']]}
-    stats={[['شریف', 'پشتوانهٔ علمی و پژوهشی'], ['۵', 'محصول و ماژول سکو'], ['۶', 'حوزهٔ خدمت و همکاری'], ['۳', 'دورهٔ آموزشی تخصصی']]}
-    primary={['مشاهدهٔ محصولات', '/products']}
-    secondary={['تماس با تیم', '/contact']}
+    title={pt(lang, "از پژوهش دانشگاهی تا سکوی هوش مصنوعی سازمانی.")}
+    lead={pt(lang, "مرکز سیستم‌های اطلاعات و علوم داده شریف (ISDS)، زیرمجموعهٔ پژوهشکده جامع علوم و فناوری‌های همگرا، با پژوهش کاربردی و سکوی یکپارچهٔ هوش مصنوعی به هوشمندسازی سازمان‌ها کمک می‌کند.")}
+    crumbs={[[pt(lang, "خانه"), L('/')], [pt(lang, "دربارهٔ ما"), L('/about')]]}
+    stats={[[pt(lang, "شریف"), pt(lang, "پشتوانهٔ علمی و پژوهشی")], [pt(lang, '۵'), pt(lang, "محصول و ماژول سکو")], [pt(lang, '۶'), pt(lang, "حوزهٔ خدمت و همکاری")], [pt(lang, '۳'), pt(lang, "دورهٔ آموزشی تخصصی")]]}
+    primary={[pt(lang, "مشاهدهٔ محصولات"), L('/products')]}
+    secondary={[pt(lang, "تماس با تیم"), L('/contact')]}
   />
 
   <section class="section bg-bg" data-section="isds-about-mission">
@@ -32,11 +37,11 @@ const principles = [
       <div class="card grid gap-8 p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:p-10" data-enter data-stagger="mission">
         <div>
           <p class="eyebrow">Mission</p>
-          <h2 class="display display-md mt-5 text-ink">حل مسائل واقعی و پیچیدهٔ صنعت و جامعه با علوم داده و هوش مصنوعی.</h2>
-          <p class="lead mt-5 max-w-2xl">هدف ما هوشمندسازی سازمان‌ها با سکوی یکپارچه، استقرار در زیرساخت داخلی، امنیت و حاکمیت داده و همکاری پایدار است.</p>
+          <h2 class="display display-md mt-5 text-ink">{pt(lang, "حل مسائل واقعی و پیچیدهٔ صنعت و جامعه با علوم داده و هوش مصنوعی.")}</h2>
+          <p class="lead mt-5 max-w-2xl">{pt(lang, "هدف ما هوشمندسازی سازمان‌ها با سکوی یکپارچه، استقرار در زیرساخت داخلی، امنیت و حاکمیت داده و همکاری پایدار است.")}</p>
         </div>
         <dl class="m-0 grid gap-3 sm:grid-cols-2">
-          {[['مأموریت', 'هوشمندسازی امن سازمان'], ['روش', 'پژوهش کاربردی + مهندسی'], ['خروجی', 'محصول و خدمت سازمانی'], ['مرز', 'استقرار داخلی پیش‌فرض']].map(([k, v]) => (
+          {[[pt(lang, "مأموریت"), pt(lang, "هوشمندسازی امن سازمان")], [pt(lang, "روش"), pt(lang, "پژوهش کاربردی + مهندسی")], [pt(lang, "خروجی"), pt(lang, "محصول و خدمت سازمانی")], [pt(lang, "مرز"), pt(lang, "استقرار داخلی پیش‌فرض")]].map(([k, v]) => (
             <div class="rounded-2xl border border-line bg-bg/70 p-4"><dt class="text-xs text-ink-faint">{k}</dt><dd class="m-0 mt-2 text-sm leading-relaxed font-bold text-ink">{v}</dd></div>
           ))}
         </dl>
@@ -46,7 +51,7 @@ const principles = [
 
   <section class="section bg-surface" data-section="isds-about-units">
     <div class="wrap">
-      <SectionHead label="Sharif ecosystem" title="چه کسی پشت ISDS است" lead="تیمی از پژوهشگران و مهندسان در چهار حوزه، با پشتوانهٔ آزمایشگاه‌ها و دانشکده‌های دانشگاه شریف." />
+      <SectionHead label="Sharif ecosystem" title={pt(lang, "چه کسی پشت ISDS است")} lead={pt(lang, "تیمی از پژوهشگران و مهندسان در چهار حوزه، با پشتوانهٔ آزمایشگاه‌ها و دانشکده‌های دانشگاه شریف.")} />
       <ul class="m-0 mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {units.map(([name, desc], i) => (
           <li class="feature-card" data-enter data-stagger="units">
@@ -63,7 +68,7 @@ const principles = [
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
       <div class="lg:sticky lg:top-28 lg:self-start">
         <p class="eyebrow">Timeline</p>
-        <h2 class="display display-sm mt-5 text-ink">بنیان پژوهشی، مسیر کاربردی</h2>
+        <h2 class="display display-sm mt-5 text-ink">{pt(lang, "بنیان پژوهشی، مسیر کاربردی")}</h2>
       </div>
       <ol class="m-0 grid list-none gap-3 p-0">
         {milestones.map(([year, text]) => (
@@ -78,7 +83,7 @@ const principles = [
 
   <section class="section bg-surface" data-section="isds-about-principles">
     <div class="wrap">
-      <SectionHead label="Principles" title="چهار تصمیم ثابت" lead="این اصول در همهٔ پروژه‌ها یکسان‌اند؛ تغییر می‌کنند اما مذاکره نمی‌شوند." />
+      <SectionHead label="Principles" title={pt(lang, "چهار تصمیم ثابت")} lead={pt(lang, "این اصول در همهٔ پروژه‌ها یکسان‌اند؛ تغییر می‌کنند اما مذاکره نمی‌شوند.")} />
       <div class="mt-10 grid gap-4 md:grid-cols-2">
         {principles.map(([t, d], i) => (
           <article class="feature-card" data-enter data-stagger="principles">
@@ -93,7 +98,7 @@ const principles = [
 
   <section class="section bg-bg" data-section="isds-about-audiences">
     <div class="wrap">
-      <SectionHead label="Key audiences" title="برای چه کسانی کار می‌کنیم" lead="از پژوهشگر تا نهاد حاکمیتی؛ نقش ISDS در هر رابطه روشن و قابل سنجش است." />
+      <SectionHead label="Key audiences" title={pt(lang, "برای چه کسانی کار می‌کنیم")} lead={pt(lang, "از پژوهشگر تا نهاد حاکمیتی؛ نقش ISDS در هر رابطه روشن و قابل سنجش است.")} />
       <ul class="m-0 mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {audiences.map(([title, role, desc]) => (
           <li class="feature-card" data-enter data-stagger="audiences">
@@ -108,7 +113,7 @@ const principles = [
 
   <section class="section bg-surface" data-section="isds-about-values">
     <div class="wrap">
-      <SectionHead label="Core values" title="پنج ارزش بنیادین" lead="این ارزش‌ها چارچوب تصمیم‌های روزمرهٔ ما هستند؛ در پژوهش، محصول و همکاری با سازمان‌ها." />
+      <SectionHead label="Core values" title={pt(lang, "پنج ارزش بنیادین")} lead={pt(lang, "این ارزش‌ها چارچوب تصمیم‌های روزمرهٔ ما هستند؛ در پژوهش، محصول و همکاری با سازمان‌ها.")} />
       <ol class="m-0 mt-10 grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-5">
         {coreValues.map(([title, en, desc], i) => (
           <li class="card !rounded-2xl p-5 !shadow-none" data-enter data-stagger="values">
@@ -122,5 +127,5 @@ const principles = [
     </div>
   </section>
 
-  <CtaBand label="Work with us" title="مسئله‌تان را با ما در میان بگذارید." lead="اگر مسئلهٔ سازمانی روشن دارید، در یک جلسهٔ فنی مسیر و گزینه‌ها را مرور می‌کنیم." primary={['درخواست جلسهٔ فنی', '/contact']} secondary={['مشاهدهٔ خدمات', '/services']} />
+  <CtaBand label="Work with us" title={pt(lang, "مسئله‌تان را با ما در میان بگذارید.")} lead={pt(lang, "اگر مسئلهٔ سازمانی روشن دارید، در یک جلسهٔ فنی مسیر و گزینه‌ها را مرور می‌کنیم.")} primary={[pt(lang, "درخواست جلسهٔ فنی"), '/contact']} secondary={[pt(lang, "مشاهدهٔ خدمات"), '/services']} />
 </BaseLayout>

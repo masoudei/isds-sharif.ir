@@ -3,27 +3,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { team } from '../data/site';
+import { getLocaleFromPath, localizePath } from '../i18n/config';
+import { pt } from '../i18n/pages';
+import { getContent } from '../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { team } = getContent(lang);
 ---
 
 <BaseLayout
-  title="تیم ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف"
-  description="تیم مرکز از مهندسان و پژوهشگران حوزه‌های هوش مصنوعی، علوم داده، امنیت و مهندسی نرم‌افزار تشکیل شده است."
+  title={pt(lang, "تیم ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف")}
+  description={pt(lang, "تیم مرکز از مهندسان و پژوهشگران حوزه‌های هوش مصنوعی، علوم داده، امنیت و مهندسی نرم‌افزار تشکیل شده است.")}
 >
   <PageHero
     label="Team / Our people"
-    title="تیم ISDS"
-    lead="تیم مرکز از مهندسان و پژوهشگران حوزه‌های هوش مصنوعی، علوم داده، امنیت و مهندسی نرم‌افزار تشکیل شده است؛ تیمی متشکل از اعضای مرکز سیستم‌های اطلاعات و علوم داده شریف."
-    crumbs={[['خانه', '/'], ['تیم', '/team']]}
-    chips={['هوش مصنوعی', 'علوم داده', 'امنیت', 'مهندسی نرم‌افزار']}
-    stats={[['شریف', 'پشتوانهٔ علمی'], ['۵', 'محصول و ماژول'], ['۶', 'حوزهٔ خدمت'], ['۳', 'دورهٔ آموزشی']]}
-    primary={['همکاری با تیم', '/contact']}
-    secondary={['مشاهدهٔ محصولات', '/products']}
+    title={pt(lang, "تیم ISDS")}
+    lead={pt(lang, "تیم مرکز از مهندسان و پژوهشگران حوزه‌های هوش مصنوعی، علوم داده، امنیت و مهندسی نرم‌افزار تشکیل شده است؛ تیمی متشکل از اعضای مرکز سیستم‌های اطلاعات و علوم داده شریف.")}
+    crumbs={[[pt(lang, "خانه"), L('/')], [pt(lang, "تیم"), L('/team')]]}
+    chips={[pt(lang, "هوش مصنوعی"), pt(lang, "علوم داده"), pt(lang, "امنیت"), pt(lang, "مهندسی نرم‌افزار")]}
+    stats={[[pt(lang, "شریف"), pt(lang, "پشتوانهٔ علمی")], [pt(lang, '۵'), pt(lang, "محصول و ماژول")], [pt(lang, '۶'), pt(lang, "حوزهٔ خدمت")], [pt(lang, '۳'), pt(lang, "دورهٔ آموزشی")]]}
+    primary={[pt(lang, "همکاری با تیم"), L('/contact')]}
+    secondary={[pt(lang, "مشاهدهٔ محصولات"), L('/products')]}
   />
 
   <section class="section bg-bg" data-section="isds-team-grid">
     <div class="wrap">
-      <SectionHead label="Our people" title="اعضای مرکز" lead="نقش‌ها و تمرکز تخصصی هر عضو؛ یک تیم واحد از پژوهش تا بهره‌برداری." />
+      <SectionHead label="Our people" title={pt(lang, "اعضای مرکز")} lead={pt(lang, "نقش‌ها و تمرکز تخصصی هر عضو؛ یک تیم واحد از پژوهش تا بهره‌برداری.")} />
       <ul class="m-0 mt-12 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {team.map((member, i) => (
           <li class="feature-card" data-enter data-stagger="team">
@@ -50,15 +55,15 @@ import { team } from '../data/site';
     <div class="wrap grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start lg:gap-16">
       <div data-enter data-stagger="join">
         <p class="eyebrow">Join us</p>
-        <h2 class="display display-sm mt-5 text-ink">به تیم ISDS بپیوندید</h2>
+        <h2 class="display display-sm mt-5 text-ink">{pt(lang, "به تیم ISDS بپیوندید")}</h2>
       </div>
       <div data-enter data-stagger="join">
-        <p class="lead max-w-3xl">اگر در حوزه هوش مصنوعی، علوم داده یا مهندسی نرم‌افزار به دنبال کار روی مسئله‌های واقعی و ملی هستید، از شما استقبال می‌کنیم.</p>
+        <p class="lead max-w-3xl">{pt(lang, "اگر در حوزه هوش مصنوعی، علوم داده یا مهندسی نرم‌افزار به دنبال کار روی مسئله‌های واقعی و ملی هستید، از شما استقبال می‌کنیم.")}</p>
         <ul class="m-0 mt-8 grid list-none gap-4 p-0 sm:grid-cols-3">
           {[
-            ['پژوهش کاربردی', 'مسئله‌های صنعتی و ملی، نه تمرین آزمایشگاهی.'],
-            ['زیرساخت واقعی', 'کار با مدل‌ها، داده و سامانه‌های در حال بهره‌برداری.'],
-            ['مسیر رشد', 'همکاری با اعضای هیئت‌علمی دانشگاه شریف.'],
+            [pt(lang, "پژوهش کاربردی"), pt(lang, "مسئله‌های صنعتی و ملی، نه تمرین آزمایشگاهی.")],
+            [pt(lang, "زیرساخت واقعی"), pt(lang, "کار با مدل‌ها، داده و سامانه‌های در حال بهره‌برداری.")],
+            [pt(lang, "مسیر رشد"), pt(lang, "همکاری با اعضای هیئت‌علمی دانشگاه شریف.")],
           ].map(([title, text]) => (
             <li class="card !rounded-2xl p-5 !shadow-none">
               <p class="m-0 text-sm font-extrabold text-ink">{title}</p>
@@ -70,5 +75,5 @@ import { team } from '../data/site';
     </div>
   </section>
 
-  <CtaBand label="Work with us" title="مسئله‌تان را با ما در میان بگذارید." lead="برای بررسی سناریوی سازمانی خود یا دریافت مشاورهٔ تخصصی، با تیم ISDS در ارتباط باشید." primary={['تماس با ما', '/contact']} secondary={['مشاهدهٔ خدمات', '/services']} />
+  <CtaBand label="Work with us" title={pt(lang, "مسئله‌تان را با ما در میان بگذارید.")} lead={pt(lang, "برای بررسی سناریوی سازمانی خود یا دریافت مشاورهٔ تخصصی، با تیم ISDS در ارتباط باشید.")} primary={[pt(lang, "تماس با ما"), '/contact']} secondary={[pt(lang, "مشاهدهٔ خدمات"), '/services']} />
 </BaseLayout>

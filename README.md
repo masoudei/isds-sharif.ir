@@ -1,43 +1,56 @@
-# Astro Starter Kit: Minimal
+# ISDS Sharif Website
+
+Static website for the Sharif Information and Data Science Center (ISDS), built with Astro 7 and Tailwind CSS. The site is bilingual: Persian is the default locale (`/`) and English lives under `/en/`.
+
+## Requirements
+
+- Node.js 22+
+- npm
+
+## Commands
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci                 # install dependencies
+npm run dev            # start local dev server at http://localhost:4321
+npm run build          # build production site into dist/
+npm run preview        # preview production build
+
+./node_modules/.bin/astro dev --background   # run dev server in background
+./node_modules/.bin/astro dev status
+./node_modules/.bin/astro dev logs
+./node_modules/.bin/astro dev stop
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/        # shared UI, header/footer, language switcher, sections
+├── data/
+│   ├── site.ts        # Persian/default content collections
+│   ├── site.en.ts     # English content collections (same shape/slugs)
+│   └── index.ts       # getContent(lang)
+├── i18n/
+│   ├── config.ts      # locale constants, detection, URL helpers, hreflang
+│   ├── ui.ts          # shared UI strings (nav, footer, labels)
+│   └── pages.ts       # page-specific copy dictionaries
+├── layouts/
+│   └── BaseLayout.astro
+├── pages/             # Persian routes (default, no prefix)
+│   └── en/            # English route wrappers mirroring every page
+├── scripts/           # progressive enhancement (nav, forms, motion, etc.)
+└── styles/            # design tokens and global styles
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Public assets (logo, images, fonts, catalog files) live in `public/`. Brand and design reference are in `docs/brand.md`; localization details are in `docs/i18n.md`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Localization Quick Reference
 
-Any static assets, like images, can be placed in the `public/` directory.
+- Detect locale inside a page or component from `Astro.url`:
+  `const lang = getLocaleFromPath(Astro.url.pathname);` or `getLocaleFromUrl(Astro.url)`.
+- Load localized content: `const site = getContent(lang);`
+- Load shared UI strings: `const ui = getUi(lang);`
+- Localize every internal link: `localizePath('/courses', lang)` → `/courses` (fa) or `/en/courses` (en).
+- Every English route is a thin wrapper under `src/pages/en/...` importing the matching Persian-root page. Shared page code detects `lang` from the current URL, so both routes render the same components with localized content and copy.
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+See [docs/i18n.md](docs/i18n.md) for the full workflow when adding pages, content, or strings.
