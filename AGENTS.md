@@ -51,5 +51,5 @@ After every change:
 
 1. Review the diff and verify the implementation.
 2. Run the relevant tests/checks; fix any issues and re-verify until everything passes.
-3. Only when everything is OK, commit and push the changes.
+3. Update findings and related docs, then commit and push the changes.
 4. Create or update the pull request with a concise summary and verification results.

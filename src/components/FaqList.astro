@@ -1,12 +1,17 @@
 ---
 import Icon from './Icon.astro';
+import { getLocaleFromUrl, type Locale } from '../i18n/config';
 
 interface Props {
   items: [string, string][];
   tone?: 'light' | 'dark';
+  lang?: Locale;
 }
 
 const { items, tone = 'light' } = Astro.props;
+const lang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
+const numLocale = lang === 'fa' ? 'fa-IR' : 'en-US';
+const pad = lang === 'fa' ? '۰' : '0';
 const dark = tone === 'dark';
 ---
 
@@ -15,7 +20,7 @@ const dark = tone === 'dark';
     <details class={`faq-item ${dark ? '!border-white/10 !bg-white/5 !shadow-none' : ''}`} open={i === 0} data-enter data-stagger="faq">
       <summary class={dark ? '!text-white' : ''}>
         <span class="flex items-start gap-3">
-          <span class={`mt-1 font-latin text-[0.7rem] tabular-nums ${dark ? 'text-white/40' : 'text-primary'}`}>{(i + 1).toLocaleString('fa-IR').padStart(2, '۰')}</span>
+          <span class={`mt-1 font-latin text-[0.7rem] tabular-nums ${dark ? 'text-white/40' : 'text-primary'}`}>{(i + 1).toLocaleString(numLocale).padStart(2, pad)}</span>
           <span>{q}</span>
         </span>
         <span class="faq-icon" aria-hidden="true"><Icon name="plus" size={14} strokeWidth={1.75} /></span>

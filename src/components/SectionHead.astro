@@ -1,5 +1,7 @@
 ---
 import Icon from './Icon.astro';
+import { getLocaleFromUrl, localizePath, type Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 interface Props {
   label: string;
   title: string;
@@ -7,9 +9,13 @@ interface Props {
   href?: string;
   hrefLabel?: string;
   tone?: 'light' | 'dark';
+  lang?: Locale;
 }
 
-const { label, title, lead, href, hrefLabel, tone = 'light' } = Astro.props;
+const { label, title, lead, hrefLabel, tone = 'light' } = Astro.props;
+const lang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(lang);
+const href = Astro.props.href ? localizePath(Astro.props.href, lang) : undefined;
 const dark = tone === 'dark';
 ---
 
@@ -21,7 +27,7 @@ const dark = tone === 'dark';
   </div>
   {href && (
     <a href={href} class={`link-arrow ${dark ? '!text-white' : ''}`} data-enter data-stagger="head">
-      {hrefLabel ?? 'بیشتر'}
+      {hrefLabel ?? ui.common.more}
       <Icon name="arrow-left" />
     </a>
   )}

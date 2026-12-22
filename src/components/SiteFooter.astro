@@ -1,112 +1,121 @@
 ---
-import { units } from '../data/site';
 import Icon from './Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { getContent } from '../data/index';
+import { getLocaleFromUrl, localizePath, type Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 
-const columns = [
-  { title: 'محصولات', links: [['جانا | هوش تجاری هوش‌مصنوعی‌محور', '/products/jana'], ['محیط توسعه و پردازش', '/products/axon'], ['استودیو اپلیکیشن‌های هوشمند', '/products/nexus-studio'], ['دستیارها و عامل‌های هوشمند', '/products/ceo-ai-assistant'], ['سکوی یکپارچه هوش مصنوعی سازمانی', '/products/enterprise-ai-platform']] },
-  { title: 'خدمات', links: [['استقرار پلتفرم', '/services/deployment'], ['یکپارچه‌سازی سامانه‌ها', '/services/integration'], ['ساخت دستیار سازمانی', '/services/assistant-build'], ['پشتیبانی و انتقال دانش فنی', '/services/managed-support']] },
-  { title: 'مرکز', links: [['دربارهٔ ISDS', '/about'], ['تیم مرکز', '/team'], ['کاربردها', '/cases'], ['تماس با ما', '/contact']] },
-  { title: 'منابع', links: [['دوره‌های تخصصی', '/courses'], ['رویدادها', '/events'], ['بینش‌ها', '/blog']] },
-];
+interface Props {
+  lang?: Locale;
+}
+
+const { lang: langProp } = Astro.props;
+const lang = langProp ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(lang);
+const f = ui.footer;
+const { units } = getContent(lang);
+const L = (href: string) => localizePath(href, lang);
 const socials = [
-  ['https://www.linkedin.com/', 'LinkedIn', 'M4 3.5h16a.5.5 0 0 1 .5.5v16a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5Zm2.2 6.8V18h2.5v-7.7Zm1.3-3.8a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9Zm3.3 3.8V18h2.4v-3.8c0-1 .2-2 1.5-2s1.3 1.2 1.3 2.1V18h2.4v-4.3c0-2.1-.5-3.6-2.9-3.6-1.2 0-1.9.6-2.3 1.2v-1Z'],
-  ['https://x.com/', 'X', 'M17.6 3.5h3l-6.5 7.4 7.7 9.6h-6l-4.7-6.1-5.4 6.1h-3l7-7.9L2.3 3.5h6.1l4.2 5.6 5-5.6Zm-1 15.3h1.7L7.5 5.1H5.7z'],
-  ['https://github.com/', 'GitHub', 'M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.7 0-1 .4-1.9 1-2.6-.1-.3-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.2.1 2.5.6.7 1 1.5 1 2.6 0 3.7-2.3 4.5-4.4 4.7.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z'],
+  ['https://www.linkedin.com/', 'LinkedIn', 'M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM.5 8h4v15h-4V8zm7.5 0h3.8v2.1h.06c.53-1 1.83-2.4 3.77-2.4 4.03 0 4.78 2.65 4.78 6.1V23h-4v-8.4c0-2-.04-4.6-2.83-4.6-2.83 0-3.27 2.2-3.27 4.5V23H8V8z'],
+  ['https://x.com/', 'X', 'M18.9 2H22l-7.2 8.2L23 22h-6.3l-4.9-6.4L6 22H3l7.6-8.7L1 2h6.4l4.5 6L18.9 2zm-1.1 18h1.7L7 3.8H5.2L17.8 20z'],
+  ['https://github.com/', 'GitHub', 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z'],
 ];
 ---
 
 <footer class="relative isolate overflow-hidden bg-navy font-sans text-white" data-section="isds-site-footer">
-  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    <div class="absolute inset-0 bg-[radial-gradient(75%_85%_at_100%_0%,rgba(30,112,255,0.34),transparent_58%),radial-gradient(55%_65%_at_0%_100%,rgba(11,185,230,0.16),transparent_62%)]"></div>
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:76px_100%]"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden="true">
+    <div class="absolute -top-48 end-[-8rem] size-[34rem] rounded-full bg-primary/20 blur-3xl"></div>
+    <div class="absolute -bottom-56 start-[-6rem] size-[30rem] rounded-full bg-cyan/10 blur-3xl"></div>
   </div>
 
   <div class="wrap relative">
-    <div class="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.4fr)] lg:gap-20 lg:py-20">
-      <div data-enter data-stagger="brand">
-        <a href="/" class="inline-flex" aria-label="ISDS — خانه">
-          <img src="/brand/isds-logo-light.svg" alt="مرکز سیستم‌های اطلاعات و علوم داده شریف" width="799" height="276" class="h-11 w-auto" loading="lazy" decoding="async" />
+    <div class="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+      <div>
+        <a href={L('/')} aria-label={`${ui.site.name} — ${ui.site.homeAria}`} class="inline-flex items-center">
+          <img src="/brand/isds-logo-light.svg" alt={ui.site.name} width="799" height="276" class="h-10 w-auto" />
         </a>
-        <p class="mt-5 mb-0 max-w-sm text-[0.95rem] leading-[1.95] text-white/65">
-          بازوی فناوری دانشگاه صنعتی شریف برای هوش مصنوعی سازمانی؛ از پژوهش تا بهره‌برداری امن.
-        </p>
+        <p class="mt-5 mb-0 max-w-md text-sm leading-[2] text-white/70">{f.blurb}</p>
         <div class="mt-6 flex items-center gap-2">
           {socials.map(([href, label, d]) => (
-            <a href={href} target="_blank" rel="me noopener" aria-label={label} class="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-cyan hover:bg-white/10 hover:text-white">
+            <a href={href} target="_blank" rel="me noopener" aria-label={label} class="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/75 transition hover:bg-white/10 hover:text-white">
               <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={d}></path></svg>
             </a>
           ))}
         </div>
       </div>
 
-      <div data-enter data-stagger="brand">
-        <p class="eyebrow !border-white/15 !bg-white/5 !text-white/70">Mission statement</p>
-        <p class="mt-5 mb-0 max-w-2xl text-[clamp(1.35rem,2.4vw,2.05rem)] leading-[1.65] font-extrabold text-white">
-          هوشمندسازی یکپارچه و امن، <span class="text-gradient">هم‌سو با مرزهای علم و فناوری جهان.</span>
-        </p>
-        <div class="mt-8 grid gap-3 border-t border-white/10 pt-6 sm:grid-cols-2">
-          <a href="mailto:info@isds-sharif.ir" class="group rounded-2xl border border-white/10 bg-white/5 p-4 no-underline transition-colors hover:border-white/25 hover:bg-white/10">
-            <span class="block text-[0.7rem] tracking-[0.16em] text-white/45 uppercase">Email</span>
-            <span class="mt-1.5 flex items-center justify-between gap-2 text-sm font-semibold text-white"><span dir="ltr">info@isds-sharif.ir</span><Icon name="arrow-left" size={14} class="text-cyan transition-transform group-hover:-translate-x-1" /></span>
+      <div class="flex flex-col justify-between gap-10">
+        <div>
+          <p class="mb-4 text-[0.7rem] font-bold tracking-[0.16em] text-white/45 uppercase">{f.missionEyebrow}</p>
+          <p class="m-0 text-2xl leading-[1.7] font-bold text-white">
+            {f.missionLead}<span class="text-gradient">{f.missionHighlight}</span>
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <a href="mailto:info@isds.ir" class="group rounded-2xl border border-white/10 bg-white/5 p-4 no-underline transition hover:border-white/20 hover:bg-white/10">
+            <span class="block text-[0.7rem] tracking-[0.16em] text-white/45 uppercase">{f.emailLabel}</span>
+            <span class="mt-1.5 flex items-center justify-between gap-2 text-sm font-semibold text-white" dir="ltr">info@isds.ir<Icon name="arrow-up-left" /></span>
           </a>
-          <a href="tel:+982166000000" class="group rounded-2xl border border-white/10 bg-white/5 p-4 no-underline transition-colors hover:border-white/25 hover:bg-white/10">
-            <span class="block text-[0.7rem] tracking-[0.16em] text-white/45 uppercase">Phone</span>
-            <span class="mt-1.5 flex items-center justify-between gap-2 text-sm font-semibold text-white"><span dir="ltr">+98 21 6600 0000</span><Icon name="arrow-left" size={14} class="text-cyan transition-transform group-hover:-translate-x-1" /></span>
+          <a href="tel:+982166000000" class="group rounded-2xl border border-white/10 bg-white/5 p-4 no-underline transition hover:border-white/20 hover:bg-white/10">
+            <span class="block text-[0.7rem] tracking-[0.16em] text-white/45 uppercase">{f.phoneLabel}</span>
+            <span class="mt-1.5 flex items-center justify-between gap-2 text-sm font-semibold text-white" dir="ltr">+98 21 6600 0000<Icon name="arrow-up-left" /></span>
           </a>
         </div>
       </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-x-8 gap-y-10 border-b border-white/10 py-12 lg:grid-cols-[minmax(0,16rem)_repeat(4,minmax(0,1fr))] lg:gap-x-10">
-      <div class="order-last col-span-2 lg:order-first lg:col-span-1">
-        <p class="m-0 text-[0.68rem] font-semibold tracking-[0.18em] text-white/45 uppercase">Reach us</p>
-        <address class="mt-4 flex flex-col gap-1.5 text-sm leading-loose text-white/65 not-italic">
-          <span>تهران، دانشگاه صنعتی شریف،</span>
-          <span>مرکز سیستم‌های اطلاعات و علوم داده</span>
+    <div class="grid gap-10 py-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] lg:gap-16">
+      <div class="order-last lg:order-first">
+        <p class="mb-3 text-[0.7rem] font-bold tracking-[0.16em] text-white/45 uppercase">{f.reachUs}</p>
+        <address class="m-0 not-italic">
+          <p class="mb-0 text-sm leading-[2] text-white/75">{f.addressLine1}</p>
+          <p class="mb-0 text-sm leading-[2] text-white/75">{f.addressLine2}</p>
         </address>
-        <div class="mt-4 flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5">
-          <span class="mock-blink size-1.5 rounded-full bg-success" aria-hidden="true"></span>
-          <span class="text-[0.7rem] tracking-[0.14em] text-white/55 uppercase">Tehran</span>
-          <span class="ms-auto text-xs font-semibold tabular-nums text-white" data-tz-clock dir="ltr">--:--</span>
+        <div class="mt-5 flex max-w-xs items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-white/65">
+          <span>{f.timezone}</span>
+          <span dir="ltr" data-tz-clock class="font-semibold text-white/85"></span>
         </div>
-        <a href="/contact" class="btn btn-primary btn-sm mt-4 w-full justify-center">شروع همکاری</a>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href={L('/contact')} class="btn btn-primary btn-sm">{f.cta}</a>
+          <LanguageSwitcher lang={lang} pathname={Astro.url.pathname} variant="footer" />
+        </div>
       </div>
-      {columns.map((col) => (
-        <nav aria-labelledby={`ft-${col.title}`}>
-          <p id={`ft-${col.title}`} class="m-0 text-[0.86rem] font-bold text-white">{col.title}</p>
-          <ul class="m-0 mt-4 flex list-none flex-col gap-1 p-0">
-            {col.links.map(([label, href]) => (
-              <li><a href={href} class="block py-1.5 text-[0.82rem] leading-relaxed text-white/60 no-underline transition-colors hover:text-white">{label}</a></li>
-            ))}
-          </ul>
-        </nav>
-      ))}
-    </div>
 
-    <div class="border-b border-white/10 py-10">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <p class="m-0 text-[0.68rem] font-semibold tracking-[0.18em] text-white/45 uppercase">Academic ecosystem</p>
-        <p class="m-0 text-xs text-white/45">واحدهای همکار در دانشگاه شریف</p>
-      </div>
-      <ul class="m-0 mt-5 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-5">
-        {units.map(([name, desc]) => (
-          <li class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-            <p class="m-0 text-[0.85rem] font-bold text-white">{name}</p>
-            <p class="m-0 mt-1.5 text-[0.72rem] leading-relaxed text-white/50">{desc}</p>
-          </li>
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+        {f.columns.map((col) => (
+          <div>
+            <h3 id={`ft-${col.title}`} class="mb-4 mt-0 text-sm font-bold text-white">{col.title}</h3>
+            <ul class="m-0 grid list-none gap-2.5 p-0" aria-labelledby={`ft-${col.title}`}>
+              {col.links.map((link) => (
+                <li>
+                  <a href={L(link.href)} class="inline-flex text-[0.82rem] leading-relaxed text-white/65 no-underline transition hover:text-white">{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
 
-    <div class="flex flex-col gap-4 py-6 text-[0.72rem] text-white/45 lg:flex-row lg:items-center lg:justify-between">
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <p class="m-0">© ۱۴۰۵ مرکز سیستم‌های اطلاعات و علوم داده شریف</p>
-        <a class="no-underline transition-colors hover:text-white" href="/contact">حریم خصوصی</a>
-        <a class="no-underline transition-colors hover:text-white" href="/contact">شرایط استفاده</a>
+    <div class="grid gap-5 border-t border-white/10 py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-center">
+      <div>
+        <p class="mb-2 text-[0.68rem] font-bold tracking-[0.16em] text-white/40 uppercase">{f.ecosystemTitle}</p>
+        <p class="mb-3 text-xs text-white/50">{f.ecosystemNote}</p>
+        <div class="flex flex-wrap gap-2">
+          {units.map(([name, desc]) => (
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[0.72rem] text-white/70" title={desc}>{name}</span>
+          ))}
+        </div>
       </div>
-      <div class="flex items-center gap-4">
-        <span class="tracking-[0.14em] uppercase" dir="ltr">ISDS / Sharif · Enterprise AI</span>
-        <a href="#main" class="rounded-full border border-white/15 px-3 py-1.5 text-white/70 no-underline transition-colors hover:border-cyan hover:text-white">بالا ↑</a>
+    </div>
+
+    <div class="flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/45 md:flex-row md:items-center md:justify-between">
+      <p class="m-0">{f.copyright}</p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href={L('/contact')} class="text-white/55 no-underline transition hover:text-white">{f.privacy}</a>
+        <a href={L('/contact')} class="text-white/55 no-underline transition hover:text-white">{f.terms}</a>
+        <span dir="ltr" class="text-white/35">{f.tagline}</span>
+        <a href="#main" class="text-white/60 no-underline transition hover:text-white">{f.backToTop}</a>
       </div>
     </div>
   </div>
@@ -115,9 +124,14 @@ const socials = [
 <script>
   const clock = document.querySelector<HTMLElement>('[data-tz-clock]');
   if (clock) {
-    const format = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tehran' });
-    const tick = () => (clock.textContent = format.format(new Date()));
+    const locale = document.documentElement.lang === 'fa' ? 'fa-IR' : 'en-US';
+    const fmt = new Intl.DateTimeFormat(locale, {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Asia/Tehran',
+    });
+    const tick = () => (clock.textContent = fmt.format(new Date()));
     tick();
-    setInterval(tick, 30_000);
+    window.setInterval(tick, 30000);
   }
 </script>

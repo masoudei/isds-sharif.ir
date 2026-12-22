@@ -2,29 +2,34 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { posts } from '../../data/site';
 import Icon from '../../components/Icon.astro';
+import { getLocaleFromPath, localizePath } from '../../i18n/config';
+import { pt } from '../../i18n/pages';
+import { getContent } from '../../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { posts } = getContent(lang);
 
 export function getStaticPaths() {
-  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+  return getContent('fa').posts.map((p) => ({ params: { slug: p.slug } }));
 }
-const { post: p } = Astro.props;
-const fa = '۰۱۲۳۴۵۶۷۸۹';
+const p = posts.find((item) => item.slug === Astro.params.slug)!;
+const fa = pt(lang, "۰۱۲۳۴۵۶۷۸۹");
 const related = posts.filter((x) => x.slug !== p.slug && x.tag !== p.tag).slice(0, 2);
 ---
 
-<BaseLayout footerEdge={false} title={`${p.title} — بینش‌های ISDS`} description={p.summary}>
+<BaseLayout footerEdge={false} title={pt(lang, '${p.title} — بینش‌های ISDS', { 'p.title': p.title })} description={p.summary}>
   <PageHero
     label={`Insight / ${p.tag}`}
     title={p.title}
     lead={p.summary}
-    crumbs={[['خانه', '/'], ['بینش‌ها', '/blog'], [p.tag, '/blog']]}
-    chips={[p.date, `مطالعهٔ ${p.read}`, p.author]}
+    crumbs={[[pt(lang, "خانه"), L('/')], [pt(lang, "بینش‌ها"), L('/blog')], [p.tag, L('/blog')]]}
+    chips={[p.date, pt(lang, 'مطالعهٔ ${p.read}', { 'p.read': p.read }), p.author]}
   />
 
   <section class="section bg-surface" data-section="isds-article">
     <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] lg:gap-16">
-      <nav class="hidden lg:block" aria-label="فهرست مقاله">
+      <nav class="hidden lg:block" aria-label={pt(lang, "فهرست مقاله")}>
         <div class="sticky top-28">
           <p class="eyebrow">Contents</p>
           <ul class="m-0 mt-5 flex list-none flex-col gap-1 p-0">
@@ -37,8 +42,8 @@ const related = posts.filter((x) => x.slug !== p.slug && x.tag !== p.tag).slice(
             ))}
           </ul>
           <div class="card mt-6 p-4 !rounded-2xl !shadow-none">
-            <p class="m-0 text-xs leading-relaxed text-ink-soft">این مقاله بخشی از دانش فنی ISDS است؛ برای دریافت مقاله‌های بعدی عضو خبرنامه شوید.</p>
-            <a href="/contact" class="link-arrow mt-3 !text-xs">عضویت خبرنامه</a>
+            <p class="m-0 text-xs leading-relaxed text-ink-soft">{pt(lang, "این مقاله بخشی از دانش فنی ISDS است؛ برای دریافت مقاله‌های بعدی عضو خبرنامه شوید.")}</p>
+            <a href={L("/contact")} class="link-arrow mt-3 !text-xs">{pt(lang, "عضویت خبرنامه")}</a>
           </div>
         </div>
       </nav>
@@ -47,7 +52,7 @@ const related = posts.filter((x) => x.slug !== p.slug && x.tag !== p.tag).slice(
         {p.body.map((s, i) => (
           <section id={`sec-${i + 1}`} data-spy-panel class={`scroll-mt-32 ${i > 0 ? 'mt-12' : ''}`} data-enter data-stagger="body">
             <h2 class="m-0 flex items-baseline gap-3 text-[clamp(1.3rem,2.2vw,1.7rem)] leading-relaxed font-extrabold text-ink">
-              <span class="font-latin text-sm font-extrabold text-primary">۰{i + 1}</span>{s.h}
+              <span class="font-latin text-sm font-extrabold text-primary">{pt(lang, "۰")}{i + 1}</span>{s.h}
             </h2>
             {s.p.map((para, j) => (
               <p class={`${i === 0 && j === 0 ? 'mt-5 text-[1.08rem] leading-[2.05] text-ink' : 'mt-4 text-base leading-[2] text-ink-soft'}`}>{para}</p>
@@ -65,12 +70,12 @@ const related = posts.filter((x) => x.slug !== p.slug && x.tag !== p.tag).slice(
   <section class="section bg-bg" data-section="isds-article-related">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="display display-sm text-ink">مقاله‌های مرتبط</h2>
-        <a href="/blog" class="link-arrow">همهٔ مقاله‌ها<Icon name="arrow-left" /></a>
+        <h2 class="display display-sm text-ink">{pt(lang, "مقاله‌های مرتبط")}</h2>
+        <a href={L("/blog")} class="link-arrow">{pt(lang, "همهٔ مقاله‌ها")}<Icon name="arrow-left" /></a>
       </div>
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
         {related.map((r) => (
-          <a href={`/blog/${r.slug}`} class="feature-card no-underline" data-enter data-stagger="related">
+          <a href={L(`/blog/${r.slug}`)} class="feature-card no-underline" data-enter data-stagger="related">
             <span class="text-xs text-ink-faint">{r.tag} · {r.date}</span>
             <span class="text-lg leading-relaxed font-extrabold text-ink">{r.title}</span>
             <span class="text-sm leading-loose text-ink-soft">{r.summary}</span>
@@ -80,7 +85,7 @@ const related = posts.filter((x) => x.slug !== p.slug && x.tag !== p.tag).slice(
     </div>
   </section>
 
-  <CtaBand label="Talk to us" title="این موضوع را روی دادهٔ خودتان بررسی کنیم." lead="یک جلسهٔ فنی کوتاه، معمولاً سریع‌تر از هر مقاله‌ای مسیر را روشن می‌کند." primary={['درخواست جلسهٔ فنی', '/contact']} secondary={['مشاهدهٔ محصولات', '/products']} />
+  <CtaBand label="Talk to us" title={pt(lang, "این موضوع را روی دادهٔ خودتان بررسی کنیم.")} lead={pt(lang, "یک جلسهٔ فنی کوتاه، معمولاً سریع‌تر از هر مقاله‌ای مسیر را روشن می‌کند.")} primary={[pt(lang, "درخواست جلسهٔ فنی"), '/contact']} secondary={[pt(lang, "مشاهدهٔ محصولات"), '/products']} />
 </BaseLayout>
 
 <script>

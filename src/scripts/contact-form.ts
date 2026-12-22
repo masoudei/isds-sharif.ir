@@ -11,12 +11,14 @@ function init(section: HTMLElement) {
   const course = params.get('course')?.trim();
   if (course) {
     const courseTitle = params.get('title')?.trim() || course;
+    const en = document.documentElement.lang === 'en';
+    const label = en ? `“${courseTitle}” course` : `دورهٔ «${courseTitle}»`;
     const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
     if (message && !message.value.trim()) {
-      const label = `دورهٔ «${courseTitle}»`;
-      message.value = params.get('intent') === 'consult'
-        ? `درخواست مشاورهٔ ثبت‌نام برای ${label} را دارم.`
-        : `می‌خواهم در ${label} ثبت‌نام کنم.`;
+      const consult = params.get('intent') === 'consult';
+      message.value = en
+        ? (consult ? `I’d like a consultation about registration for the ${label}.` : `I’d like to register for the ${label}.`)
+        : (consult ? `درخواست مشاورهٔ ثبت‌نام برای ${label} را دارم.` : `می‌خواهم در ${label} ثبت‌نام کنم.`);
     }
   }
 

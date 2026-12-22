@@ -2,12 +2,19 @@
 import ServicePreview from './ServicePreview.astro';
 import type { Service } from '../data/site';
 import Icon from './Icon.astro';
+import { getLocaleFromUrl, localizePath, type Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 
 interface Props {
   service: Service;
+  lang?: Locale;
 }
 
 const { service: s } = Astro.props;
+const lang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(lang);
+const f = ui.serviceHero;
+const L = (href: string) => localizePath(href, lang);
 ---
 
 <section class="relative overflow-hidden border-b border-line bg-surface" data-section="isds-service-hero">
@@ -18,34 +25,34 @@ const { service: s } = Astro.props;
 
   <div class="wrap relative pt-10 pb-14 lg:pt-14 lg:pb-20">
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line/80 pb-5">
-      <nav aria-label="مسیر صفحه">
+      <nav aria-label={ui.pageHero.breadcrumbLabel}>
         <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-[0.74rem] text-ink-faint">
-          <li><a href="/" class="text-ink-soft no-underline transition-colors hover:text-primary">خانه</a></li>
+          <li><a href={L('/')} class="text-ink-soft no-underline transition-colors hover:text-primary">{ui.nav.home}</a></li>
           <li aria-hidden="true">/</li>
-          <li><a href="/services" class="text-ink-soft no-underline transition-colors hover:text-primary">خدمات</a></li>
+          <li><a href={L(f.servicesHref)} class="text-ink-soft no-underline transition-colors hover:text-primary">{ui.nav.services}</a></li>
           <li aria-hidden="true">/</li>
           <li class="font-semibold text-ink">{s.title}</li>
         </ol>
       </nav>
-      <span class="chip !text-[0.68rem]"><span class="mock-blink size-1.5 rounded-full bg-success" aria-hidden="true"></span>Service preview</span>
+      <span class="chip !text-[0.68rem]"><span class="mock-blink size-1.5 rounded-full bg-success" aria-hidden="true"></span>{f.previewLabel}</span>
     </div>
 
     <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
       <div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <p class="eyebrow">Service / {s.meta}</p>
-          <span class="chip">ISDS Managed</span>
+          <p class="eyebrow">{f.serviceLabel} / {s.meta}</p>
+          <span class="chip">{f.managed}</span>
         </div>
         <h1 class="display display-lg mt-6 text-ink" data-enter data-stagger="hero">{s.title}</h1>
         <p class="lead mt-6 max-w-2xl" data-enter data-stagger="hero">{s.lead}</p>
 
         <div class="mt-8 flex flex-wrap gap-3" data-enter data-stagger="hero">
-          <a href="/contact" class="btn btn-primary">درخواست این خدمت<Icon name="arrow-left" /></a>
-          <a href="/services" class="btn btn-soft">همهٔ خدمات</a>
+          <a href={L(f.contactHref)} class="btn btn-primary">{f.requestCta}<Icon name="arrow-left" /></a>
+          <a href={L(f.servicesHref)} class="btn btn-soft">{f.allServicesCta}</a>
         </div>
 
         <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[0.78rem] text-ink-soft" data-enter data-stagger="hero">
-          {['دامنهٔ روشن پیش از شروع', 'خروجی مشخص در هر فاز', 'تعهد سطح خدمت مکتوب'].map((t) => (
+          {f.guarantees.map((t) => (
             <li class="inline-flex items-center gap-1.5"><span class="text-primary">✓</span>{t}</li>
           ))}
         </ul>
@@ -54,9 +61,9 @@ const { service: s } = Astro.props;
       <div class="relative" data-enter data-stagger="hero">
         <span class="chip chip-primary absolute -top-3 -start-3 z-10 hidden !bg-white/95 !shadow-sm lg:inline-flex">
           <span class="size-1.5 rounded-full bg-success" aria-hidden="true"></span>
-          {s.slug === 'deployment' ? 'پیاده‌سازی گام‌به‌گام در سازمان' : s.slug === 'integration' ? 'اتصال داده و سامانه‌ها فعال' : s.slug === 'assistant-build' ? 'پاسخ با ارجاع به منبع' : s.slug === 'quality-assurance' ? 'داوری انسانی + خودکار' : s.slug === 'managed-support' ? 'پشتیبانی و انتقال دانش' : 'گروه‌های تا ۲۰ نفر'}
+          {f.taglines[s.slug as keyof typeof f.taglines] ?? f.taglines.default}
         </span>
-        <ServicePreview slug={s.slug} />
+        <ServicePreview slug={s.slug} lang={lang} />
         <span class="chip absolute -bottom-3 -end-3 z-10 hidden !bg-white/95 !shadow-sm lg:inline-flex">
           <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
           {s.meta}
@@ -66,10 +73,10 @@ const { service: s } = Astro.props;
 
     <dl class="m-0 mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4" data-enter data-stagger="hero">
       {[
-        [`${s.process.length}`, 'فاز اجرا', 'هر فاز خروجی قابل بررسی'],
-        [`${s.deliverables.length}`, 'تحویل‌شدنی مشخص', 'فهرست‌شده در دامنهٔ خدمت'],
-        [`${s.sla.length}`, 'تعهد سطح خدمت', 'شفاف و قابل سنجش'],
-        [s.meta, 'زمان شروع', 'پس از تأیید دامنه'],
+        [`${s.process.length}`, f.stats.process, f.stats.processNote],
+        [`${s.deliverables.length}`, f.stats.deliverables, f.stats.deliverablesNote],
+        [`${s.sla.length}`, f.stats.sla, f.stats.slaNote],
+        [s.meta, f.stats.start, f.stats.startNote],
       ].map(([value, label, note]) => (
         <div class="rounded-2xl border border-line bg-white/75 p-4 backdrop-blur-sm">
           <dd class="stat-value text-ink">{value}</dd>

@@ -3,40 +3,45 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { courses } from '../data/site';
+import { getLocaleFromPath, localizePath } from '../i18n/config';
+import { pt } from '../i18n/pages';
+import { getContent } from '../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { courses } = getContent(lang);
 
 const filters: [string, string][] = [
-  ['all', 'همهٔ دوره‌ها'],
-  ['جامع', 'جامع'],
-  ['پژوهشی', 'پژوهشی'],
-  ['کاربردی', 'کاربردی'],
+  ['all', pt(lang, "همهٔ دوره‌ها")],
+  [pt(lang, "جامع"), pt(lang, "جامع")],
+  [pt(lang, "پژوهشی"), pt(lang, "پژوهشی")],
+  [pt(lang, "کاربردی"), pt(lang, "کاربردی")],
 ];
 const method = [
-  ['۱', 'روی مسئلهٔ خودتان', 'تمرین‌ها روی داده و اسناد سازمان شما اجرا می‌شود، نه نمونهٔ عمومی.'],
-  ['۲', 'گروه کوچک', 'حداکثر ۲۰ نفر در هر کارگاه؛ زمان کافی برای پرسش و رفع اشکال.'],
-  ['۳', 'خروجی قابل استفاده', 'هر دوره یک خروجی عملی دارد: صورت مسئله، خط لوله یا داشبورد.'],
+  [pt(lang, '۱'), pt(lang, "روی مسئلهٔ خودتان"), pt(lang, "تمرین‌ها روی داده و اسناد سازمان شما اجرا می‌شود، نه نمونهٔ عمومی.")],
+  [pt(lang, '۲'), pt(lang, "گروه کوچک"), pt(lang, "حداکثر ۲۰ نفر در هر کارگاه؛ زمان کافی برای پرسش و رفع اشکال.")],
+  [pt(lang, '۳'), pt(lang, "خروجی قابل استفاده"), pt(lang, "هر دوره یک خروجی عملی دارد: صورت مسئله، خط لوله یا داشبورد.")],
 ];
 ---
 
 <BaseLayout
   footerEdge={false}
-  title="آموزش و دوره‌ها — ISDS"
-  description="دوره‌های تخصصی ISDS: دوره جامع کاربرد هوش مصنوعی، ریسرچ لب پژوهش هوشمند و خلق محتوای بصری با هوش مصنوعی."
+  title={pt(lang, "آموزش و دوره‌ها — ISDS")}
+  description={pt(lang, "دوره‌های تخصصی ISDS: دوره جامع کاربرد هوش مصنوعی، ریسرچ لب پژوهش هوشمند و خلق محتوای بصری با هوش مصنوعی.")}
 >
   <PageHero
     label="Learning"
-    title="آموزشی که به محیط کار برمی‌گردد."
-    lead="دوره‌های ISDS روی داده و اسناد واقعی سازمان اجرا می‌شوند؛ خروجی هر دوره یک تصمیم یا یک سامانهٔ کوچک است."
-    stats={[['۳', 'دورهٔ در دست ثبت‌نام'], ['۱۳–۲۱', 'ساعت آموزش'], ['۲–۸', 'جلسه در هر دوره'], ['۱۵ بهمن', 'شروع دوره‌ها']]}
-    primary={['مشاورهٔ آموزش سازمانی', '/contact']}
-    secondary={['تقویم رویدادها', '/events']}
+    title={pt(lang, "آموزشی که به محیط کار برمی‌گردد.")}
+    lead={pt(lang, "دوره‌های ISDS روی داده و اسناد واقعی سازمان اجرا می‌شوند؛ خروجی هر دوره یک تصمیم یا یک سامانهٔ کوچک است.")}
+    stats={[[pt(lang, '۳'), pt(lang, "دورهٔ در دست ثبت‌نام")], [pt(lang, "۱۳–۲۱"), pt(lang, "ساعت آموزش")], [pt(lang, "۲–۸"), pt(lang, "جلسه در هر دوره")], [pt(lang, "۱۵ بهمن"), pt(lang, "شروع دوره‌ها")]]}
+    primary={[pt(lang, "مشاورهٔ آموزش سازمانی"), L('/contact')]}
+    secondary={[pt(lang, "تقویم رویدادها"), L('/events')]}
   />
 
   <section class="section bg-bg" data-section="isds-course-list">
     <div class="wrap">
       <div class="section-head">
-        <SectionHead label="Courses" title="دوره‌های در دست ثبت‌نام" />
-        <p class="m-0 text-xs text-ink-soft"><span data-count aria-live="polite">۳</span> دوره نمایش داده می‌شود</p>
+        <SectionHead label="Courses" title={pt(lang, "دوره‌های در دست ثبت‌نام")} />
+        <p class="m-0 text-xs text-ink-soft"><span data-count aria-live="polite">{pt(lang, "۳")}</span> {pt(lang, "دوره نمایش داده می‌شود")}</p>
       </div>
 
       <div class="mt-8 flex flex-wrap gap-2" data-filter="#course-list" data-count="[data-count]">
@@ -48,9 +53,9 @@ const method = [
       <ul id="course-list" class="m-0 mt-8 grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
         {courses.map((c, i) => (
           <li data-tags={`${c.level} ${c.tags.join(' ')}`} data-enter data-stagger="courses">
-            <a href={`/courses/${c.slug}`} class="feature-card h-full no-underline">
+            <a href={L(`/courses/${c.slug}`)} class="feature-card h-full no-underline">
               <div class="course-media">
-                <img src={`/images/courses/${c.slug}.svg`} alt={`نمودار آموزشی: ${c.title}`} loading="lazy" decoding="async" />
+                <img src={`/images/courses/${c.slug}.svg`} alt={pt(lang, 'نمودار آموزشی: ${c.title}', { 'c.title': c.title })} loading="lazy" decoding="async" />
               </div>
               <div class="flex items-start justify-between gap-4">
                 <span class="chip">{c.level}</span>
@@ -62,10 +67,10 @@ const method = [
               <p class="body-copy m-0 flex-1">{c.summary}</p>
               <p class="outcome-preview m-0 text-xs text-ink-soft">{c.outcomes[0]}</p>
               <dl class="m-0 grid grid-cols-2 gap-3 border-t border-line pt-4 text-xs">
-                <div><dt class="text-ink-faint">مدت</dt><dd class="m-0 mt-1 font-bold text-ink">{c.duration}</dd></div>
-                <div><dt class="text-ink-faint">شروع</dt><dd class="m-0 mt-1 font-bold text-ink">{c.start}</dd></div>
-                <div><dt class="text-ink-faint">پایان</dt><dd class="m-0 mt-1 font-bold text-ink">{c.end}</dd></div>
-                <div><dt class="text-ink-faint">هزینه</dt><dd class="m-0 mt-1 font-bold text-ink">{c.cost}</dd></div>
+                <div><dt class="text-ink-faint">{pt(lang, "مدت")}</dt><dd class="m-0 mt-1 font-bold text-ink">{c.duration}</dd></div>
+                <div><dt class="text-ink-faint">{pt(lang, "شروع")}</dt><dd class="m-0 mt-1 font-bold text-ink">{c.start}</dd></div>
+                <div><dt class="text-ink-faint">{pt(lang, "پایان")}</dt><dd class="m-0 mt-1 font-bold text-ink">{c.end}</dd></div>
+                <div><dt class="text-ink-faint">{pt(lang, "هزینه")}</dt><dd class="m-0 mt-1 font-bold text-ink">{c.cost}</dd></div>
               </dl>
             </a>
           </li>
@@ -76,7 +81,7 @@ const method = [
 
   <section class="section bg-surface" data-section="isds-course-method">
     <div class="wrap">
-      <SectionHead label="Method" title="روش تدریس" lead="آموزشی که در سازمان می‌ماند، روی دادهٔ خود سازمان تمرین می‌شود." />
+      <SectionHead label="Method" title={pt(lang, "روش تدریس")} lead={pt(lang, "آموزشی که در سازمان می‌ماند، روی دادهٔ خود سازمان تمرین می‌شود.")} />
       <ul class="m-0 mt-10 grid list-none gap-4 p-0 md:grid-cols-3">
         {method.map(([n, t, d]) => (
           <li class="feature-card" data-enter data-stagger="method">
@@ -89,7 +94,7 @@ const method = [
     </div>
   </section>
 
-  <CtaBand label="Corporate training" title="دورهٔ اختصاصی برای تیم شما" lead="سرفصل، سطح و تمرین‌ها بر اساس نقش‌ها و دادهٔ سازمان شما تنظیم می‌شود." primary={['درخواست دورهٔ اختصاصی', '/contact']} secondary={['مشاهدهٔ رویدادها', '/events']} />
+  <CtaBand label="Corporate training" title={pt(lang, "دورهٔ اختصاصی برای تیم شما")} lead={pt(lang, "سرفصل، سطح و تمرین‌ها بر اساس نقش‌ها و دادهٔ سازمان شما تنظیم می‌شود.")} primary={[pt(lang, "درخواست دورهٔ اختصاصی"), '/contact']} secondary={[pt(lang, "مشاهدهٔ رویدادها"), '/events']} />
 </BaseLayout>
 
 <script>

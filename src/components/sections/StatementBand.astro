@@ -1,9 +1,11 @@
 ---
+import type { Locale } from '../../i18n/config';
 interface Props {
   label: string;
   lead: string;
   muted: string;
   note?: string;
+  lang?: Locale;
 }
 const { label, lead, muted, note } = Astro.props;
 ---

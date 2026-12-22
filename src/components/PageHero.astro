@@ -1,5 +1,7 @@
 ---
 import Icon from './Icon.astro';
+import { getLocaleFromUrl, localizePath, type Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 interface Props {
   label: string;
   title: string;
@@ -9,9 +11,13 @@ interface Props {
   chips?: string[];
   primary?: [string, string];
   secondary?: [string, string];
+  lang?: Locale;
 }
 
 const { label, title, lead, stats = [], crumbs = [], chips = [], primary, secondary } = Astro.props;
+const lang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(lang);
+const L = (href: string) => localizePath(href, lang);
 ---
 
 <section class="relative overflow-hidden border-b border-line bg-surface" data-section="isds-page-hero">
@@ -23,7 +29,7 @@ const { label, title, lead, stats = [], crumbs = [], chips = [], primary, second
   <div class="wrap relative pt-12 pb-16 lg:pt-20 lg:pb-24">
     <div class="flex flex-wrap items-center justify-between gap-4">
       {crumbs.length > 0 ? (
-        <nav aria-label="مسیر صفحه">
+        <nav aria-label={ui.pageHero.breadcrumbLabel}>
           <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-[0.72rem] text-ink-faint">
             {crumbs.map(([t, h], i) => (
               <li class="flex items-center gap-2">
@@ -34,11 +40,11 @@ const { label, title, lead, stats = [], crumbs = [], chips = [], primary, second
           </ol>
         </nav>
       ) : (
-        <span class="text-[0.75rem] text-ink-faint">مرکز سیستم‌های اطلاعات و علوم داده شریف</span>
+        <span class="text-[0.75rem] text-ink-faint">{ui.site.name}</span>
       )}
       <span class="chip !text-[0.68rem]">
         <span class="mock-blink size-1.5 rounded-full bg-success" aria-hidden="true"></span>
-        ISDS / Tehran
+        {ui.pageHero.locationBadge}
       </span>
     </div>
 

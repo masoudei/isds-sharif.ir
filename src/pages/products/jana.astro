@@ -4,14 +4,19 @@ import SectionHead from '../../components/SectionHead.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
-import { products } from '../../data/site';
+import { getLocaleFromPath, localizePath } from '../../i18n/config';
+import { pt } from '../../i18n/pages';
+import { getContent } from '../../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { products } = getContent(lang);
 
 const p = products.find((x) => x.slug === 'jana')!;
 const shots = p.shots ?? [];
 const [heroShot] = shots;
 const [heroSrc, heroAlt] = heroShot ?? [
   '/images/products/jana/jana-dashboard.webp',
-  'داشبورد مدیریتی جانا؛ نمایش شاخص‌های کلیدی و روند فروش',
+  pt(lang, "داشبورد مدیریتی جانا؛ نمایش شاخص‌های کلیدی و روند فروش"),
 ];
 const tourShots = shots;
 
@@ -25,41 +30,41 @@ const featureIcons = [
   'sparkles',
   'plug',
 ];
-const tourLabels = ['داشبورد مدیریتی', 'پرسش و بینش', 'پایش شاخص‌ها', 'منابع و مدل داده'];
+const tourLabels = [pt(lang, "داشبورد مدیریتی"), pt(lang, "پرسش و بینش"), pt(lang, "پایش شاخص‌ها"), pt(lang, "منابع و مدل داده")];
 const specIcons = ['globe', 'database', 'shield-check', 'cloud', 'lock-keyhole'];
 const stepIcons = ['plug', 'layers', 'chart-column-increasing', 'rocket'];
-const faDigits = ['۰۱', '۰۲', '۰۳', '۰۴', '۰۵', '۰۶', '۰۷', '۰۸'];
+const faDigits = [pt(lang, "۰۱"), pt(lang, "۰۲"), pt(lang, "۰۳"), pt(lang, "۰۴"), pt(lang, "۰۵"), pt(lang, "۰۶"), pt(lang, "۰۷"), pt(lang, "۰۸")];
 
 const journey = [
   {
     icon: 'plug',
-    title: 'داده‌های متصل',
-    text: 'فایل‌ها، پایگاه‌های داده، پروتکل زمینهٔ مدل (MCP) و عامل دادهٔ سمت سازمان را در یک پروفایل واحد به جانا وصل کنید.',
-    tag: 'ورودی‌های سازمان',
+    title: pt(lang, "داده‌های متصل"),
+    text: pt(lang, "فایل‌ها، پایگاه‌های داده، پروتکل زمینهٔ مدل (MCP) و عامل دادهٔ سمت سازمان را در یک پروفایل واحد به جانا وصل کنید."),
+    tag: pt(lang, "ورودی‌های سازمان"),
   },
   {
     icon: 'chart-column-increasing',
-    title: 'بینش قابل اعتماد',
-    text: 'با مدل معنایی، واژه‌نامه و شاخص‌های تعریف‌شده، به‌جای حدس، پاسخ مبتنی بر پرس‌وجوی ساخت‌یافته (SQL) دریافت کنید.',
-    tag: 'تحلیل و پاسخ',
+    title: pt(lang, "بینش قابل اعتماد"),
+    text: pt(lang, "با مدل معنایی، واژه‌نامه و شاخص‌های تعریف‌شده، به‌جای حدس، پاسخ مبتنی بر پرس‌وجوی ساخت‌یافته (SQL) دریافت کنید."),
+    tag: pt(lang, "تحلیل و پاسخ"),
   },
   {
     icon: 'zap',
-    title: 'اقدام و پیگیری',
-    text: 'از تحلیل ریشه‌ای و گزارش‌های مدیریتی تا مرکز اقدام؛ تصمیم‌ها را در یک زنجیرهٔ واحد به سرانجام برسانید.',
-    tag: 'خروجی تصمیم‌ساز',
+    title: pt(lang, "اقدام و پیگیری"),
+    text: pt(lang, "از تحلیل ریشه‌ای و گزارش‌های مدیریتی تا مرکز اقدام؛ تصمیم‌ها را در یک زنجیرهٔ واحد به سرانجام برسانید."),
+    tag: pt(lang, "خروجی تصمیم‌ساز"),
   },
 ];
 
 const promises = [
-  ['پاسخ قابل راستی‌آزمایی', 'هر پاسخ همراه با SQL، جدول، نمودار و توضیح ارائه می‌شود.'],
-  ['حاکمیت داده در دست سازمان', 'کنترل دسترسی سطر و ستون، اتصال فقط‌خواندنی و رمزنگاری اعتبارنامه‌ها.'],
-  ['تجربهٔ بومی فارسی', 'راست‌به‌چپ و فارسی به‌صورت پیش‌فرض، با پشتیبانی از پرسش و رابط انگلیسی.'],
+  [pt(lang, "پاسخ قابل راستی‌آزمایی"), pt(lang, "هر پاسخ همراه با SQL، جدول، نمودار و توضیح ارائه می‌شود.")],
+  [pt(lang, "حاکمیت داده در دست سازمان"), pt(lang, "کنترل دسترسی سطر و ستون، اتصال فقط‌خواندنی و رمزنگاری اعتبارنامه‌ها.")],
+  [pt(lang, "تجربهٔ بومی فارسی"), pt(lang, "راست‌به‌چپ و فارسی به‌صورت پیش‌فرض، با پشتیبانی از پرسش و رابط انگلیسی.")],
 ];
 ---
 
 <BaseLayout
-  title={`${p.name} | ${p.fa} — ISDS شریف`}
+  title={pt(lang, '${p.name} | ${p.fa} — ISDS شریف', { 'p.name': p.name, 'p.fa': p.fa })}
   description={p.summary}
   navTheme="light"
 >
@@ -68,37 +73,37 @@ const promises = [
     <section class="jana-hero" aria-labelledby="jana-title">
       <div class="hero-mesh" aria-hidden="true"></div>
       <div class="wrap">
-        <nav class="jana-breadcrumb" aria-label="مسیر صفحه">
-          <a href="/products">محصولات</a>
+        <nav class="jana-breadcrumb" aria-label={pt(lang, "مسیر صفحه")}>
+          <a href={L("/products")}>{pt(lang, "محصولات")}</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">جانا | Jana</span>
+          <span aria-current="page">{pt(lang, "جانا | Jana")}</span>
         </nav>
 
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="hero-badge">
               <span class="badge-dot" aria-hidden="true"></span>
-              محصول هوش تجاری ISDS شریف
+              {pt(lang, "محصول هوش تجاری ISDS شریف")}
             </span>
             <h1 id="jana-title">
-              <span class="hero-name">جانا</span>
-              <span class="hero-latin" dir="ltr">Jana</span>
+              <span class="hero-name">{pt(lang, "جانا")}</span>
+              {lang === 'fa' && <span class="hero-latin" dir="ltr">Jana</span>}
             </h1>
             <p class="hero-sub">{p.fa}</p>
             <p class="hero-summary">{p.summary}</p>
 
             <div class="hero-actions">
-              <a class="jana-btn primary" href="/contact">
-                درخواست دموی اختصاصی
+              <a class="jana-btn primary" href={L("/contact")}>
+                {pt(lang, "درخواست دموی اختصاصی")}
                 <Icon name="arrow-left" size={18} />
               </a>
               <a class="jana-btn ghost" href="#tour">
                 <Icon name="chart-column-increasing" size={18} />
-                مشاهدهٔ تور محصول
+                {pt(lang, "مشاهدهٔ تور محصول")}
               </a>
             </div>
 
-            <ul class="hero-tags" aria-label="ویژگی‌های کلیدی">
+            <ul class="hero-tags" aria-label={pt(lang, "ویژگی‌های کلیدی")}>
               {p.tags.map((tag) => <li>{tag}</li>)}
             </ul>
           </div>
@@ -110,14 +115,14 @@ const promises = [
                 <div class="frame-dots" aria-hidden="true">
                   <span></span><span></span><span></span>
                 </div>
-                <span class="frame-title" dir="rtl">jana / داشبورد مدیریتی</span>
-                <span class="frame-live"><i aria-hidden="true"></i>نمای زنده</span>
+                <span class="frame-title" dir="rtl">{pt(lang, "jana / داشبورد مدیریتی")}</span>
+                <span class="frame-live"><i aria-hidden="true"></i>{pt(lang, "نمای زنده")}</span>
               </div>
               <button
                 type="button"
                 class="shot-trigger hero-shot-trigger"
                 data-open-shot="0"
-                aria-label="بزرگ‌نمایی تصویر داشبورد مدیریتی جانا"
+                aria-label={pt(lang, "بزرگ‌نمایی تصویر داشبورد مدیریتی جانا")}
               >
                 <img
                   src={heroSrc}
@@ -129,7 +134,7 @@ const promises = [
                 />
                 <span class="zoom-hint">
                   <Icon name="search" size={15} />
-                  بزرگ‌نمایی
+                  {pt(lang, "بزرگ‌نمایی")}
                 </span>
               </button>
             </figure>
@@ -137,15 +142,15 @@ const promises = [
             <div class="float-card float-query">
               <span class="float-icon"><Icon name="message-square" size={18} /></span>
               <div>
-                <span>پرسش فارسی</span>
-                <strong>روند فروش این فصل چطور است؟</strong>
+                <span>{pt(lang, "پرسش فارسی")}</span>
+                <strong>{pt(lang, "روند فروش این فصل چطور است؟")}</strong>
               </div>
             </div>
             <div class="float-card float-answer">
               <span class="float-icon ok"><Icon name="shield-check" size={18} /></span>
               <div>
-                <span>پاسخ قابل بررسی</span>
-                <strong>SQL + جدول + نمودار</strong>
+                <span>{pt(lang, "پاسخ قابل بررسی")}</span>
+                <strong>{pt(lang, "SQL + جدول + نمودار")}</strong>
               </div>
             </div>
           </div>
@@ -153,19 +158,19 @@ const promises = [
 
         <dl class="hero-stats">
           <div>
-            <dt>نوع فایل و پایگاه داده قابل اتصال</dt>
-            <dd>۱۰</dd>
+            <dt>{pt(lang, "نوع فایل و پایگاه داده قابل اتصال")}</dt>
+            <dd>{pt(lang, "۱۰")}</dd>
           </div>
           <div>
-            <dt>گام از اتصال داده تا اقدام</dt>
+            <dt>{pt(lang, "گام از اتصال داده تا اقدام")}</dt>
             <dd>{p.steps.length || 4}</dd>
           </div>
           <div>
-            <dt>تجربهٔ پیش‌فرض فارسی و راست‌به‌چپ</dt>
+            <dt>{pt(lang, "تجربهٔ پیش‌فرض فارسی و راست‌به‌چپ")}</dt>
             <dd class="stat-word">RTL</dd>
           </div>
           <div>
-            <dt>استقرار بومی ابری در محیط سازمان</dt>
+            <dt>{pt(lang, "استقرار بومی ابری در محیط سازمان")}</dt>
             <dd class="stat-word">Cloud</dd>
           </div>
         </dl>
@@ -173,11 +178,11 @@ const promises = [
     </section>
 
     <!-- Promise band -->
-    <section class="promise-band" aria-label="اصول طراحی جانا">
+    <section class="promise-band" aria-label={pt(lang, "اصول طراحی جانا")}>
       <div class="wrap promise-grid">
         <div class="promise-lead">
-          <span class="promise-kicker"><Icon name="sparkles" size={16} /> اصل طراحی جانا</span>
-          <h2>پاسخ باید قابل بررسی باشد؛ نه یک جعبهٔ سیاه.</h2>
+          <span class="promise-kicker"><Icon name="sparkles" size={16} /> {pt(lang, "اصل طراحی جانا")}</span>
+          <h2>{pt(lang, "پاسخ باید قابل بررسی باشد؛ نه یک جعبهٔ سیاه.")}</h2>
         </div>
         <ul class="promise-list">
           {promises.map(([title, text], i) => (
@@ -197,9 +202,9 @@ const promises = [
     <section class="section jana-journey" id="why">
       <div class="wrap">
         <SectionHead
-          label="رویکرد جانا"
-          title="از داده‌های سازمان تا تصمیم قابل اتکا"
-          lead="جانا فقط نمودار نمی‌سازد؛ زنجیرهٔ کامل داده تا تصمیم را در یک تجربهٔ یکپارچه و قابل اتکا کنار هم می‌نشاند."
+          label={pt(lang, "رویکرد جانا")}
+          title={pt(lang, "از داده‌های سازمان تا تصمیم قابل اتکا")}
+          lead={pt(lang, "جانا فقط نمودار نمی‌سازد؛ زنجیرهٔ کامل داده تا تصمیم را در یک تجربهٔ یکپارچه و قابل اتکا کنار هم می‌نشاند.")}
         />
         <div class="journey-grid">
           {journey.map((item, i) => (
@@ -222,9 +227,9 @@ const promises = [
     <section class="section cap-section" id="capabilities">
       <div class="wrap">
         <SectionHead
-          label="قابلیت‌ها"
-          title="یک فضای کاری کامل برای هوش تجاری سازمان"
-          lead="از پرسش طبیعی و داشبوردسازی تا مدل معنایی، حکمرانی داده و اتصال به منابع سازمانی؛ همه در جانا."
+          label={pt(lang, "قابلیت‌ها")}
+          title={pt(lang, "یک فضای کاری کامل برای هوش تجاری سازمان")}
+          lead={pt(lang, "از پرسش طبیعی و داشبوردسازی تا مدل معنایی، حکمرانی داده و اتصال به منابع سازمانی؛ همه در جانا.")}
         />
         <div class="cap-grid">
           {p.features.map(([title, text], i) => (
@@ -244,21 +249,21 @@ const promises = [
               <p>{text}</p>
               {i === 0 && (
                 <div class="prompt-demo" aria-hidden="true">
-                  <span class="demo-label">نمونهٔ پرسش</span>
-                  <div class="demo-question">میزان تحقق هدف فروش در شعبه‌های شمال کشور چقدر است؟</div>
+                  <span class="demo-label">{pt(lang, "نمونهٔ پرسش")}</span>
+                  <div class="demo-question">{pt(lang, "میزان تحقق هدف فروش در شعبه‌های شمال کشور چقدر است؟")}</div>
                   <div class="demo-result">
-                    <span><Icon name="check" size={13} /> پرس‌وجوی SQL</span>
-                    <span><Icon name="check" size={13} /> جدول و نمودار</span>
-                    <span><Icon name="check" size={13} /> توضیح تحلیلی</span>
+                    <span><Icon name="check" size={13} /> {pt(lang, "پرس‌وجوی SQL")}</span>
+                    <span><Icon name="check" size={13} /> {pt(lang, "جدول و نمودار")}</span>
+                    <span><Icon name="check" size={13} /> {pt(lang, "توضیح تحلیلی")}</span>
                   </div>
                 </div>
               )}
               {i === 6 && (
                 <div class="source-orbit" aria-hidden="true">
-                  <span>فایل</span>
-                  <span>پایگاه داده</span>
+                  <span>{pt(lang, "فایل")}</span>
+                  <span>{pt(lang, "پایگاه داده")}</span>
                   <span>MCP</span>
-                  <span>عامل سازمان</span>
+                  <span>{pt(lang, "عامل سازمان")}</span>
                 </div>
               )}
             </article>
@@ -272,13 +277,13 @@ const promises = [
       <div class="tour-glow" aria-hidden="true"></div>
       <div class="wrap">
         <SectionHead
-          label="تور محصول"
-          title="یک نگاه به فضای کاری جانا"
-          lead="از پرسش فارسی تا پایش شاخص‌ها و مدیریت منابع داده؛ چهار نمای کلیدی محصول را ببینید."
+          label={pt(lang, "تور محصول")}
+          title={pt(lang, "یک نگاه به فضای کاری جانا")}
+          lead={pt(lang, "از پرسش فارسی تا پایش شاخص‌ها و مدیریت منابع داده؛ چهار نمای کلیدی محصول را ببینید.")}
           tone="dark"
         />
         <div class="tour-shell">
-          <div class="tour-tabs" role="tablist" aria-label="نماهای محصول جانا" aria-orientation="vertical">
+          <div class="tour-tabs" role="tablist" aria-label={pt(lang, "نماهای محصول جانا")} aria-orientation="vertical">
             {tourShots.map(([src, alt, caption], i) => (
               <button
                 type="button"
@@ -315,25 +320,25 @@ const promises = [
                     <div class="frame-dots" aria-hidden="true">
                       <span></span><span></span><span></span>
                     </div>
-                    <span class="frame-title" dir="rtl">jana / {tourLabels[i] ?? 'نمای محصول'}</span>
+                    <span class="frame-title" dir="rtl">jana / {tourLabels[i] ?? pt(lang, "نمای محصول")}</span>
                     <span class="frame-live"><i aria-hidden="true"></i>Jana UI</span>
                   </div>
                   <button
                     type="button"
                     class="shot-trigger tour-shot-trigger"
                     data-open-shot={i}
-                    aria-label={`بزرگ‌نمایی ${alt}`}
+                    aria-label={pt(lang, 'بزرگ‌نمایی ${alt}', { alt })}
                   >
                     <img src={src} alt={alt} loading="eager" width="1400" height="900" />
                     <span class="zoom-hint">
                       <Icon name="search" size={15} />
-                      بزرگ‌نمایی
+                      {pt(lang, "بزرگ‌نمایی")}
                     </span>
                   </button>
                   <figcaption>
                     <span>{caption}</span>
                     <button type="button" class="tour-expand" data-open-shot={i}>
-                      نمای تمام‌صفحه
+                      {pt(lang, "نمای تمام‌صفحه")}
                       <Icon name="arrow-up-right" size={16} />
                     </button>
                   </figcaption>
@@ -349,9 +354,9 @@ const promises = [
     <section class="section specs-section" id="specs">
       <div class="wrap">
         <SectionHead
-          label="مشخصات محصول"
-          title="جزئیات فنی و سازمانی جانا"
-          lead="طراحی‌شده برای استقرار در محیط سازمان، با کنترل دسترسی، تجربهٔ فارسی و انعطاف در لایهٔ مدل زبانی."
+          label={pt(lang, "مشخصات محصول")}
+          title={pt(lang, "جزئیات فنی و سازمانی جانا")}
+          lead={pt(lang, "طراحی‌شده برای استقرار در محیط سازمان، با کنترل دسترسی، تجربهٔ فارسی و انعطاف در لایهٔ مدل زبانی.")}
         />
         <div class="specs-layout">
           <div class="specs-grid">
@@ -370,19 +375,19 @@ const promises = [
 
           <aside class="governance-panel">
             <span class="governance-mark"><Icon name="shield-check" size={22} /></span>
-            <span class="governance-kicker">حاکمیت و اعتماد</span>
-            <h3>داده در کنترل سازمان می‌ماند</h3>
+            <span class="governance-kicker">{pt(lang, "حاکمیت و اعتماد")}</span>
+            <h3>{pt(lang, "داده در کنترل سازمان می‌ماند")}</h3>
             <p>
-              جانا با اتصال فقط‌خواندنی، کنترل دسترسی سطر و ستون و رمزنگاری اعتبارنامه‌ها، امنیت داده را در قلب معماری خود قرار می‌دهد.
+              {pt(lang, "جانا با اتصال فقط‌خواندنی، کنترل دسترسی سطر و ستون و رمزنگاری اعتبارنامه‌ها، امنیت داده را در قلب معماری خود قرار می‌دهد.")}
             </p>
             <ul>
-              <li><Icon name="check" size={16} /> احراز هویت توکنی (JWT) و نقش‌های سازمانی</li>
-              <li><Icon name="check" size={16} /> اتصال فقط‌خواندنی (Read-only) به منابع داده</li>
-              <li><Icon name="check" size={16} /> رمزنگاری اعتبارنامه‌های اتصال</li>
-              <li><Icon name="check" size={16} /> استقرار بومی ابری (Cloud Native) در محیط سازمان</li>
+              <li><Icon name="check" size={16} /> {pt(lang, "احراز هویت توکنی (JWT) و نقش‌های سازمانی")}</li>
+              <li><Icon name="check" size={16} /> {pt(lang, "اتصال فقط‌خواندنی (Read-only) به منابع داده")}</li>
+              <li><Icon name="check" size={16} /> {pt(lang, "رمزنگاری اعتبارنامه‌های اتصال")}</li>
+              <li><Icon name="check" size={16} /> {pt(lang, "استقرار بومی ابری (Cloud Native) در محیط سازمان")}</li>
             </ul>
-            <a class="governance-link" href="/contact">
-              گفت‌وگو دربارهٔ نیازهای سازمانی
+            <a class="governance-link" href={L("/contact")}>
+              {pt(lang, "گفت‌وگو دربارهٔ نیازهای سازمانی")}
               <Icon name="arrow-left" size={17} />
             </a>
           </aside>
@@ -394,9 +399,9 @@ const promises = [
     <section class="section steps-section" id="steps">
       <div class="wrap">
         <SectionHead
-          label="مسیر استقرار"
-          title="از اتصال داده تا اقدام سازمانی، در چهار گام"
-          lead="مسیر شروع با جانا شفاف و مرحله‌به‌مرحله است؛ از معرفی منابع داده تا استقرار، حکمرانی و بهبود عملیاتی."
+          label={pt(lang, "مسیر استقرار")}
+          title={pt(lang, "از اتصال داده تا اقدام سازمانی، در چهار گام")}
+          lead={pt(lang, "مسیر شروع با جانا شفاف و مرحله‌به‌مرحله است؛ از معرفی منابع داده تا استقرار، حکمرانی و بهبود عملیاتی.")}
         />
         <ol class="steps-grid">
           {p.steps.map(([title, text], i) => (
@@ -418,12 +423,12 @@ const promises = [
       <div class="wrap faq-layout">
         <div class="faq-intro">
           <SectionHead
-            label="پرسش‌های متداول"
-            title="پاسخ به پرسش‌های شما دربارهٔ جانا"
-            lead="اگر پاسخ پرسش خود را پیدا نکردید، تیم محصول جانا آمادهٔ گفت‌وگو با شماست."
+            label={pt(lang, "پرسش‌های متداول")}
+            title={pt(lang, "پاسخ به پرسش‌های شما دربارهٔ جانا")}
+            lead={pt(lang, "اگر پاسخ پرسش خود را پیدا نکردید، تیم محصول جانا آمادهٔ گفت‌وگو با شماست.")}
           />
-          <a class="jana-btn ghost" href="/contact">
-            پرسش دیگری دارم
+          <a class="jana-btn ghost" href={L("/contact")}>
+            {pt(lang, "پرسش دیگری دارم")}
             <Icon name="arrow-left" size={18} />
           </a>
         </div>
@@ -432,12 +437,12 @@ const promises = [
     </section>
 
     <CtaBand
-      label="گام بعدی"
-      title="آماده‌اید داده‌های سازمان با جانا حرف بزنند؟"
-      lead="برای مشاهدهٔ دموی اختصاصی، بررسی منابع داده سازمان و طراحی مسیر استقرار با تیم جانا گفت‌وگو کنید."
-      primary={['درخواست دموی اختصاصی', '/contact']}
-      secondary={['مشاهدهٔ سایر محصولات', '/products']}
-      note="پاسخ‌ها مبتنی بر داده‌های سازمان شما و قابل بررسی هستند."
+      label={pt(lang, "گام بعدی")}
+      title={pt(lang, "آماده‌اید داده‌های سازمان با جانا حرف بزنند؟")}
+      lead={pt(lang, "برای مشاهدهٔ دموی اختصاصی، بررسی منابع داده سازمان و طراحی مسیر استقرار با تیم جانا گفت‌وگو کنید.")}
+      primary={[pt(lang, "درخواست دموی اختصاصی"), '/contact']}
+      secondary={[pt(lang, "مشاهدهٔ سایر محصولات"), '/products']}
+      note={pt(lang, "پاسخ‌ها مبتنی بر داده‌های سازمان شما و قابل بررسی هستند.")}
     />
   </main>
 
@@ -447,16 +452,16 @@ const promises = [
       <div class="dialog-bar">
         <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
         <span id="shot-dialog-caption" class="dialog-caption"></span>
-        <button type="button" class="dialog-close" data-close-shot aria-label="بستن تصویر">
+        <button type="button" class="dialog-close" data-close-shot aria-label={pt(lang, "بستن تصویر")}>
           <Icon name="x" size={20} />
         </button>
       </div>
       <div class="dialog-body">
-        <button type="button" class="dialog-nav prev" data-lightbox-prev aria-label="تصویر قبلی">
+        <button type="button" class="dialog-nav prev" data-lightbox-prev aria-label={pt(lang, "تصویر قبلی")}>
           <Icon name="arrow-right" size={20} />
         </button>
-        <img id="shot-dialog-img" src="" alt="" />
-        <button type="button" class="dialog-nav next" data-lightbox-next aria-label="تصویر بعدی">
+        <img id="shot-dialog-img" alt="" />
+        <button type="button" class="dialog-nav next" data-lightbox-next aria-label={pt(lang, "تصویر بعدی")}>
           <Icon name="arrow-left" size={20} />
         </button>
       </div>

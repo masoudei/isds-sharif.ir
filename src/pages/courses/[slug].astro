@@ -4,40 +4,47 @@ import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { courses } from '../../data/site';
 import Icon from '../../components/Icon.astro';
+import { getLocaleFromPath, localizePath } from '../../i18n/config';
+import { pt } from '../../i18n/pages';
+import { getContent } from '../../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { courses } = getContent(lang);
 
 export function getStaticPaths() {
-  return courses.map((c) => ({ params: { slug: c.slug }, props: { course: c } }));
+  return getContent('fa').courses.map((c) => ({ params: { slug: c.slug } }));
 }
-const { course: c } = Astro.props;
+const c = courses.find((item) => item.slug === Astro.params.slug)!;
 const courseQuery = `course=${encodeURIComponent(c.slug)}&title=${encodeURIComponent(c.title)}`;
-const enrollHref = `/contact?${courseQuery}&intent=enroll#contact`;
-const consultHref = `/contact?${courseQuery}&intent=consult#contact`;
+const enrollPath = `/contact?${courseQuery}&intent=enroll#contact`;
+const enrollHref = L(enrollPath);
+const consultPath = `/contact?${courseQuery}&intent=consult#contact`;
+const consultHref = L(consultPath);
 ---
 
-<BaseLayout footerEdge={false} title={`${c.title} — دوره‌های ISDS`} description={c.summary}>
+<BaseLayout footerEdge={false} title={pt(lang, '${c.title} — دوره‌های ISDS', { 'c.title': c.title })} description={c.summary}>
   <PageHero
     label={`Course / ${c.titleEn}`}
     title={c.title}
     lead={c.summary}
-    crumbs={[['خانه', '/'], ['آموزش', '/courses'], [c.title, '']]}
+    crumbs={[[pt(lang, "خانه"), L('/')], [pt(lang, "آموزش"), L('/courses')], [c.title, '']]}
     chips={c.tags}
-    stats={[['سطح', c.level], ['مدت', c.duration], ['شروع', c.start], ['پایان', c.end]]}
-    primary={['ثبت‌نام در دوره', enrollHref]}
-    secondary={['همهٔ دوره‌ها', '/courses']}
+    stats={[[pt(lang, "سطح"), c.level], [pt(lang, "مدت"), c.duration], [pt(lang, "شروع"), c.start], [pt(lang, "پایان"), c.end]]}
+    primary={[pt(lang, "ثبت‌نام در دوره"), enrollHref]}
+    secondary={[pt(lang, "همهٔ دوره‌ها"), L('/courses')]}
   />
 
-  <section class="border-b border-line bg-surface" data-section="isds-course-enroll-band" aria-label="ثبت‌نام در دوره">
+  <section class="border-b border-line bg-surface" data-section="isds-course-enroll-band" aria-label={pt(lang, "ثبت‌نام در دوره")}>
     <div class="wrap flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span class="text-xs font-semibold text-ink-faint">هزینهٔ دوره</span>
+        <span class="text-xs font-semibold text-ink-faint">{pt(lang, "هزینهٔ دوره")}</span>
         <strong class="text-xl font-extrabold text-ink">{c.cost}</strong>
         <span class="text-xs text-ink-soft">{c.duration} · {c.sessions}</span>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href={enrollHref} class="btn btn-primary">ثبت‌نام در دوره<Icon name="arrow-left" /></a>
-        <a href={consultHref} class="btn btn-soft">درخواست مشاوره ثبت‌نام</a>
+        <a href={enrollHref} class="btn btn-primary">{pt(lang, "ثبت‌نام در دوره")}<Icon name="arrow-left" /></a>
+        <a href={consultHref} class="btn btn-soft">{pt(lang, "درخواست مشاوره ثبت‌نام")}</a>
       </div>
     </div>
   </section>
@@ -45,7 +52,7 @@ const consultHref = `/contact?${courseQuery}&intent=consult#contact`;
   <section class="section bg-bg" data-section="isds-course-outcomes">
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
       <div>
-        <SectionHead label="Outcomes" title="چه چیزی یاد می‌گیرید" lead="خروجی هر دوره یک کار قابل استفاده در محیط سازمان است." />
+        <SectionHead label="Outcomes" title={pt(lang, "چه چیزی یاد می‌گیرید")} lead={pt(lang, "خروجی هر دوره یک کار قابل استفاده در محیط سازمان است.")} />
         <ol class="m-0 mt-10 grid list-none gap-3 p-0">
           {c.outcomes.map((o, i) => (
             <li class="card flex items-start gap-4 p-5 !rounded-2xl !shadow-none" data-enter data-stagger="outcomes">
@@ -58,31 +65,31 @@ const consultHref = `/contact?${courseQuery}&intent=consult#contact`;
       <aside class="card self-start overflow-hidden !rounded-3xl p-0 lg:sticky lg:top-28" data-enter data-stagger="enroll" aria-labelledby="course-enroll-title">
         <div class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-deep p-5 text-white">
           <div class="pointer-events-none absolute -top-16 -end-16 size-36 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
-          <p class="m-0 text-xs font-semibold text-white/75">هزینهٔ دوره</p>
+          <p class="m-0 text-xs font-semibold text-white/75">{pt(lang, "هزینهٔ دوره")}</p>
           <p class="mt-2 mb-0 text-3xl leading-tight font-extrabold tracking-tight">{c.cost}</p>
           <p class="m-0 mt-2 text-xs text-white/70">{c.duration} · {c.sessions}</p>
         </div>
         <div class="p-5">
-          <h2 id="course-enroll-title" class="m-0 text-base font-extrabold text-ink">ثبت‌نام و مشاوره</h2>
+          <h2 id="course-enroll-title" class="m-0 text-base font-extrabold text-ink">{pt(lang, "ثبت‌نام و مشاوره")}</h2>
           <p class="m-0 mt-1 font-latin text-[0.7rem] text-ink-faint"><span dir="ltr">{c.titleEn}</span></p>
-          <p class="m-0 mt-2 text-xs leading-relaxed text-ink-soft">برای ثبت‌نام یا دریافت مشاوره، فرم تماس را با اطلاعات این دوره پر کنید.</p>
+          <p class="m-0 mt-2 text-xs leading-relaxed text-ink-soft">{pt(lang, "برای ثبت‌نام یا دریافت مشاوره، فرم تماس را با اطلاعات این دوره پر کنید.")}</p>
           <div class="mt-4 grid gap-3">
-            <a href={enrollHref} class="btn btn-primary w-full">ثبت‌نام در دوره<Icon name="arrow-left" /></a>
-            <a href={consultHref} class="btn btn-soft w-full">درخواست مشاوره ثبت‌نام</a>
+            <a href={enrollHref} class="btn btn-primary w-full">{pt(lang, "ثبت‌نام در دوره")}<Icon name="arrow-left" /></a>
+            <a href={consultHref} class="btn btn-soft w-full">{pt(lang, "درخواست مشاوره ثبت‌نام")}</a>
           </div>
           <p class="eyebrow mt-6">Audience</p>
           <ul class="m-0 mt-5 flex list-none flex-col gap-3 p-0 text-sm leading-loose text-ink-soft">
             {c.audience.map((a) => <li class="flex items-start gap-2.5 border-b border-line pb-3 last:border-b-0 last:pb-0"><span class="mt-2 size-1.5 flex-none rounded-full bg-primary"></span>{a}</li>)}
           </ul>
           <dl class="m-0 mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5 text-xs">
-            <div><dt class="text-ink-faint">سطح</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.level}</dd></div>
-            <div><dt class="text-ink-faint">مدت</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.duration}</dd></div>
-            <div><dt class="text-ink-faint">تعداد جلسات</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.sessions}</dd></div>
-            <div><dt class="text-ink-faint">هزینه</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.cost}</dd></div>
-            <div><dt class="text-ink-faint">شروع</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.start}</dd></div>
-            <div><dt class="text-ink-faint">پایان</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.end}</dd></div>
-            <div><dt class="text-ink-faint">روزهای برگزاری</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.days}</dd></div>
-            <div><dt class="text-ink-faint">ساعات برگزاری</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.hours}</dd></div>
+            <div><dt class="text-ink-faint">{pt(lang, "سطح")}</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.level}</dd></div>
+            <div><dt class="text-ink-faint">{pt(lang, "مدت")}</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.duration}</dd></div>
+            <div><dt class="text-ink-faint">{pt(lang, "تعداد جلسات")}</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.sessions}</dd></div>
+            <div><dt class="text-ink-faint">{pt(lang, "هزینه")}</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.cost}</dd></div>
+            <div><dt class="text-ink-faint">{pt(lang, "شروع")}</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.start}</dd></div>
+            <div><dt class="text-ink-faint">{pt(lang, "پایان")}</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.end}</dd></div>
+            <div><dt class="text-ink-faint">{pt(lang, "روزهای برگزاری")}</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.days}</dd></div>
+            <div><dt class="text-ink-faint">{pt(lang, "ساعات برگزاری")}</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.hours}</dd></div>
           </dl>
           <p class="eyebrow mt-5">Instructors</p>
           <p class="m-0 mt-2 text-sm leading-loose text-ink-soft">{c.instructors.join(' / ')}</p>
@@ -95,12 +102,12 @@ const consultHref = `/contact?${courseQuery}&intent=consult#contact`;
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
       <div class="lg:sticky lg:top-28 lg:self-start">
         <p class="eyebrow">Syllabus</p>
-        <h2 class="display display-sm mt-5 text-ink">سرفصل جلسات</h2>
-        <p class="lead mt-4 text-base">هر جلسه شامل توضیح، تمرین و بازخورد است؛ جلسهٔ آخر به پروژهٔ کوچک اختصاص دارد.</p>
+        <h2 class="display display-sm mt-5 text-ink">{pt(lang, "سرفصل جلسات")}</h2>
+        <p class="lead mt-4 text-base">{pt(lang, "هر جلسه شامل توضیح، تمرین و بازخورد است؛ جلسهٔ آخر به پروژهٔ کوچک اختصاص دارد.")}</p>
       </div>
       <FaqList items={c.syllabus} />
     </div>
   </section>
 
-  <CtaBand label="Enrol" title="ظرفیت هر دوره محدود است." lead="برای ثبت‌نام یا دریافت برنامهٔ دوره، نام و نقش خود را بفرستید؛ جزئیات پرداخت و زمان‌بندی پاسخ داده می‌شود." primary={['ثبت‌نام در دوره', enrollHref]} secondary={['درخواست مشاوره ثبت‌نام', consultHref]} note={`هزینه: ${c.cost} · شروع: ${c.start} · پایان: ${c.end}`} />
+  <CtaBand label="Enrol" title={pt(lang, "ظرفیت هر دوره محدود است.")} lead={pt(lang, "برای ثبت‌نام یا دریافت برنامهٔ دوره، نام و نقش خود را بفرستید؛ جزئیات پرداخت و زمان‌بندی پاسخ داده می‌شود.")} primary={[pt(lang, "ثبت‌نام در دوره"), enrollPath]} secondary={[pt(lang, "درخواست مشاوره ثبت‌نام"), consultPath]} note={pt(lang, 'هزینه: ${c.cost} · شروع: ${c.start} · پایان: ${c.end}', { 'c.cost': c.cost, 'c.start': c.start, 'c.end': c.end })} />
 </BaseLayout>

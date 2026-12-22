@@ -1,0 +1,39 @@
+---
+import { switchLocalePath, type Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  pathname: string;
+  variant?: 'header' | 'footer';
+}
+
+const { lang, pathname, variant = 'header' } = Astro.props;
+const t = getUi(lang).langSwitch;
+const target = lang === 'fa' ? 'en' : 'fa';
+const href = switchLocalePath(pathname, target);
+---
+
+<div
+  class:list={['lang-switch', variant === 'footer' && 'lang-switch-footer']}
+  role="group"
+  aria-label={t.ariaLabel}
+>
+  <svg class="lang-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9M12 3C9.2 5.6 7.8 8.6 7.8 12s1.4 6.4 4.2 9"></path>
+  </svg>
+  <span class="lang-switch-current" aria-current="true" lang={lang} title={t.currentName}>
+    {t.currentShort}
+  </span>
+  <a
+    class="lang-switch-link"
+    href={href}
+    lang={target}
+    hreflang={target}
+    aria-label={t.switchTo}
+    title={t.switchTo}
+  >
+    {t.otherShort}
+  </a>
+</div>

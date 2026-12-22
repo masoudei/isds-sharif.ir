@@ -3,45 +3,50 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { posts } from '../../data/site';
 import Icon from '../../components/Icon.astro';
+import { getLocaleFromPath, localizePath } from '../../i18n/config';
+import { pt } from '../../i18n/pages';
+import { getContent } from '../../data/index';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
+const { posts } = getContent(lang);
 
 const [featured, ...rest] = posts;
-const tags: [string, string][] = [['all', 'همه'], ...Array.from(new Set(posts.map((p) => p.tag))).map((t): [string, string] => [t, t])];
+const tags: [string, string][] = [['all', pt(lang, "همه")], ...Array.from(new Set(posts.map((p) => p.tag))).map((t): [string, string] => [t, t])];
 ---
 
 <BaseLayout
   footerEdge={false}
-  title="بینش‌ها و وبلاگ — ISDS"
-  description="مقاله‌های فنی تیم ISDS دربارهٔ معماری، ارزیابی، حاکمیت داده و بهره‌برداری از هوش مصنوعی سازمانی."
+  title={pt(lang, "بینش‌ها و وبلاگ — ISDS")}
+  description={pt(lang, "مقاله‌های فنی تیم ISDS دربارهٔ معماری، ارزیابی، حاکمیت داده و بهره‌برداری از هوش مصنوعی سازمانی.")}
 >
   <PageHero
     label="Insights"
-    title="مقاله‌های فنی، بدون شعار."
-    lead="آنچه در پروژه‌های واقعی یاد گرفتیم: معماری، ارزیابی کیفیت، حاکمیت داده و بهره‌برداری."
-    stats={[[`${posts.length}`, 'مقاله منتشرشده'], [`${tags.length - 1}`, 'محور دانشی'], ['فارسی', 'زبان اصلی منابع']]}
-    primary={['دریافت خبرنامهٔ فنی', '/contact']}
-    secondary={['مشاهدهٔ رویدادها', '/events']}
+    title={pt(lang, "مقاله‌های فنی، بدون شعار.")}
+    lead={pt(lang, "آنچه در پروژه‌های واقعی یاد گرفتیم: معماری، ارزیابی کیفیت، حاکمیت داده و بهره‌برداری.")}
+    stats={[[`${posts.length}`, pt(lang, "مقاله منتشرشده")], [`${tags.length - 1}`, pt(lang, "محور دانشی")], [pt(lang, "فارسی"), pt(lang, "زبان اصلی منابع")]]}
+    primary={[pt(lang, "دریافت خبرنامهٔ فنی"), L('/contact')]}
+    secondary={[pt(lang, "مشاهدهٔ رویدادها"), L('/events')]}
   />
 
   <section class="section-tight bg-bg" data-section="isds-blog-featured">
     <div class="wrap">
-      <SectionHead label="Featured" title="تازه‌ترین مقاله" />
-      <a href={`/blog/${featured.slug}`} class="card mt-8 grid gap-8 p-6 no-underline transition-colors hover:border-primary/35 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:p-8" data-enter data-stagger="featured">
+      <SectionHead label="Featured" title={pt(lang, "تازه‌ترین مقاله")} />
+      <a href={L(`/blog/${featured.slug}`)} class="card mt-8 grid gap-8 p-6 no-underline transition-colors hover:border-primary/35 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:p-8" data-enter data-stagger="featured">
         <div>
           <div class="flex flex-wrap items-center gap-3">
             <span class="chip chip-primary">{featured.tag}</span>
-            <span class="text-xs text-ink-faint">{featured.date} · مطالعهٔ {featured.read}</span>
+            <span class="text-xs text-ink-faint">{pt(lang, "{featured.date} · مطالعهٔ {featured.read}", { 'featured.date': featured.date, 'featured.read': featured.read })}</span>
           </div>
           <h3 class="mt-5 mb-0 text-2xl leading-relaxed font-extrabold text-ink">{featured.title}</h3>
           <p class="body-copy mt-4 max-w-2xl">{featured.summary}</p>
         </div>
         <div class="flex items-end justify-between gap-4 rounded-2xl border border-line bg-bg/70 p-5 lg:flex-col lg:items-start">
           <div>
-            <p class="m-0 text-xs text-ink-faint">نویسنده</p>
+            <p class="m-0 text-xs text-ink-faint">{pt(lang, "نویسنده")}</p>
             <p class="m-0 mt-1.5 text-sm font-bold text-ink">{featured.author}</p>
           </div>
-          <span class="link-arrow">خواندن مقاله<Icon name="arrow-left" /></span>
+          <span class="link-arrow">{pt(lang, "خواندن مقاله")}<Icon name="arrow-left" /></span>
         </div>
       </a>
     </div>
@@ -50,8 +55,8 @@ const tags: [string, string][] = [['all', 'همه'], ...Array.from(new Set(posts
   <section class="section bg-surface" data-section="isds-blog-list">
     <div class="wrap">
       <div class="section-head">
-        <SectionHead label="Archive" title="همهٔ مقاله‌ها" />
-        <p class="m-0 text-xs text-ink-soft"><span data-count aria-live="polite">{posts.length}</span> مقاله</p>
+        <SectionHead label="Archive" title={pt(lang, "همهٔ مقاله‌ها")} />
+        <p class="m-0 text-xs text-ink-soft"><span data-count aria-live="polite">{posts.length}</span> {pt(lang, "مقاله")}</p>
       </div>
       <div class="mt-8 flex flex-wrap gap-2" data-filter="#blog-list" data-count="[data-count]">
         {tags.map(([key, label], i) => (
@@ -61,7 +66,7 @@ const tags: [string, string][] = [['all', 'همه'], ...Array.from(new Set(posts
       <ul id="blog-list" class="m-0 mt-8 grid list-none gap-3 p-0">
         {posts.map((p) => (
           <li data-tags={p.tag} data-enter data-stagger="archive">
-            <a href={`/blog/${p.slug}`} class="card group grid gap-4 p-5 no-underline transition-colors hover:border-primary/35 lg:grid-cols-[8rem_minmax(0,1fr)_minmax(0,20rem)_5rem] lg:items-center lg:gap-8">
+            <a href={L(`/blog/${p.slug}`)} class="card group grid gap-4 p-5 no-underline transition-colors hover:border-primary/35 lg:grid-cols-[8rem_minmax(0,1fr)_minmax(0,20rem)_5rem] lg:items-center lg:gap-8">
               <span class="chip w-fit">{p.tag}</span>
               <h2 class="m-0 text-base leading-relaxed font-extrabold text-ink transition-colors group-hover:text-primary">{p.title}</h2>
               <p class="m-0 text-sm leading-loose text-ink-soft">{p.summary}</p>
@@ -73,7 +78,7 @@ const tags: [string, string][] = [['all', 'همه'], ...Array.from(new Set(posts
     </div>
   </section>
 
-  <CtaBand label="Newsletter" title="خبرنامهٔ فنی ISDS، بدون تبلیغ." lead="خلاصهٔ مقاله‌ها، نتایج ارزیابی و برنامهٔ رویدادها؛ برای تیم‌های فنی و مدیران محصول." primary={['عضویت در خبرنامه', '/contact']} secondary={['مشاهدهٔ محصولات', '/products']} />
+  <CtaBand label="Newsletter" title={pt(lang, "خبرنامهٔ فنی ISDS، بدون تبلیغ.")} lead={pt(lang, "خلاصهٔ مقاله‌ها، نتایج ارزیابی و برنامهٔ رویدادها؛ برای تیم‌های فنی و مدیران محصول.")} primary={[pt(lang, "عضویت در خبرنامه"), '/contact']} secondary={[pt(lang, "مشاهدهٔ محصولات"), '/products']} />
 </BaseLayout>
 
 <script>

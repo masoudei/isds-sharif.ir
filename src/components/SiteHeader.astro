@@ -1,66 +1,91 @@
 ---
 import Icon from './Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { getLocaleFromUrl, localizePath, type Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const current = (href: string) => (href === path ? 'page' : undefined);
+interface Props {
+  lang?: Locale;
+}
 
-const products = [
-  ['جانا | Jana', 'هوش تجاری هوش‌مصنوعی‌محور', '/products/jana', 'chart-column-increasing'],
-  ['AXON', 'سکوی عملیات هوش مصنوعی', '/products/axon', 'workflow'],
-  ['NEXUS STUDIO', 'استودیوی ساخت دستیار', '/products/nexus-studio', 'bot'],
-  ['ISDS CEO AI Assistant', 'دستیار هوشمند مدیرعامل', '/products/ceo-ai-assistant', 'sparkles'],
-  ['Enterprise AI Platform', 'پلتفرم یکپارچه سازمانی', '/products/enterprise-ai-platform', 'layers'],
+const { lang: langProp } = Astro.props;
+const lang = langProp ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(lang);
+const nav = ui.nav;
+const norm = (p: string) => p.replace(/\/+$/, '') || '/';
+const path = norm(Astro.url.pathname);
+const L = (href: string) => localizePath(href, lang);
+const current = (href: string) => (norm(L(href)) === path ? 'page' : undefined);
+
+const linkSets: [string, string][][] = [
+  [
+    ['/products/jana', 'chart-column-increasing'],
+    ['/products/axon', 'workflow'],
+    ['/products/nexus-studio', 'bot'],
+    ['/products/ceo-ai-assistant', 'sparkles'],
+    ['/products/enterprise-ai-platform', 'layers'],
+  ],
+  [
+    ['/services/deployment', 'server-cog'],
+    ['/services/integration', 'network'],
+    ['/services/assistant-build', 'bot'],
+    ['/services/managed-support', 'headset'],
+  ],
+  [
+    ['/courses', 'graduation-cap'],
+    ['/events', 'calendar-days'],
+    ['/blog', 'newspaper'],
+  ],
 ];
-const services = [
-  ['استقرار پلتفرم', 'نصب و راه‌اندازی در محیط سازمان', '/services/deployment', 'server-cog'],
-  ['یکپارچه‌سازی سامانه‌ها', 'اتصال به سامانه‌های موجود', '/services/integration', 'network'],
-  ['ساخت دستیار سازمانی', 'RAG روی دانش سازمان', '/services/assistant-build', 'bot'],
-  ['پشتیبانی مدیریت‌شده', 'SLA شفاف و پایش ۲۴/۷', '/services/managed-support', 'headset'],
-];
-const courses = [
-  ['دوره‌های تخصصی', 'جامع، پژوهش هوشمند و محتوای بصری', '/courses', 'graduation-cap'],
-  ['رویدادها و کارگاه‌ها', 'نشست، کارگاه و میزگرد', '/events', 'calendar-days'],
-  ['بلاگ', 'مقاله‌های فنی تیم', '/blog', 'newspaper'],
-];
-const groups = [
-  { key: '0', label: 'محصولات', href: '/products', items: products, note: 'یک لایهٔ داده، چهار محصول روی آن', feature: { title: 'پلتفرم یکپارچه', text: 'هویت واحد، دسترسی نقش‌محور و لاگ حسابرسی برای همهٔ محصولات.', href: '/products/enterprise-ai-platform' } },
-  { key: '1', label: 'خدمات', href: '/services', items: services, note: 'از استقرار تا پشتیبانی با SLA', feature: { title: 'خدمت مدیریت‌شده', text: 'مسئولیت کیفیت و پایداری با ISDS؛ تمرکز تیم شما روی مسئله.', href: '/services' } },
-  { key: '2', label: 'آموزش', href: '/courses', items: courses, note: 'انتقال دانش فنی به تیم سازمان', feature: { title: 'دوره‌های تخصصی', text: 'برنامه‌های آموزشی کاربردی برای تیم فنی و کاربران سازمانی.', href: '/courses' } },
-];
+
+const groups = nav.groups.map((g, gi) => ({
+  ...g,
+  key: String(gi),
+  items: linkSets[gi].map(([href, icon], i) => ({ ...g.items[i], href, icon })),
+}));
+
 const socials = [
-  ['https://www.linkedin.com/', 'LinkedIn', 'M4 3.5h16a.5.5 0 0 1 .5.5v16a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5Zm2.2 6.8V18h2.5v-7.7Zm1.3-3.8a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9Zm3.3 3.8V18h2.4v-3.8c0-1 .2-2 1.5-2s1.3 1.2 1.3 2.1V18h2.4v-4.3c0-2.1-.5-3.6-2.9-3.6-1.2 0-1.9.6-2.3 1.2v-1Z'],
-  ['https://x.com/', 'X', 'M17.6 3.5h3l-6.5 7.4 7.7 9.6h-6l-4.7-6.1-5.4 6.1h-3l7-7.9L2.3 3.5h6.1l4.2 5.6 5-5.6Zm-1 15.3h1.7L7.5 5.1H5.7z'],
-  ['https://github.com/', 'GitHub', 'M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.7 0-1 .4-1.9 1-2.6-.1-.3-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.2.1 2.5.6.7 1 1.5 1 2.6 0 3.7-2.3 4.5-4.4 4.7.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z'],
+  ['https://www.linkedin.com/', 'LinkedIn', 'M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM.5 8h4v15h-4V8zm7.5 0h3.8v2.1h.06c.53-1 1.83-2.4 3.77-2.4 4.03 0 4.78 2.65 4.78 6.1V23h-4v-8.4c0-2-.04-4.6-2.83-4.6-2.83 0-3.27 2.2-3.27 4.5V23H8V8z'],
+  ['https://x.com/', 'X', 'M18.9 2H22l-7.2 8.2L23 22h-6.3l-4.9-6.4L6 22H3l7.6-8.7L1 2h6.4l4.5 6L18.9 2zm-1.1 18h1.7L7 3.8H5.2L17.8 20z'],
+  ['https://github.com/', 'GitHub', 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z'],
 ];
 ---
 
 <header class="site-header sticky top-0 z-[80] font-sans" data-section="surge-site-header" data-pin="off" data-dir="up">
   <div class="announce relative z-10 flex min-h-9 flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-[0.78rem]">
-    <span class="announce-badge">همکاری سازمانی</span>
-    <p class="m-0">برای همکاری‌های سازمانی و پروژه‌های اختصاصی با ما گفتگو کنید.</p>
-    <a href="/contact" class="announce-link">درخواست همکاری</a>
+    <span class="announce-badge">{nav.announceBadge}</span>
+    <p class="m-0">{nav.announceText}</p>
+    <a href={L('/contact')} class="announce-link">{nav.announceCta}</a>
   </div>
 
   <div data-row class="relative z-[62]">
     <div class="header-row">
       <div class="wrap header-wrap">
-        <a href="/" aria-label="مرکز سیستم‌های اطلاعات و علوم داده شریف — خانه" class="header-logo inline-flex items-center">
-          <img src="/brand/isds-logo.svg" alt="" width="799" height="276" class="h-9 w-auto lg:h-10" fetchpriority="high" decoding="async" />
+        <a href={L('/')} aria-label={`${ui.site.name} — ${ui.site.homeAria}`} class="header-logo inline-flex items-center">
+          <img src="/brand/isds-logo.svg" alt={ui.site.name} width="799" height="276" class="h-9 w-auto" />
         </a>
 
         <div class="header-desktop hidden lg:contents">
-          <nav class="header-nav relative" aria-label="منوی اصلی" data-nav>
+          <nav class="header-nav relative" aria-label={nav.primaryLabel} data-nav>
             <ul class="m-0 flex list-none items-center gap-0.5 p-0">
-              <li><a class="nav-link" href="/" aria-current={current('/')}>خانه</a></li>
+              <li><a class="nav-link" href={L('/')} aria-current={current('/')}>{nav.home}</a></li>
               {groups.map((g) => (
-                <li><button class="nav-link" type="button" aria-expanded="false" aria-controls={`sh-p${g.key}`} data-trigger={g.key}>
-                <span>{g.label}</span>
-                <Icon name="chevron-down" size={14} strokeWidth={2} class="nav-chev" />
-              </button></li>
+                <li>
+                  <button
+                    class="nav-link"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls={`sh-p${g.key}`}
+                    data-trigger={g.key}
+                  >
+                    <span>{g.label}</span>
+                    <Icon name="chevron-down" size={14} strokeWidth={2} class="nav-chev" />
+                  </button>
+                </li>
               ))}
-              <li><a class="nav-link" href="/cases" aria-current={current('/cases')}>کاربردها</a></li>
-              <li><a class="nav-link" href="/blog" aria-current={current('/blog')}>بلاگ</a></li>
-              <li><a class="nav-link" href="/about" aria-current={current('/about')}>درباره</a></li>
+              <li><a class="nav-link" href={L('/cases')} aria-current={current('/cases')}>{nav.cases}</a></li>
+              <li><a class="nav-link" href={L('/blog')} aria-current={current('/blog')}>{nav.blog}</a></li>
+              <li><a class="nav-link" href={L('/about')} aria-current={current('/about')}>{nav.about}</a></li>
             </ul>
 
             <div class="nav-pop" data-pop>
@@ -69,34 +94,37 @@ const socials = [
                 <div class="nav-panel" id={`sh-p${g.key}`} data-panel={g.key}>
                   <div class="nav-pop-grid">
                     <div class="nav-panel-main p-6">
-                      <p class="nav-kicker m-0 flex items-center gap-2 text-[0.68rem] font-semibold tracking-[0.16em] text-ink-faint uppercase">{g.label} / ISDS</p>
-                      <ul class="nav-item-grid m-0 mt-4 grid list-none grid-cols-2 gap-2 p-0">
-                        {g.items.map(([title, desc, href, d]) => (
+                      <p class="nav-kicker m-0 flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.12em] text-ink-faint uppercase">
+                        {g.label} / ISDS
+                      </p>
+                      <ul class="nav-item-grid m-0 mt-4 grid list-none grid-cols-2 gap-1.5 p-0">
+                        {g.items.map((item) => (
                           <li>
-                            <a href={href} class="nav-item-link group flex h-full items-start gap-3 rounded-2xl p-3 no-underline">
+                            <a href={L(item.href)} class="nav-item-link group flex h-full items-start gap-3 rounded-2xl p-3">
                               <span class="icon-box !size-10 !rounded-xl">
-                                <Icon name={d} size={16} strokeWidth={1.75} />
+                                <Icon name={item.icon} size={16} strokeWidth={1.75} />
                               </span>
                               <span class="flex flex-col gap-1">
-                                <span class="text-[0.9rem] leading-tight font-bold text-ink">{title}</span>
-                                <span class="text-[0.76rem] leading-relaxed text-ink-soft">{desc}</span>
+                                <span class="text-[0.9rem] leading-tight font-bold text-ink">{item.title}</span>
+                                <span class="text-[0.76rem] leading-relaxed text-ink-soft">{item.desc}</span>
                               </span>
                             </a>
                           </li>
                         ))}
                       </ul>
-                      <div class="nav-panel-foot mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
+                      <div class="nav-panel-foot mt-4 flex items-center justify-between gap-4">
                         <span class="text-[0.78rem] text-ink-soft">{g.note}</span>
-                        <a href={g.href} class="link-arrow">همهٔ {g.label}<Icon name="arrow-left" /></a>
+                        <a href={L(g.href)} class="link-arrow">{g.allLabel}<Icon name="arrow-left" /></a>
                       </div>
                     </div>
                     <aside class="nav-feature relative overflow-hidden bg-navy p-6 text-white">
-                      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_90%_at_100%_0%,rgba(30,112,255,0.65),transparent_64%)]" aria-hidden="true"></div>
                       <div class="relative flex h-full flex-col">
                         <span class="chip !border-white/15 !bg-white/10 !text-white/80">ISDS</span>
                         <h3 class="mt-5 mb-0 text-base leading-relaxed font-bold">{g.feature.title}</h3>
-                        <p class="mt-2 mb-0 text-[0.82rem] leading-[1.9] text-white/70">{g.feature.text}</p>
-                        <a href={g.feature.href} class="link-arrow mt-auto pt-5 !text-white">بیشتر بدانید<Icon name="arrow-left" /></a>
+                        <p class="mt-2 mb-0 text-[0.82rem] leading-[1.9] text-white/75">{g.feature.text}</p>
+                        <a href={L(g.feature.href)} class="link-arrow mt-auto pt-5 !text-white">
+                          {g.feature.cta}<Icon name="arrow-left" />
+                        </a>
                       </div>
                     </aside>
                   </div>
@@ -104,41 +132,47 @@ const socials = [
               ))}
             </div>
           </nav>
-          <a href="/contact" class="header-cta btn btn-primary btn-sm me-1">شروع همکاری</a>
+          <div class="header-actions">
+            <LanguageSwitcher lang={lang} pathname={Astro.url.pathname} />
+            <a href={L('/contact')} class="header-cta btn btn-primary btn-sm me-1">{nav.cta}</a>
+          </div>
         </div>
 
-        <button
-          class="group/burger inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border-0 bg-transparent text-ink transition-colors duration-200 hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden motion-reduce:transition-none"
-          type="button"
-          aria-label="باز کردن ناوبری موبایل"
-          aria-expanded="false"
-          aria-controls="sh-drawer"
-          data-burger
-        >
-          <span class="relative grid size-5 place-items-center" aria-hidden="true">
-            <Icon name="menu" size={21} strokeWidth={1.8} class="col-start-1 row-start-1 transition duration-200 group-aria-expanded/burger:scale-75 group-aria-expanded/burger:opacity-0 motion-reduce:transition-none" />
-            <Icon name="x" size={20} strokeWidth={1.9} class="col-start-1 row-start-1 scale-75 opacity-0 transition duration-200 group-aria-expanded/burger:scale-100 group-aria-expanded/burger:opacity-100 motion-reduce:transition-none" />
-          </span>
-        </button>
+        <div class="header-mobile-controls flex items-center gap-2 lg:hidden">
+          <LanguageSwitcher lang={lang} pathname={Astro.url.pathname} />
+          <button
+            class="group/burger inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink"
+            type="button"
+            aria-label={nav.openMobile}
+            data-label-open={nav.openMobile}
+            data-label-close={nav.closeMobile}
+            aria-expanded="false"
+            aria-controls="sh-drawer"
+            data-burger
+          >
+            <span class="relative grid size-5 place-items-center" aria-hidden="true">
+              <Icon name="menu" size={21} strokeWidth={1.8} class="col-start-1 row-start-1" />
+              <Icon name="x" size={20} strokeWidth={1.9} class="col-start-1 row-start-1 opacity-0" />
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="drawer-scrim lg:hidden" data-scrim hidden></div>
-  <div class="header-drawer lg:hidden" id="sh-drawer" role="dialog" aria-modal="true" aria-label="منوی موبایل" data-drawer hidden>
+  <div class="header-drawer lg:hidden" id="sh-drawer" role="dialog" aria-modal="true" aria-label={nav.mobileLabel} data-drawer hidden>
     <div class="drawer-head">
-      <a href="/" class="drawer-brand" aria-label="مرکز سیستم‌های اطلاعات و علوم داده شریف — خانه">
-        <img src="/brand/isds-logo.svg" alt="" width="799" height="276" class="h-9 w-auto" />
+      <a href={L('/')} class="drawer-brand" aria-label={`${ui.site.name} — ${ui.site.homeAria}`}>
+        <img src="/brand/isds-logo.svg" alt={ui.site.name} width="799" height="276" class="h-9 w-auto" />
       </a>
-      <button class="drawer-close" type="button" aria-label="بستن منوی موبایل" onclick="document.querySelector('[data-burger]')?.click()">
+      <button class="drawer-close" type="button" aria-label={nav.closeMobile} data-drawer-close>
         <Icon name="x" size={18} strokeWidth={1.9} />
       </button>
     </div>
-    <nav aria-label="منوی موبایل" class="drawer-nav">
+    <nav aria-label={nav.mobileLabel} class="drawer-nav">
       <ul class="drawer-list">
-        <li>
-          <a class="drawer-link" href="/" aria-current={current('/')}>خانه</a>
-        </li>
+        <li><a class="drawer-link" href={L('/')} aria-current={current('/')}>{nav.home}</a></li>
         {groups.map((g) => (
           <li class="drawer-group">
             <button
@@ -146,7 +180,7 @@ const socials = [
               type="button"
               aria-expanded="false"
               aria-controls={`sh-m${g.key}`}
-              data-active={g.items.some(([, , href]) => href === path) ? 'true' : undefined}
+              data-active={g.items.some((item) => norm(L(item.href)) === path) ? 'true' : undefined}
               data-acc
             >
               <span>{g.label}</span>
@@ -157,11 +191,11 @@ const socials = [
             <div class="acc-panel" id={`sh-m${g.key}`} data-acc-panel>
               <div>
                 <ul class="drawer-sub">
-                  {g.items.map(([title, desc, href]) => (
+                  {g.items.map((item) => (
                     <li>
-                      <a href={href} class="drawer-sub-link" aria-current={current(href)}>
-                        <span class="drawer-sub-title">{title}</span>
-                        <span class="drawer-sub-desc">{desc}</span>
+                      <a href={L(item.href)} class="drawer-sub-link" aria-current={current(item.href)}>
+                        <span class="drawer-sub-title">{item.title}</span>
+                        <span class="drawer-sub-desc">{item.desc}</span>
                       </a>
                     </li>
                   ))}
@@ -170,14 +204,14 @@ const socials = [
             </div>
           </li>
         ))}
-        <li class="drawer-group"><a class="drawer-link" href="/cases" aria-current={current('/cases')}>کاربردها</a></li>
-        <li class="drawer-group"><a class="drawer-link" href="/blog" aria-current={current('/blog')}>بلاگ</a></li>
-        <li class="drawer-group"><a class="drawer-link" href="/about" aria-current={current('/about')}>درباره</a></li>
-        <li class="drawer-group"><a class="drawer-link" href="/contact" aria-current={current('/contact')}>تماس با ما</a></li>
+        <li class="drawer-group"><a class="drawer-link" href={L('/cases')} aria-current={current('/cases')}>{nav.cases}</a></li>
+        <li class="drawer-group"><a class="drawer-link" href={L('/blog')} aria-current={current('/blog')}>{nav.blog}</a></li>
+        <li class="drawer-group"><a class="drawer-link" href={L('/about')} aria-current={current('/about')}>{nav.about}</a></li>
+        <li class="drawer-group"><a class="drawer-link" href={L('/contact')} aria-current={current('/contact')}>{ui.footer.columns[2].links[3].label}</a></li>
       </ul>
     </nav>
     <div class="drawer-foot">
-      <a href="/contact" class="btn btn-primary w-full justify-center">شروع همکاری</a>
+      <a href={L('/contact')} class="btn btn-primary w-full justify-center">{nav.cta}</a>
       <div class="mt-4 flex items-center gap-2 border-t border-line pt-4">
         {socials.map(([href, label, d]) => (
           <a href={href} aria-label={label} class="drawer-social">

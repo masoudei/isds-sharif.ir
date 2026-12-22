@@ -4,42 +4,46 @@ import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ContactCta from '../components/sections/home/ContactCta.astro';
 import FaqList from '../components/FaqList.astro';
+import { getLocaleFromPath, localizePath } from '../i18n/config';
+import { pt } from '../i18n/pages';
+const lang = getLocaleFromPath(Astro.url.pathname);
+const L = (path: string) => localizePath(path, lang);
 
 const channels: [string, string, string][] = [
-  ['ایمیل', 'info@isds-sharif.ir', 'mailto:info@isds-sharif.ir'],
-  ['تلفن', '+98 21 6600 0000', 'tel:+982166000000'],
-  ['نشانی', 'تهران، دانشگاه صنعتی شریف، مرکز ISDS', ''],
+  [pt(lang, "ایمیل"), 'info@isds-sharif.ir', 'mailto:info@isds-sharif.ir'],
+  [pt(lang, "تلفن"), '+98 21 6600 0000', 'tel:+982166000000'],
+  [pt(lang, "نشانی"), pt(lang, "تهران، دانشگاه صنعتی شریف، مرکز ISDS"), ''],
 ];
 const faq: [string, string][] = [
-  ['جلسهٔ اول چه مدت است و چه چیزی لازم دارد؟', 'یک جلسهٔ ۴۵ دقیقه‌ای با تیم فنی. کافی است مسئله، محدودیت داده و الزامات امنیتی را کوتاه توضیح دهید.'],
-  ['آیا امکان استقرار در محیط ما وجود دارد؟', 'بله. استقرار داخلی، ابری یا ترکیبی؛ انتخاب با سیاست امنیتی سازمان شماست.'],
-  ['پیش از قرارداد، محیط آزمون ممکن است؟', 'بله. محیط آزمون محدود با دادهٔ نمونه یا دادهٔ خودتان، برای ارزیابی کیفیت و سرعت راه‌اندازی می‌شود.'],
+  [pt(lang, "جلسهٔ اول چه مدت است و چه چیزی لازم دارد؟"), pt(lang, "یک جلسهٔ ۴۵ دقیقه‌ای با تیم فنی. کافی است مسئله، محدودیت داده و الزامات امنیتی را کوتاه توضیح دهید.")],
+  [pt(lang, "آیا امکان استقرار در محیط ما وجود دارد؟"), pt(lang, "بله. استقرار داخلی، ابری یا ترکیبی؛ انتخاب با سیاست امنیتی سازمان شماست.")],
+  [pt(lang, "پیش از قرارداد، محیط آزمون ممکن است؟"), pt(lang, "بله. محیط آزمون محدود با دادهٔ نمونه یا دادهٔ خودتان، برای ارزیابی کیفیت و سرعت راه‌اندازی می‌شود.")],
 ];
 ---
 
 <BaseLayout
   footerEdge={false}
-  title="تماس با ما — ISDS"
-  description="گفت‌وگو با تیم فنی ISDS: مسیر استقرار، الزامات امنیتی و نخستین نسخهٔ عملیاتی."
+  title={pt(lang, "تماس با ما — ISDS")}
+  description={pt(lang, "گفت‌وگو با تیم فنی ISDS: مسیر استقرار، الزامات امنیتی و نخستین نسخهٔ عملیاتی.")}
 >
   <PageHero
     label="Contact"
-    title="یک جلسهٔ فنی، پیش از هر تعهد."
-    lead="مسئله را با تیم فنی ISDS در میان بگذارید: گزینه‌های استقرار، الزامات امنیتی و مسیر رسیدن به نخستین نسخهٔ عملیاتی را روی یک صفحه مرور می‌کنیم."
-    stats={[['گام', 'مسیر همکاری'], ['۱', 'جلسهٔ نیازسنجی'], ['ISDS', 'تیم فنی']]}
-    primary={['شروع گفت‌وگو', '#contact']}
-    secondary={['مشاهدهٔ خدمات', '/services']}
+    title={pt(lang, "یک جلسهٔ فنی، پیش از هر تعهد.")}
+    lead={pt(lang, "مسئله را با تیم فنی ISDS در میان بگذارید: گزینه‌های استقرار، الزامات امنیتی و مسیر رسیدن به نخستین نسخهٔ عملیاتی را روی یک صفحه مرور می‌کنیم.")}
+    stats={[[pt(lang, "گام"), pt(lang, "مسیر همکاری")], [pt(lang, '۱'), pt(lang, "جلسهٔ نیازسنجی")], ['ISDS', pt(lang, "تیم فنی")]]}
+    primary={[pt(lang, "شروع گفت‌وگو"), '#contact']}
+    secondary={[pt(lang, "مشاهدهٔ خدمات"), L('/services')]}
   />
 
   <section class="section-tight bg-bg" data-section="isds-contact-channels">
     <div class="wrap">
-      <SectionHead label="Channels" title="راه‌های ارتباط" />
+      <SectionHead label="Channels" title={pt(lang, "راه‌های ارتباط")} />
       <div class="mt-8 grid gap-4 md:grid-cols-3">
         {channels.map(([label, value, href]) => (
           <div class="card p-5" data-enter data-stagger="channels">
             <span class="chip chip-primary">{label}</span>
             {href ? (
-              <a href={href} class="mt-4 block text-base leading-relaxed font-bold text-ink no-underline transition-colors hover:text-primary"><span dir={label === 'تلفن' || label === 'ایمیل' ? 'ltr' : undefined}>{value}</span></a>
+              <a href={href} class="mt-4 block text-base leading-relaxed font-bold text-ink no-underline transition-colors hover:text-primary"><span dir={label === pt(lang, "تلفن") || label === pt(lang, "ایمیل") ? 'ltr' : undefined}>{value}</span></a>
             ) : (
               <span class="mt-4 block text-base leading-relaxed font-bold text-ink">{value}</span>
             )}
@@ -55,7 +59,7 @@ const faq: [string, string][] = [
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
       <div class="lg:sticky lg:top-28 lg:self-start">
         <p class="eyebrow">Before we talk</p>
-        <h2 class="display display-sm mt-5 text-ink">پرسش‌های پیش از جلسه</h2>
+        <h2 class="display display-sm mt-5 text-ink">{pt(lang, "پرسش‌های پیش از جلسه")}</h2>
       </div>
       <FaqList items={faq} />
     </div>
