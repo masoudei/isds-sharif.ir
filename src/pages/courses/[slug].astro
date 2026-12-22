@@ -11,19 +11,36 @@ export function getStaticPaths() {
   return courses.map((c) => ({ params: { slug: c.slug }, props: { course: c } }));
 }
 const { course: c } = Astro.props;
+const courseQuery = `course=${encodeURIComponent(c.slug)}&title=${encodeURIComponent(c.title)}`;
+const enrollHref = `/contact?${courseQuery}&intent=enroll#contact`;
+const consultHref = `/contact?${courseQuery}&intent=consult#contact`;
 ---
 
 <BaseLayout footerEdge={false} title={`${c.title} — دوره‌های ISDS`} description={c.summary}>
   <PageHero
-    label={`Course / ${c.level}`}
+    label={`Course / ${c.titleEn}`}
     title={c.title}
     lead={c.summary}
     crumbs={[['خانه', '/'], ['آموزش', '/courses'], [c.title, '']]}
     chips={c.tags}
-    stats={[['سطح', c.level], ['مدت', c.duration], ['ظرفیت', c.seats], ['شروع', c.start]]}
-    primary={['ثبت‌نام در دوره', '/contact']}
+    stats={[['سطح', c.level], ['مدت', c.duration], ['شروع', c.start], ['پایان', c.end]]}
+    primary={['ثبت‌نام در دوره', enrollHref]}
     secondary={['همهٔ دوره‌ها', '/courses']}
   />
+
+  <section class="border-b border-line bg-surface" data-section="isds-course-enroll-band" aria-label="ثبت‌نام در دوره">
+    <div class="wrap flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span class="text-xs font-semibold text-ink-faint">هزینهٔ دوره</span>
+        <strong class="text-xl font-extrabold text-ink">{c.cost}</strong>
+        <span class="text-xs text-ink-soft">{c.duration} · {c.sessions}</span>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={enrollHref} class="btn btn-primary">ثبت‌نام در دوره<Icon name="arrow-left" /></a>
+        <a href={consultHref} class="btn btn-soft">درخواست مشاوره ثبت‌نام</a>
+      </div>
+    </div>
+  </section>
 
   <section class="section bg-bg" data-section="isds-course-outcomes">
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
@@ -38,18 +55,38 @@ const { course: c } = Astro.props;
           ))}
         </ol>
       </div>
-      <aside class="card self-start p-5 lg:sticky lg:top-28">
-        <p class="eyebrow">Audience</p>
-        <ul class="m-0 mt-5 flex list-none flex-col gap-3 p-0 text-sm leading-loose text-ink-soft">
-          {c.audience.map((a) => <li class="flex items-start gap-2.5 border-b border-line pb-3 last:border-b-0 last:pb-0"><span class="mt-2 size-1.5 flex-none rounded-full bg-primary"></span>{a}</li>)}
-        </ul>
-        <dl class="m-0 mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5 text-xs">
-          <div><dt class="text-ink-faint">سطح</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.level}</dd></div>
-          <div><dt class="text-ink-faint">ظرفیت</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.seats}</dd></div>
-          <div><dt class="text-ink-faint">مدت</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.duration}</dd></div>
-          <div><dt class="text-ink-faint">شروع</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.start}</dd></div>
-        </dl>
-        <a href="/contact" class="btn btn-primary mt-6 w-full">ثبت‌نام در دوره<Icon name="arrow-left" /></a>
+      <aside class="card self-start overflow-hidden !rounded-3xl p-0 lg:sticky lg:top-28" data-enter data-stagger="enroll" aria-labelledby="course-enroll-title">
+        <div class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-deep p-5 text-white">
+          <div class="pointer-events-none absolute -top-16 -end-16 size-36 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
+          <p class="m-0 text-xs font-semibold text-white/75">هزینهٔ دوره</p>
+          <p class="mt-2 mb-0 text-3xl leading-tight font-extrabold tracking-tight">{c.cost}</p>
+          <p class="m-0 mt-2 text-xs text-white/70">{c.duration} · {c.sessions}</p>
+        </div>
+        <div class="p-5">
+          <h2 id="course-enroll-title" class="m-0 text-base font-extrabold text-ink">ثبت‌نام و مشاوره</h2>
+          <p class="m-0 mt-1 font-latin text-[0.7rem] text-ink-faint"><span dir="ltr">{c.titleEn}</span></p>
+          <p class="m-0 mt-2 text-xs leading-relaxed text-ink-soft">برای ثبت‌نام یا دریافت مشاوره، فرم تماس را با اطلاعات این دوره پر کنید.</p>
+          <div class="mt-4 grid gap-3">
+            <a href={enrollHref} class="btn btn-primary w-full">ثبت‌نام در دوره<Icon name="arrow-left" /></a>
+            <a href={consultHref} class="btn btn-soft w-full">درخواست مشاوره ثبت‌نام</a>
+          </div>
+          <p class="eyebrow mt-6">Audience</p>
+          <ul class="m-0 mt-5 flex list-none flex-col gap-3 p-0 text-sm leading-loose text-ink-soft">
+            {c.audience.map((a) => <li class="flex items-start gap-2.5 border-b border-line pb-3 last:border-b-0 last:pb-0"><span class="mt-2 size-1.5 flex-none rounded-full bg-primary"></span>{a}</li>)}
+          </ul>
+          <dl class="m-0 mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5 text-xs">
+            <div><dt class="text-ink-faint">سطح</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.level}</dd></div>
+            <div><dt class="text-ink-faint">مدت</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.duration}</dd></div>
+            <div><dt class="text-ink-faint">تعداد جلسات</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.sessions}</dd></div>
+            <div><dt class="text-ink-faint">هزینه</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.cost}</dd></div>
+            <div><dt class="text-ink-faint">شروع</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.start}</dd></div>
+            <div><dt class="text-ink-faint">پایان</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.end}</dd></div>
+            <div><dt class="text-ink-faint">روزهای برگزاری</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.days}</dd></div>
+            <div><dt class="text-ink-faint">ساعات برگزاری</dt><dd class="m-0 mt-1.5 font-bold text-ink">{c.hours}</dd></div>
+          </dl>
+          <p class="eyebrow mt-5">Instructors</p>
+          <p class="m-0 mt-2 text-sm leading-loose text-ink-soft">{c.instructors.join(' / ')}</p>
+        </div>
       </aside>
     </div>
   </section>
@@ -65,5 +102,5 @@ const { course: c } = Astro.props;
     </div>
   </section>
 
-  <CtaBand label="Enrol" title="ظرفیت هر دوره محدود است." lead="برای ثبت‌نام یا دریافت برنامهٔ دوره، نام و نقش خود را بفرستید؛ جزئیات پرداخت و زمان‌بندی پاسخ داده می‌شود." primary={['ثبت‌نام در دوره', '/contact']} secondary={['همهٔ دوره‌ها', '/courses']} note={`ظرفیت: ${c.seats} · شروع: ${c.start}`} />
+  <CtaBand label="Enrol" title="ظرفیت هر دوره محدود است." lead="برای ثبت‌نام یا دریافت برنامهٔ دوره، نام و نقش خود را بفرستید؛ جزئیات پرداخت و زمان‌بندی پاسخ داده می‌شود." primary={['ثبت‌نام در دوره', enrollHref]} secondary={['درخواست مشاوره ثبت‌نام', consultHref]} note={`هزینه: ${c.cost} · شروع: ${c.start} · پایان: ${c.end}`} />
 </BaseLayout>

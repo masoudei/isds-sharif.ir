@@ -1,0 +1,171 @@
+/* Visual richness layer: subtle mesh/geometry backgrounds, soft rings, glass details.
+   Loaded after global.css; uses the existing brand palette and only existing hooks. */
+
+/* ── Section backgrounds: light mesh + dot/grid texture + ring watermark ─── */
+.section.bg-bg,
+.section-tight.bg-bg {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(46rem 28rem at 92% -10%, rgba(11, 185, 230, 0.08), transparent 68%),
+    radial-gradient(40rem 26rem at 4% 110%, rgba(109, 93, 252, 0.07), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%232f6bff' stroke-opacity='.09'%3E%3Ccircle cx='110' cy='110' r='58'/%3E%3Ccircle cx='110' cy='110' r='86' stroke-dasharray='4 10'/%3E%3C/g%3E%3Ccircle cx='110' cy='24' r='4' fill='%2317b8a6' fill-opacity='.4'/%3E%3Ccircle cx='196' cy='110' r='3' fill='%232f6bff' fill-opacity='.4'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23102d6d' fill-opacity='.065'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 240px 240px, 48px 48px;
+  background-position: left top, right bottom, right -44px top 20px, 0 0;
+}
+
+.section.bg-surface,
+.section-tight.bg-surface {
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(42rem 26rem at 100% 0%, rgba(30, 112, 255, 0.055), transparent 70%),
+    radial-gradient(34rem 22rem at 0% 100%, rgba(23, 184, 166, 0.05), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23102d6d' stroke-opacity='.07'%3E%3Ccircle cx='110' cy='110' r='58'/%3E%3Ccircle cx='110' cy='110' r='86' stroke-dasharray='4 10'/%3E%3C/g%3E%3Ccircle cx='24' cy='110' r='4' fill='%2317b8a6' fill-opacity='.35'/%3E%3Ccircle cx='110' cy='196' r='3' fill='%232f6bff' fill-opacity='.35'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23102d6d' stroke-opacity='.04'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 240px 240px, 40px 40px;
+  background-position: left top, right bottom, left -44px bottom 20px, 0 0;
+}
+
+/* ── Dark bands: preserve glows, add subtle geometry texture ─────────────── */
+.dark-band {
+  background-image:
+    radial-gradient(70% 90% at 100% 0%, rgba(30, 112, 255, 0.34), transparent 60%),
+    radial-gradient(60% 80% at 0% 100%, rgba(11, 185, 230, 0.18), transparent 65%),
+    radial-gradient(55% 60% at 50% 50%, rgba(109, 93, 252, 0.12), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 24v16M24 32h16' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-size: auto, auto, auto, 64px 64px;
+}
+
+/* ── Aurora / grid layers: richer mesh, same readability ─────────────────── */
+.aurora-bg {
+  background-image:
+    radial-gradient(50% 55% at 12% 0%, rgba(30, 112, 255, 0.18), transparent 70%),
+    radial-gradient(45% 55% at 88% 6%, rgba(11, 185, 230, 0.16), transparent 70%),
+    radial-gradient(40% 50% at 50% 100%, rgba(109, 93, 252, 0.12), transparent 74%),
+    radial-gradient(26% 34% at 72% 36%, rgba(23, 184, 166, 0.08), transparent 72%);
+  background-repeat: no-repeat;
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(10, 23, 51, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 23, 51, 0.055) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%232f6bff' stroke-opacity='.10'%3E%3Ccircle cx='110' cy='110' r='62'/%3E%3Ccircle cx='110' cy='110' r='90' stroke-dasharray='4 10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px, 64px 64px, 260px 260px;
+  background-position: 0 0, 0 0, 88% 8%;
+  background-repeat: repeat, repeat, no-repeat;
+}
+
+/* ── Cards, glass and media: soft glow, sheen, refined hover ─────────────── */
+.card {
+  background-image:
+    radial-gradient(120% 90% at 100% 0%, rgba(30, 112, 255, 0.055), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 38%);
+}
+
+.card-hover:hover {
+  border-color: rgba(30, 112, 255, 0.22);
+  box-shadow:
+    0 28px 70px -38px rgba(16, 45, 109, 0.42),
+    0 0 0 1px rgba(30, 112, 255, 0.05);
+}
+
+.card-glass {
+  background-color: rgba(255, 255, 255, 0.72);
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%),
+    radial-gradient(90% 90% at 100% 0%, rgba(11, 185, 230, 0.1), transparent 60%);
+}
+
+.icon-box {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(238, 244, 255, 0.55));
+}
+
+.course-media {
+  border-color: rgba(30, 112, 255, 0.14);
+  box-shadow:
+    0 24px 60px -36px rgba(16, 45, 109, 0.38),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  background-image:
+    radial-gradient(120% 110% at 10% 0%, rgba(47, 107, 255, 0.12), transparent 58%),
+    radial-gradient(110% 110% at 100% 100%, rgba(23, 184, 166, 0.12), transparent 60%);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease;
+}
+
+.course-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 32%);
+}
+
+.course-media img {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a:hover .course-media,
+article:hover .course-media,
+.course-media:hover {
+  border-color: rgba(30, 112, 255, 0.24);
+  box-shadow:
+    0 30px 70px -34px rgba(16, 45, 109, 0.45),
+    0 0 0 1px rgba(30, 112, 255, 0.08);
+}
+
+a:hover .course-media img,
+article:hover .course-media img,
+.course-media:hover img {
+  transform: scale(1.02);
+}
+
+/* ── Buttons and chips: subtle depth on existing components ──────────────── */
+.btn-primary {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 46%), linear-gradient(135deg, var(--color-primary), #3b8cff);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 14px 34px -14px rgba(30, 112, 255, 0.6);
+}
+
+.chip {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* ── Small screens: keep backgrounds airy, drop heavy ornaments ──────────── */
+@media (max-width: 767px) {
+  .section.bg-bg,
+  .section-tight.bg-bg,
+  .section.bg-surface,
+  .section-tight.bg-surface {
+    background-image:
+      radial-gradient(34rem 22rem at 100% 0%, rgba(30, 112, 255, 0.055), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23102d6d' fill-opacity='.05'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat;
+    background-size: auto, 48px 48px;
+    background-position: left top, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-media,
+  .course-media img,
+  .card-hover,
+  .btn-primary {
+    transition: none !important;
+  }
+  a:hover .course-media img,
+  article:hover .course-media img,
+  .course-media:hover img,
+  a:hover .course-media,
+  article:hover .course-media,
+  .course-media:hover {
+    transform: none;
+  }
+}

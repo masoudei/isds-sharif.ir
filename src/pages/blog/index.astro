@@ -13,20 +13,20 @@ const tags: [string, string][] = [['all', 'همه'], ...Array.from(new Set(posts
 <BaseLayout
   footerEdge={false}
   title="بینش‌ها و وبلاگ — ISDS"
-  description="یادداشت‌های فنی تیم ISDS دربارهٔ معماری، ارزیابی، حاکمیت داده و بهره‌برداری از هوش مصنوعی سازمانی."
+  description="مقاله‌های فنی تیم ISDS دربارهٔ معماری، ارزیابی، حاکمیت داده و بهره‌برداری از هوش مصنوعی سازمانی."
 >
   <PageHero
     label="Insights"
-    title="یادداشت‌های فنی، بدون شعار."
+    title="مقاله‌های فنی، بدون شعار."
     lead="آنچه در پروژه‌های واقعی یاد گرفتیم: معماری، ارزیابی کیفیت، حاکمیت داده و بهره‌برداری."
-    stats={[[`${posts.length}`, 'یادداشت منتشرشده'], [`${tags.length - 1}`, 'محور دانشی'], ['فارسی', 'زبان اصلی منابع']]}
+    stats={[[`${posts.length}`, 'مقاله منتشرشده'], [`${tags.length - 1}`, 'محور دانشی'], ['فارسی', 'زبان اصلی منابع']]}
     primary={['دریافت خبرنامهٔ فنی', '/contact']}
     secondary={['مشاهدهٔ رویدادها', '/events']}
   />
 
   <section class="section-tight bg-bg" data-section="isds-blog-featured">
     <div class="wrap">
-      <SectionHead label="Featured" title="تازه‌ترین یادداشت" />
+      <SectionHead label="Featured" title="تازه‌ترین مقاله" />
       <a href={`/blog/${featured.slug}`} class="card mt-8 grid gap-8 p-6 no-underline transition-colors hover:border-primary/35 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:p-8" data-enter data-stagger="featured">
         <div>
           <div class="flex flex-wrap items-center gap-3">
@@ -41,7 +41,7 @@ const tags: [string, string][] = [['all', 'همه'], ...Array.from(new Set(posts
             <p class="m-0 text-xs text-ink-faint">نویسنده</p>
             <p class="m-0 mt-1.5 text-sm font-bold text-ink">{featured.author}</p>
           </div>
-          <span class="link-arrow">خواندن یادداشت<Icon name="arrow-left" /></span>
+          <span class="link-arrow">خواندن مقاله<Icon name="arrow-left" /></span>
         </div>
       </a>
     </div>
@@ -50,8 +50,8 @@ const tags: [string, string][] = [['all', 'همه'], ...Array.from(new Set(posts
   <section class="section bg-surface" data-section="isds-blog-list">
     <div class="wrap">
       <div class="section-head">
-        <SectionHead label="Archive" title="همهٔ یادداشت‌ها" />
-        <p class="m-0 text-xs text-ink-soft"><span data-count aria-live="polite">{posts.length}</span> یادداشت</p>
+        <SectionHead label="Archive" title="همهٔ مقاله‌ها" />
+        <p class="m-0 text-xs text-ink-soft"><span data-count aria-live="polite">{posts.length}</span> مقاله</p>
       </div>
       <div class="mt-8 flex flex-wrap gap-2" data-filter="#blog-list" data-count="[data-count]">
         {tags.map(([key, label], i) => (
@@ -73,7 +73,7 @@ const tags: [string, string][] = [['all', 'همه'], ...Array.from(new Set(posts
     </div>
   </section>
 
-  <CtaBand label="Newsletter" title="ماهانه یک یادداشت فنی، بدون تبلیغ." lead="خلاصهٔ یادداشت‌ها، نتایج ارزیابی و برنامهٔ رویدادها؛ برای تیم‌های فنی و مدیران محصول." primary={['عضویت در خبرنامه', '/contact']} secondary={['مشاهدهٔ محصولات', '/products']} />
+  <CtaBand label="Newsletter" title="خبرنامهٔ فنی ISDS، بدون تبلیغ." lead="خلاصهٔ مقاله‌ها، نتایج ارزیابی و برنامهٔ رویدادها؛ برای تیم‌های فنی و مدیران محصول." primary={['عضویت در خبرنامه', '/contact']} secondary={['مشاهدهٔ محصولات', '/products']} />
 </BaseLayout>
 
 <script>

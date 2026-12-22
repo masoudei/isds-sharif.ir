@@ -7,23 +7,23 @@ import CtaBand from '../../components/CtaBand.astro';
 import { products } from '../../data/site';
 
 const layers = [
-  ['۰۱', 'دستیار و تجربه', 'NEXUS STUDIO', 'گفت‌وگو با دانش سازمان، با ارجاع به منبع.'],
-  ['۰۲', 'تحلیل و تصمیم', 'ISDS InsightAI', 'پرسش از داده، گزارش خودکار و هشدار آستانه.'],
-  ['۰۳', 'عملیات مدل', 'AXON', 'نسخه‌بندی، انتشار کنترل‌شده و پایش کیفیت.'],
-  ['۰۴', 'حاکمیت مشترک', 'Enterprise Platform', 'هویت واحد، دسترسی و حسابرسی برای همهٔ لایه‌ها.'],
+  ['۰۱', 'سکوی یکپارچه و زیرساخت', 'سکوی یکپارچه هوش مصنوعی سازمانی', 'مدیریت داده، منابع پردازشی، امنیت و استقرار در زیرساخت سازمان.'],
+  ['۰۲', 'مدل‌ها و سرویس‌ها', 'مدل‌ها و سرویس‌های هوش مصنوعی', 'دسترسی یکپارچه به مدل‌های زبانی و سرویس‌های گفتار از طریق API.'],
+  ['۰۳', 'توسعه و پردازش', 'محیط توسعه و پردازش', 'نوت‌بوک، کد و منابع GPU/CPU در محیطی یکپارچه و تحت وب.'],
+  ['۰۴', 'اپلیکیشن‌های هوشمند', 'استودیو اپلیکیشن‌های هوشمند', 'طراحی بدون‌کد، اتصال به دانش سازمان و انتشار دستیارها و جریان‌های کاری.'],
 ];
 ---
 
 <BaseLayout
   footerEdge={false}
   title="محصولات — ISDS"
-  description="سبد محصولات ISDS: AXON، NEXUS STUDIO، ISDS InsightAI و پلتفرم یکپارچه سازمانی؛ چهار لایهٔ مکمل روی یک لایهٔ داده."
+  description="ماژول‌ها و محصولات سکوی یکپارچه هوش مصنوعی سازمانی شریف: محیط توسعه و پردازش، مدل‌ها و سرویس‌ها، استودیوی اپلیکیشن‌های هوشمند، دستیارهای هوشمند و خود سکوی یکپارچه."
 >
   <PageHero
     label="Products"
-    title="یک سبد، چهار لایهٔ مکمل"
-    lead="محصولات ISDS جدا از هم نیستند: داده و دانش سازمان یک بار متصل می‌شود و در همهٔ لایه‌ها — از دستیار تا تحلیل — قابل استفاده است."
-    stats={[['۴', 'محصول سازمانی'], ['۱', 'لایهٔ داده مشترک'], ['۲۴/۷', 'پایش عملیاتی'], ['۳ هفته', 'نخستین استقرار']]}
+    title="یک سکو، ماژول‌های یکپارچه"
+    lead="ماژول‌های سکوی هوش مصنوعی شریف جدا از هم نیستند: داده، دانش و منابع پردازشی سازمان یک بار در سکوی یکپارچه سازمان‌دهی می‌شود و در همهٔ بخش‌ها — از توسعه و مدل‌ها تا استودیو و دستیارها — قابل استفاده است."
+    stats={[['۵', 'ماژول و محصول سکوی هوشمند'], ['۱', 'سکوی یکپارچه'], ['RAG', 'دانش سازمانی'], ['API', 'دسترسی یکپارچه']]}
     primary={['درخواست دمو', '/contact']}
     secondary={['مقایسهٔ محصولات', '#compare']}
   />
@@ -38,7 +38,7 @@ const layers = [
               <span class="icon-box"><Icon name={p.icon} size={20} /></span>
               <span class="font-latin text-[0.68rem] font-bold text-ink-faint">Product / 0{i + 1}</span>
             </div>
-            <h2 class="m-0 mt-3 font-latin text-xl leading-tight font-extrabold text-ink" dir="ltr">{p.name}</h2>
+            <h2 class="m-0 mt-3 font-latin text-xl leading-tight font-extrabold text-ink"><span dir="ltr">{p.name}</span></h2>
             <p class="m-0 -mt-1 text-sm font-semibold text-primary">{p.fa}</p>
             <p class="body-copy m-0 flex-1">{p.tagline}</p>
             <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
@@ -53,7 +53,7 @@ const layers = [
 
   <section class="section bg-surface" data-section="isds-product-architecture">
     <div class="wrap">
-      <SectionHead label="Architecture" title="چهار لایه روی یک ستون" />
+      <SectionHead label="Architecture" title="ماژول‌ها روی یک سکوی یکپارچه" />
       <ol class="m-0 mt-10 grid list-none gap-3 p-0">
         {layers.map(([n, title, product, text]) => (
           <li class="card flex flex-wrap items-center gap-4 p-5 !rounded-2xl !shadow-none transition-colors hover:border-primary/30" data-enter data-stagger="layers">
@@ -82,9 +82,9 @@ const layers = [
             </tr>
           </thead>
           <tbody>
-            {[['AXON', 'تیم فنی و عملیات', 'پراکندگی مدل‌ها و نبود کنترل انتشار', 'نسخه‌بندی مدل موجود'], ['NEXUS STUDIO', 'کارشناسان و پشتیبانی', 'پاسخ‌های تکراری از اسناد پراکنده', 'اتصال یک منبع دانش'], ['ISDS InsightAI', 'مدیران و تحلیل‌گران', 'دسترسی کند به داده و گزارش', 'اتصال یک منبع داده'], ['Enterprise Platform', 'مدیران فناوری و امنیت', 'نبود حاکمیت واحد و حسابرسی', 'نقشهٔ دسترسی واحدها']].map(([name, user, problem, start]) => (
+            {[['محیط توسعه و پردازش', 'تیم‌های فنی و توسعه', 'پراکندگی محیط توسعه و منابع پردازشی', 'راه‌اندازی محیط و تخصیص منابع'], ['مدل‌ها و سرویس‌های هوش مصنوعی', 'تیم‌های محصول و داده', 'دسترسی پراکنده به مدل‌ها و رابط‌های برنامه‌نویسی', 'اتصال به درگاه یکپارچهٔ مدل‌ها'], ['استودیو اپلیکیشن‌های هوشمند', 'کارشناسان و تیم‌های محصول', 'ساخت کند و پرهزینهٔ اپلیکیشن‌های هوشمند', 'طراحی بدون‌کد یک اپلیکیشن یا جریان کاری'], ['دستیارها و عامل‌های هوشمند', 'کاربران و واحدهای سازمانی', 'پاسخ‌های بی‌ارجاع و دانش پراکنده', 'اتصال یک منبع دانش سازمانی'], ['سکوی یکپارچه هوش مصنوعی سازمانی', 'مدیریت فناوری و معماری سازمان', 'جزیره‌های داده و ابزارهای ناهمگون', 'ترسیم معماری و آغاز با یک ماژول']].map(([name, user, problem, start]) => (
               <tr class="border-t border-line">
-                <th scope="row" class="px-5 py-4 text-start font-latin font-bold text-ink" dir="ltr">{name}</th>
+                <th scope="row" class="px-5 py-4 text-start font-latin font-bold text-ink"><span dir="ltr">{name}</span></th>
                 <td class="px-5 py-4 text-ink-soft">{user}</td>
                 <td class="px-5 py-4 text-ink-soft">{problem}</td>
                 <td class="px-5 py-4 font-semibold text-ink">{start}</td>

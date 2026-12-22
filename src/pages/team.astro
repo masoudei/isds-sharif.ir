@@ -16,7 +16,7 @@ import { team } from '../data/site';
     lead="تیم مرکز از مهندسان و پژوهشگران حوزه‌های هوش مصنوعی، علوم داده، امنیت و مهندسی نرم‌افزار تشکیل شده است؛ تیمی متشکل از اعضای مرکز سیستم‌های اطلاعات و علوم داده شریف."
     crumbs={[['خانه', '/'], ['تیم', '/team']]}
     chips={['هوش مصنوعی', 'علوم داده', 'امنیت', 'مهندسی نرم‌افزار']}
-    stats={[['۸', 'متخصص'], ['۴', 'حوزه دانشی'], ['۵', 'محصول'], ['۶', 'خدمت مدیریت‌شده']]}
+    stats={[['شریف', 'پشتوانهٔ علمی'], ['۵', 'محصول و ماژول'], ['۶', 'حوزهٔ خدمت'], ['۳', 'دورهٔ آموزشی']]}
     primary={['همکاری با تیم', '/contact']}
     secondary={['مشاهدهٔ محصولات', '/products']}
   />
@@ -29,7 +29,7 @@ import { team } from '../data/site';
           <li class="feature-card" data-enter data-stagger="team">
             <div class="flex items-start justify-between gap-3">
               <span class="grid size-16 place-items-center rounded-2xl border border-line bg-bg">
-                <img src={`/brand/team/${member.avatar}.svg`} alt="" width="64" height="64" class="size-14 object-contain" loading="lazy" aria-hidden="true" />
+                <img src={`/brand/team/${member.avatar}.svg`} alt="" width="64" height="64" class="size-14 object-contain" loading="lazy" decoding="async" aria-hidden="true" />
               </span>
               <span class="font-latin text-[0.62rem] font-bold text-ink-faint">ISDS · 0{i + 1}</span>
             </div>

@@ -9,11 +9,48 @@ import { products } from '../../data/site';
 import Icon from '../../components/Icon.astro';
 
 export function getStaticPaths() {
-  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+  return products
+    .filter((p) => p.slug !== 'jana')
+    .map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
 }
 const { product: p } = Astro.props;
 const related = products.filter((x) => x.slug !== p.slug).slice(0, 2);
 const variants = ['console', 'canvas', 'report'] as const;
+const tourCopy = [
+  {
+    eyebrow: 'پرسش از داده',
+    title: 'بپرس، بررسی کن، تصمیم بگیر',
+    desc: 'پرسش را به زبان ساده بنویسید؛ جانا پاسخ را با توضیح، جدول و پرس‌وجوی ساخت‌یافته (SQL) قابل بررسی برمی‌گرداند تا مسیر رسیدن به هر عدد روشن باشد.',
+    points: ['پرسش فارسی و انگلیسی', 'پرس‌وجوی قابل راستی‌آزمایی', 'نمودار و جدول تعاملی'],
+  },
+  {
+    eyebrow: 'داشبورد تحلیلی',
+    title: 'داستان داده را در یک نگاه ببینید',
+    desc: 'شاخص‌های کلیدی، روند فروش، سهم کانال‌ها و آخرین رخدادها را در یک نمای واحد دنبال کنید و داشبورد را با کمک هوش مصنوعی کامل و به‌روز نگه دارید.',
+    points: ['ویجت‌های آماده و قابل شخصی‌سازی', 'ساخت داشبورد با کمک هوش مصنوعی', 'نمای یکپارچه از عملکرد کسب‌وکار'],
+  },
+  {
+    eyebrow: 'پایش شاخص‌ها',
+    title: 'از هدف‌گذاری تا اقدام به‌موقع',
+    desc: 'برای هر شاخص تعریف واحد، هدف و وضعیت را مشخص کنید؛ انحراف‌ها را زودتر ببینید، علت را پیدا کنید و از هشدار به اقدام برسید.',
+    points: ['مخزن شاخص‌های سازمانی', 'هشدار انحراف از هدف', 'پیوند مستقیم بینش به اقدام'],
+  },
+  {
+    eyebrow: 'منابع داده',
+    title: 'همهٔ داده‌ها، در یک نقطهٔ کنترل‌شده',
+    desc: 'فایل‌ها، پایگاه‌داده‌ها و اتصال‌های سازمانی را با پروتکل زمینهٔ مدل (MCP) وصل کنید؛ ساختار، کیفیت و دسترسی داده را یک‌جا مدیریت کنید.',
+    points: ['اتصال به انواع فایل و پایگاه‌داده', 'کنترل دسترسی و حکمرانی داده', 'آماده‌سازی سریع برای تحلیل'],
+  },
+];
+const tour = p.shots?.map(([src, alt, caption], i) => ({
+  src,
+  alt,
+  caption,
+  eyebrow: tourCopy[i]?.eyebrow ?? 'Product tour',
+  title: tourCopy[i]?.title ?? caption,
+  desc: tourCopy[i]?.desc ?? alt,
+  points: tourCopy[i]?.points ?? [],
+})) ?? [];
 ---
 
 <BaseLayout footerEdge={false} title={`${p.name} — ${p.fa} | ISDS`} description={p.summary}>
@@ -27,26 +64,126 @@ const variants = ['console', 'canvas', 'report'] as const;
     secondary={['همهٔ محصولات', '/products']}
   >
     <Fragment slot="showcase">
-      <Showcase variant={variants[p.slug.length % 3]} chrome={`${p.slug} / overview`} />
+      {p.shots?.[0] ? (
+        <figure class="product-hero-shot">
+          <div class="product-hero-bar">
+            {p.mark && <img src={p.mark} alt="" width="96" height="48" loading="lazy" decoding="async" />}
+            <em>{p.fa}</em>
+          </div>
+          <div class="product-hero-frame">
+            <img src={p.shots[0][0]} alt={p.shots[0][1]} width="1200" height="936" fetchpriority="high" decoding="async" />
+          </div>
+          <figcaption>{p.shots[0][2]}</figcaption>
+        </figure>
+      ) : (
+        <Showcase variant={variants[p.slug.length % 3]} chrome={`${p.slug} / overview`} />
+      )}
     </Fragment>
   </PageHero>
 
-  <section class="section bg-bg" data-section="isds-product-intro">
-    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16">
-      <div data-enter data-stagger="intro">
-        <p class="eyebrow">Overview</p>
-        <p class="mt-5 mb-0 text-[clamp(1.2rem,2vw,1.6rem)] leading-[1.8] font-bold text-ink">{p.summary}</p>
-      </div>
-      <dl class="m-0 card !rounded-2xl p-5 !shadow-none">
-        {p.specs.map(([k, v]) => (
-          <div class="flex items-baseline justify-between gap-4 border-b border-line py-3.5 last:border-b-0">
-            <dt class="text-xs text-ink-soft">{k}</dt>
-            <dd class="m-0 text-end text-sm leading-relaxed font-bold text-ink">{v}</dd>
+  <section class="section product-overview bg-bg" dir="rtl" data-section="isds-product-intro">
+    <div class="wrap">
+      <div class="product-overview-panel" data-enter data-stagger="intro">
+        <div class="product-overview-top">
+          <div class="product-overview-copy">
+            <div class="product-overview-label-row">
+              <span class="product-overview-label">نگاه کلی</span>
+              <span class="product-overview-label-en" dir="ltr">Overview</span>
+            </div>
+            <h2 class="product-overview-title">هوش تجاری، از پرسش تا تصمیم</h2>
+            <p class="product-overview-summary">{p.summary}</p>
+            <div class="product-overview-tags">
+              {p.tags.map((tag) => <span>{tag}</span>)}
+            </div>
           </div>
-        ))}
-      </dl>
+          <aside class="product-overview-specs" aria-label={`مشخصات ${p.name}`}>
+            <div class="product-overview-specs-head">
+              <span>مشخصات محصول</span>
+              <span dir="ltr">At a glance</span>
+            </div>
+            <dl>
+              {p.specs.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
+        <div class="product-overview-highlights">
+          {p.features.slice(0, 3).map(([t, d], i) => (
+            <article>
+              <span class="product-overview-highlight-num">0{i + 1}</span>
+              <div>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
+
+  {tour.length > 0 && (
+    <section class="section product-tour bg-surface" dir="rtl" data-section="isds-product-tour">
+      <div class="wrap">
+        <div class="product-tour-head" data-enter data-stagger="tour-head">
+          <div>
+            <p class="eyebrow">Product tour</p>
+            <h2 class="display display-sm mt-4 text-ink">نگاهی به داخل محصول</h2>
+          </div>
+          <p class="product-tour-lead">چهار نمای واقعی از {p.name}؛ از پرسش و داشبورد تا شاخص و منابع داده. روی هر تصویر بزنید تا در اندازهٔ بزرگ ببینید.</p>
+        </div>
+        <div class="product-tour-list">
+          {tour.map((item, i) => (
+            <article class={`product-tour-row${i % 2 ? ' is-reversed' : ''}`} data-enter data-stagger="tour">
+              <div class="product-tour-copy">
+                <span class="product-tour-counter"><span dir="ltr">0{i + 1} / 0{tour.length}</span></span>
+                <p class="product-tour-eyebrow">{item.eyebrow}</p>
+                <h3>{item.title}</h3>
+                <p class="product-tour-desc">{item.desc}</p>
+                {item.points.length > 0 && (
+                  <ul class="product-tour-points">
+                    {item.points.map((point) => <li>{point}</li>)}
+                  </ul>
+                )}
+              </div>
+              <button
+                type="button"
+                class="product-tour-visual"
+                data-lightbox-trigger
+                data-lightbox-src={item.src}
+                data-lightbox-alt={item.alt}
+                data-lightbox-caption={item.caption}
+                aria-label={`نمایش بزرگ تصویر: ${item.title}`}
+              >
+                <span class="product-tour-pattern" aria-hidden="true"></span>
+                <span class="product-tour-shot">
+                  <img src={item.src} alt={item.alt} width="1200" height="936" loading="lazy" decoding="async" />
+                </span>
+                <span class="product-tour-expand">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                  <span>نمایش بزرگ</span>
+                </span>
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <dialog id="product-lightbox" class="product-lightbox" dir="rtl" aria-label="نمایش بزرگ تصویر محصول">
+    <div class="product-lightbox-shell">
+      <button type="button" class="product-lightbox-close" aria-label="بستن نمایش بزرگ">×</button>
+      <figure>
+        <img alt="" width="1200" height="936" />
+        <figcaption></figcaption>
+      </figure>
+    </div>
+  </dialog>
 
   <section class="section bg-surface" data-section="isds-product-features">
     <div class="wrap">
@@ -95,7 +232,7 @@ const variants = ['console', 'canvas', 'report'] as const;
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
         {related.map((r) => (
           <a href={`/products/${r.slug}`} class="feature-card flex-row items-center justify-between no-underline" data-enter data-stagger="related">
-            <span><span class="block font-latin text-base font-extrabold text-ink" dir="ltr">{r.name}</span><span class="mt-1 block text-sm text-ink-soft">{r.fa}</span></span>
+            <span><span class="block font-latin text-base font-extrabold text-ink"><span dir="ltr">{r.name}</span></span><span class="mt-1 block text-sm text-ink-soft">{r.fa}</span></span>
             <Icon name="arrow-left" class="size-5 flex-none text-primary" />
           </a>
         ))}
@@ -105,3 +242,733 @@ const variants = ['console', 'canvas', 'report'] as const;
 
   <CtaBand title={`${p.name} را روی دادهٔ خودتان ببینید.`} lead="یک محیط آزمون با دادهٔ واقعی سازمان، بهترین راه برای تصمیم‌گیری است." primary={['درخواست محیط آزمون', '/contact']} secondary={['مشاهدهٔ خدمات', '/services']} />
 </BaseLayout>
+
+<script>
+  const lightbox = document.getElementById('product-lightbox') as HTMLDialogElement | null;
+  if (lightbox) {
+    const image = lightbox.querySelector('img');
+    const caption = lightbox.querySelector('figcaption');
+    const closeButton = lightbox.querySelector('.product-lightbox-close');
+    document.querySelectorAll<HTMLElement>('[data-lightbox-trigger]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        if (!image) return;
+        image.src = trigger.dataset.lightboxSrc ?? '';
+        image.alt = trigger.dataset.lightboxAlt ?? '';
+        if (caption) caption.textContent = trigger.dataset.lightboxCaption ?? '';
+        lightbox.showModal();
+        document.documentElement.style.overflow = 'hidden';
+      });
+    });
+    closeButton?.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+    });
+  }
+</script>
+
+<style>
+  .product-hero-shot {
+    margin: 0;
+    padding: 12px;
+    border-radius: 22px;
+    background: #0b1210;
+    border: 1px solid rgba(49, 216, 155, 0.22);
+    box-shadow: 0 24px 60px -24px rgba(3, 20, 16, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .product-hero-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 4px 10px;
+  }
+
+  .product-hero-bar img {
+    display: block;
+    width: auto;
+    height: 22px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #f3f6f4;
+  }
+
+  .product-hero-bar em {
+    margin-inline-start: auto;
+    color: #9fc7b7;
+    font-size: 0.72rem;
+    font-style: normal;
+    line-height: 1.7;
+    text-align: end;
+  }
+
+  .product-hero-frame {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: #0b0f0d;
+  }
+
+  .product-hero-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 936;
+    object-fit: cover;
+  }
+
+  .product-hero-shot figcaption {
+    padding: 10px 4px 2px;
+    color: #b9d6c9;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    text-align: start;
+  }
+
+  .product-overview-panel {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.35rem, 4vw, 3rem);
+    border: 1px solid rgba(11, 122, 87, 0.16);
+    border-radius: 32px;
+    background:
+      radial-gradient(circle at 92% 6%, rgba(19, 185, 128, 0.16), transparent 32%),
+      radial-gradient(circle at 4% 96%, rgba(49, 216, 155, 0.1), transparent 28%),
+      linear-gradient(135deg, #fbfefd 0%, #f1faf6 52%, #e9f6f1 100%);
+    box-shadow: 0 28px 70px -42px rgba(7, 52, 38, 0.45);
+  }
+
+  .product-overview-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      linear-gradient(rgba(11, 122, 87, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 122, 87, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.8), transparent 70%);
+  }
+
+  .product-overview-top,
+  .product-overview-highlights {
+    position: relative;
+    z-index: 1;
+  }
+
+  .product-overview-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .product-overview-copy {
+    text-align: right;
+  }
+
+  .product-overview-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+
+  .product-overview-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #07584f;
+    font-size: 0.82rem;
+    font-weight: 900;
+    line-height: 1.8;
+  }
+
+  .product-overview-label::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    border-radius: 99px;
+    background: #0b7a57;
+  }
+
+  .product-overview-label-en {
+    color: #5f7d73;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .product-overview-title {
+    margin: 1rem 0 0;
+    color: #082c23;
+    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    line-height: 1.4;
+    font-weight: 900;
+    text-align: right;
+  }
+
+  .product-overview-summary {
+    margin: 1.1rem 0 0;
+    color: #1d4035;
+    font-size: clamp(1.04rem, 1.55vw, 1.24rem);
+    line-height: 2.05;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .product-overview-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.55rem;
+    margin-top: 1.35rem;
+  }
+
+  .product-overview-tags span {
+    padding: 0.45rem 0.8rem;
+    border: 1px solid rgba(11, 122, 87, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #0b5f4b;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  .product-overview-specs {
+    padding: 1.35rem;
+    border: 1px solid rgba(11, 122, 87, 0.16);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 18px 40px -34px rgba(7, 54, 40, 0.35);
+    backdrop-filter: blur(10px);
+    text-align: right;
+  }
+
+  .product-overview-specs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.45rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(11, 122, 87, 0.14);
+    color: #07584f;
+    font-size: 0.86rem;
+    font-weight: 900;
+    line-height: 1.8;
+  }
+
+  .product-overview-specs-head span:last-child {
+    color: #6e8b80;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .product-overview-specs dl {
+    margin: 0;
+  }
+
+  .product-overview-specs dl > div {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(11, 122, 87, 0.12);
+    text-align: right;
+  }
+
+  .product-overview-specs dl > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .product-overview-specs dt {
+    margin: 0 0 0.28rem;
+    color: #0b7a57;
+    font-size: 0.73rem;
+    font-weight: 900;
+    line-height: 1.7;
+    text-align: right;
+  }
+
+  .product-overview-specs dd {
+    margin: 0;
+    color: #1b332b;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.95;
+    text-align: right;
+  }
+
+  .product-overview-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: clamp(1.5rem, 3vw, 2.2rem);
+    padding-top: clamp(1.4rem, 3vw, 2rem);
+    border-top: 1px solid rgba(11, 122, 87, 0.14);
+  }
+
+  .product-overview-highlights article {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem;
+    border: 1px solid rgba(11, 122, 87, 0.12);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.68);
+    text-align: right;
+  }
+
+  .product-overview-highlight-num {
+    display: grid;
+    flex: 0 0 auto;
+    width: 2.2rem;
+    height: 2.2rem;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #0b7a57, #07584f);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    box-shadow: 0 8px 18px -8px rgba(7, 88, 79, 0.5);
+  }
+
+  .product-overview-highlights h3 {
+    margin: 0;
+    color: #0b2f25;
+    font-size: 0.95rem;
+    font-weight: 900;
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  .product-overview-highlights p {
+    margin: 0.35rem 0 0;
+    color: #3a5c50;
+    font-size: 0.82rem;
+    line-height: 1.9;
+    text-align: right;
+  }
+
+  .product-tour {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-tour-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    gap: 1.5rem 3rem;
+    align-items: end;
+    text-align: right;
+  }
+
+  .product-tour-head .eyebrow {
+    color: #0b7a57;
+  }
+
+  .product-tour-lead {
+    margin: 0;
+    color: #4a635a;
+    font-size: 1rem;
+    line-height: 2.05;
+    text-align: right;
+  }
+
+  .product-tour-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(4rem, 9vw, 7.5rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .product-tour-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 5.5rem);
+    align-items: center;
+  }
+
+  .product-tour-row.is-reversed .product-tour-copy {
+    order: 2;
+  }
+
+  .product-tour-row.is-reversed .product-tour-visual {
+    order: 1;
+  }
+
+  .product-tour-copy {
+    text-align: right;
+  }
+
+  .product-tour-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.8rem;
+    padding: 0.28rem 0.65rem;
+    border: 1px solid rgba(11, 122, 87, 0.18);
+    border-radius: 999px;
+    background: #effaf5;
+    color: #07584f;
+    font-size: 0.73rem;
+    font-weight: 800;
+    line-height: 1.8;
+  }
+
+  .product-tour-eyebrow {
+    margin: 1rem 0 0;
+    color: #0b7a57;
+    font-size: 0.86rem;
+    font-weight: 900;
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  .product-tour-copy h3 {
+    margin: 0.55rem 0 0;
+    color: #0a2c23;
+    font-size: clamp(1.8rem, 3vw, 2.75rem);
+    font-weight: 900;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  .product-tour-desc {
+    margin: 1.05rem 0 0;
+    color: #35554a;
+    font-size: clamp(1rem, 1.3vw, 1.12rem);
+    line-height: 2.1;
+    text-align: right;
+  }
+
+  .product-tour-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .product-tour-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.78rem;
+    border: 1px solid rgba(11, 122, 87, 0.16);
+    border-radius: 999px;
+    background: #f2faf6;
+    color: #175444;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.8;
+  }
+
+  .product-tour-points li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #13a377;
+    box-shadow: 0 0 0 3px rgba(19, 163, 119, 0.12);
+  }
+
+  .product-tour-visual {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: clamp(0.85rem, 2vw, 1.35rem);
+    overflow: hidden;
+    appearance: none;
+    border: 1px solid rgba(11, 122, 87, 0.18);
+    border-radius: 30px;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(49, 216, 155, 0.18), transparent 32%),
+      linear-gradient(145deg, #f2fbf7 0%, #e8f7f1 100%);
+    box-shadow:
+      0 28px 70px -40px rgba(7, 58, 42, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    cursor: zoom-in;
+    font: inherit;
+    text-align: right;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease, border-color 0.35s ease;
+  }
+
+  .product-tour-row.is-reversed .product-tour-visual {
+    background:
+      radial-gradient(circle at 82% 18%, rgba(11, 122, 87, 0.14), transparent 34%),
+      linear-gradient(145deg, #f5fbf8 0%, #e6f5ee 100%);
+  }
+
+  .product-tour-visual:hover {
+    transform: translateY(-6px);
+    border-color: rgba(11, 122, 87, 0.32);
+    box-shadow:
+      0 36px 80px -40px rgba(7, 58, 42, 0.62),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .product-tour-visual:focus-visible {
+    outline: 3px solid rgba(11, 122, 87, 0.35);
+    outline-offset: 4px;
+  }
+
+  .product-tour-pattern {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(rgba(11, 122, 87, 0.22) 1px, transparent 1.5px),
+      linear-gradient(120deg, transparent 45%, rgba(255, 255, 255, 0.5) 100%);
+    background-size: 20px 20px, 100% 100%;
+    mask-image: linear-gradient(135deg, #000, transparent 70%);
+  }
+
+  .product-tour-row.is-reversed .product-tour-pattern {
+    background-image:
+      linear-gradient(rgba(11, 122, 87, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 122, 87, 0.1) 1px, transparent 1px),
+      linear-gradient(120deg, transparent 45%, rgba(255, 255, 255, 0.55) 100%);
+    background-size: 34px 34px, 34px 34px, 100% 100%;
+    mask-image: linear-gradient(225deg, #000, transparent 70%);
+  }
+
+  .product-tour-shot {
+    position: relative;
+    z-index: 1;
+    display: block;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 18px;
+    background: #0b1210;
+    box-shadow:
+      0 18px 42px -24px rgba(7, 34, 26, 0.65),
+      0 0 0 1px rgba(7, 88, 79, 0.18);
+  }
+
+  .product-tour-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 936;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .product-tour-visual:hover .product-tour-shot img {
+    transform: scale(1.035);
+  }
+
+  .product-tour-expand {
+    position: absolute;
+    z-index: 2;
+    bottom: clamp(1.4rem, 3vw, 2.1rem);
+    inset-inline-start: clamp(1.4rem, 3vw, 2.1rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.52rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(7, 24, 19, 0.78);
+    color: #eefcf6;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.8;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.6);
+    transition: transform 0.35s ease, background 0.35s ease;
+  }
+
+  .product-tour-visual:hover .product-tour-expand {
+    transform: translateY(-2px);
+    background: rgba(11, 122, 87, 0.9);
+  }
+
+  .product-lightbox {
+    width: min(94vw, 1320px);
+    max-width: none;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 26px;
+    background: transparent;
+    color: #f5fbf8;
+  }
+
+  .product-lightbox::backdrop {
+    background: rgba(3, 16, 12, 0.86);
+    backdrop-filter: blur(10px);
+  }
+
+  .product-lightbox[open] {
+    animation: productLightboxIn 0.28s ease both;
+  }
+
+  .product-lightbox-shell {
+    position: relative;
+    padding: clamp(0.6rem, 1.5vw, 1rem);
+    border: 1px solid rgba(49, 216, 155, 0.28);
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(8, 29, 23, 0.98), rgba(5, 18, 14, 0.98));
+    box-shadow:
+      0 40px 100px -30px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .product-lightbox figure {
+    margin: 0;
+  }
+
+  .product-lightbox img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 76vh;
+    margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    background: #0b0f0d;
+    object-fit: contain;
+  }
+
+  .product-lightbox figcaption {
+    padding: 1rem 0.5rem 0.35rem;
+    color: #cfe7dc;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.9;
+    text-align: right;
+  }
+
+  .product-lightbox-close {
+    position: absolute;
+    z-index: 3;
+    top: -0.9rem;
+    left: -0.9rem;
+    display: grid;
+    width: 2.6rem;
+    height: 2.6rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: #0b7a57;
+    color: #fff;
+    font-size: 1.45rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.65);
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .product-lightbox-close:hover {
+    transform: scale(1.06);
+    background: #0c9268;
+  }
+
+  .product-lightbox-close:focus-visible {
+    outline: 3px solid rgba(49, 216, 155, 0.5);
+    outline-offset: 3px;
+  }
+
+  @keyframes productLightboxIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .product-overview-top {
+      grid-template-columns: 1fr;
+    }
+
+    .product-overview-highlights {
+      grid-template-columns: 1fr;
+    }
+
+    .product-tour-head {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .product-tour-row {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .product-tour-row.is-reversed .product-tour-copy,
+    .product-tour-row.is-reversed .product-tour-visual {
+      order: initial;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .product-hero-shot {
+      padding: 8px;
+      border-radius: 18px;
+    }
+
+    .product-hero-frame {
+      border-radius: 10px;
+    }
+
+    .product-hero-bar img {
+      height: 20px;
+    }
+
+    .product-overview-panel {
+      border-radius: 24px;
+    }
+
+    .product-overview-specs {
+      padding: 1rem;
+      border-radius: 20px;
+    }
+
+    .product-tour-visual {
+      padding: 0.7rem;
+      border-radius: 24px;
+    }
+
+    .product-tour-shot {
+      border-radius: 14px;
+    }
+
+    .product-tour-expand {
+      bottom: 1.1rem;
+      inset-inline-start: 1.1rem;
+    }
+
+    .product-lightbox figcaption {
+      padding-top: 0.75rem;
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-tour-visual,
+    .product-tour-shot img,
+    .product-tour-expand,
+    .product-lightbox-close {
+      transition: none;
+    }
+
+    .product-lightbox[open] {
+      animation: none;
+    }
+  }
+</style>

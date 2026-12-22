@@ -7,13 +7,9 @@ import { courses } from '../data/site';
 
 const filters: [string, string][] = [
   ['all', 'همهٔ دوره‌ها'],
-  ['مقدماتی', 'مقدماتی'],
-  ['تخصصی', 'تخصطی'],
-  ['پیشرفته', 'پیشرفته'],
-  ['کاربردی', 'کاربردی'],
+  ['جامع', 'جامع'],
   ['پژوهشی', 'پژوهشی'],
-  ['مدیران', 'برای مدیران'],
-  ['مهندسان', 'برای مهندسان'],
+  ['کاربردی', 'کاربردی'],
 ];
 const method = [
   ['۱', 'روی مسئلهٔ خودتان', 'تمرین‌ها روی داده و اسناد سازمان شما اجرا می‌شود، نه نمونهٔ عمومی.'],
@@ -25,13 +21,13 @@ const method = [
 <BaseLayout
   footerEdge={false}
   title="آموزش و دوره‌ها — ISDS"
-  description="دوره‌های تخصصی ISDS: مبانی هوش مصنوعی سازمانی، RAG برای اسناد فارسی و بهره‌برداری از محصول هوش مصنوعی."
+  description="دوره‌های تخصصی ISDS: دوره جامع کاربرد هوش مصنوعی، ریسرچ لب پژوهش هوشمند و خلق محتوای بصری با هوش مصنوعی."
 >
   <PageHero
     label="Learning"
     title="آموزشی که به محیط کار برمی‌گردد."
     lead="دوره‌های ISDS روی داده و اسناد واقعی سازمان اجرا می‌شوند؛ خروجی هر دوره یک تصمیم یا یک سامانهٔ کوچک است."
-    stats={[['۶', 'دورهٔ تخصصی'], ['۲۰', 'نفر در هر کارگاه'], ['۱۶–۲۵', 'ساعت آموزش'], ['۵', 'سطح: مقدماتی تا پژوهشی']]}
+    stats={[['۳', 'دورهٔ در دست ثبت‌نام'], ['۱۳–۲۱', 'ساعت آموزش'], ['۲–۸', 'جلسه در هر دوره'], ['۱۵ بهمن', 'شروع دوره‌ها']]}
     primary={['مشاورهٔ آموزش سازمانی', '/contact']}
     secondary={['تقویم رویدادها', '/events']}
   />
@@ -40,7 +36,7 @@ const method = [
     <div class="wrap">
       <div class="section-head">
         <SectionHead label="Courses" title="دوره‌های در دست ثبت‌نام" />
-        <p class="m-0 text-xs text-ink-soft"><span data-count aria-live="polite">۶</span> دوره نمایش داده می‌شود</p>
+        <p class="m-0 text-xs text-ink-soft"><span data-count aria-live="polite">۳</span> دوره نمایش داده می‌شود</p>
       </div>
 
       <div class="mt-8 flex flex-wrap gap-2" data-filter="#course-list" data-count="[data-count]">
@@ -58,15 +54,18 @@ const method = [
               </div>
               <div class="flex items-start justify-between gap-4">
                 <span class="chip">{c.level}</span>
-                <span class="chip">{c.seats}</span>
+                <span class="chip">{c.sessions}</span>
                 <span class="font-latin text-[0.66rem] font-bold text-ink-faint">0{i + 1}</span>
               </div>
-              <h2 class="m-0 mt-2 text-lg leading-relaxed font-extrabold text-ink">{c.title}</h2>
+              <p class="eyebrow m-0 mt-2"><span dir="ltr">{c.titleEn}</span></p>
+              <h2 class="m-0 mt-1 text-lg leading-relaxed font-extrabold text-ink">{c.title}</h2>
               <p class="body-copy m-0 flex-1">{c.summary}</p>
               <p class="outcome-preview m-0 text-xs text-ink-soft">{c.outcomes[0]}</p>
               <dl class="m-0 grid grid-cols-2 gap-3 border-t border-line pt-4 text-xs">
                 <div><dt class="text-ink-faint">مدت</dt><dd class="m-0 mt-1 font-bold text-ink">{c.duration}</dd></div>
                 <div><dt class="text-ink-faint">شروع</dt><dd class="m-0 mt-1 font-bold text-ink">{c.start}</dd></div>
+                <div><dt class="text-ink-faint">پایان</dt><dd class="m-0 mt-1 font-bold text-ink">{c.end}</dd></div>
+                <div><dt class="text-ink-faint">هزینه</dt><dd class="m-0 mt-1 font-bold text-ink">{c.cost}</dd></div>
               </dl>
             </a>
           </li>

@@ -54,7 +54,7 @@ const { service: s } = Astro.props;
       <div class="relative" data-enter data-stagger="hero">
         <span class="chip chip-primary absolute -top-3 -start-3 z-10 hidden !bg-white/95 !shadow-sm lg:inline-flex">
           <span class="size-1.5 rounded-full bg-success" aria-hidden="true"></span>
-          {s.slug === 'deployment' ? 'استقرار در ۳ تا ۵ هفته' : s.slug === 'integration' ? '۱۲ اتصال فعال' : s.slug === 'assistant-build' ? 'پاسخ با ارجاع به منبع' : s.slug === 'quality-assurance' ? 'داوری انسانی + خودکار' : s.slug === 'managed-support' ? 'SLA 99.9%' : 'گروه‌های تا ۲۰ نفر'}
+          {s.slug === 'deployment' ? 'پیاده‌سازی گام‌به‌گام در سازمان' : s.slug === 'integration' ? 'اتصال داده و سامانه‌ها فعال' : s.slug === 'assistant-build' ? 'پاسخ با ارجاع به منبع' : s.slug === 'quality-assurance' ? 'داوری انسانی + خودکار' : s.slug === 'managed-support' ? 'پشتیبانی و انتقال دانش' : 'گروه‌های تا ۲۰ نفر'}
         </span>
         <ServicePreview slug={s.slug} />
         <span class="chip absolute -bottom-3 -end-3 z-10 hidden !bg-white/95 !shadow-sm lg:inline-flex">

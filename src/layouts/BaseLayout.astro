@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/visual-rich.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
@@ -24,6 +25,11 @@ const ogImage = 'https://isds-sharif.ir/og-default.png';
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Heavy.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/yekan-bakh/YekanBakh-Fat.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
