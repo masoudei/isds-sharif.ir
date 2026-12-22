@@ -26,7 +26,7 @@ const faq: [string, string][] = [
     label="Contact"
     title="یک جلسهٔ فنی، پیش از هر تعهد."
     lead="مسئله را با تیم فنی ISDS در میان بگذارید: گزینه‌های استقرار، الزامات امنیتی و مسیر رسیدن به نخستین نسخهٔ عملیاتی را روی یک صفحه مرور می‌کنیم."
-    stats={[['< ۱۵′', 'زمان پاسخ در ساعات کاری'], ['۱', 'روز کاری برای پاسخ اولیه'], ['۴۵′', 'مدت جلسهٔ نخست']]}
+    stats={[['گام', 'مسیر همکاری'], ['۱', 'جلسهٔ نیازسنجی'], ['ISDS', 'تیم فنی']]}
     primary={['شروع گفت‌وگو', '#contact']}
     secondary={['مشاهدهٔ خدمات', '/services']}
   />
@@ -39,7 +39,7 @@ const faq: [string, string][] = [
           <div class="card p-5" data-enter data-stagger="channels">
             <span class="chip chip-primary">{label}</span>
             {href ? (
-              <a href={href} class="mt-4 block text-base leading-relaxed font-bold text-ink no-underline transition-colors hover:text-primary" dir={label === 'تلفن' || label === 'ایمیل' ? 'ltr' : undefined}>{value}</a>
+              <a href={href} class="mt-4 block text-base leading-relaxed font-bold text-ink no-underline transition-colors hover:text-primary"><span dir={label === 'تلفن' || label === 'ایمیل' ? 'ltr' : undefined}>{value}</span></a>
             ) : (
               <span class="mt-4 block text-base leading-relaxed font-bold text-ink">{value}</span>
             )}

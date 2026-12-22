@@ -12,7 +12,7 @@ export function getStaticPaths() {
 }
 const { service: s } = Astro.props;
 const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
-const chain: [string, string][] = [['سازمان', 'سامانه‌ها و سندها'], ['لایهٔ اتصال', 'API و همگام‌سازی'], ['پلتفرم ISDS', 'دانش، مدل و سیاست'], ['کاربر', 'پاسخ، گزارش، اقدام']];
+const chain: [string, string][] = [['سازمان', 'سامانه‌ها و سندها'], ['لایهٔ اتصال', 'API و همگام‌سازی'], ['سکوی هوش مصنوعی شریف', 'دانش، مدل و سیاست'], ['کاربر', 'پاسخ، گزارش، اقدام']];
 ---
 
 <BaseLayout footerEdge={false} title={`${s.title} — خدمات ISDS`} description={s.summary}>
@@ -44,7 +44,7 @@ const chain: [string, string][] = [['سازمان', 'سامانه‌ها و سن
           ))}
         </dl>
         <a href="/contact" class="btn btn-primary mt-6 w-full">گفت‌وگو با تیم فنی<Icon name="arrow-left" /></a>
-        <p class="mt-4 mb-0 text-[0.65rem] tracking-[0.12em] text-ink-faint uppercase" dir="ltr">Contract-bound commitment</p>
+        <p class="mt-4 mb-0 text-[0.65rem] tracking-[0.12em] text-ink-faint uppercase"><span dir="ltr">Contract-bound commitment</span></p>
       </aside>
     </div>
   </section>
@@ -52,7 +52,7 @@ const chain: [string, string][] = [['سازمان', 'سامانه‌ها و سن
   <section class="section-tight bg-surface" data-section="isds-service-metrics">
     <div class="wrap">
       <dl class="m-0 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {[[`${s.process.length}`, 'فاز اجرا', 'هر فاز خروجی قابل بررسی'], [`${s.deliverables.length}`, 'تحویل‌شدنی', 'فهرست‌شده در دامنهٔ خدمت'], [`${s.sla.length}`, 'تعهد سطح خدمت', 'شفاف و قابل سنجش'], [s.meta, 'زمان شروع', 'پس از تأیید دامنه']].map(([value, label, note]) => (
+        {[[`${s.process.length}`, 'فاز اجرا', 'هر فاز خروجی قابل بررسی'], [`${s.deliverables.length}`, 'تحویل‌شدنی', 'فهرست‌شده در دامنهٔ خدمت'], [`${s.sla.length}`, 'خروجی روشن', 'قابل بررسی در هر گام'], [s.meta, 'زمان شروع', 'پس از تأیید دامنه']].map(([value, label, note]) => (
           <div class="card p-5 !rounded-2xl !shadow-none">
             <dd class="stat-value text-ink">{value}</dd>
             <dt class="mt-2 text-sm font-bold text-ink">{label}</dt>
@@ -91,7 +91,7 @@ const chain: [string, string][] = [['سازمان', 'سامانه‌ها و سن
         <h2 class="display display-sm mt-5 text-ink">مسیر اجرا</h2>
         <p class="lead mt-4 text-base">هر فاز خروجی قابل بررسی دارد؛ تصمیم ادامه یا توقف در پایان هر فاز گرفته می‌شود.</p>
         <div class="card mt-6 p-4 !rounded-2xl !shadow-none">
-          <p class="m-0 text-[0.65rem] tracking-[0.12em] text-ink-faint uppercase" dir="ltr">Gate / each phase</p>
+          <p class="m-0 text-[0.65rem] tracking-[0.12em] text-ink-faint uppercase"><span dir="ltr">Gate / each phase</span></p>
           <p class="m-0 mt-2 text-xs leading-relaxed text-ink-soft">عبور به فاز بعد، تنها با تأیید خروجی فاز فعلی.</p>
         </div>
       </div>
@@ -135,5 +135,5 @@ const chain: [string, string][] = [['سازمان', 'سامانه‌ها و سن
     </div>
   </section>
 
-  <CtaBand title="دامنه، زمان و تعهدات را روی یک صفحه ببینید." lead="در جلسهٔ فنی، مرز خدمت و خروجی هر فاز مشخص می‌شود." primary={['درخواست جلسهٔ فنی', '/contact']} secondary={['مشاهدهٔ کاربردها', '/cases']} />
+  <CtaBand title="مسیر همکاری را گام‌به‌گام پیش ببرید." lead="در جلسهٔ فنی، دامنه، خروجی هر گام و مرز مسئولیت‌ها روشن می‌شود." primary={['درخواست جلسهٔ فنی', '/contact']} secondary={['مشاهدهٔ کاربردها', '/cases']} />
 </BaseLayout>

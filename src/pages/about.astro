@@ -15,14 +15,14 @@ const principles = [
 
 <BaseLayout
   title="دربارهٔ ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف"
-  description="ISDS بازوی فناوری دانشگاه صنعتی شریف برای هوش مصنوعی سازمانی؛ از پژوهش کاربردی تا محصول و خدمت مدیریت‌شده."
+  description="ISDS بازوی فناوری دانشگاه صنعتی شریف برای هوش مصنوعی سازمانی؛ از پژوهش کاربردی تا محصول و خدمت سازمانی."
 >
   <PageHero
     label="About ISDS"
-    title="پژوهش کاربردی، در قالب محصول و خدمت قابل اتکا."
-    lead="مرکز سیستم‌های اطلاعات و علوم داده شریف (ISDS) جایی است که پژوهش دانشگاهی به محصول سازمانی می‌رسد؛ با استقرار امن، سنجه‌های شفاف و مسئولیت‌پذیری عملیاتی."
+    title="از پژوهش دانشگاهی تا سکوی هوش مصنوعی سازمانی."
+    lead="مرکز سیستم‌های اطلاعات و علوم داده شریف (ISDS)، زیرمجموعهٔ پژوهشکده جامع علوم و فناوری‌های همگرا، با پژوهش کاربردی و سکوی یکپارچهٔ هوش مصنوعی به هوشمندسازی سازمان‌ها کمک می‌کند."
     crumbs={[['خانه', '/'], ['دربارهٔ ما', '/about']]}
-    stats={[['۱۳۹۶', 'آغاز فعالیت پژوهش‌های زبان فارسی'], ['۵', 'واحد دانشگاهی همکار'], ['۵', 'محصول سازمانی'], ['۶', 'خدمت مدیریت‌شده']]}
+    stats={[['شریف', 'پشتوانهٔ علمی و پژوهشی'], ['۵', 'محصول و ماژول سکو'], ['۶', 'حوزهٔ خدمت و همکاری'], ['۳', 'دورهٔ آموزشی تخصصی']]}
     primary={['مشاهدهٔ محصولات', '/products']}
     secondary={['تماس با تیم', '/contact']}
   />
@@ -32,11 +32,11 @@ const principles = [
       <div class="card grid gap-8 p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:p-10" data-enter data-stagger="mission">
         <div>
           <p class="eyebrow">Mission</p>
-          <h2 class="display display-md mt-5 text-ink">هوشمندسازی یکپارچه و امن، هم‌سو با مرزهای علم و فناوری جهان.</h2>
-          <p class="lead mt-5 max-w-2xl">هدف ما این است که سازمان‌های ایرانی بدون پرداخت هزینهٔ آزمون‌وخطا، هوش مصنوعی را جای مناسب فرایندهای خود بنشانند.</p>
+          <h2 class="display display-md mt-5 text-ink">حل مسائل واقعی و پیچیدهٔ صنعت و جامعه با علوم داده و هوش مصنوعی.</h2>
+          <p class="lead mt-5 max-w-2xl">هدف ما هوشمندسازی سازمان‌ها با سکوی یکپارچه، استقرار در زیرساخت داخلی، امنیت و حاکمیت داده و همکاری پایدار است.</p>
         </div>
         <dl class="m-0 grid gap-3 sm:grid-cols-2">
-          {[['مأموریت', 'هوشمندسازی امن سازمان'], ['روش', 'پژوهش کاربردی + مهندسی'], ['خروجی', 'محصول و خدمت مدیریت‌شده'], ['مرز', 'استقرار داخلی پیش‌فرض']].map(([k, v]) => (
+          {[['مأموریت', 'هوشمندسازی امن سازمان'], ['روش', 'پژوهش کاربردی + مهندسی'], ['خروجی', 'محصول و خدمت سازمانی'], ['مرز', 'استقرار داخلی پیش‌فرض']].map(([k, v]) => (
             <div class="rounded-2xl border border-line bg-bg/70 p-4"><dt class="text-xs text-ink-faint">{k}</dt><dd class="m-0 mt-2 text-sm leading-relaxed font-bold text-ink">{v}</dd></div>
           ))}
         </dl>
@@ -50,7 +50,7 @@ const principles = [
       <ul class="m-0 mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {units.map(([name, desc], i) => (
           <li class="feature-card" data-enter data-stagger="units">
-            <span class="flex items-center justify-between gap-3"><span class="icon-box"><span class="font-latin text-sm font-extrabold">0{i + 1}</span></span><img src="/brand/sharif-emblem.png" alt="" width="96" height="96" class="size-8 opacity-60" aria-hidden="true" /></span>
+            <span class="flex items-center justify-between gap-3"><span class="icon-box"><span class="font-latin text-sm font-extrabold">0{i + 1}</span></span><img src="/brand/sharif-emblem.png" alt="" width="96" height="96" class="size-8 opacity-60" loading="lazy" decoding="async" aria-hidden="true" /></span>
             <h3 class="m-0 text-base leading-relaxed font-extrabold text-ink">{name}</h3>
             <p class="body-copy m-0">{desc}</p>
           </li>
@@ -63,7 +63,7 @@ const principles = [
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
       <div class="lg:sticky lg:top-28 lg:self-start">
         <p class="eyebrow">Timeline</p>
-        <h2 class="display display-sm mt-5 text-ink">مسیر تا امروز</h2>
+        <h2 class="display display-sm mt-5 text-ink">بنیان پژوهشی، مسیر کاربردی</h2>
       </div>
       <ol class="m-0 grid list-none gap-3 p-0">
         {milestones.map(([year, text]) => (
@@ -114,7 +114,7 @@ const principles = [
           <li class="card !rounded-2xl p-5 !shadow-none" data-enter data-stagger="values">
             <span class="font-latin text-[0.66rem] font-bold text-ink-faint">0{i + 1} / 05</span>
             <h3 class="m-0 mt-3 text-base font-extrabold text-ink">{title}</h3>
-            <p class="m-0 mt-1 font-latin text-[0.64rem] tracking-[0.1em] text-primary uppercase" dir="ltr">{en}</p>
+            <p class="m-0 mt-1 font-latin text-[0.64rem] tracking-[0.1em] text-primary uppercase"><span dir="ltr">{en}</span></p>
             <p class="m-0 mt-3 text-[0.78rem] leading-[1.85] text-ink-soft">{desc}</p>
           </li>
         ))}

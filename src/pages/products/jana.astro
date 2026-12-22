@@ -1,0 +1,2161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { products } from '../../data/site';
+
+const p = products.find((x) => x.slug === 'jana')!;
+const shots = p.shots ?? [];
+const [heroShot] = shots;
+const [heroSrc, heroAlt] = heroShot ?? [
+  '/images/products/jana/jana-dashboard.webp',
+  'داشبورد مدیریتی جانا؛ نمایش شاخص‌های کلیدی و روند فروش',
+];
+const tourShots = shots;
+
+const featureIcons = [
+  'message-square',
+  'chart-column-increasing',
+  'gauge',
+  'waypoints',
+  'layers',
+  'database',
+  'sparkles',
+  'plug',
+];
+const tourLabels = ['داشبورد مدیریتی', 'پرسش و بینش', 'پایش شاخص‌ها', 'منابع و مدل داده'];
+const specIcons = ['globe', 'database', 'shield-check', 'cloud', 'lock-keyhole'];
+const stepIcons = ['plug', 'layers', 'chart-column-increasing', 'rocket'];
+const faDigits = ['۰۱', '۰۲', '۰۳', '۰۴', '۰۵', '۰۶', '۰۷', '۰۸'];
+
+const journey = [
+  {
+    icon: 'plug',
+    title: 'داده‌های متصل',
+    text: 'فایل‌ها، پایگاه‌های داده، پروتکل زمینهٔ مدل (MCP) و عامل دادهٔ سمت سازمان را در یک پروفایل واحد به جانا وصل کنید.',
+    tag: 'ورودی‌های سازمان',
+  },
+  {
+    icon: 'chart-column-increasing',
+    title: 'بینش قابل اعتماد',
+    text: 'با مدل معنایی، واژه‌نامه و شاخص‌های تعریف‌شده، به‌جای حدس، پاسخ مبتنی بر پرس‌وجوی ساخت‌یافته (SQL) دریافت کنید.',
+    tag: 'تحلیل و پاسخ',
+  },
+  {
+    icon: 'zap',
+    title: 'اقدام و پیگیری',
+    text: 'از تحلیل ریشه‌ای و گزارش‌های مدیریتی تا مرکز اقدام؛ تصمیم‌ها را در یک زنجیرهٔ واحد به سرانجام برسانید.',
+    tag: 'خروجی تصمیم‌ساز',
+  },
+];
+
+const promises = [
+  ['پاسخ قابل راستی‌آزمایی', 'هر پاسخ همراه با SQL، جدول، نمودار و توضیح ارائه می‌شود.'],
+  ['حاکمیت داده در دست سازمان', 'کنترل دسترسی سطر و ستون، اتصال فقط‌خواندنی و رمزنگاری اعتبارنامه‌ها.'],
+  ['تجربهٔ بومی فارسی', 'راست‌به‌چپ و فارسی به‌صورت پیش‌فرض، با پشتیبانی از پرسش و رابط انگلیسی.'],
+];
+---
+
+<BaseLayout
+  title={`${p.name} | ${p.fa} — ISDS شریف`}
+  description={p.summary}
+  navTheme="light"
+>
+  <main class="jana-page">
+    <!-- Hero -->
+    <section class="jana-hero" aria-labelledby="jana-title">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="wrap">
+        <nav class="jana-breadcrumb" aria-label="مسیر صفحه">
+          <a href="/products">محصولات</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">جانا | Jana</span>
+        </nav>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              محصول هوش تجاری ISDS شریف
+            </span>
+            <h1 id="jana-title">
+              <span class="hero-name">جانا</span>
+              <span class="hero-latin" dir="ltr">Jana</span>
+            </h1>
+            <p class="hero-sub">{p.fa}</p>
+            <p class="hero-summary">{p.summary}</p>
+
+            <div class="hero-actions">
+              <a class="jana-btn primary" href="/contact">
+                درخواست دموی اختصاصی
+                <Icon name="arrow-left" size={18} />
+              </a>
+              <a class="jana-btn ghost" href="#tour">
+                <Icon name="chart-column-increasing" size={18} />
+                مشاهدهٔ تور محصول
+              </a>
+            </div>
+
+            <ul class="hero-tags" aria-label="ویژگی‌های کلیدی">
+              {p.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="visual-aura" aria-hidden="true"></div>
+            <figure class="hero-frame">
+              <div class="frame-bar">
+                <div class="frame-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="frame-title" dir="rtl">jana / داشبورد مدیریتی</span>
+                <span class="frame-live"><i aria-hidden="true"></i>نمای زنده</span>
+              </div>
+              <button
+                type="button"
+                class="shot-trigger hero-shot-trigger"
+                data-open-shot="0"
+                aria-label="بزرگ‌نمایی تصویر داشبورد مدیریتی جانا"
+              >
+                <img
+                  src={heroSrc}
+                  alt={heroAlt}
+                  width="1200"
+                  height="760"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+                <span class="zoom-hint">
+                  <Icon name="search" size={15} />
+                  بزرگ‌نمایی
+                </span>
+              </button>
+            </figure>
+
+            <div class="float-card float-query">
+              <span class="float-icon"><Icon name="message-square" size={18} /></span>
+              <div>
+                <span>پرسش فارسی</span>
+                <strong>روند فروش این فصل چطور است؟</strong>
+              </div>
+            </div>
+            <div class="float-card float-answer">
+              <span class="float-icon ok"><Icon name="shield-check" size={18} /></span>
+              <div>
+                <span>پاسخ قابل بررسی</span>
+                <strong>SQL + جدول + نمودار</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <dl class="hero-stats">
+          <div>
+            <dt>نوع فایل و پایگاه داده قابل اتصال</dt>
+            <dd>۱۰</dd>
+          </div>
+          <div>
+            <dt>گام از اتصال داده تا اقدام</dt>
+            <dd>{p.steps.length || 4}</dd>
+          </div>
+          <div>
+            <dt>تجربهٔ پیش‌فرض فارسی و راست‌به‌چپ</dt>
+            <dd class="stat-word">RTL</dd>
+          </div>
+          <div>
+            <dt>استقرار بومی ابری در محیط سازمان</dt>
+            <dd class="stat-word">Cloud</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Promise band -->
+    <section class="promise-band" aria-label="اصول طراحی جانا">
+      <div class="wrap promise-grid">
+        <div class="promise-lead">
+          <span class="promise-kicker"><Icon name="sparkles" size={16} /> اصل طراحی جانا</span>
+          <h2>پاسخ باید قابل بررسی باشد؛ نه یک جعبهٔ سیاه.</h2>
+        </div>
+        <ul class="promise-list">
+          {promises.map(([title, text], i) => (
+            <li>
+              <span class="promise-icon"><Icon name={i === 0 ? 'search' : i === 1 ? 'shield-check' : 'globe'} size={18} /></span>
+              <div>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section class="section jana-journey" id="why">
+      <div class="wrap">
+        <SectionHead
+          label="رویکرد جانا"
+          title="از داده‌های سازمان تا تصمیم قابل اتکا"
+          lead="جانا فقط نمودار نمی‌سازد؛ زنجیرهٔ کامل داده تا تصمیم را در یک تجربهٔ یکپارچه و قابل اتکا کنار هم می‌نشاند."
+        />
+        <div class="journey-grid">
+          {journey.map((item, i) => (
+            <article class="journey-card">
+              <div class="journey-top">
+                <span class="journey-num">{faDigits[i]}</span>
+                <span class="journey-icon"><Icon name={item.icon} size={24} /></span>
+              </div>
+              <span class="journey-tag">{item.tag}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <div class="journey-line" aria-hidden="true"></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities bento -->
+    <section class="section cap-section" id="capabilities">
+      <div class="wrap">
+        <SectionHead
+          label="قابلیت‌ها"
+          title="یک فضای کاری کامل برای هوش تجاری سازمان"
+          lead="از پرسش طبیعی و داشبوردسازی تا مدل معنایی، حکمرانی داده و اتصال به منابع سازمانی؛ همه در جانا."
+        />
+        <div class="cap-grid">
+          {p.features.map(([title, text], i) => (
+            <article
+              class:list={[
+                'cap-card',
+                { 'cap-featured': i === 0, 'cap-wide': i === 6 },
+              ]}
+            >
+              <div class="cap-head">
+                <span class="cap-icon">
+                  <Icon name={featureIcons[i] ?? 'sparkles'} size={22} />
+                </span>
+                <span class="cap-index">{faDigits[i]}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              {i === 0 && (
+                <div class="prompt-demo" aria-hidden="true">
+                  <span class="demo-label">نمونهٔ پرسش</span>
+                  <div class="demo-question">میزان تحقق هدف فروش در شعبه‌های شمال کشور چقدر است؟</div>
+                  <div class="demo-result">
+                    <span><Icon name="check" size={13} /> پرس‌وجوی SQL</span>
+                    <span><Icon name="check" size={13} /> جدول و نمودار</span>
+                    <span><Icon name="check" size={13} /> توضیح تحلیلی</span>
+                  </div>
+                </div>
+              )}
+              {i === 6 && (
+                <div class="source-orbit" aria-hidden="true">
+                  <span>فایل</span>
+                  <span>پایگاه داده</span>
+                  <span>MCP</span>
+                  <span>عامل سازمان</span>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Product tour -->
+    <section class="tour-section" id="tour">
+      <div class="tour-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <SectionHead
+          label="تور محصول"
+          title="یک نگاه به فضای کاری جانا"
+          lead="از پرسش فارسی تا پایش شاخص‌ها و مدیریت منابع داده؛ چهار نمای کلیدی محصول را ببینید."
+          tone="dark"
+        />
+        <div class="tour-shell">
+          <div class="tour-tabs" role="tablist" aria-label="نماهای محصول جانا" aria-orientation="vertical">
+            {tourShots.map(([src, alt, caption], i) => (
+              <button
+                type="button"
+                class:list={['tour-tab', { active: i === 0 }]}
+                id={`tour-tab-${i}`}
+                role="tab"
+                aria-controls={`tour-panel-${i}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                data-tour-tab={i}
+              >
+                <span class="tour-num">{faDigits[i]}</span>
+                <span class="tour-copy">
+                  <strong>{tourLabels[i] ?? alt}</strong>
+                  <small>{caption}</small>
+                </span>
+                <span class="tour-arrow"><Icon name="arrow-left" size={18} /></span>
+              </button>
+            ))}
+          </div>
+
+          <div class="tour-stage">
+            {tourShots.map(([src, alt, caption], i) => (
+              <div
+                class="tour-panel"
+                id={`tour-panel-${i}`}
+                role="tabpanel"
+                aria-labelledby={`tour-tab-${i}`}
+                hidden={i !== 0}
+                data-tour-panel={i}
+              >
+                <figure class="tour-figure">
+                  <div class="frame-bar dark">
+                    <div class="frame-dots" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <span class="frame-title" dir="rtl">jana / {tourLabels[i] ?? 'نمای محصول'}</span>
+                    <span class="frame-live"><i aria-hidden="true"></i>Jana UI</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="shot-trigger tour-shot-trigger"
+                    data-open-shot={i}
+                    aria-label={`بزرگ‌نمایی ${alt}`}
+                  >
+                    <img src={src} alt={alt} loading="eager" width="1400" height="900" />
+                    <span class="zoom-hint">
+                      <Icon name="search" size={15} />
+                      بزرگ‌نمایی
+                    </span>
+                  </button>
+                  <figcaption>
+                    <span>{caption}</span>
+                    <button type="button" class="tour-expand" data-open-shot={i}>
+                      نمای تمام‌صفحه
+                      <Icon name="arrow-up-right" size={16} />
+                    </button>
+                  </figcaption>
+                </figure>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specs and governance -->
+    <section class="section specs-section" id="specs">
+      <div class="wrap">
+        <SectionHead
+          label="مشخصات محصول"
+          title="جزئیات فنی و سازمانی جانا"
+          lead="طراحی‌شده برای استقرار در محیط سازمان، با کنترل دسترسی، تجربهٔ فارسی و انعطاف در لایهٔ مدل زبانی."
+        />
+        <div class="specs-layout">
+          <div class="specs-grid">
+            {p.specs.map(([label, value], i) => (
+              <article class="spec-card">
+                <span class="spec-icon">
+                  <Icon name={specIcons[i] ?? 'info'} size={20} />
+                </span>
+                <div>
+                  <h3>{label}</h3>
+                  <p>{value}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <aside class="governance-panel">
+            <span class="governance-mark"><Icon name="shield-check" size={22} /></span>
+            <span class="governance-kicker">حاکمیت و اعتماد</span>
+            <h3>داده در کنترل سازمان می‌ماند</h3>
+            <p>
+              جانا با اتصال فقط‌خواندنی، کنترل دسترسی سطر و ستون و رمزنگاری اعتبارنامه‌ها، امنیت داده را در قلب معماری خود قرار می‌دهد.
+            </p>
+            <ul>
+              <li><Icon name="check" size={16} /> احراز هویت توکنی (JWT) و نقش‌های سازمانی</li>
+              <li><Icon name="check" size={16} /> اتصال فقط‌خواندنی (Read-only) به منابع داده</li>
+              <li><Icon name="check" size={16} /> رمزنگاری اعتبارنامه‌های اتصال</li>
+              <li><Icon name="check" size={16} /> استقرار بومی ابری (Cloud Native) در محیط سازمان</li>
+            </ul>
+            <a class="governance-link" href="/contact">
+              گفت‌وگو دربارهٔ نیازهای سازمانی
+              <Icon name="arrow-left" size={17} />
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="section steps-section" id="steps">
+      <div class="wrap">
+        <SectionHead
+          label="مسیر استقرار"
+          title="از اتصال داده تا اقدام سازمانی، در چهار گام"
+          lead="مسیر شروع با جانا شفاف و مرحله‌به‌مرحله است؛ از معرفی منابع داده تا استقرار، حکمرانی و بهبود عملیاتی."
+        />
+        <ol class="steps-grid">
+          {p.steps.map(([title, text], i) => (
+            <li class="step-card">
+              <div class="step-top">
+                <span class="step-num">{faDigits[i]}</span>
+                <span class="step-icon"><Icon name={stepIcons[i] ?? 'sparkles'} size={20} /></span>
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="wrap faq-layout">
+        <div class="faq-intro">
+          <SectionHead
+            label="پرسش‌های متداول"
+            title="پاسخ به پرسش‌های شما دربارهٔ جانا"
+            lead="اگر پاسخ پرسش خود را پیدا نکردید، تیم محصول جانا آمادهٔ گفت‌وگو با شماست."
+          />
+          <a class="jana-btn ghost" href="/contact">
+            پرسش دیگری دارم
+            <Icon name="arrow-left" size={18} />
+          </a>
+        </div>
+        <FaqList items={p.faq} />
+      </div>
+    </section>
+
+    <CtaBand
+      label="گام بعدی"
+      title="آماده‌اید داده‌های سازمان با جانا حرف بزنند؟"
+      lead="برای مشاهدهٔ دموی اختصاصی، بررسی منابع داده سازمان و طراحی مسیر استقرار با تیم جانا گفت‌وگو کنید."
+      primary={['درخواست دموی اختصاصی', '/contact']}
+      secondary={['مشاهدهٔ سایر محصولات', '/products']}
+      note="پاسخ‌ها مبتنی بر داده‌های سازمان شما و قابل بررسی هستند."
+    />
+  </main>
+
+  <!-- Lightbox -->
+  <dialog id="shot-dialog" class="shot-dialog" aria-labelledby="shot-dialog-caption">
+    <div class="dialog-shell">
+      <div class="dialog-bar">
+        <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="shot-dialog-caption" class="dialog-caption"></span>
+        <button type="button" class="dialog-close" data-close-shot aria-label="بستن تصویر">
+          <Icon name="x" size={20} />
+        </button>
+      </div>
+      <div class="dialog-body">
+        <button type="button" class="dialog-nav prev" data-lightbox-prev aria-label="تصویر قبلی">
+          <Icon name="arrow-right" size={20} />
+        </button>
+        <img id="shot-dialog-img" src="" alt="" />
+        <button type="button" class="dialog-nav next" data-lightbox-next aria-label="تصویر بعدی">
+          <Icon name="arrow-left" size={20} />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<style>
+  .jana-page {
+    overflow: clip;
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  /* ——— Hero ——— */
+  .jana-hero {
+    position: relative;
+    padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(2.5rem, 5vw, 4.25rem);
+    background:
+      radial-gradient(90rem 42rem at 88% -5%, rgba(30, 112, 255, 0.11), transparent 60%),
+      linear-gradient(180deg, #fbfdff 0%, var(--color-bg) 100%);
+  }
+
+  .hero-mesh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(30, 112, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 112, 255, 0.035) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 78%);
+  }
+
+  .jana-breadcrumb {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-ink-faint);
+    font-size: 0.82rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .jana-breadcrumb a {
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .jana-breadcrumb a:hover {
+    color: var(--color-primary);
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(30, 112, 255, 0.18);
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--color-primary-deep);
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(12, 37, 82, 0.05);
+    backdrop-filter: blur(8px);
+  }
+
+  .badge-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+    box-shadow: 0 0 0 4px rgba(30, 112, 255, 0.12);
+  }
+
+  .hero-copy h1 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.8rem;
+    margin: 1rem 0 0;
+    font-size: clamp(3.1rem, 6.8vw, 5.25rem);
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+
+  .hero-latin {
+    font-family: var(--font-latin, var(--font-sans));
+    font-size: 0.48em;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: transparent;
+    background: linear-gradient(135deg, var(--color-primary) 10%, var(--color-cyan) 70%, var(--color-violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    margin: 0.9rem 0 0;
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    font-weight: 800;
+    color: var(--color-primary-deep);
+    letter-spacing: -0.01em;
+  }
+
+  .hero-summary {
+    margin: 1.1rem 0 0;
+    max-width: 37rem;
+    color: var(--color-ink-soft);
+    font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+    line-height: 1.95;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .jana-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.35rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 0.94rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .jana-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .jana-btn:active {
+    transform: translateY(0);
+  }
+
+  .jana-btn.primary {
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
+    box-shadow: 0 16px 34px rgba(30, 112, 255, 0.28);
+  }
+
+  .jana-btn.primary:hover {
+    box-shadow: 0 20px 42px rgba(30, 112, 255, 0.36);
+  }
+
+  .jana-btn.ghost {
+    color: var(--color-ink);
+    background: rgba(255, 255, 255, 0.86);
+    border-color: var(--color-line-strong);
+    box-shadow: 0 8px 22px rgba(12, 37, 82, 0.05);
+  }
+
+  .jana-btn.ghost:hover {
+    border-color: rgba(30, 112, 255, 0.45);
+    background: #fff;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-tags li {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(30, 112, 255, 0.07);
+    color: var(--color-primary-deep);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .hero-visual {
+    position: relative;
+    padding: 1.25rem 0.75rem;
+  }
+
+  .visual-aura {
+    position: absolute;
+    inset: 6% 3% 4% 5%;
+    border-radius: 50%;
+    background: conic-gradient(from 130deg, rgba(30, 112, 255, 0.28), rgba(11, 185, 230, 0.18), rgba(109, 93, 252, 0.22), rgba(30, 112, 255, 0.28));
+    filter: blur(58px);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .hero-frame,
+  .tour-figure {
+    position: relative;
+    margin: 0;
+    border-radius: 1.4rem;
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 30px 70px rgba(7, 22, 47, 0.16),
+      0 6px 18px rgba(7, 22, 47, 0.06);
+    overflow: hidden;
+  }
+
+  .frame-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.65rem;
+    padding: 0.55rem 0.9rem;
+    background: #f8faff;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink-soft);
+    font-size: 0.76rem;
+  }
+
+  .frame-bar.dark {
+    background: rgba(7, 22, 47, 0.72);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .frame-dots {
+    display: inline-flex;
+    gap: 0.32rem;
+    flex: 0 0 auto;
+  }
+
+  .frame-dots span {
+    width: 0.48rem;
+    height: 0.48rem;
+    border-radius: 999px;
+    background: #d5deec;
+  }
+
+  .frame-dots span:first-child {
+    background: var(--color-warning);
+  }
+
+  .frame-dots span:nth-child(2) {
+    background: #f7c948;
+  }
+
+  .frame-dots span:last-child {
+    background: var(--color-success);
+  }
+
+  .frame-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .frame-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 0 0 auto;
+    color: var(--color-success);
+    font-weight: 700;
+    font-size: 0.7rem;
+  }
+
+  .frame-live i {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: currentColor;
+    box-shadow: 0 0 0 3px rgba(18, 185, 129, 0.15);
+  }
+
+  .shot-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #07162f;
+    cursor: zoom-in;
+    overflow: hidden;
+    text-align: inherit;
+  }
+
+  .shot-trigger img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .shot-trigger:hover img {
+    transform: scale(1.025);
+  }
+
+  .hero-shot-trigger img {
+    aspect-ratio: 16 / 10.5;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    inset-inline-end: 0.85rem;
+    bottom: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(7, 22, 47, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.88;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .shot-trigger:hover .zoom-hint {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  .float-card {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 18px 38px rgba(7, 22, 47, 0.16);
+    backdrop-filter: blur(12px);
+  }
+
+  .float-query {
+    inset-inline-start: -0.6rem;
+    top: 7%;
+    max-width: 14.5rem;
+  }
+
+  .float-answer {
+    inset-inline-end: -0.35rem;
+    bottom: 3%;
+  }
+
+  .float-icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    border-radius: 0.75rem;
+    color: var(--color-primary);
+    background: rgba(30, 112, 255, 0.1);
+  }
+
+  .float-icon.ok {
+    color: var(--color-success);
+    background: rgba(18, 185, 129, 0.12);
+  }
+
+  .float-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .float-card span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-ink-faint);
+  }
+
+  .float-card strong {
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: var(--color-ink);
+  }
+
+  .hero-stats {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 1.35rem 0.5rem;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 16px 40px rgba(12, 37, 82, 0.07);
+    backdrop-filter: blur(14px);
+  }
+
+  .hero-stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.35rem 0.9rem;
+    text-align: center;
+    border-inline-start: 1px solid var(--color-line);
+  }
+
+  .hero-stats > div:first-child {
+    border-inline-start: 0;
+  }
+
+  .hero-stats dt {
+    color: var(--color-ink-soft);
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+
+  .hero-stats dd {
+    margin: 0;
+    color: var(--color-primary-deep);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .hero-stats dd.stat-word {
+    font-family: var(--font-latin, var(--font-sans));
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    letter-spacing: -0.02em;
+  }
+
+  /* ——— Promise band ——— */
+  .promise-band {
+    position: relative;
+    padding: clamp(2rem, 4vw, 3rem) 0;
+    color: #fff;
+    background:
+      radial-gradient(48rem 24rem at 85% 20%, rgba(30, 112, 255, 0.34), transparent 62%),
+      linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-2) 60%, var(--color-navy-3) 100%);
+    overflow: hidden;
+  }
+
+  .promise-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.8), transparent 70%);
+    pointer-events: none;
+  }
+
+  .promise-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .promise-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #8fc0ff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+  }
+
+  .promise-lead h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+    line-height: 1.55;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .promise-list {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .promise-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.95rem 1rem;
+    border-radius: 1.05rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+  }
+
+  .promise-icon {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex: 0 0 auto;
+    border-radius: 0.8rem;
+    color: #9bd8ff;
+    background: rgba(11, 185, 230, 0.12);
+  }
+
+  .promise-list div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .promise-list strong {
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .promise-list span {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.8rem;
+    line-height: 1.75;
+  }
+
+  /* ——— Shared section polish ——— */
+  .jana-journey,
+  .cap-section,
+  .specs-section,
+  .steps-section,
+  .faq-section {
+    position: relative;
+  }
+
+  .jana-journey {
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .cap-section {
+    background:
+      radial-gradient(60rem 30rem at 8% 10%, rgba(30, 112, 255, 0.06), transparent 60%),
+      var(--color-bg);
+  }
+
+  /* ——— Journey ——— */
+  .journey-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .journey-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    box-shadow: 0 10px 30px rgba(12, 37, 82, 0.04);
+    overflow: hidden;
+    transition:
+      transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 0.3s ease;
+  }
+
+  .journey-card::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-cyan));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .journey-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(30, 112, 255, 0.22);
+    box-shadow: 0 22px 46px rgba(12, 37, 82, 0.1);
+  }
+
+  .journey-card:hover::before {
+    opacity: 1;
+  }
+
+  .journey-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+  }
+
+  .journey-num {
+    font-family: var(--font-latin, var(--font-sans));
+    color: var(--color-ink-faint);
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+
+  .journey-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    color: var(--color-primary-deep);
+    background: linear-gradient(135deg, rgba(30, 112, 255, 0.12), rgba(11, 185, 230, 0.12));
+    border: 1px solid rgba(30, 112, 255, 0.1);
+  }
+
+  .journey-tag {
+    align-self: flex-start;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(30, 112, 255, 0.07);
+    color: var(--color-primary-deep);
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+  }
+
+  .journey-card h3 {
+    margin: 0;
+    font-size: 1.16rem;
+    font-weight: 850;
+    color: var(--color-ink);
+  }
+
+  .journey-card p {
+    margin: 0.65rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: 0.88rem;
+    line-height: 1.95;
+  }
+
+  .journey-line {
+    margin-top: 1.25rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-line), transparent);
+  }
+
+  /* ——— Capabilities bento ——— */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .cap-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.45rem;
+    border-radius: 1.45rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    box-shadow: 0 10px 30px rgba(12, 37, 82, 0.035);
+    overflow: hidden;
+    transition:
+      transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 0.3s ease;
+  }
+
+  .cap-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(30, 112, 255, 0.22);
+    box-shadow: 0 20px 44px rgba(12, 37, 82, 0.09);
+  }
+
+  .cap-featured {
+    grid-column: span 2;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.08);
+    background:
+      radial-gradient(36rem 20rem at 86% 0%, rgba(30, 112, 255, 0.42), transparent 60%),
+      linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-2) 100%);
+    box-shadow: 0 22px 50px rgba(7, 22, 47, 0.18);
+  }
+
+  .cap-featured:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 28px 58px rgba(7, 22, 47, 0.24);
+  }
+
+  .cap-wide {
+    grid-column: span 2;
+  }
+
+  .cap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .cap-icon {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 0.95rem;
+    color: var(--color-primary-deep);
+    background: rgba(30, 112, 255, 0.09);
+    border: 1px solid rgba(30, 112, 255, 0.1);
+  }
+
+  .cap-featured .cap-icon {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .cap-index {
+    font-family: var(--font-latin, var(--font-sans));
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-ink-faint);
+  }
+
+  .cap-featured .cap-index {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .cap-card h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    font-weight: 850;
+    color: var(--color-ink);
+  }
+
+  .cap-featured h3 {
+    color: #fff;
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+  }
+
+  .cap-card p {
+    margin: 0.6rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.95;
+  }
+
+  .cap-featured p {
+    max-width: 42rem;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.88rem;
+  }
+
+  .prompt-demo {
+    margin-top: 1.2rem;
+    padding: 0.9rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+  }
+
+  .demo-label {
+    display: block;
+    color: #97caff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+  }
+
+  .demo-question {
+    padding: 0.68rem 0.8rem;
+    border-radius: 0.75rem 0.75rem 0.2rem 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  .demo-result {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+  }
+
+  .demo-result span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(18, 185, 129, 0.13);
+    color: #84f0c8;
+    font-size: 0.67rem;
+    font-weight: 700;
+  }
+
+  .source-orbit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+  }
+
+  .source-orbit span {
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    background: rgba(30, 112, 255, 0.07);
+    border: 1px solid rgba(30, 112, 255, 0.11);
+    color: var(--color-primary-deep);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  /* ——— Tour ——— */
+  .tour-section {
+    position: relative;
+    padding: clamp(3.25rem, 6vw, 5rem) 0;
+    color: #fff;
+    background:
+      radial-gradient(60rem 30rem at 8% 0%, rgba(30, 112, 255, 0.25), transparent 60%),
+      radial-gradient(45rem 28rem at 95% 100%, rgba(11, 185, 230, 0.13), transparent 62%),
+      linear-gradient(150deg, #061127 0%, var(--color-navy) 42%, #0a2148 100%);
+    overflow: hidden;
+  }
+
+  .tour-glow {
+    position: absolute;
+    inset: auto 12% -12rem auto;
+    width: 26rem;
+    height: 26rem;
+    border-radius: 50%;
+    background: rgba(70, 108, 255, 0.22);
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .tour-section :global(.section-head) {
+    position: relative;
+  }
+
+  .tour-shell {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(17rem, 0.75fr) minmax(0, 1.25fr);
+    gap: 1.4rem;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+
+  .tour-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .tour-tab {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 0.95rem 0.9rem;
+    border-radius: 1.05rem;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.82);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .tour-tab:hover {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .tour-tab.active {
+    background: linear-gradient(135deg, rgba(30, 112, 255, 0.3), rgba(30, 112, 255, 0.12));
+    border-color: rgba(116, 173, 255, 0.55);
+    color: #fff;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+  }
+
+  .tour-num {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    flex: 0 0 auto;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #a9cdff;
+    font-family: var(--font-latin, var(--font-sans));
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .tour-tab.active .tour-num {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .tour-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tour-copy strong {
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+
+  .tour-copy small {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.72rem;
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tour-tab.active .tour-copy small {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .tour-arrow {
+    flex: 0 0 auto;
+    margin-top: 0.35rem;
+    color: rgba(255, 255, 255, 0.35);
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .tour-tab:hover .tour-arrow,
+  .tour-tab.active .tour-arrow {
+    color: #fff;
+    transform: translateX(-3px);
+  }
+
+  .tour-stage {
+    min-width: 0;
+  }
+
+  .tour-panel[hidden] {
+    display: none;
+  }
+
+  .tour-panel {
+    animation: tourIn 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes tourIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .tour-figure {
+    background: #0a1630;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+  }
+
+  .tour-shot-trigger img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .tour-figure figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.78rem;
+    line-height: 1.75;
+  }
+
+  .tour-expand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 0 0 auto;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .tour-expand:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* ——— Specs ——— */
+  .specs-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    gap: 1.25rem;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    align-items: stretch;
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .spec-card {
+    display: flex;
+    gap: 0.85rem;
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    box-shadow: 0 8px 26px rgba(12, 37, 82, 0.035);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .spec-card:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .spec-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(30, 112, 255, 0.2);
+    box-shadow: 0 16px 34px rgba(12, 37, 82, 0.075);
+  }
+
+  .spec-icon {
+    display: grid;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    flex: 0 0 auto;
+    border-radius: 0.8rem;
+    color: var(--color-primary-deep);
+    background: rgba(30, 112, 255, 0.08);
+  }
+
+  .spec-card h3 {
+    margin: 0.1rem 0 0;
+    font-size: 0.94rem;
+    font-weight: 850;
+    color: var(--color-ink);
+  }
+
+  .spec-card p {
+    margin: 0.45rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: 0.82rem;
+    line-height: 1.9;
+  }
+
+  .governance-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.65rem;
+    border-radius: 1.5rem;
+    color: #fff;
+    background:
+      radial-gradient(24rem 16rem at 100% 0%, rgba(11, 185, 230, 0.28), transparent 65%),
+      linear-gradient(150deg, var(--color-navy) 0%, var(--color-navy-2) 100%);
+    box-shadow: 0 22px 50px rgba(7, 22, 47, 0.17);
+    overflow: hidden;
+  }
+
+  .governance-mark {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #8fd7ff;
+    margin-bottom: 1rem;
+  }
+
+  .governance-kicker {
+    color: #8fc0ff;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .governance-panel h3 {
+    margin: 0.45rem 0 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    line-height: 1.55;
+    font-weight: 900;
+  }
+
+  .governance-panel p {
+    margin: 0.75rem 0 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.83rem;
+    line-height: 1.95;
+  }
+
+  .governance-panel ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 1rem 0 1.35rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .governance-panel li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+
+  .governance-panel li :global(svg) {
+    flex: 0 0 auto;
+    margin-top: 0.18rem;
+    color: #6fe6bd;
+  }
+
+  .governance-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    padding-bottom: 0.2rem;
+    transition: border-color 0.25s ease, gap 0.25s ease;
+  }
+
+  .governance-link:hover {
+    gap: 0.6rem;
+    border-color: #fff;
+  }
+
+  /* ——— Steps ——— */
+  .steps-section {
+    background:
+      radial-gradient(45rem 24rem at 88% 5%, rgba(109, 93, 252, 0.075), transparent 62%),
+      linear-gradient(180deg, var(--color-bg) 0%, #eef3fc 100%);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step-card {
+    position: relative;
+    padding: 1.35rem;
+    border-radius: 1.35rem;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 32px rgba(12, 37, 82, 0.055);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+  }
+
+  .step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 42px rgba(12, 37, 82, 0.09);
+  }
+
+  .step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .step-num {
+    font-family: var(--font-latin, var(--font-sans));
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: transparent;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .step-icon {
+    display: grid;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 0.8rem;
+    background: rgba(30, 112, 255, 0.08);
+    color: var(--color-primary-deep);
+  }
+
+  .step-card h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 850;
+    color: var(--color-ink);
+  }
+
+  .step-card p {
+    margin: 0.55rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: 0.8rem;
+    line-height: 1.95;
+  }
+
+  /* ——— FAQ ——— */
+  .faq-section {
+    padding-top: clamp(3rem, 5vw, 4rem);
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .faq-intro {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .faq-intro :global(.jana-btn) {
+    margin-top: 0.4rem;
+  }
+
+  /* ——— Dialog / Lightbox ——— */
+  .shot-dialog {
+    width: min(75rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100vh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: 1.35rem;
+    background: transparent;
+    color: #fff;
+    overflow: visible;
+  }
+
+  .shot-dialog::backdrop {
+    background: rgba(4, 12, 28, 0.82);
+    backdrop-filter: blur(8px);
+  }
+
+  .dialog-shell {
+    border-radius: 1.35rem;
+    background: #0a1733;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+
+  .dialog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.75rem 0.95rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .dialog-caption {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .dialog-close {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .dialog-close:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .dialog-body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #071329;
+    max-height: calc(100vh - 6.5rem);
+    overflow: auto;
+  }
+
+  .dialog-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100vh - 7rem);
+    object-fit: contain;
+  }
+
+  .dialog-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(7, 22, 47, 0.72);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.2s ease;
+  }
+
+  .dialog-nav:hover {
+    background: rgba(30, 112, 255, 0.8);
+  }
+
+  .dialog-nav.prev {
+    inset-inline-start: 0.75rem;
+  }
+
+  .dialog-nav.next {
+    inset-inline-end: 0.75rem;
+  }
+
+  /* ——— Focus ——— */
+  .jana-page a:focus-visible,
+  .jana-page button:focus-visible,
+  .shot-dialog button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  .shot-dialog button:focus-visible {
+    outline-color: #fff;
+  }
+
+  /* ——— Responsive ——— */
+  @media (max-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+
+    .hero-copy {
+      max-width: 46rem;
+    }
+
+    .hero-visual {
+      max-width: 50rem;
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .cap-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cap-featured,
+    .cap-wide {
+      grid-column: span 2;
+    }
+
+    .cap-card:nth-child(3),
+    .cap-card:nth-child(4),
+    .cap-card:nth-child(5),
+    .cap-card:nth-child(6),
+    .cap-card:nth-child(7),
+    .cap-card:nth-child(8) {
+      grid-column: span 1;
+    }
+
+    .tour-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .tour-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .specs-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .faq-intro {
+      position: static;
+    }
+
+    .faq-intro :global(.section-head) {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .hero-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 1rem 0.35rem;
+    }
+
+    .hero-stats > div:nth-child(odd) {
+      border-inline-start: 0;
+    }
+
+    .hero-stats > div:nth-child(n + 3) {
+      border-top: 1px solid var(--color-line);
+      padding-top: 0.9rem;
+      margin-top: 0.55rem;
+    }
+
+    .promise-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .journey-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cap-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cap-featured,
+    .cap-wide,
+    .cap-card:nth-child(3),
+    .cap-card:nth-child(4),
+    .cap-card:nth-child(5),
+    .cap-card:nth-child(6),
+    .cap-card:nth-child(7),
+    .cap-card:nth-child(8),
+    .cap-card:last-child:nth-child(even) {
+      grid-column: auto;
+    }
+
+    .tour-tabs {
+      grid-template-columns: 1fr;
+    }
+
+    .specs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .spec-card:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .float-card {
+      position: static;
+      max-width: none;
+      margin-top: 0.65rem;
+    }
+
+    .hero-visual {
+      padding: 0;
+    }
+
+    .float-answer {
+      margin-top: 0.65rem;
+    }
+
+    .visual-aura {
+      inset: 5% 8%;
+    }
+
+    .tour-figure figcaption {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .jana-btn {
+      width: 100%;
+    }
+
+    .float-query strong {
+      font-size: 0.74rem;
+    }
+
+    .tour-tab {
+      padding: 0.85rem 0.75rem;
+    }
+
+    .tour-arrow {
+      display: none;
+    }
+
+    .dialog-nav {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+
+    .dialog-nav.prev {
+      inset-inline-start: 0.4rem;
+    }
+
+    .dialog-nav.next {
+      inset-inline-end: 0.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jana-page *,
+    .shot-dialog * {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll('[data-tour-tab]'));
+  const panels = Array.from(document.querySelectorAll('[data-tour-panel]'));
+
+  function selectTab(index) {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    panels.forEach((panel, i) => {
+      if (i === index) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+    });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(i));
+    tab.addEventListener('keydown', (event) => {
+      const key = event.key;
+      let next = i;
+      if (key === 'ArrowDown' || key === 'ArrowLeft') next = (i + 1) % tabs.length;
+      else if (key === 'ArrowUp' || key === 'ArrowRight') next = (i - 1 + tabs.length) % tabs.length;
+      else if (key === 'Home') next = 0;
+      else if (key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      selectTab(next);
+      tabs[next]?.focus();
+    });
+  });
+
+  const dialog = document.getElementById('shot-dialog');
+  const dialogImg = document.getElementById('shot-dialog-img');
+  const dialogCaption = document.getElementById('shot-dialog-caption');
+  const shotSources = Array.from(document.querySelectorAll('[data-tour-panel] img')).map((img) => ({
+    src: img.getAttribute('src') || '',
+    alt: img.getAttribute('alt') || '',
+  }));
+  const maybeHeroImg = document.querySelector('.hero-shot-trigger img');
+  if (maybeHeroImg) {
+    shotSources[0] = {
+      src: maybeHeroImg.getAttribute('src') || shotSources[0]?.src || '',
+      alt: maybeHeroImg.getAttribute('alt') || shotSources[0]?.alt || '',
+    };
+  }
+  let currentShot = 0;
+
+  function showShot(index) {
+    if (!dialog || !dialogImg || !shotSources.length) return;
+    currentShot = ((index % shotSources.length) + shotSources.length) % shotSources.length;
+    const shot = shotSources[currentShot];
+    const caption = document.querySelector(`#tour-panel-${currentShot} figcaption span`);
+    dialogImg.setAttribute('src', shot.src);
+    dialogImg.setAttribute('alt', shot.alt);
+    if (dialogCaption) dialogCaption.textContent = caption?.textContent || shot.alt;
+    if (!dialog.open) {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    }
+  }
+
+  document.querySelectorAll('[data-open-shot]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const raw = trigger.getAttribute('data-open-shot') || '0';
+      showShot(Number(raw));
+    });
+  });
+
+  document.querySelector('[data-close-shot]')?.addEventListener('click', () => {
+    if (dialog?.open) dialog.close();
+  });
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  document.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => showShot(currentShot - 1));
+  document.querySelector('[data-lightbox-next]')?.addEventListener('click', () => showShot(currentShot + 1));
+
+  document.addEventListener('keydown', (event) => {
+    if (!dialog?.open) return;
+    if (event.key === 'ArrowRight') showShot(currentShot - 1);
+    if (event.key === 'ArrowLeft') showShot(currentShot + 1);
+  });
+</script>

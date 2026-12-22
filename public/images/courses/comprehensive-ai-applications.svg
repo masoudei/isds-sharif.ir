@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="ai-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="0.55" stop-color="#f6f8ff"/>
+      <stop offset="1" stop-color="#e8f7f6"/>
+    </linearGradient>
+    <linearGradient id="ai-orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6bff"/>
+      <stop offset="0.55" stop-color="#5b8cff"/>
+      <stop offset="1" stop-color="#17b8a6"/>
+    </linearGradient>
+    <linearGradient id="ai-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.94"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.72"/>
+    </linearGradient>
+    <filter id="ai-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#102d6d" flood-opacity="0.16"/>
+    </filter>
+    <pattern id="ai-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#102d6d" stroke-opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#ai-bg)"/>
+  <rect width="640" height="360" fill="url(#ai-grid)"/>
+  <circle cx="558" cy="54" r="132" fill="#2f6bff" fill-opacity="0.07"/>
+  <circle cx="70" cy="322" r="110" fill="#17b8a6" fill-opacity="0.08"/>
+
+  <!-- neural network constellation -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M86 98L150 62L216 96L278 58" stroke="#2f6bff" stroke-opacity="0.24" stroke-width="1.5"/>
+    <path d="M86 98L122 156L186 130L278 58" stroke="#102d6d" stroke-opacity="0.14" stroke-width="1.5"/>
+    <path d="M150 62L186 130L244 110L310 74" stroke="#17b8a6" stroke-opacity="0.34" stroke-width="1.5"/>
+    <path d="M122 156L182 196L244 110" stroke="#2f6bff" stroke-opacity="0.2" stroke-width="1.5"/>
+    <path d="M244 110L292 154L310 74" stroke="#102d6d" stroke-opacity="0.14" stroke-width="1.5"/>
+  </g>
+  <g>
+    <circle cx="86" cy="98" r="5" fill="#2f6bff"/>
+    <circle cx="150" cy="62" r="4" fill="#102d6d"/>
+    <circle cx="122" cy="156" r="4" fill="#17b8a6"/>
+    <circle cx="186" cy="130" r="7" fill="#ffffff" stroke="#2f6bff" stroke-width="3"/>
+    <circle cx="216" cy="96" r="4" fill="#5b8cff"/>
+    <circle cx="244" cy="110" r="5" fill="#102d6d"/>
+    <circle cx="278" cy="58" r="5" fill="#2f6bff"/>
+    <circle cx="182" cy="196" r="4" fill="#17b8a6"/>
+    <circle cx="292" cy="154" r="3.5" fill="#2f6bff"/>
+    <circle cx="310" cy="74" r="4" fill="#102d6d"/>
+  </g>
+
+  <!-- glowing AI core card -->
+  <g filter="url(#ai-shadow)">
+    <rect x="386" y="68" width="176" height="176" rx="38" fill="url(#ai-card)" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <rect x="402" y="84" width="144" height="144" rx="28" fill="none" stroke="#2f6bff" stroke-opacity="0.14"/>
+  <circle cx="474" cy="156" r="44" fill="url(#ai-orb)"/>
+  <circle cx="474" cy="156" r="56" fill="none" stroke="#2f6bff" stroke-opacity="0.22" stroke-dasharray="4 8"/>
+  <circle cx="474" cy="156" r="68" fill="none" stroke="#17b8a6" stroke-opacity="0.16"/>
+  <path d="M474 124L480 148L504 154L480 160L474 186L468 160L444 154L468 148Z" fill="#ffffff" fill-opacity="0.96"/>
+  <circle cx="532" cy="98" r="6" fill="#17b8a6"/>
+  <circle cx="414" cy="214" r="5" fill="#2f6bff"/>
+  <circle cx="534" cy="210" r="4" fill="#102d6d" fill-opacity="0.6"/>
+
+  <!-- small capability chips -->
+  <g font-family="Yekan Bakh, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">
+    <rect x="56" y="238" width="96" height="32" rx="16" fill="#ffffff" fill-opacity="0.86" stroke="#dbe7ff"/>
+    <text x="104" y="258" text-anchor="middle" fill="#2457d6">LLM · RAG</text>
+    <rect x="162" y="238" width="110" height="32" rx="16" fill="#ffffff" fill-opacity="0.86" stroke="#d6f1ed"/>
+    <text x="217" y="258" text-anchor="middle" fill="#0e8f83">AI AGENTS</text>
+    <rect x="282" y="238" width="88" height="32" rx="16" fill="#ffffff" fill-opacity="0.86" stroke="#e3e8f4"/>
+    <text x="326" y="258" text-anchor="middle" fill="#102d6d">MLOps</text>
+  </g>
+
+  <g font-family="Yekan Bakh, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+    <text x="56" y="302" fill="#102d6d" font-size="25" font-weight="800">Comprehensive AI</text>
+    <text x="56" y="331" fill="#102d6d" font-size="25" font-weight="800">Applications</text>
+    <text x="378" y="328" fill="#5a6b8c" font-size="12" font-weight="600" letter-spacing="1.2">18-HOUR PROGRAM</text>
+  </g>
+</svg>

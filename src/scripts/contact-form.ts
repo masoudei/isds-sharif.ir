@@ -6,6 +6,20 @@ function init(section: HTMLElement) {
   const form = section.querySelector<HTMLFormElement>('[data-contact-form]');
   if (!form) return;
 
+
+  const params = new URLSearchParams(window.location.search);
+  const course = params.get('course')?.trim();
+  if (course) {
+    const courseTitle = params.get('title')?.trim() || course;
+    const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (message && !message.value.trim()) {
+      const label = `دورهٔ «${courseTitle}»`;
+      message.value = params.get('intent') === 'consult'
+        ? `درخواست مشاورهٔ ثبت‌نام برای ${label} را دارم.`
+        : `می‌خواهم در ${label} ثبت‌نام کنم.`;
+    }
+  }
+
   const success = section.querySelector<HTMLElement>('[data-form-success]');
   const failure = section.querySelector<HTMLElement>('[data-form-failure]');
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');

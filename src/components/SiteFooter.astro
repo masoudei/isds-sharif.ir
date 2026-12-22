@@ -3,8 +3,8 @@ import { units } from '../data/site';
 import Icon from './Icon.astro';
 
 const columns = [
-  { title: 'محصولات', links: [['AXON', '/products/axon'], ['NEXUS STUDIO', '/products/nexus-studio'], ['ISDS InsightAI', '/products/isds-insightai'], ['دستیار مدیرعامل', '/products/ceo-ai-assistant'], ['پلتفرم یکپارچه', '/products/enterprise-ai-platform']] },
-  { title: 'خدمات', links: [['استقرار پلتفرم', '/services/deployment'], ['یکپارچه‌سازی سامانه‌ها', '/services/integration'], ['ساخت دستیار سازمانی', '/services/assistant-build'], ['پشتیبانی مدیریت‌شده', '/services/managed-support']] },
+  { title: 'محصولات', links: [['جانا | هوش تجاری هوش‌مصنوعی‌محور', '/products/jana'], ['محیط توسعه و پردازش', '/products/axon'], ['استودیو اپلیکیشن‌های هوشمند', '/products/nexus-studio'], ['دستیارها و عامل‌های هوشمند', '/products/ceo-ai-assistant'], ['سکوی یکپارچه هوش مصنوعی سازمانی', '/products/enterprise-ai-platform']] },
+  { title: 'خدمات', links: [['استقرار پلتفرم', '/services/deployment'], ['یکپارچه‌سازی سامانه‌ها', '/services/integration'], ['ساخت دستیار سازمانی', '/services/assistant-build'], ['پشتیبانی و انتقال دانش فنی', '/services/managed-support']] },
   { title: 'مرکز', links: [['دربارهٔ ISDS', '/about'], ['تیم مرکز', '/team'], ['کاربردها', '/cases'], ['تماس با ما', '/contact']] },
   { title: 'منابع', links: [['دوره‌های تخصصی', '/courses'], ['رویدادها', '/events'], ['بینش‌ها', '/blog']] },
 ];
@@ -25,7 +25,7 @@ const socials = [
     <div class="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.4fr)] lg:gap-20 lg:py-20">
       <div data-enter data-stagger="brand">
         <a href="/" class="inline-flex" aria-label="ISDS — خانه">
-          <img src="/brand/isds-logo-light.svg" alt="مرکز سیستم‌های اطلاعات و علوم داده شریف" width="799" height="276" class="h-11 w-auto" />
+          <img src="/brand/isds-logo-light.svg" alt="مرکز سیستم‌های اطلاعات و علوم داده شریف" width="799" height="276" class="h-11 w-auto" loading="lazy" decoding="async" />
         </a>
         <p class="mt-5 mb-0 max-w-sm text-[0.95rem] leading-[1.95] text-white/65">
           بازوی فناوری دانشگاه صنعتی شریف برای هوش مصنوعی سازمانی؛ از پژوهش تا بهره‌برداری امن.
@@ -47,11 +47,11 @@ const socials = [
         <div class="mt-8 grid gap-3 border-t border-white/10 pt-6 sm:grid-cols-2">
           <a href="mailto:info@isds-sharif.ir" class="group rounded-2xl border border-white/10 bg-white/5 p-4 no-underline transition-colors hover:border-white/25 hover:bg-white/10">
             <span class="block text-[0.7rem] tracking-[0.16em] text-white/45 uppercase">Email</span>
-            <span class="mt-1.5 flex items-center justify-between gap-2 text-sm font-semibold text-white" dir="ltr">info@isds-sharif.ir<Icon name="arrow-left" size={14} class="text-cyan transition-transform group-hover:-translate-x-1" /></span>
+            <span class="mt-1.5 flex items-center justify-between gap-2 text-sm font-semibold text-white"><span dir="ltr">info@isds-sharif.ir</span><Icon name="arrow-left" size={14} class="text-cyan transition-transform group-hover:-translate-x-1" /></span>
           </a>
           <a href="tel:+982166000000" class="group rounded-2xl border border-white/10 bg-white/5 p-4 no-underline transition-colors hover:border-white/25 hover:bg-white/10">
             <span class="block text-[0.7rem] tracking-[0.16em] text-white/45 uppercase">Phone</span>
-            <span class="mt-1.5 flex items-center justify-between gap-2 text-sm font-semibold text-white" dir="ltr">+98 21 6600 0000<Icon name="arrow-left" size={14} class="text-cyan transition-transform group-hover:-translate-x-1" /></span>
+            <span class="mt-1.5 flex items-center justify-between gap-2 text-sm font-semibold text-white"><span dir="ltr">+98 21 6600 0000</span><Icon name="arrow-left" size={14} class="text-cyan transition-transform group-hover:-translate-x-1" /></span>
           </a>
         </div>
       </div>

@@ -44,3 +44,12 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Delivery Workflow
+
+After every change:
+
+1. Review the diff and verify the implementation.
+2. Run the relevant tests/checks; fix any issues and re-verify until everything passes.
+3. Only when everything is OK, commit and push the changes.
+4. Create or update the pull request with a concise summary and verification results.

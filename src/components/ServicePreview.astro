@@ -10,8 +10,8 @@ const meta: Record<string, { path: string; label: string }> = {
   deployment: { path: 'isds / deploy / production', label: 'پیش‌نمایش استقرار پلتفرم در محیط سازمان' },
   integration: { path: 'isds / data-pipeline / sync', label: 'پیش‌نمایش یکپارچه‌سازی سامانه‌ها و جریان داده' },
   'assistant-build': { path: 'isds / nexus-studio / assistant', label: 'پیش‌نمایش دستیار سازمانی با ارجاع به منبع' },
-  'quality-assurance': { path: 'isds / quality / evaluation', label: 'پیش‌نمایش داشبورد ارزیابی و تضمین کیفیت' },
-  'managed-support': { path: 'isds / operations / monitoring', label: 'پیش‌نمایش پایش ۲۴/۷ و پشتیبانی مدیریت‌شده' },
+  'quality-assurance': { path: 'isds / quality / evaluation', label: 'پیش‌نمایش داشبورد ارزیابی، امنیت و حاکمیت داده' },
+  'managed-support': { path: 'isds / operations / support', label: 'پیش‌نمایش پشتیبانی و انتقال دانش فنی' },
   training: { path: 'isds / academy / workshop', label: 'پیش‌نمایش کارگاه آموزشی و مسیر یادگیری' },
 };
 const info = meta[slug] ?? meta.deployment;
@@ -57,7 +57,7 @@ const info = meta[slug] ?? meta.deployment;
         </div>
       </div>
       <div class="sp-nodes">
-        {[['Gateway', '99.9%'], ['Workers', '12/12'], ['Vector DB', 'synced'], ['Object Store', 'ready']].map(([n, s], i) => (
+        {[['ارزیابی', 'اجرا شده'], ['دانش سازمانی', 'در حال انتقال'], ['سامانه‌ها', 'یکپارچه'], ['مستندات', 'به‌روز']].map(([n, s], i) => (
           <div class="sp-node" style={`--i:${i}`}><i></i><span>{n}</span><b>{s}</b></div>
         ))}
       </div>
@@ -117,7 +117,7 @@ const info = meta[slug] ?? meta.deployment;
           <div class="sp-bubble sp-user">شرایط مرخصی استحقاقی سالانه چیست؟</div>
           <div class="sp-bubble sp-assistant">
             <span class="sp-typing"><i></i><i></i><i></i></span>
-            <p>بر اساس ماده ۲۴ آیین‌نامه، ۲۶ روز کاری در سال است؛ برای سابقه کمتر از یک سال به نسبت محاسبه می‌شود.</p>
+            <p>دانش فنی و مستندات در طول همکاری به تیم‌های سازمان منتقل می‌شود تا مسیر بهبود مستمر ادامه یابد.</p>
             <div class="sp-cites"><span>[۱] آیین‌نامه</span><span>[۲] بخشنامه</span></div>
           </div>
           <div class="sp-input"><span>پرسش بعدی دربارهٔ دانش سازمان…</span><i>↑</i></div>
@@ -175,7 +175,7 @@ const info = meta[slug] ?? meta.deployment;
           <p class="sp-kicker">Operations / 24×7 monitoring</p>
           <p class="sp-h">پایش پیوسته و پاسخ فعال</p>
         </div>
-        <span class="sp-status sp-status-ok"><i></i>99.9% SLA</span>
+        <span class="sp-status sp-status-ok"><i></i>پشتیبانی و انتقال دانش</span>
       </div>
       <div class="sp-support-grid">
         <div class="sp-graph-card">
@@ -196,7 +196,7 @@ const info = meta[slug] ?? meta.deployment;
           ))}
         </div>
       </div>
-      <div class="sp-foot-row"><span>زمان پاسخ: <b>&lt; ۱۵ دقیقه</b></span><span>آخرین بررسی: <b>۲ دقیقه پیش</b></span><span class="sp-ok">گزارش ماهانه آماده</span></div>
+      <div class="sp-foot-row"><span>دامنه: <b>گام‌به‌گام</b></span><span>آخرین بررسی: <b>۲ دقیقه پیش</b></span><span class="sp-ok">گزارش استقرار آماده</span></div>
     </div>
   )}
 
@@ -204,7 +204,7 @@ const info = meta[slug] ?? meta.deployment;
     <div class="sp-body sp-training">
       <div class="sp-deploy-head">
         <div>
-          <p class="sp-kicker">ISDS Academy / Cohort ۱۴۰۵</p>
+          <p class="sp-kicker">ISDS Academy / دورهٔ آموزشی</p>
           <p class="sp-h">کارگاه عملی روی دادهٔ سازمان</p>
         </div>
         <span class="sp-status sp-status-ok"><i></i>In progress</span>

@@ -24,7 +24,7 @@ const related = posts.filter((x) => x.slug !== p.slug && x.tag !== p.tag).slice(
 
   <section class="section bg-surface" data-section="isds-article">
     <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] lg:gap-16">
-      <nav class="hidden lg:block" aria-label="فهرست یادداشت">
+      <nav class="hidden lg:block" aria-label="فهرست مقاله">
         <div class="sticky top-28">
           <p class="eyebrow">Contents</p>
           <ul class="m-0 mt-5 flex list-none flex-col gap-1 p-0">
@@ -37,7 +37,7 @@ const related = posts.filter((x) => x.slug !== p.slug && x.tag !== p.tag).slice(
             ))}
           </ul>
           <div class="card mt-6 p-4 !rounded-2xl !shadow-none">
-            <p class="m-0 text-xs leading-relaxed text-ink-soft">این یادداشت بخشی از دانش فنی ISDS است؛ برای دریافت یادداشت‌های بعدی عضو خبرنامه شوید.</p>
+            <p class="m-0 text-xs leading-relaxed text-ink-soft">این مقاله بخشی از دانش فنی ISDS است؛ برای دریافت مقاله‌های بعدی عضو خبرنامه شوید.</p>
             <a href="/contact" class="link-arrow mt-3 !text-xs">عضویت خبرنامه</a>
           </div>
         </div>
@@ -65,8 +65,8 @@ const related = posts.filter((x) => x.slug !== p.slug && x.tag !== p.tag).slice(
   <section class="section bg-bg" data-section="isds-article-related">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="display display-sm text-ink">یادداشت‌های مرتبط</h2>
-        <a href="/blog" class="link-arrow">همهٔ یادداشت‌ها<Icon name="arrow-left" /></a>
+        <h2 class="display display-sm text-ink">مقاله‌های مرتبط</h2>
+        <a href="/blog" class="link-arrow">همهٔ مقاله‌ها<Icon name="arrow-left" /></a>
       </div>
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
         {related.map((r) => (
