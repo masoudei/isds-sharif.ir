@@ -10,6 +10,33 @@ import { getContent } from '../data/index';
 const lang = getLocaleFromPath(Astro.url.pathname);
 const L = (path: string) => localizePath(path, lang);
 const { products, posts, units, coreValues } = getContent(lang);
+const clientLogos = lang === 'en'
+  ? [
+      { name: 'Latech (Lajvard Takvin)', logo: '/images/clients/latech.webp' },
+      { name: 'KavoshComAsia R&D Group', logo: '/images/clients/kavoshcom.webp' },
+      { name: 'Divan Ghavam Group', logo: '/images/clients/divan-ghavam.svg' },
+      { name: 'ArvanCloud', logo: '/images/clients/arvancloud.webp' },
+      { name: 'Mahan Business School', logo: '/images/clients/mahan.webp' },
+      { name: 'Shahid Rezaei Research Institute', logo: '/images/clients/shahid-rezaei.svg' },
+      { name: 'MCI (Hamrah-e Aval)', logo: '/images/clients/mci.webp' },
+      { name: 'National Iranian Oil Company', logo: '/images/clients/nioc.webp' },
+      { name: 'Tehran Computer Guild Organization', logo: '/images/clients/irannsr.webp' },
+      { name: 'Vice Presidency for Science and Technology', logo: '/images/clients/isti.webp' },
+      { name: 'NUST Pakistan', logo: '/images/clients/nust.webp' },
+    ]
+  : [
+      { name: 'لاجورد تکوین (لاتک)', logo: '/images/clients/latech.webp' },
+      { name: 'کاوشکام', logo: '/images/clients/kavoshcom.webp' },
+      { name: 'گروه دیوان قوام', logo: '/images/clients/divan-ghavam.svg' },
+      { name: 'ابرآروان', logo: '/images/clients/arvancloud.webp' },
+      { name: 'موسسه کسب‌وکار ماهان', logo: '/images/clients/mahan.webp' },
+      { name: 'پژوهشکده شهید رضایی', logo: '/images/clients/shahid-rezaei.svg' },
+      { name: 'همراه اول', logo: '/images/clients/mci.webp' },
+      { name: 'شرکت ملی نفت ایران', logo: '/images/clients/nioc.webp' },
+      { name: 'سازمان نظام صنفی رایانه‌ای تهران', logo: '/images/clients/irannsr.webp' },
+      { name: 'معاونت علمی و فناوری ریاست جمهوری', logo: '/images/clients/isti.webp' },
+      { name: 'دانشگاه NUST پاکستان', logo: '/images/clients/nust.webp' },
+    ];
 
 const stats: [string, string][] = [
   [pt(lang, '۵'), pt(lang, "ماژول و محصول سازمانی")],
@@ -342,6 +369,24 @@ const marquee = [
               <span>{pt(lang, "مطالعهٔ {p.read}", { 'p.read': p.read })}</span>
             </div>
           </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-bg" data-section="isds-clients">
+    <div class="wrap">
+      <SectionHead
+        label={lang === 'en' ? 'Clients & Partners' : 'همکاران و مشتریان'}
+        title={lang === 'en' ? 'Trusted by leading organizations' : 'مورد اعتماد سازمان‌های پیشرو'}
+        lead={lang === 'en' ? 'A selection of organizations and institutions we have collaborated with on research, education, and technology projects.' : 'گزیده‌ای از سازمان‌ها و نهادهایی که در پروژه‌های پژوهشی، آموزشی و فناوری با ما همکاری کرده‌اند.'}
+      />
+      <div class="clients-logo-grid">
+        {clientLogos.map((item) => (
+          <div class="client-logo-card">
+            <img src={item.logo} alt={item.name} loading="lazy" decoding="async" />
+            <span>{item.name}</span>
+          </div>
         ))}
       </div>
     </div>

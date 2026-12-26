@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="پژوهشکده شهید رضایی">
+  <rect width="600" height="300" fill="#ffffff"/>
+  <g transform="translate(300 92)">
+    <path d="M0 -58 L46 -36 V10 C46 40 22 58 0 66 C-22 58 -46 40 -46 10 V-36 Z" fill="#0f3d5e"/>
+    <path d="M0 -44 L33 -29 V9 C33 30 15 44 0 51 C-15 44 -33 30 -33 9 V-29 Z" fill="#ffffff"/>
+    <circle cx="0" cy="-8" r="13" fill="#d4a017"/>
+    <path d="M-19 24 Q0 8 19 24 L19 34 Q0 20 -19 34 Z" fill="#0f3d5e"/>
+  </g>
+  <text x="300" y="250" text-anchor="middle" direction="rtl" font-family="Vazirmatn, Tahoma, 'DejaVu Sans', sans-serif" font-size="42" font-weight="700" fill="#0f3d5e">پژوهشکده شهید رضایی</text>
+</svg>

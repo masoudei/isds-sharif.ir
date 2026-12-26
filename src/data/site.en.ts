@@ -357,6 +357,7 @@ export const courses: Course[] = [
     slug: 'comprehensive-ai-applications',
     title: 'Comprehensive Course on AI Applications',
     titleEn: 'Comprehensive AI Applications',
+    image: '/images/courses/ai-usecase.webp',
     summary: 'A complete path from AI fundamentals to implementing practical solutions in the organization; with hands-on work on real problems.',
     level: 'Comprehensive',
     duration: '18 hours',
@@ -365,7 +366,7 @@ export const courses: Course[] = [
     days: 'Sunday / Thursday',
     hours: '18–21',
     sessions: '7 sessions',
-    start: '15 Bahman',
+    start: '1 Bahman',
     end: '31 Khordad',
     tags: ['Artificial Intelligence', 'Applied', 'Project-based'],
     outcomes: [
@@ -400,7 +401,7 @@ export const courses: Course[] = [
     days: 'Tuesday / Thursday',
     hours: '18–21',
     sessions: '8 sessions',
-    start: '20 Bahman',
+    start: '1 Bahman',
     end: '31 Khordad',
     tags: ['Research', 'Artificial Intelligence', 'Scientific Writing'],
     outcomes: [
@@ -436,7 +437,7 @@ export const courses: Course[] = [
     days: 'Thursday',
     hours: '08–14',
     sessions: '2 sessions',
-    start: '15 Bahman',
+    start: '1 Bahman',
     end: '31 Khordad',
     tags: ['Visual Content', 'Image Generation', 'AI Tools'],
     outcomes: [

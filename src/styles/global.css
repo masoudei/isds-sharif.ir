@@ -1336,3 +1336,65 @@ html[dir='ltr'] .header-drawer {
   transform: translateX(-100%);
 }
 html[dir='ltr'] .header-drawer[data-open] { transform: translateX(0); }
+
+/* Client and partner logo wall */
+.clients-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 640px) {
+  .clients-logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .clients-logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+}
+.client-logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 11rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.client-logo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -18px rgba(15, 23, 42, 0.28);
+}
+.client-logo-card img {
+  width: 100%;
+  height: 5.25rem;
+  object-fit: contain;
+  display: block;
+}
+.client-logo-card span {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #475569;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Course detail image */
+.course-detail-media { padding-top: 2.5rem; }
+.course-detail-figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px -30px rgba(15, 23, 42, 0.35);
+}
+.course-detail-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}

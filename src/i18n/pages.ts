@@ -165,7 +165,7 @@ const en: Record<string, string> = {
   "ساعت آموزش": "Training hours",
   "۲–۸": "2–8",
   "جلسه در هر دوره": "Sessions per course",
-  "۱۵ بهمن": "Feb 4",
+  "۱ بهمن": "Jan 21",
   "شروع دوره‌ها": "Courses start",
   "مشاورهٔ آموزش سازمانی": "Corporate training consulting",
   "تقویم رویدادها": "Events calendar",

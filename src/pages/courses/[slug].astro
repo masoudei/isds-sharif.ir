@@ -49,6 +49,16 @@ const consultHref = L(consultPath);
     </div>
   </section>
 
+  {c.image && (
+    <section class="course-detail-media" data-section="isds-course-media">
+      <div class="wrap">
+        <figure class="course-detail-figure">
+          <img src={c.image} alt={c.title} loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </section>
+  )}
+
   <section class="section bg-bg" data-section="isds-course-outcomes">
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
       <div>

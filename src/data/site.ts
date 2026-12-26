@@ -472,6 +472,7 @@ export interface Course {
   slug: string;
   title: string;
   titleEn: string;
+  image?: string;
   summary: string;
   level: string;
   duration: string;
@@ -493,6 +494,7 @@ export const courses: Course[] = [
     slug: 'comprehensive-ai-applications',
     title: 'دوره جامع کاربرد هوش مصنوعی',
     titleEn: 'Comprehensive AI Applications',
+    image: '/images/courses/ai-usecase.webp',
     summary: 'مسیر کامل از مبانی هوش مصنوعی تا پیاده‌سازی راهکارهای کاربردی در سازمان؛ با تمرین روی مسائل واقعی.',
     level: 'جامع',
     duration: '۱۸ ساعت',
@@ -501,7 +503,7 @@ export const courses: Course[] = [
     days: 'یکشنبه / پنج‌شنبه',
     hours: '۱۸–۲۱',
     sessions: '۷ جلسه',
-    start: '۱۵ بهمن',
+    start: '۱ بهمن',
     end: '۳۱ خرداد',
     tags: ['هوش مصنوعی', 'کاربردی', 'پروژه‌محور'],
     outcomes: [
@@ -532,7 +534,7 @@ export const courses: Course[] = [
     days: 'سه‌شنبه / پنج‌شنبه',
     hours: '۱۸–۲۱',
     sessions: '۸ جلسه',
-    start: '۲۰ بهمن',
+    start: '۱ بهمن',
     end: '۳۱ خرداد',
     tags: ['پژوهش', 'هوش مصنوعی', 'نگارش علمی'],
     outcomes: [
@@ -564,7 +566,7 @@ export const courses: Course[] = [
     days: 'پنج‌شنبه',
     hours: '۰۸–۱۴',
     sessions: '۲ جلسه',
-    start: '۱۵ بهمن',
+    start: '۱ بهمن',
     end: '۳۱ خرداد',
     tags: ['محتوای بصری', 'تولید تصویر', 'ابزارهای هوش مصنوعی'],
     outcomes: [
