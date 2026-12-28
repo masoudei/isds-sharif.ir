@@ -5,8 +5,9 @@ import { getCurrentUser } from '../../lib/lms/auth';
 if (await getCurrentUser(Astro.request)) return Astro.redirect('/lms');
 ---
 <LmsLayout title="ثبت‌نام در LMS | ISDS" description="ساخت حساب کاربری در سامانه آموزش ISDS">
-  <div class="lms-wrap" style="max-width: 560px;">
-    <div class="lms-card">
+  <div class="lms-wrap lms-auth-wrap" style="max-width: 560px;">
+    <div class="lms-card lms-auth-card">
+      <span class="lms-auth-eyebrow">عضویت در آکادمی ISDS</span>
       <h1 class="lms-title">ساخت حساب کاربری</h1>
       <p class="lms-subtitle">ثبت‌نام کنید تا بتوانید در دوره‌ها ثبت‌نام کرده و به منابع آموزشی دسترسی داشته باشید.</p>
       <form id="register-form" class="lms-form" style="margin-top: 1.2rem;">

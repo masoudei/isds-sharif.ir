@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { getCurrentUser } from '../lib/lms/auth';
 import '../styles/lms.css';
 
 interface Props {
@@ -8,9 +9,90 @@ interface Props {
   wide?: boolean;
 }
 const { title, description = 'سامانه آموزش و دوره‌های ISDS', wide = false } = Astro.props;
+
+const user = await getCurrentUser(Astro.request);
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isAdmin = user?.role === 'admin';
+const initial = (user?.name || '?').trim().charAt(0);
+const nav = [
+  { href: '/lms', label: 'داشبورد من', show: Boolean(user), active: path === '/lms' },
+  { href: '/lms/courses', label: 'دوره‌ها', show: true, active: path === '/lms/courses' || path.startsWith('/lms/courses/') },
+  { href: '/admin', label: 'پنل مدیریت', show: isAdmin, active: path === '/admin' || path.startsWith('/admin/') },
+];
+const links = nav.filter((item) => item.show);
 ---
 <BaseLayout title={title} description={description}>
-  <main class:list={['lms-main', { 'lms-wide': wide }]}>
-    <slot />
-  </main>
+  <div class="lms-main">
+    <nav class="lms-appbar" aria-label="ناوبری سامانه آموزش">
+      <div class="lms-appbar-inner">
+        <a class="lms-brand" href="/lms" aria-label="آکادمی ISDS">
+          <span class="lms-brand-mark" aria-hidden="true">ISDS</span>
+          <span class="lms-brand-text">
+            <strong>آکادمی ISDS</strong>
+            <span>سامانه آموزش و دوره‌ها</span>
+          </span>
+        </a>
+
+        <div class="lms-appnav">
+          {links.map((item) => (
+            <a href={item.href} class:list={{ 'is-current': item.active }} aria-current={item.active ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        <div class="lms-appuser">
+          {user ? (
+            <>
+              <a class="lms-user-chip" href="/lms" title="پروفایل من">
+                <span class="lms-avatar" aria-hidden="true">{initial}</span>
+                <span>{user.name}</span>
+                <span class="lms-role-pill">{isAdmin ? 'مدیر' : 'دانشجو'}</span>
+              </a>
+              {isAdmin && (
+                <a class="lms-btn lms-btn-outline lms-btn-sm" href="/admin">مدیریت</a>
+              )}
+            </>
+          ) : (
+            <>
+              <a class="lms-btn lms-btn-outline lms-btn-sm" href="/lms/login">ورود</a>
+              <a class="lms-btn lms-btn-primary lms-btn-sm" href="/lms/register">ثبت‌نام</a>
+            </>
+          )}
+        </div>
+
+        <details class="lms-mobile">
+          <summary aria-label="باز کردن منوی سامانه آموزش">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </summary>
+          <div class="lms-mobile-panel">
+            {user && (
+              <div class="lms-inline" style="padding: .35rem .5rem .55rem;">
+                <span class="lms-avatar lms-avatar-sm" aria-hidden="true" style="background: linear-gradient(135deg, #1e70ff, #6d5dfc); color: #fff;">{initial}</span>
+                <strong style="font-size: .88rem;">{user.name}</strong>
+              </div>
+            )}
+            {links.map((item) => (
+              <a href={item.href} class:list={{ 'is-current': item.active }} aria-current={item.active ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))}
+            {!user && (
+              <>
+                <div class="lms-mobile-sep" aria-hidden="true"></div>
+                <a href="/lms/login">ورود به حساب</a>
+                <a href="/lms/register">ساخت حساب کاربری</a>
+              </>
+            )}
+          </div>
+        </details>
+      </div>
+    </nav>
+
+    <div class:list={['lms-content', { 'lms-wide': wide }]}>
+      <slot />
+    </div>
+  </div>
 </BaseLayout>
