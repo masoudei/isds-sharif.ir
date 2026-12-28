@@ -1,0 +1,16 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/lms.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  wide?: boolean;
+}
+const { title, description = 'سامانه آموزش و دوره‌های ISDS', wide = false } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <main class:list={['lms-main', { 'lms-wide': wide }]}>
+    <slot />
+  </main>
+</BaseLayout>

@@ -1,0 +1,428 @@
+---
+import LmsLayout from '../../layouts/LmsLayout.astro';
+import { getCurrentUser } from '../../lib/lms/auth';
+
+const user = await getCurrentUser(Astro.request);
+if (!user) return Astro.redirect('/lms/login?next=/admin');
+const isAdmin = user.role === 'admin';
+---
+<LmsLayout title="پنل مدیریت LMS | ISDS" description="مدیریت کاربران، دوره‌ها، پرداخت‌ها و گواهی‌ها" wide>
+  {!isAdmin ? (
+    <div class="lms-wrap" style="max-width: 640px;">
+      <div class="lms-card">
+        <h1 class="lms-title">دسترسی مدیریتی لازم است</h1>
+        <p class="lms-subtitle">حساب کاربری شما نقش مدیر ندارد.</p>
+        <a class="lms-btn lms-btn-primary" href="/lms" style="margin-top: 1rem;">بازگشت به پروفایل من</a>
+      </div>
+    </div>
+  ) : (
+    <div class="lms-wrap">
+      <div class="lms-topbar">
+        <div>
+          <h1 class="lms-title">پنل مدیریت LMS</h1>
+          <p class="lms-subtitle">مدیریت کاربران، دوره‌ها، منابع و ویدیوها، تأیید پرداخت‌ها و صدور گواهی</p>
+        </div>
+        <div class="lms-actions">
+          <a class="lms-btn lms-btn-outline" href="/lms">پروفایل من</a>
+          <a class="lms-btn lms-btn-outline" href="/lms/courses" target="_blank">فهرست دوره‌ها</a>
+          <button class="lms-btn lms-btn-outline" id="admin-logout" type="button">خروج</button>
+        </div>
+      </div>
+
+      <div class="lms-grid lms-grid-3" style="margin-bottom: 1rem;">
+        <div class="lms-card"><div class="lms-muted">کاربران</div><div id="stat-users" style="font-size: 1.7rem; font-weight: 800;">۰</div></div>
+        <div class="lms-card"><div class="lms-muted">دوره‌ها</div><div id="stat-courses" style="font-size: 1.7rem; font-weight: 800;">۰</div></div>
+        <div class="lms-card"><div class="lms-muted">در انتظار تأیید پرداخت</div><div id="stat-pending" style="font-size: 1.7rem; font-weight: 800;">۰</div></div>
+      </div>
+
+      <div id="admin-msg" class="lms-alert" hidden></div>
+
+      <div class="lms-tabs">
+        <button class="lms-tab is-active" type="button" data-tab="users">کاربران</button>
+        <button class="lms-tab" type="button" data-tab="courses">دوره‌ها و منابع</button>
+        <button class="lms-tab" type="button" data-tab="enrollments">ثبت‌نام‌ها و پرداخت‌ها</button>
+        <button class="lms-tab" type="button" data-tab="certificates">گواهی‌ها</button>
+      </div>
+
+      <section class="lms-tab-panel is-active" data-panel="users">
+        <div class="lms-card">
+          <h2 class="lms-title" style="font-size: 1.12rem;">افزودن / ویرایش کاربر</h2>
+          <form id="user-form" class="lms-form" style="margin-top: .9rem;">
+            <input type="hidden" name="id" />
+            <div class="lms-form-row">
+              <div class="lms-field"><label class="lms-label">نام و نام خانوادگی</label><input class="lms-input" name="name" required /></div>
+              <div class="lms-field"><label class="lms-label">ایمیل</label><input class="lms-input" name="email" type="email" required /></div>
+            </div>
+            <div class="lms-form-row">
+              <div class="lms-field"><label class="lms-label">موبایل</label><input class="lms-input" name="phone" /></div>
+              <div class="lms-field"><label class="lms-label">نقش</label><select class="lms-select" name="role"><option value="student">دانشجو</option><option value="admin">مدیر</option></select></div>
+            </div>
+            <div class="lms-field"><label class="lms-label">رمز عبور <span id="user-pass-hint" class="lms-muted">— برای ویرایش، خالی بگذارید تا تغییر نکند</span></label><input class="lms-input" name="password" type="password" minlength="8" /></div>
+            <div class="lms-actions">
+              <button class="lms-btn lms-btn-primary" type="submit" id="user-submit">افزودن کاربر</button>
+              <button class="lms-btn lms-btn-outline" type="button" id="user-cancel" hidden>انصراف</button>
+            </div>
+          </form>
+        </div>
+        <div class="lms-table-wrap" style="margin-top: 1rem;">
+          <table class="lms-table">
+            <thead><tr><th>نام</th><th>ایمیل</th><th>موبایل</th><th>نقش</th><th>تاریخ عضویت</th><th>عملیات</th></tr></thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lms-tab-panel" data-panel="courses">
+        <div class="lms-card">
+          <h2 class="lms-title" style="font-size: 1.12rem;">افزودن / ویرایش دوره</h2>
+          <form id="course-form" class="lms-form" style="margin-top: .9rem;">
+            <input type="hidden" name="id" />
+            <div class="lms-form-row">
+              <div class="lms-field"><label class="lms-label">عنوان دوره (فارسی)</label><input class="lms-input" name="title" required /></div>
+              <div class="lms-field"><label class="lms-label">عنوان انگلیسی</label><input class="lms-input" name="title_en" /></div>
+            </div>
+            <div class="lms-form-row">
+              <div class="lms-field"><label class="lms-label">نامک (slug) — فقط انگلیسی/اعداد/خط تیره</label><input class="lms-input" name="slug" placeholder="ai-course" /></div>
+              <div class="lms-field"><label class="lms-label">قیمت (تومان)</label><input class="lms-input" name="price" type="number" min="0" value="0" /></div>
+            </div>
+            <div class="lms-form-row">
+              <div class="lms-field"><label class="lms-label">لینک پرداخت</label><input class="lms-input" name="payment_link" type="url" placeholder="https://..." /></div>
+              <div class="lms-field"><label class="lms-label">آدرس تصویر دوره</label><input class="lms-input" name="image_url" placeholder="/images/courses/..." /></div>
+            </div>
+            <div class="lms-field"><label class="lms-label">توضیحات</label><textarea class="lms-textarea" name="description" rows="3"></textarea></div>
+            <label class="lms-inline" style="cursor: pointer;"><input type="checkbox" name="is_published" checked /> منتشر شده باشد</label>
+            <div class="lms-actions">
+              <button class="lms-btn lms-btn-primary" type="submit" id="course-submit">افزودن دوره</button>
+              <button class="lms-btn lms-btn-outline" type="button" id="course-cancel" hidden>انصراف</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lms-table-wrap" style="margin-top: 1rem;">
+          <table class="lms-table">
+            <thead><tr><th>عنوان</th><th>نامک</th><th>قیمت</th><th>لینک پرداخت</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+            <tbody id="courses-body"></tbody>
+          </table>
+        </div>
+
+        <div class="lms-card" style="margin-top: 1rem;">
+          <h2 class="lms-title" style="font-size: 1.12rem;">بارگذاری فایل، ویدیو و درس برای دوره</h2>
+          <p class="lms-muted">می‌توانید چند فایل را همزمان انتخاب یا داخل کادر زیر بکشید و رها کنید (Drag & Drop). ویدیوها در صفحه دوره قابل پخش خواهند بود.</p>
+          <form id="resource-form" class="lms-form" style="margin-top: .9rem;" enctype="multipart/form-data">
+            <div class="lms-form-row">
+              <div class="lms-field"><label class="lms-label">دوره</label><select class="lms-select" name="courseId" id="resource-course" required></select></div>
+              <div class="lms-field"><label class="lms-label">نوع منبع</label>
+                <select class="lms-select" name="kind" id="resource-kind">
+                  <option value="file">فایل / جزوه</option>
+                  <option value="video">ویدیو</option>
+                  <option value="link">لینک</option>
+                  <option value="lesson">متن درس</option>
+                </select>
+              </div>
+            </div>
+            <div class="lms-field"><label class="lms-label">عنوان منبع (اختیاری برای فایل‌های تکی)</label><input class="lms-input" name="title" /></div>
+            <div class="lms-field"><label class="lms-label">لینک (برای نوع لینک) یا متن درس</label><input class="lms-input" name="url" /></div>
+            <div class="lms-field"><label class="lms-label">توضیحات / متن درس</label><textarea class="lms-textarea" name="description" rows="2"></textarea></div>
+            <div class="lms-dropzone" id="resource-dropzone">
+              <input type="file" id="resource-files" name="files" multiple />
+              <div>فایل‌ها را اینجا رها کنید یا کلیک کنید <strong>(چند فایل مجاز است)</strong></div>
+              <div class="lms-file-list" id="resource-file-list"></div>
+            </div>
+            <div class="lms-actions">
+              <button class="lms-btn lms-btn-gold" type="submit">بارگذاری منبع</button>
+            </div>
+          </form>
+        </div>
+        <div class="lms-table-wrap" style="margin-top: 1rem;">
+          <table class="lms-table">
+            <thead><tr><th>دوره</th><th>عنوان</th><th>نوع</th><th>فایل/لینک</th><th>عملیات</th></tr></thead>
+            <tbody id="resources-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lms-tab-panel" data-panel="enrollments">
+        <div class="lms-table-wrap">
+          <table class="lms-table">
+            <thead><tr><th>کاربر</th><th>دوره</th><th>وضعیت</th><th>کد پیگیری پرداخت</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+            <tbody id="enrollments-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lms-tab-panel" data-panel="certificates">
+        <div class="lms-card">
+          <h2 class="lms-title" style="font-size: 1.12rem;">صدور گواهی برای کاربر</h2>
+          <form id="certificate-form" class="lms-form" style="margin-top: .9rem;" enctype="multipart/form-data">
+            <div class="lms-form-row">
+              <div class="lms-field"><label class="lms-label">کاربر</label><select class="lms-select" name="userId" id="cert-user" required></select></div>
+              <div class="lms-field"><label class="lms-label">دوره</label><select class="lms-select" name="courseId" id="cert-course" required></select></div>
+            </div>
+            <div class="lms-field"><label class="lms-label">عنوان گواهی</label><input class="lms-input" name="title" placeholder="گواهی پایان دوره ..." /></div>
+            <div class="lms-field"><label class="lms-label">فایل گواهی (PDF یا تصویر)</label><input class="lms-input" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.webp" required /></div>
+            <div class="lms-actions"><button class="lms-btn lms-btn-gold" type="submit">بارگذاری / بروزرسانی گواهی</button></div>
+          </form>
+        </div>
+        <div class="lms-table-wrap" style="margin-top: 1rem;">
+          <table class="lms-table">
+            <thead><tr><th>کاربر</th><th>دوره</th><th>عنوان گواهی</th><th>تاریخ صدور</th><th>عملیات</th></tr></thead>
+            <tbody id="certificates-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  )}
+  <script is:inline>
+    const msgBox = document.getElementById('admin-msg');
+    const state = { users: [], courses: [], enrollments: [], resources: [], certificates: [] };
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const faNum = (n) => Number(n || 0).toLocaleString('fa-IR');
+    const fmtPrice = (n) => Number(n) > 0 ? `${faNum(n)} تومان` : 'رایگان';
+    const fmtDate = (d) => d ? new Date(d).toLocaleDateString('fa-IR') : '—';
+    const statusLabels = { pending_payment: 'در انتظار پرداخت', pending_approval: 'در انتظار تأیید', active: 'فعال', rejected: 'رد شده', cancelled: 'لغو شده' };
+    const badgeClass = (s) => s === 'active' ? 'lms-badge-active' : (s === 'rejected' || s === 'cancelled') ? 'lms-badge-rejected' : 'lms-badge-pending';
+    const kindLabels = { file: 'فایل', video: 'ویدیو', link: 'لینک', lesson: 'درس' };
+
+    function showMsg(text, ok = true) {
+      if (!msgBox) return;
+      msgBox.hidden = false;
+      msgBox.className = `lms-alert ${ok ? 'lms-alert-success' : 'lms-alert-error'}`;
+      msgBox.textContent = text;
+      window.clearTimeout(showMsg._t);
+      showMsg._t = window.setTimeout(() => { msgBox.hidden = true; }, 5000);
+    }
+
+    async function api(url, options = {}) {
+      const res = await fetch(url, options);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'خطا در درخواست.');
+      return data;
+    }
+
+    function fillSelect(select, items, labelFn, placeholder) {
+      if (!select) return;
+      const current = select.value;
+      select.innerHTML = `<option value="">${esc(placeholder)}</option>` +
+        items.map((item) => `<option value="${esc(item.id)}">${esc(labelFn(item))}</option>`).join('');
+      if (items.some((item) => String(item.id) === current)) select.value = current;
+    }
+
+    function renderAll() {
+      document.getElementById('stat-users').textContent = faNum(state.users.length);
+      document.getElementById('stat-courses').textContent = faNum(state.courses.length);
+      document.getElementById('stat-pending').textContent = faNum(state.enrollments.filter((e) => e.status === 'pending_approval').length);
+
+      document.getElementById('users-body').innerHTML = state.users.map((u) => `
+        <tr>
+          <td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.phone || '—')}</td>
+          <td><span class="lms-badge ${u.role === 'admin' ? 'lms-badge-active' : 'lms-badge-neutral'}">${u.role === 'admin' ? 'مدیر' : 'دانشجو'}</span></td>
+          <td>${fmtDate(u.created_at)}</td>
+          <td><div class="lms-actions">
+            <button class="lms-btn lms-btn-outline lms-btn-sm" data-edit-user="${esc(u.id)}">ویرایش</button>
+            <button class="lms-btn lms-btn-danger lms-btn-sm" data-delete-user="${esc(u.id)}">حذف</button>
+          </div></td>
+        </tr>`).join('') || '<tr><td colspan="6" class="lms-muted">کاربری وجود ندارد.</td></tr>';
+
+      document.getElementById('courses-body').innerHTML = state.courses.map((c) => `
+        <tr>
+          <td>${esc(c.title)}</td><td dir="ltr">${esc(c.slug)}</td><td>${fmtPrice(c.price)}</td>
+          <td>${c.payment_link ? `<a href="${esc(c.payment_link)}" target="_blank" rel="noopener">لینک پرداخت</a>` : '—'}</td>
+          <td><span class="lms-badge ${c.is_published ? 'lms-badge-active' : 'lms-badge-neutral'}">${c.is_published ? 'منتشر شده' : 'پیش‌نویس'}</span></td>
+          <td><div class="lms-actions">
+            <button class="lms-btn lms-btn-outline lms-btn-sm" data-edit-course="${esc(c.id)}">ویرایش</button>
+            <button class="lms-btn lms-btn-danger lms-btn-sm" data-delete-course="${esc(c.id)}">حذف</button>
+          </div></td>
+        </tr>`).join('') || '<tr><td colspan="6" class="lms-muted">دوره‌ای وجود ندارد.</td></tr>';
+
+      fillSelect(document.getElementById('resource-course'), state.courses, (c) => c.title, 'انتخاب دوره');
+      fillSelect(document.getElementById('cert-user'), state.users, (u) => `${u.name} (${u.email})`, 'انتخاب کاربر');
+      fillSelect(document.getElementById('cert-course'), state.courses, (c) => c.title, 'انتخاب دوره');
+
+      document.getElementById('resources-body').innerHTML = state.resources.map((r) => `
+        <tr>
+          <td>${esc(r.course_title || '')}</td><td>${esc(r.title)}</td><td>${esc(kindLabels[r.kind] || r.kind)}</td>
+          <td>${r.file_path ? `<a href="/api/lms/files/${esc(r.file_path)}" target="_blank" rel="noopener">مشاهده فایل</a>` : r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">لینک</a>` : esc((r.description || '').slice(0, 40))}</td>
+          <td><button class="lms-btn lms-btn-danger lms-btn-sm" data-delete-resource="${esc(r.id)}">حذف</button></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="lms-muted">منبعی ثبت نشده است.</td></tr>';
+
+      document.getElementById('enrollments-body').innerHTML = state.enrollments.map((e) => `
+        <tr>
+          <td>${esc(e.user_name)}<div class="lms-muted">${esc(e.user_email)}</div></td>
+          <td>${esc(e.course_title)}</td>
+          <td><span class="lms-badge ${badgeClass(e.status)}">${esc(statusLabels[e.status] || e.status)}</span></td>
+          <td>${esc(e.payment_reference || '—')}</td><td>${fmtDate(e.created_at)}</td>
+          <td><div class="lms-actions">
+            ${e.status !== 'active' ? `<button class="lms-btn lms-btn-primary lms-btn-sm" data-enrollment-action="approve" data-id="${esc(e.id)}">تأیید پرداخت</button>` : ''}
+            ${e.status !== 'rejected' ? `<button class="lms-btn lms-btn-danger lms-btn-sm" data-enrollment-action="reject" data-id="${esc(e.id)}">رد</button>` : ''}
+            ${e.status !== 'pending_payment' ? `<button class="lms-btn lms-btn-outline lms-btn-sm" data-enrollment-action="reset" data-id="${esc(e.id)}">بازنشانی</button>` : ''}
+            <button class="lms-btn lms-btn-danger lms-btn-sm" data-enrollment-action="delete" data-id="${esc(e.id)}">حذف</button>
+          </div></td>
+        </tr>`).join('') || '<tr><td colspan="6" class="lms-muted">ثبت‌نامی وجود ندارد.</td></tr>';
+
+      document.getElementById('certificates-body').innerHTML = state.certificates.map((c) => `
+        <tr>
+          <td>${esc(c.user_name)}<div class="lms-muted">${esc(c.user_email)}</div></td>
+          <td>${esc(c.course_title)}</td><td>${esc(c.title)}</td><td>${fmtDate(c.issued_at)}</td>
+          <td><div class="lms-actions">
+            <a class="lms-btn lms-btn-outline lms-btn-sm" href="/api/lms/files/${esc(c.file_path)}" target="_blank" rel="noopener">مشاهده</a>
+            <button class="lms-btn lms-btn-danger lms-btn-sm" data-delete-cert="${esc(c.id)}">حذف</button>
+          </div></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="lms-muted">گواهی‌ای صادر نشده است.</td></tr>';
+    }
+
+    async function loadData() {
+      const data = await api('/api/lms/admin/data');
+      Object.assign(state, data);
+      renderAll();
+    }
+
+    document.querySelectorAll('.lms-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lms-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
+        document.querySelectorAll('.lms-tab-panel').forEach((p) => p.classList.toggle('is-active', p.dataset.panel === btn.dataset.tab));
+      });
+    });
+
+    const userForm = document.getElementById('user-form');
+    userForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const fd = new FormData(userForm);
+      const id = fd.get('id');
+      try {
+        await api('/api/lms/admin/users', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            action: id ? 'update' : 'create', id, name: fd.get('name'), email: fd.get('email'),
+            phone: fd.get('phone'), role: fd.get('role'), password: fd.get('password') || undefined
+          })
+        });
+        showMsg(id ? 'کاربر ویرایش شد.' : 'کاربر جدید ایجاد شد.');
+        userForm.reset(); userForm.elements.id.value = '';
+        document.getElementById('user-submit').textContent = 'افزودن کاربر';
+        document.getElementById('user-cancel').hidden = true;
+        await loadData();
+      } catch (err) { showMsg(err.message, false); }
+    });
+    document.getElementById('user-cancel')?.addEventListener('click', () => {
+      userForm.reset(); userForm.elements.id.value = '';
+      document.getElementById('user-submit').textContent = 'افزودن کاربر';
+      document.getElementById('user-cancel').hidden = true;
+    });
+
+    const courseForm = document.getElementById('course-form');
+    courseForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const fd = new FormData(courseForm);
+      const id = fd.get('id');
+      try {
+        await api('/api/lms/admin/courses', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            action: id ? 'update' : 'create', id, title: fd.get('title'), slug: fd.get('slug'),
+            title_en: fd.get('title_en'), price: fd.get('price'), payment_link: fd.get('payment_link'),
+            image_url: fd.get('image_url'), description: fd.get('description'),
+            is_published: courseForm.elements.is_published.checked
+          })
+        });
+        showMsg(id ? 'دوره ویرایش شد.' : 'دوره جدید ایجاد شد.');
+        courseForm.reset(); courseForm.elements.id.value = ''; courseForm.elements.is_published.checked = true;
+        document.getElementById('course-submit').textContent = 'افزودن دوره';
+        document.getElementById('course-cancel').hidden = true;
+        await loadData();
+      } catch (err) { showMsg(err.message, false); }
+    });
+    document.getElementById('course-cancel')?.addEventListener('click', () => {
+      courseForm.reset(); courseForm.elements.id.value = ''; courseForm.elements.is_published.checked = true;
+      document.getElementById('course-submit').textContent = 'افزودن دوره';
+      document.getElementById('course-cancel').hidden = true;
+    });
+
+    const dropzone = document.getElementById('resource-dropzone');
+    const fileInput = document.getElementById('resource-files');
+    const fileList = document.getElementById('resource-file-list');
+    const showFiles = () => { fileList.textContent = Array.from(fileInput.files || []).map((f) => f.name).join('، '); };
+    dropzone?.addEventListener('click', (event) => { if (event.target !== fileInput) fileInput.click(); });
+    dropzone?.addEventListener('dragover', (event) => { event.preventDefault(); dropzone.classList.add('is-drag'); });
+    dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('is-drag'));
+    dropzone?.addEventListener('drop', (event) => {
+      event.preventDefault(); dropzone.classList.remove('is-drag');
+      if (event.dataTransfer?.files?.length) { fileInput.files = event.dataTransfer.files; showFiles(); }
+    });
+    fileInput?.addEventListener('change', showFiles);
+    document.getElementById('resource-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      try {
+        await api('/api/lms/admin/resources', { method: 'POST', body: new FormData(event.currentTarget) });
+        showMsg('منابع دوره بارگذاری شد.');
+        event.currentTarget.reset(); fileList.textContent = ''; dropzone.classList.remove('is-drag');
+        await loadData();
+      } catch (err) { showMsg(err.message, false); }
+    });
+    document.getElementById('certificate-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      try {
+        await api('/api/lms/admin/certificates', { method: 'POST', body: new FormData(event.currentTarget) });
+        showMsg('گواهی بارگذاری شد.');
+        event.currentTarget.reset();
+        await loadData();
+      } catch (err) { showMsg(err.message, false); }
+    });
+
+    document.addEventListener('click', async (event) => {
+      const target = event.target.closest('button, a');
+      if (!target) return;
+      try {
+        if (target.dataset.editUser) {
+          const u = state.users.find((x) => x.id === target.dataset.editUser);
+          if (!u) return;
+          userForm.elements.id.value = u.id; userForm.elements.name.value = u.name;
+          userForm.elements.email.value = u.email; userForm.elements.phone.value = u.phone || '';
+          userForm.elements.role.value = u.role; userForm.elements.password.value = '';
+          document.getElementById('user-submit').textContent = 'ذخیره ویرایش';
+          document.getElementById('user-cancel').hidden = false;
+          userForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (target.dataset.deleteUser) {
+          if (!confirm('این کاربر و همه اطلاعات مرتبط حذف شود؟')) return;
+          await api('/api/lms/admin/users', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'delete', id: target.dataset.deleteUser }) });
+          showMsg('کاربر حذف شد.'); await loadData();
+        } else if (target.dataset.editCourse) {
+          const c = state.courses.find((x) => x.id === target.dataset.editCourse);
+          if (!c) return;
+          courseForm.elements.id.value = c.id; courseForm.elements.title.value = c.title;
+          courseForm.elements.slug.value = c.slug; courseForm.elements.title_en.value = c.title_en || '';
+          courseForm.elements.price.value = c.price; courseForm.elements.payment_link.value = c.payment_link || '';
+          courseForm.elements.image_url.value = c.image_url || ''; courseForm.elements.description.value = c.description || '';
+          courseForm.elements.is_published.checked = !!c.is_published;
+          document.getElementById('course-submit').textContent = 'ذخیره ویرایش';
+          document.getElementById('course-cancel').hidden = false;
+          courseForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (target.dataset.deleteCourse) {
+          if (!confirm('این دوره و منابع/ثبت‌نام‌های آن حذف شود؟')) return;
+          await api('/api/lms/admin/courses', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'delete', id: target.dataset.deleteCourse }) });
+          showMsg('دوره حذف شد.'); await loadData();
+        } else if (target.dataset.enrollmentAction) {
+          const action = target.dataset.enrollmentAction;
+          if (action === 'delete' && !confirm('این ثبت‌نام حذف شود؟')) return;
+          await api('/api/lms/admin/enrollments', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, id: target.dataset.id }) });
+          showMsg(action === 'approve' ? 'پرداخت تأیید و ثبت‌نام فعال شد.' : 'وضعیت ثبت‌نام بروزرسانی شد.');
+          await loadData();
+        } else if (target.dataset.deleteResource) {
+          if (!confirm('این منبع حذف شود؟')) return;
+          await api('/api/lms/admin/resources', { method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: target.dataset.deleteResource }) });
+          showMsg('منبع حذف شد.'); await loadData();
+        } else if (target.dataset.deleteCert) {
+          if (!confirm('این گواهی حذف شود؟')) return;
+          await api('/api/lms/admin/certificates', { method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: target.dataset.deleteCert }) });
+          showMsg('گواهی حذف شد.'); await loadData();
+        }
+      } catch (err) { showMsg(err.message, false); }
+    });
+
+    document.getElementById('admin-logout')?.addEventListener('click', async () => {
+      await fetch('/api/lms/auth/logout', { method: 'POST' });
+      location.href = '/lms/login';
+    });
+
+    loadData().catch((err) => showMsg(err.message, false));
+  </script>
+</LmsLayout>

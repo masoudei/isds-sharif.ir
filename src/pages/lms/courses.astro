@@ -1,0 +1,69 @@
+---
+import LmsLayout from '../../layouts/LmsLayout.astro';
+import { getCurrentUser } from '../../lib/lms/auth';
+import { query } from '../../lib/lms/db';
+
+const user = await getCurrentUser(Astro.request);
+const result = await query(
+  `SELECT c.*, e.status AS enrollment_status
+   FROM lms_courses c
+   LEFT JOIN lms_enrollments e ON e.course_id = c.id AND e.user_id = $1
+   WHERE c.is_published = true
+   ORDER BY c.created_at DESC`,
+  [user?.id || null]
+);
+const formatPrice = (price: number | string) =>
+  Number(price) > 0 ? `${Number(price).toLocaleString('fa-IR')} تومان` : 'رایگان';
+const statusLabel: Record<string, string> = {
+  pending_payment: 'در انتظار پرداخت',
+  pending_approval: 'در انتظار تأیید',
+  active: 'فعال',
+  rejected: 'رد شده'
+};
+---
+<LmsLayout title="دوره‌های آموزشی | ISDS" description="فهرست دوره‌های آموزشی سامانه LMS آی‌اس‌دی‌اس">
+  <div class="lms-wrap">
+    <div class="lms-topbar">
+      <div>
+        <h1 class="lms-title">دوره‌های آموزشی</h1>
+        <p class="lms-subtitle">دوره مورد نظر را انتخاب کنید، ثبت‌نام کنید و پس از تأیید پرداخت به منابع و درس‌ها دسترسی پیدا کنید.</p>
+      </div>
+      <div class="lms-actions">
+        {user ? (
+          <a class="lms-btn lms-btn-outline" href="/lms">پروفایل من</a>
+        ) : (
+          <>
+            <a class="lms-btn lms-btn-primary" href="/lms/login">ورود</a>
+            <a class="lms-btn lms-btn-gold" href="/lms/register">ثبت‌نام</a>
+          </>
+        )}
+      </div>
+    </div>
+
+    {result.rows.length === 0 ? (
+      <div class="lms-card"><p class="lms-muted">هنوز دوره‌ای منتشر نشده است.</p></div>
+    ) : (
+      <div class="lms-grid lms-grid-3">
+        {result.rows.map((course: any) => (
+          <article class="lms-card lms-course-card">
+            {course.image_url && <img src={course.image_url} alt={course.title} loading="lazy" />}
+            <div class="lms-course-card-body">
+              <div class="lms-inline" style="justify-content: space-between;">
+                <h3>{course.title}</h3>
+                {course.enrollment_status && <span class="lms-badge lms-badge-pending">{statusLabel[course.enrollment_status] || course.enrollment_status}</span>}
+              </div>
+              {course.title_en && <span class="lms-muted" style="direction: ltr; text-align: right;">{course.title_en}</span>}
+              <p class="lms-muted" style="margin: .25rem 0; flex: 1;">{course.description}</p>
+              <div class="lms-inline" style="justify-content: space-between;">
+                <span class="lms-price">{formatPrice(course.price)}</span>
+                <a class="lms-btn lms-btn-primary lms-btn-sm" href={`/lms/courses/${course.slug}`}>
+                  {course.enrollment_status === 'active' ? 'ورود به دوره' : 'جزئیات و ثبت‌نام'}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</LmsLayout>

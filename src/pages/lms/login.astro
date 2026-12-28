@@ -1,0 +1,49 @@
+---
+import LmsLayout from '../../layouts/LmsLayout.astro';
+import { getCurrentUser } from '../../lib/lms/auth';
+
+if (await getCurrentUser(Astro.request)) return Astro.redirect('/lms');
+---
+<LmsLayout title="ورود به LMS | ISDS" description="ورود به سامانه آموزش ISDS">
+  <div class="lms-wrap" style="max-width: 520px;">
+    <div class="lms-card">
+      <h1 class="lms-title">ورود به سامانه آموزش</h1>
+      <p class="lms-subtitle">با حساب کاربری خود وارد شوید و دوره‌هایتان را مدیریت کنید.</p>
+      <form id="login-form" class="lms-form" style="margin-top: 1.2rem;">
+        <div class="lms-field">
+          <label class="lms-label" for="email">ایمیل</label>
+          <input class="lms-input" id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="lms-field">
+          <label class="lms-label" for="password">رمز عبور</label>
+          <input class="lms-input" id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <div id="login-error" class="lms-alert lms-alert-error" hidden></div>
+        <button class="lms-btn lms-btn-primary" type="submit">ورود</button>
+      </form>
+      <p class="lms-muted" style="margin-top: 1rem;">حساب ندارید؟ <a href="/lms/register">ثبت‌نام کنید</a></p>
+    </div>
+  </div>
+  <script is:inline>
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('login-error');
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.hidden = true;
+      const data = new FormData(form);
+      const res = await fetch('/api/lms/auth/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: data.get('email'), password: data.get('password') })
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        errorBox.textContent = result.error || 'خطا در ورود به حساب.';
+        errorBox.hidden = false;
+        return;
+      }
+      const next = new URLSearchParams(location.search).get('next');
+      location.href = next && next.startsWith('/') && !next.startsWith('//') ? next : (result.user?.role === 'admin' ? '/admin' : '/lms');
+    });
+  </script>
+</LmsLayout>

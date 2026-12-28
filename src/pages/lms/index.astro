@@ -1,0 +1,159 @@
+---
+import LmsLayout from '../../layouts/LmsLayout.astro';
+import { getCurrentUser } from '../../lib/lms/auth';
+import { query } from '../../lib/lms/db';
+
+const user = await getCurrentUser(Astro.request);
+if (!user) return Astro.redirect('/lms/login');
+
+const enrollments = await query(
+  `SELECT e.id, e.status, e.payment_reference, e.created_at,
+          c.id AS course_id, c.slug, c.title, c.title_en, c.image_url, c.price, c.payment_link,
+          cert.id AS certificate_id, cert.title AS certificate_title, cert.file_path AS certificate_path
+   FROM lms_enrollments e
+   JOIN lms_courses c ON c.id = e.course_id
+   LEFT JOIN lms_certificates cert ON cert.user_id = e.user_id AND cert.course_id = c.id
+   WHERE e.user_id = $1
+   ORDER BY e.created_at DESC`,
+  [user.id]
+);
+const certificates = await query(
+  `SELECT cert.id, cert.title, cert.file_path, cert.issued_at, c.title AS course_title, c.slug AS course_slug
+   FROM lms_certificates cert JOIN lms_courses c ON c.id = cert.course_id
+   WHERE cert.user_id = $1 ORDER BY cert.issued_at DESC`,
+  [user.id]
+);
+
+const statusLabels: Record<string, string> = {
+  pending_payment: 'در انتظار پرداخت',
+  pending_approval: 'در انتظار تأیید پرداخت',
+  active: 'فعال',
+  rejected: 'رد شده',
+  cancelled: 'لغو شده'
+};
+const statusClass = (status: string) =>
+  status === 'active' ? 'lms-badge-active' : status === 'rejected' || status === 'cancelled' ? 'lms-badge-rejected' : 'lms-badge-pending';
+const formatPrice = (price: number | string) => Number(price) > 0 ? `${Number(price).toLocaleString('fa-IR')} تومان` : 'رایگان';
+const fmtDate = (value: string) => new Date(value).toLocaleDateString('fa-IR');
+---
+<LmsLayout title="پروفایل LMS | ISDS" description="پروفایل و دوره‌های من در سامانه آموزش ISDS">
+  <div class="lms-wrap">
+    <div class="lms-topbar">
+      <div>
+        <h1 class="lms-title">سلام، {user.name} 👋</h1>
+        <p class="lms-subtitle">این پروفایل یادگیری شماست؛ دوره‌ها، وضعیت ثبت‌نام و گواهی‌هایتان را اینجا ببینید.</p>
+      </div>
+      <div class="lms-actions">
+        <a class="lms-btn lms-btn-gold" href="/lms/courses">مشاهده دوره‌ها</a>
+        {user.role === 'admin' && <a class="lms-btn lms-btn-outline" href="/admin">پنل مدیریت</a>}
+        <button class="lms-btn lms-btn-outline" id="logout-btn" type="button">خروج</button>
+      </div>
+    </div>
+
+    <div class="lms-profile-grid">
+      <aside class="lms-card">
+        <h2 class="lms-title" style="font-size: 1.15rem;">اطلاعات پروفایل</h2>
+        <form id="profile-form" class="lms-form" style="margin-top: 1rem;">
+          <div class="lms-field">
+            <label class="lms-label" for="profile-name">نام و نام خانوادگی</label>
+            <input class="lms-input" id="profile-name" name="name" value={user.name} required />
+          </div>
+          <div class="lms-field">
+            <label class="lms-label" for="profile-email">ایمیل</label>
+            <input class="lms-input" id="profile-email" value={user.email} disabled />
+          </div>
+          <div class="lms-field">
+            <label class="lms-label" for="profile-phone">شماره موبایل</label>
+            <input class="lms-input" id="profile-phone" name="phone" value={user.phone || ''} inputmode="tel" />
+          </div>
+          <div class="lms-field">
+            <label class="lms-label" for="profile-bio">درباره من</label>
+            <textarea class="lms-textarea" id="profile-bio" name="bio" rows="3">{user.bio || ''}</textarea>
+          </div>
+          <div class="lms-field">
+            <label class="lms-label" for="profile-password">رمز عبور جدید (اختیاری)</label>
+            <input class="lms-input" id="profile-password" name="password" type="password" autocomplete="new-password" minlength="8" />
+          </div>
+          <div id="profile-msg" class="lms-alert" hidden></div>
+          <button class="lms-btn lms-btn-primary" type="submit">ذخیره تغییرات</button>
+        </form>
+      </aside>
+
+      <section class="lms-stack">
+        <div class="lms-card">
+          <div class="lms-topbar" style="margin-bottom: .75rem;">
+            <h2 class="lms-title" style="font-size: 1.15rem;">دوره‌های من</h2>
+            <span class="lms-badge lms-badge-neutral">{enrollments.rows.length.toLocaleString('fa-IR')} دوره</span>
+          </div>
+          {enrollments.rows.length === 0 && (
+            <p class="lms-muted">هنوز در دوره‌ای ثبت‌نام نکرده‌اید. <a href="/lms/courses">دوره‌های موجود را ببینید.</a></p>
+          )}
+          <div class="lms-grid lms-grid-2">
+            {enrollments.rows.map((item: any) => (
+              <article class="lms-card" style="box-shadow: none; margin: 0;">
+                {item.image_url && <img class="lms-cover" src={item.image_url} alt={item.title} style="max-height: 130px; margin-bottom: .75rem;" />}
+                <div class="lms-inline" style="justify-content: space-between;">
+                  <h3 style="margin: 0; font-size: 1rem; color: var(--lms-navy);">{item.title}</h3>
+                  <span class={`lms-badge ${statusClass(item.status)}`}>{statusLabels[item.status] || item.status}</span>
+                </div>
+                <p class="lms-muted" style="margin: .4rem 0;">{formatPrice(item.price)} • ثبت‌نام: {fmtDate(item.created_at)}</p>
+                {item.status === 'pending_approval' && <p class="lms-muted">کد پیگیری: {item.payment_reference || '—'}</p>}
+                <div class="lms-actions" style="margin-top: .7rem;">
+                  <a class="lms-btn lms-btn-outline lms-btn-sm" href={`/lms/courses/${item.slug}`}>
+                    {item.status === 'active' ? 'ورود به دوره و منابع' : 'مشاهده جزئیات دوره'}
+                  </a>
+                  {item.certificate_path && (
+                    <a class="lms-btn lms-btn-gold lms-btn-sm" href={`/api/lms/files/${item.certificate_path}`} target="_blank" rel="noopener">گواهی من</a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="lms-card">
+          <h2 class="lms-title" style="font-size: 1.15rem;">گواهی‌های من</h2>
+          {certificates.rows.length === 0 ? (
+            <p class="lms-muted" style="margin-top: .75rem;">هنوز گواهی‌ای برای شما صادر نشده است. پس از تکمیل دوره، گواهی شما اینجا نمایش داده می‌شود.</p>
+          ) : (
+            <div class="lms-stack" style="margin-top: .75rem;">
+              {certificates.rows.map((cert: any) => (
+                <div class="lms-resource-item">
+                  <div>
+                    <strong>{cert.title}</strong>
+                    <div class="lms-muted">{cert.course_title} • {fmtDate(cert.issued_at)}</div>
+                  </div>
+                  <a class="lms-btn lms-btn-primary lms-btn-sm" href={`/api/lms/files/${cert.file_path}`} target="_blank" rel="noopener">مشاهده / دانلود گواهی</a>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  </div>
+  <script is:inline>
+    const profileForm = document.getElementById('profile-form');
+    const profileMsg = document.getElementById('profile-msg');
+    profileForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(profileForm);
+      const payload = {
+        name: data.get('name'), phone: data.get('phone'), bio: data.get('bio'),
+        password: data.get('password') || undefined
+      };
+      const res = await fetch('/api/lms/profile', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
+      });
+      const result = await res.json().catch(() => ({}));
+      profileMsg.hidden = false;
+      profileMsg.className = `lms-alert ${res.ok ? 'lms-alert-success' : 'lms-alert-error'}`;
+      profileMsg.textContent = res.ok ? 'اطلاعات پروفایل ذخیره شد.' : (result.error || 'خطا در ذخیره اطلاعات.');
+      if (res.ok) document.getElementById('profile-password').value = '';
+    });
+    document.getElementById('logout-btn')?.addEventListener('click', async () => {
+      await fetch('/api/lms/auth/logout', { method: 'POST' });
+      location.href = '/lms/login';
+    });
+  </script>
+</LmsLayout>

@@ -1,0 +1,205 @@
+---
+import LmsLayout from '../../../layouts/LmsLayout.astro';
+import { getCurrentUser } from '../../../lib/lms/auth';
+import { query } from '../../../lib/lms/db';
+
+const { slug } = Astro.params;
+const user = await getCurrentUser(Astro.request);
+const courseResult = await query('SELECT * FROM lms_courses WHERE slug = $1 AND is_published = true', [slug]);
+const course = courseResult.rows[0];
+if (!course) return Astro.redirect('/lms/courses');
+
+const enrollmentResult = user
+  ? await query('SELECT * FROM lms_enrollments WHERE user_id = $1 AND course_id = $2', [user.id, course.id])
+  : { rows: [] as any[] };
+const enrollment = enrollmentResult.rows[0] || null;
+const isAdmin = user?.role === 'admin';
+const canViewContent = isAdmin || enrollment?.status === 'active';
+const resources = canViewContent
+  ? await query('SELECT * FROM lms_resources WHERE course_id = $1 ORDER BY position, created_at', [course.id])
+  : { rows: [] as any[] };
+const certificateResult = user
+  ? await query('SELECT * FROM lms_certificates WHERE user_id = $1 AND course_id = $2', [user.id, course.id])
+  : { rows: [] as any[] };
+const certificate = certificateResult.rows[0] || null;
+
+const formatPrice = (price: number | string) =>
+  Number(price) > 0 ? `${Number(price).toLocaleString('fa-IR')} تومان` : 'رایگان';
+const statusLabels: Record<string, string> = {
+  pending_payment: 'در انتظار پرداخت',
+  pending_approval: 'در انتظار تأیید پرداخت',
+  active: 'فعال',
+  rejected: 'رد شده'
+};
+const statusClass = (status: string) =>
+  status === 'active' ? 'lms-badge-active' : status === 'rejected' ? 'lms-badge-rejected' : 'lms-badge-pending';
+const fileSize = (bytes: number | string) => {
+  const n = Number(bytes || 0);
+  if (n > 1024 * 1024) return `${(n / 1024 / 1024).toFixed(1)} مگابایت`;
+  if (n > 1024) return `${(n / 1024).toFixed(0)} کیلوبایت`;
+  return `${n} بایت`;
+};
+---
+<LmsLayout title={`${course.title} | LMS`} description={course.description || course.title}>
+  <div class="lms-wrap" style="max-width: 960px;">
+    <div class="lms-topbar">
+      <div>
+        <a class="lms-muted" href="/lms/courses">→ بازگشت به دوره‌ها</a>
+        <h1 class="lms-title" style="margin-top: .5rem;">{course.title}</h1>
+        {course.title_en && <p class="lms-subtitle" style="direction: ltr; text-align: right;">{course.title_en}</p>}
+      </div>
+      <span class="lms-price" style="font-size: 1.1rem;">{formatPrice(course.price)}</span>
+    </div>
+
+    <div class="lms-card">
+      {course.image_url && <img class="lms-cover" src={course.image_url} alt={course.title} />}
+      <p class="lms-subtitle" style="margin-top: 1rem;">{course.description}</p>
+      {enrollment && (
+        <div class="lms-alert lms-alert-info">
+          وضعیت ثبت‌نام شما: <span class={`lms-badge ${statusClass(enrollment.status)}`}>{statusLabels[enrollment.status] || enrollment.status}</span>
+        </div>
+      )}
+    </div>
+
+    {!user && (
+      <div class="lms-card">
+        <h2 class="lms-title" style="font-size: 1.15rem;">برای ثبت‌نام وارد شوید</h2>
+        <p class="lms-subtitle">برای ثبت‌نام در این دوره ابتدا وارد حساب کاربری خود شوید یا ثبت‌نام کنید.</p>
+        <div class="lms-actions" style="margin-top: .9rem;">
+          <a class="lms-btn lms-btn-primary" href={`/lms/login?next=/lms/courses/${course.slug}`}>ورود</a>
+          <a class="lms-btn lms-btn-outline" href={`/lms/register?next=/lms/courses/${course.slug}`}>ثبت‌نام</a>
+        </div>
+      </div>
+    )}
+
+    {user && !enrollment && (
+      <div class="lms-card">
+        <h2 class="lms-title" style="font-size: 1.15rem;">ثبت‌نام در دوره</h2>
+        <p class="lms-subtitle">با ثبت‌نام، درخواست شما ایجاد می‌شود. در صورت نیاز به پرداخت، لینک پرداخت و فرم کد پیگیری نمایش داده می‌شود.</p>
+        <div id="enroll-msg" class="lms-alert" hidden></div>
+        <button class="lms-btn lms-btn-gold" id="enroll-btn" type="button" data-slug={course.slug}>
+          {Number(course.price) > 0 ? 'ثبت‌نام و دریافت لینک پرداخت' : 'ثبت‌نام رایگان'}
+        </button>
+      </div>
+    )}
+
+    {enrollment?.status === 'pending_payment' && (
+      <div class="lms-card">
+        <h2 class="lms-title" style="font-size: 1.15rem;">پرداخت دوره</h2>
+        <p class="lms-subtitle">ابتدا مبلغ دوره را از طریق لینک پرداخت زیر پرداخت کنید، سپس کد پیگیری پرداخت را ثبت کنید تا مدیریت آن را تأیید کند.</p>
+        {course.payment_link ? (
+          <div style="margin: .9rem 0;">
+            <a class="lms-btn lms-btn-gold" href={course.payment_link} target="_blank" rel="noopener">رفتن به لینک پرداخت</a>
+          </div>
+        ) : (
+          <div class="lms-alert lms-alert-info">لینک پرداخت این دوره هنوز توسط مدیریت تنظیم نشده است. لطفاً با پشتیبانی تماس بگیرید.</div>
+        )}
+        <form id="payment-form" class="lms-form" style="margin-top: .8rem;">
+          <input type="hidden" name="enrollmentId" value={enrollment.id} />
+          <div class="lms-field">
+            <label class="lms-label" for="payment-reference">کد پیگیری / شماره تراکنش پرداخت</label>
+            <input class="lms-input" id="payment-reference" name="reference" required minlength="3" />
+          </div>
+          <div id="payment-msg" class="lms-alert" hidden></div>
+          <button class="lms-btn lms-btn-primary" type="submit">ثبت پرداخت و ارسال برای تأیید</button>
+        </form>
+      </div>
+    )}
+
+    {enrollment?.status === 'pending_approval' && (
+      <div class="lms-card">
+        <div class="lms-alert lms-alert-info">
+          پرداخت شما با کد پیگیری «{enrollment.payment_reference}» ثبت شده و در انتظار تأیید مدیریت است. پس از تأیید، منابع دوره در همین صفحه فعال می‌شوند.
+        </div>
+      </div>
+    )}
+
+    {enrollment?.status === 'rejected' && (
+      <div class="lms-card">
+        <div class="lms-alert lms-alert-error">پرداخت این ثبت‌نام تأیید نشده است. لطفاً با مدیریت تماس بگیرید.</div>
+      </div>
+    )}
+
+    {canViewContent && (
+      <div class="lms-card">
+        <h2 class="lms-title" style="font-size: 1.15rem;">دروس و منابع دوره</h2>
+        {resources.rows.length === 0 ? (
+          <p class="lms-muted" style="margin-top: .75rem;">هنوز منبعی برای این دوره بارگذاری نشده است.</p>
+        ) : (
+          <div style="margin-top: .75rem;">
+            {resources.rows.map((resource: any) => (
+              <div class="lms-resource-item">
+                <div>
+                  <strong>{resource.title}</strong>
+                  <div class="lms-muted">
+                    {resource.kind === 'video' ? 'ویدیو' : resource.kind === 'link' ? 'لینک' : resource.kind === 'lesson' ? 'درس' : 'فایل'}
+                    {resource.file_path && ` • ${fileSize(resource.size_bytes)}`}
+                  </div>
+                  {resource.description && <p class="lms-muted" style="margin: .35rem 0 0;">{resource.description}</p>}
+                  {resource.kind === 'video' && resource.file_path && (
+                    <video controls preload="metadata" style="width: 100%; max-width: 680px; margin-top: .6rem; border-radius: .75rem;" src={`/api/lms/files/${resource.file_path}`}></video>
+                  )}
+                </div>
+                <div class="lms-actions">
+                  {resource.file_path && (
+                    <a class="lms-btn lms-btn-primary lms-btn-sm" href={`/api/lms/files/${resource.file_path}`} target="_blank" rel="noopener">
+                      {resource.kind === 'video' ? 'باز کردن ویدیو' : 'دریافت فایل'}
+                    </a>
+                  )}
+                  {resource.url && (
+                    <a class="lms-btn lms-btn-outline lms-btn-sm" href={resource.url} target="_blank" rel="noopener">باز کردن لینک</a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    )}
+
+    {certificate && (
+      <div class="lms-card">
+        <h2 class="lms-title" style="font-size: 1.15rem;">گواهی پایان دوره</h2>
+        <p class="lms-subtitle">گواهی شما برای این دوره صادر شده است.</p>
+        <p style="font-weight: 700; margin-top: .35rem;">{certificate.title}</p>
+        <div style="margin-top: .7rem;">
+          <a class="lms-btn lms-btn-gold" href={`/api/lms/files/${certificate.file_path}`} target="_blank" rel="noopener">مشاهده / دانلود گواهی</a>
+        </div>
+      </div>
+    )}
+  </div>
+  <script is:inline>
+    const enrollBtn = document.getElementById('enroll-btn');
+    enrollBtn?.addEventListener('click', async () => {
+      enrollBtn.disabled = true;
+      const res = await fetch('/api/lms/enroll', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ slug: enrollBtn.dataset.slug })
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const box = document.getElementById('enroll-msg');
+        box.hidden = false; box.className = 'lms-alert lms-alert-error';
+        box.textContent = result.error || 'خطا در ثبت‌نام.';
+        enrollBtn.disabled = false;
+        return;
+      }
+      location.reload();
+    });
+    const paymentForm = document.getElementById('payment-form');
+    paymentForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(paymentForm);
+      const msg = document.getElementById('payment-msg');
+      const res = await fetch('/api/lms/payments', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ enrollmentId: data.get('enrollmentId'), reference: data.get('reference') })
+      });
+      const result = await res.json().catch(() => ({}));
+      msg.hidden = false;
+      msg.className = `lms-alert ${res.ok ? 'lms-alert-success' : 'lms-alert-error'}`;
+      msg.textContent = res.ok ? 'پرداخت شما ثبت شد و در انتظار تأیید مدیریت است.' : (result.error || 'خطا در ثبت پرداخت.');
+      if (res.ok) setTimeout(() => location.reload(), 900);
+    });
+  </script>
+</LmsLayout>

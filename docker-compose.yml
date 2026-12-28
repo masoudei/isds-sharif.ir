@@ -1,0 +1,49 @@
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-harbor.isds-sharif.ir/public/library/postgres:15-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${CMS_PG_DATABASE:-isds}
+      POSTGRES_USER: ${CMS_PG_USER:-isds}
+      POSTGRES_PASSWORD: ${CMS_PG_PASSWORD:-isds}
+    volumes:
+      - isds_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CMS_PG_USER:-isds} -d ${CMS_PG_DATABASE:-isds}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT:-4321}:4321"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4321
+      NODE_ENV: production
+      DATABASE_URL: postgres://${CMS_PG_USER:-isds}:${CMS_PG_PASSWORD:-isds}@db:5432/${CMS_PG_DATABASE:-isds}
+      CMS_PG_HOST: db
+      CMS_PG_PORT: 5432
+      CMS_PG_DATABASE: ${CMS_PG_DATABASE:-isds}
+      CMS_PG_USER: ${CMS_PG_USER:-isds}
+      CMS_PG_PASSWORD: ${CMS_PG_PASSWORD:-isds}
+      CMS_ENCRYPTION_KEY: ${CMS_ENCRYPTION_KEY:-MDEyMzQ1Njc4OWFiY2RlZg==}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@isds.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123456}
+      ADMIN_NAME: ${ADMIN_NAME:-ISDS Admin}
+      LMS_UPLOAD_DIR: /app/uploads
+    volumes:
+      - isds_uploads:/app/uploads
+
+volumes:
+  isds_pgdata:
+  isds_uploads:
