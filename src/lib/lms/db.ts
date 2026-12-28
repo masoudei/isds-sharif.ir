@@ -148,10 +148,11 @@ export function ensureLmsDb() {
       }
 
       const adminEmail = (process.env.ADMIN_EMAIL || 'admin@isds.local').toLowerCase();
-      const adminPassword = process.env.ADMIN_PASSWORD || 'admin123456';
+      const adminPassword = process.env.ADMIN_PASSWORD;
       const adminName = process.env.ADMIN_NAME || 'ISDS Admin';
       const existing = await getPool().query('SELECT id FROM lms_users WHERE email = $1', [adminEmail]);
       if (existing.rowCount === 0) {
+        if (!adminPassword) throw new Error('ADMIN_PASSWORD must be set in .env');
         const hash = await hashPassword(adminPassword);
         await getPool().query(
           `INSERT INTO lms_users (id, name, email, password_hash, role) VALUES ($1, $2, $3, $4, 'admin')`,

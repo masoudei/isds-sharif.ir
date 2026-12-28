@@ -3,13 +3,13 @@ services:
     image: ${POSTGRES_IMAGE:-harbor.isds-sharif.ir/public/library/postgres:15-alpine}
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${CMS_PG_DATABASE:-isds}
-      POSTGRES_USER: ${CMS_PG_USER:-isds}
-      POSTGRES_PASSWORD: ${CMS_PG_PASSWORD:-isds}
+      POSTGRES_DB: ${CMS_PG_DATABASE:?Set CMS_PG_DATABASE in .env}
+      POSTGRES_USER: ${CMS_PG_USER:?Set CMS_PG_USER in .env}
+      POSTGRES_PASSWORD: ${CMS_PG_PASSWORD:?Set CMS_PG_PASSWORD in .env}
     volumes:
       - isds_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${CMS_PG_USER:-isds} -d ${CMS_PG_DATABASE:-isds}"]
+      test: ["CMD-SHELL", "pg_isready -U ${CMS_PG_USER:?Set CMS_PG_USER in .env} -d ${CMS_PG_DATABASE:?Set CMS_PG_DATABASE in .env}"]
       interval: 5s
       timeout: 5s
       retries: 12
@@ -30,15 +30,15 @@ services:
       HOST: 0.0.0.0
       PORT: 4321
       NODE_ENV: production
-      DATABASE_URL: postgres://${CMS_PG_USER:-isds}:${CMS_PG_PASSWORD:-isds}@db:5432/${CMS_PG_DATABASE:-isds}
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
       CMS_PG_HOST: db
       CMS_PG_PORT: 5432
-      CMS_PG_DATABASE: ${CMS_PG_DATABASE:-isds}
-      CMS_PG_USER: ${CMS_PG_USER:-isds}
-      CMS_PG_PASSWORD: ${CMS_PG_PASSWORD:-isds}
-      CMS_ENCRYPTION_KEY: ${CMS_ENCRYPTION_KEY:-MDEyMzQ1Njc4OWFiY2RlZg==}
+      CMS_PG_DATABASE: ${CMS_PG_DATABASE:?Set CMS_PG_DATABASE in .env}
+      CMS_PG_USER: ${CMS_PG_USER:?Set CMS_PG_USER in .env}
+      CMS_PG_PASSWORD: ${CMS_PG_PASSWORD:?Set CMS_PG_PASSWORD in .env}
+      CMS_ENCRYPTION_KEY: ${CMS_ENCRYPTION_KEY:?Set CMS_ENCRYPTION_KEY in .env}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@isds.local}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123456}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
       ADMIN_NAME: ${ADMIN_NAME:-ISDS Admin}
       LMS_UPLOAD_DIR: /app/uploads
     volumes:
