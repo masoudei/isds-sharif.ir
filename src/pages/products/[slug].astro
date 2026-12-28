@@ -6,6 +6,7 @@ import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Showcase from '../../components/Showcase.astro';
 import Icon from '../../components/Icon.astro';
+import ImageLightbox from '../../components/ImageLightbox.astro';
 import { getLocaleFromPath, localizePath } from '../../i18n/config';
 import { pt } from '../../i18n/pages';
 import { getContent } from '../../data/index';
@@ -159,9 +160,7 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
                 type="button"
                 class="product-tour-visual"
                 data-lightbox-trigger
-                data-lightbox-src={item.src}
-                data-lightbox-alt={item.alt}
-                data-lightbox-caption={item.caption}
+                data-lightbox-index={i}
                 aria-label={pt(lang, 'نمایش بزرگ تصویر: ${item.title}', { 'item.title': item.title })}
               >
                 <span class="product-tour-pattern" aria-hidden="true"></span>
@@ -180,15 +179,11 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
     </section>
   )}
 
-  <dialog id="product-lightbox" class="product-lightbox" dir="rtl" aria-label={pt(lang, "نمایش بزرگ تصویر محصول")}>
-    <div class="product-lightbox-shell">
-      <button type="button" class="product-lightbox-close" aria-label={pt(lang, "بستن نمایش بزرگ")}>×</button>
-      <figure>
-        <img alt="" width="1200" height="936" />
-        <figcaption></figcaption>
-      </figure>
-    </div>
-  </dialog>
+  <ImageLightbox
+    id="product-lightbox"
+    lang={lang}
+    items={tour.map(({ src, alt, caption }) => ({ src, alt, caption }))}
+  />
 
   <section class="section bg-surface" data-section="isds-product-features">
     <div class="wrap">
@@ -248,31 +243,6 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
   <CtaBand title={pt(lang, '${p.name} را روی دادهٔ خودتان ببینید.', { 'p.name': p.name })} lead={pt(lang, "یک محیط آزمون با دادهٔ واقعی سازمان، بهترین راه برای تصمیم‌گیری است.")} primary={[pt(lang, "درخواست محیط آزمون"), '/contact']} secondary={[pt(lang, "مشاهدهٔ خدمات"), '/services']} />
 </BaseLayout>
 
-<script>
-  const lightbox = document.getElementById('product-lightbox') as HTMLDialogElement | null;
-  if (lightbox) {
-    const image = lightbox.querySelector('img');
-    const caption = lightbox.querySelector('figcaption');
-    const closeButton = lightbox.querySelector('.product-lightbox-close');
-    document.querySelectorAll<HTMLElement>('[data-lightbox-trigger]').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        if (!image) return;
-        image.src = trigger.dataset.lightboxSrc ?? '';
-        image.alt = trigger.dataset.lightboxAlt ?? '';
-        if (caption) caption.textContent = trigger.dataset.lightboxCaption ?? '';
-        lightbox.showModal();
-        document.documentElement.style.overflow = 'hidden';
-      });
-    });
-    closeButton?.addEventListener('click', () => lightbox.close());
-    lightbox.addEventListener('click', (event) => {
-      if (event.target === lightbox) lightbox.close();
-    });
-    lightbox.addEventListener('close', () => {
-      document.documentElement.style.overflow = '';
-    });
-  }
-</script>
 
 <style>
   .product-hero-shot {
@@ -799,102 +769,6 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
     background: rgba(11, 122, 87, 0.9);
   }
 
-  .product-lightbox {
-    width: min(94vw, 1320px);
-    max-width: none;
-    padding: 0;
-    overflow: visible;
-    border: 0;
-    border-radius: 26px;
-    background: transparent;
-    color: #f5fbf8;
-  }
-
-  .product-lightbox::backdrop {
-    background: rgba(3, 16, 12, 0.86);
-    backdrop-filter: blur(10px);
-  }
-
-  .product-lightbox[open] {
-    animation: productLightboxIn 0.28s ease both;
-  }
-
-  .product-lightbox-shell {
-    position: relative;
-    padding: clamp(0.6rem, 1.5vw, 1rem);
-    border: 1px solid rgba(49, 216, 155, 0.28);
-    border-radius: 26px;
-    background: linear-gradient(145deg, rgba(8, 29, 23, 0.98), rgba(5, 18, 14, 0.98));
-    box-shadow:
-      0 40px 100px -30px rgba(0, 0, 0, 0.8),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .product-lightbox figure {
-    margin: 0;
-  }
-
-  .product-lightbox img {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    max-height: 76vh;
-    margin: 0 auto;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 18px;
-    background: #0b0f0d;
-    object-fit: contain;
-  }
-
-  .product-lightbox figcaption {
-    padding: 1rem 0.5rem 0.35rem;
-    color: #cfe7dc;
-    font-size: 0.86rem;
-    font-weight: 600;
-    line-height: 1.9;
-    text-align: right;
-  }
-
-  .product-lightbox-close {
-    position: absolute;
-    z-index: 3;
-    top: -0.9rem;
-    left: -0.9rem;
-    display: grid;
-    width: 2.6rem;
-    height: 2.6rem;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 50%;
-    background: #0b7a57;
-    color: #fff;
-    font-size: 1.45rem;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.65);
-    transition: transform 0.25s ease, background 0.25s ease;
-  }
-
-  .product-lightbox-close:hover {
-    transform: scale(1.06);
-    background: #0c9268;
-  }
-
-  .product-lightbox-close:focus-visible {
-    outline: 3px solid rgba(49, 216, 155, 0.5);
-    outline-offset: 3px;
-  }
-
-  @keyframes productLightboxIn {
-    from {
-      opacity: 0;
-      transform: translateY(12px) scale(0.985);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
 
   @media (max-width: 900px) {
     .product-overview-top {
@@ -958,22 +832,13 @@ const tour = p.shots?.map(([src, alt, caption], i) => ({
       inset-inline-start: 1.1rem;
     }
 
-    .product-lightbox figcaption {
-      padding-top: 0.75rem;
-      font-size: 0.8rem;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .product-tour-visual,
     .product-tour-shot img,
-    .product-tour-expand,
-    .product-lightbox-close {
+    .product-tour-expand {
       transition: none;
-    }
-
-    .product-lightbox[open] {
-      animation: none;
     }
   }
 </style>

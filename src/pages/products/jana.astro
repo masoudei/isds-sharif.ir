@@ -4,21 +4,161 @@ import SectionHead from '../../components/SectionHead.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
+import ImageLightbox from '../../components/ImageLightbox.astro';
 import { getLocaleFromPath, localizePath } from '../../i18n/config';
-import { pt } from '../../i18n/pages';
 import { getContent } from '../../data/index';
+
 const lang = getLocaleFromPath(Astro.url.pathname);
 const L = (path: string) => localizePath(path, lang);
+const t = (fa: string, en: string) => (lang === 'fa' ? fa : en);
 const { products } = getContent(lang);
 
 const p = products.find((x) => x.slug === 'jana')!;
-const shots = p.shots ?? [];
-const [heroShot] = shots;
-const [heroSrc, heroAlt] = heroShot ?? [
-  '/images/products/jana/jana-dashboard.webp',
-  pt(lang, "داشبورد مدیریتی جانا؛ نمایش شاخص‌های کلیدی و روند فروش"),
+const oldShots = p.shots ?? [];
+const kpi = oldShots[2];
+const datasets = oldShots[3];
+const sampleNote = t('نمای محصول · داده نمونه توضیحی', 'Product view · illustrative sample data');
+
+const galleryShots = [
+  {
+    src: '/images/products/jana/jana-conversation-fa.webp',
+    alt: t('گفت‌وگوی فارسی با جانا در فضای کاری محصول؛ داده نمونه توضیحی', 'Persian conversation with Jana in the product workspace; illustrative sample data'),
+    caption: `${t('گفت‌وگو و پاسخ قابل بررسی', 'Conversation and verifiable answer')} · ${sampleNote}`,
+  },
+  {
+    src: '/images/products/jana/jana-dashboard-fa.webp',
+    alt: t('داشبورد مدیریتی فارسی جانا با نمودارها و شاخص‌های نمونه', 'Jana Persian executive dashboard with illustrative charts and metrics'),
+    caption: `${t('داشبورد مدیریتی', 'Executive dashboard')} · ${sampleNote}`,
+  },
+  {
+    src: kpi?.[0] ?? '/images/products/jana/jana-kpis.webp',
+    alt: kpi?.[1] ?? t('مخزن شاخص‌های کلیدی جانا', 'Jana KPI repository'),
+    caption: `${kpi?.[2] ?? t('پایش شاخص‌ها', 'KPI monitoring')} · ${sampleNote}`,
+  },
+  {
+    src: datasets?.[0] ?? '/images/products/jana/jana-datasets.webp',
+    alt: datasets?.[1] ?? t('منابع داده و اتصال‌ها در جانا', 'Data sources and connections in Jana'),
+    caption: `${datasets?.[2] ?? t('منابع و مدل داده', 'Data sources and model')} · ${sampleNote}`,
+  },
 ];
-const tourShots = shots;
+
+const tourLabels = [
+  t('گفت‌وگو و پاسخ', 'Conversation'),
+  t('داشبورد مدیریتی', 'Dashboard'),
+  t('پایش شاخص‌ها', 'KPI monitoring'),
+  t('منابع و مدل داده', 'Data sources & model'),
+];
+
+const stats = [
+  { value: t('۱۰', '10'), label: t('کانکتور تأییدشده', 'Approved connectors') },
+  { value: t('۶ + ۱', '6 + 1'), label: t('عامل متخصص + سرپرست', 'Specialist agents + supervisor') },
+  { value: t('۲۷', '27'), label: t('نوع ویجت داشبورد', 'Dashboard widget types') },
+  { value: t('۴', '4'), label: t('گام تا استقرار', 'Steps to deployment') },
+];
+
+const friction = [
+  {
+    icon: 'waypoints',
+    title: t('سیستم‌های ناهم‌پیوند', 'Disconnected systems'),
+    text: t('ERP، اکسل، پایگاه‌داده و سندها تعریف مشترکی ندارند.', 'ERP, spreadsheets, databases, and documents share no common definition.'),
+  },
+  {
+    icon: 'file-text',
+    title: t('گزارش‌سازی دستی', 'Manual reporting'),
+    text: t('هر پرسش تازه، یک درخواست و یک گزارش دیگر می‌شود.', 'Every new question becomes another request and another report.'),
+  },
+  {
+    icon: 'gauge',
+    title: t('عددهای متناقض', 'Conflicting numbers'),
+    text: t('یک شاخص در هر واحد معنای متفاوتی پیدا می‌کند.', 'The same metric takes on a different meaning in every team.'),
+  },
+  {
+    icon: 'clock',
+    title: t('تصمیم دیرهنگام', 'Late decisions'),
+    text: t('وقتی گزارش می‌رسد، لحظه تصمیم گذشته است.', 'By the time the report arrives, the moment to decide has passed.'),
+  },
+];
+
+const oldPath = [
+  t('پرسش', 'Question'),
+  t('درخواست', 'Request'),
+  t('SQL', 'SQL'),
+  t('گزارش', 'Report'),
+  t('تصمیم', 'Decision'),
+];
+
+const newPath = [
+  t('پرسش', 'Question'),
+  t('مدل معنایی', 'Semantic model'),
+  t('محافظ SQL', 'SQL guard'),
+  t('پاسخ قابل بررسی', 'Verifiable answer'),
+  t('تصمیم', 'Decision'),
+];
+
+const pathPrinciples = [
+  {
+    icon: 'zap',
+    title: t('اول قطعی، بعد AI', 'Deterministic first, then AI'),
+    text: t('قواعد و SQL پیش از توضیح مدل زبانی اجرا می‌شوند.', 'Rules and SQL execute before the language model explains.'),
+  },
+  {
+    icon: 'shield-check',
+    title: t('SQL قابل بررسی', 'Verifiable SQL'),
+    text: t('فقط SELECT، اعتبارسنجی مطابق سیاست و نمایش در پاسخ.', 'SELECT-only, policy-validated, and shown with the answer.'),
+  },
+  {
+    icon: 'layers',
+    title: t('زمینه در یک جا', 'Context in one place'),
+    text: t('مدل معنایی، سنجه‌ها و واژه‌نامه همراه هر پرسش می‌آیند.', 'Semantic model, metrics, and glossary travel with every question.'),
+  },
+];
+
+const insightPoints = [
+  {
+    icon: 'gauge',
+    title: t('نبض شاخص‌ها', 'Metric pulse'),
+    text: t('هدف‌ها و آستانه‌ها روی همان پنجره زمانی سنجیده می‌شوند.', 'Targets and thresholds are evaluated on the same time window.'),
+  },
+  {
+    icon: 'chart-column-increasing',
+    title: t('مسیر ریشه‌یابی', 'Root-cause path'),
+    text: t('تفکیک ابعادی نشان می‌دهد عدد کجا جابه‌جا شده است.', 'Dimensional breakdown reveals where the number shifted.'),
+  },
+  {
+    icon: 'layers',
+    title: t('داشبورد نسخه‌دار', 'Versioned dashboard'),
+    text: t('۲۷ نوع ویجت، ویرایش دستی، تاریخچه و خروجی.', '27 widget types, manual editing, history, and export.'),
+  },
+];
+
+const chartValues = [18.2, 19.4, 21.8, 20.6, 23.1, 24.8, 24.1, 26.3];
+const chartMonths = [
+  t('فرو', 'Far'),
+  t('ارد', 'Ord'),
+  t('خرد', 'Kho'),
+  t('تیر', 'Tir'),
+  t('مرد', 'Mor'),
+  t('شهر', 'Sha'),
+  t('مهر', 'Meh'),
+  t('آبا', 'Aba'),
+];
+const formatChartValue = (value: number) =>
+  lang === 'fa'
+    ? value.toLocaleString('fa-IR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+    : value.toFixed(1);
+
+const sampleQuestion = t(
+  'فروش خالص ماهانه در طول سال چه روندی داشت و کجا افت کرد؟',
+  'What was the monthly net sales trend through the year, and where did it drop?'
+);
+const sampleAnswer = t(
+  'فروش خالص در طول سال افزایش یافت و در دوره‌های اخیر نرم شد. روند و سطرهای زیرین در ادامه نمایش داده شده است.',
+  'Net sales increased through the year and softened in recent periods. The trend and underlying rows are shown below.'
+);
+const sampleSql = `SELECT month, SUM(net_amount) AS net_sales
+FROM sales
+GROUP BY month
+ORDER BY month;`;
 
 const featureIcons = [
   'message-square',
@@ -30,405 +170,986 @@ const featureIcons = [
   'sparkles',
   'plug',
 ];
-const tourLabels = [pt(lang, "داشبورد مدیریتی"), pt(lang, "پرسش و بینش"), pt(lang, "پایش شاخص‌ها"), pt(lang, "منابع و مدل داده")];
-const specIcons = ['globe', 'database', 'shield-check', 'cloud', 'lock-keyhole'];
-const stepIcons = ['plug', 'layers', 'chart-column-increasing', 'rocket'];
-const faDigits = [pt(lang, "۰۱"), pt(lang, "۰۲"), pt(lang, "۰۳"), pt(lang, "۰۴"), pt(lang, "۰۵"), pt(lang, "۰۶"), pt(lang, "۰۷"), pt(lang, "۰۸")];
+const features = (p.features ?? []).map(([title, text], i) => ({
+  title,
+  text,
+  icon: featureIcons[i] ?? 'sparkles',
+}));
 
-const journey = [
+const agents = [
   {
-    icon: 'plug',
-    title: pt(lang, "داده‌های متصل"),
-    text: pt(lang, "فایل‌ها، پایگاه‌های داده، پروتکل زمینهٔ مدل (MCP) و عامل دادهٔ سمت سازمان را در یک پروفایل واحد به جانا وصل کنید."),
-    tag: pt(lang, "ورودی‌های سازمان"),
+    icon: 'message-square',
+    title: t('پرسش', 'Query'),
+    text: t('برنامه + SQL + توضیح', 'Plan + SQL + explanation'),
   },
   {
     icon: 'chart-column-increasing',
-    title: pt(lang, "بینش قابل اعتماد"),
-    text: pt(lang, "با مدل معنایی، واژه‌نامه و شاخص‌های تعریف‌شده، به‌جای حدس، پاسخ مبتنی بر پرس‌وجوی ساخت‌یافته (SQL) دریافت کنید."),
-    tag: pt(lang, "تحلیل و پاسخ"),
+    title: t('داشبورد', 'Dashboard'),
+    text: t('مشخصات ویجت + چیدمان', 'Widget specs + layout'),
   },
   {
-    icon: 'zap',
-    title: pt(lang, "اقدام و پیگیری"),
-    text: pt(lang, "از تحلیل ریشه‌ای و گزارش‌های مدیریتی تا مرکز اقدام؛ تصمیم‌ها را در یک زنجیرهٔ واحد به سرانجام برسانید."),
-    tag: pt(lang, "خروجی تصمیم‌ساز"),
+    icon: 'search',
+    title: t('تحلیل', 'Analysis'),
+    text: t('پروفایل + کاوش', 'Profiling + exploration'),
+  },
+  {
+    icon: 'layers',
+    title: t('پاک‌سازی', 'Cleaning'),
+    text: t('آماده‌سازی + تبدیل', 'Preparation + transformation'),
+  },
+  {
+    icon: 'message-square',
+    title: t('گفت‌وگو', 'Conversation'),
+    text: t('زمینه + پی‌گیری', 'Context + follow-up'),
+  },
+  {
+    icon: 'file-text',
+    title: t('توصیف', 'Description'),
+    text: t('توضیح مجموعه‌داده', 'Dataset explanation'),
   },
 ];
 
-const promises = [
-  [pt(lang, "پاسخ قابل راستی‌آزمایی"), pt(lang, "هر پاسخ همراه با SQL، جدول، نمودار و توضیح ارائه می‌شود.")],
-  [pt(lang, "حاکمیت داده در دست سازمان"), pt(lang, "کنترل دسترسی سطر و ستون، اتصال فقط‌خواندنی و رمزنگاری اعتبارنامه‌ها.")],
-  [pt(lang, "تجربهٔ بومی فارسی"), pt(lang, "راست‌به‌چپ و فارسی به‌صورت پیش‌فرض، با پشتیبانی از پرسش و رابط انگلیسی.")],
+const engines = [
+  t('برنامه‌ریز پرسش', 'Query planner'),
+  t('اجراگر SQL', 'SQL executor'),
+  t('مدل معنایی', 'Semantic model'),
+  t('موتور بینش', 'Insight engine'),
+  t('موتور داشبورد', 'Dashboard engine'),
+  t('KPI و پایش', 'KPI & monitoring'),
 ];
+
+const outputs = [
+  t('SQL قابل مشاهده', 'Visible SQL'),
+  t('سطرهای نتیجه + نمودار', 'Result rows + chart'),
+  t('توضیح کسب‌وکار', 'Business explanation'),
+  t('جریان زنده', 'Live stream'),
+];
+
+const archPrinciples = [
+  {
+    icon: 'zap',
+    title: t('اول قطعی', 'Deterministic first'),
+    text: t('قواعد و SQL پیش از توضیح مدل زبانی اجرا می‌شوند.', 'Rules and SQL execute before the language model explains.'),
+  },
+  {
+    icon: 'sparkles',
+    title: t('پشتیبان LLM', 'LLM fallback'),
+    text: t('اگر قواعد قطعی کافی نبود، LLM با حلقه ترمیم وارد می‌شود.', 'When deterministic rules are insufficient, the LLM enters with a repair loop.'),
+  },
+  {
+    icon: 'shield-check',
+    title: t('حلقه ترمیم', 'Repair loop'),
+    text: t('خطای SQL پیش از نمایش پاسخ اعتبارسنجی و اصلاح می‌شود.', 'SQL errors are validated and repaired before the answer is shown.'),
+  },
+];
+
+const applications = [
+  {
+    icon: 'chart-column-increasing',
+    title: t('عملکرد فروش', 'Sales performance'),
+    question: t('کدام محصول، منطقه و فروشنده عدد را می‌سازند؟', 'Which product, region, and seller drive the number?'),
+  },
+  {
+    icon: 'waypoints',
+    title: t('توزیع', 'Distribution'),
+    question: t('تقاضا در کدام قلمرو و کانال جابه‌جا می‌شود؟', 'Where does demand shift across territory and channel?'),
+  },
+  {
+    icon: 'network',
+    title: t('زنجیره تأمین', 'Supply chain'),
+    question: t('کدام جریان، تأمین‌کننده و زمان تحویل ریسک می‌سازد؟', 'Which flow, supplier, and lead time create risk?'),
+  },
+  {
+    icon: 'layers',
+    title: t('موجودی', 'Inventory'),
+    question: t('کدام کالا بیش‌ازحد، کم یا کند گردش است؟', 'Which item is overstocked, short, or slow-moving?'),
+  },
+  {
+    icon: 'gauge',
+    title: t('عملیات', 'Operations'),
+    question: t('هزینه، توان عملیاتی و کیفیت کجا از هدف فاصله می‌گیرد؟', 'Where do cost, capacity, and quality miss target?'),
+  },
+  {
+    icon: 'sparkles',
+    title: t('تصمیم مدیریتی', 'Executive decisions'),
+    question: t('چه چیزی تغییر کرد، چرا و مسئول اقدام بعدی کیست؟', 'What changed, why, and who owns the next action?'),
+  },
+];
+
+const databases = [
+  { name: 'PostgreSQL', logo: '/images/products/jana/connector-postgresql.svg' },
+  { name: 'MySQL', logo: '/images/products/jana/connector-mysql.svg' },
+  { name: 'SQL Server', logo: '/images/products/jana/connector-microsoft-sql-server.svg' },
+  { name: 'SQLite', logo: '/images/products/jana/connector-sqlite.svg' },
+];
+
+const formats = ['CSV', 'Excel', 'PDF', 'HTML', 'TXT', 'JSON'];
+
+const trustChips = [
+  t('اعتبارنامه رمزنگاری‌شده', 'Encrypted credentials'),
+  t('TLS پیش‌فرض', 'TLS by default'),
+  t('پرسش فقط‌خواندنی', 'Read-only queries'),
+  t('همگام‌سازی افزایشی', 'Incremental sync'),
+  t('تأیید تغییر طرح‌واره', 'Schema-change approval'),
+];
+
+const podLayers = [
+  {
+    icon: 'layers',
+    title: t('اپلیکیشن جانا', 'Jana application'),
+    text: t('فضای کاری یکپارچه و هماهنگ‌سازی', 'Unified workspace and orchestration'),
+  },
+  {
+    icon: 'chart-column-increasing',
+    title: t('موتور تحلیلی', 'Analytics engine'),
+    text: t('اجرای SQL فقط‌خواندنی روی Data Warehouse', 'Read-only SQL execution on the data warehouse'),
+  },
+  {
+    icon: 'database',
+    title: t('کاتالوگ', 'Catalog'),
+    text: t('کاتالوگ فراداده حاکمیت‌شده', 'Governed metadata catalog'),
+  },
+  {
+    icon: 'sparkles',
+    title: t('لایه مدل', 'Model layer'),
+    text: t('ارائه‌دهنده قابل تنظیم یا LLM محلی', 'Configurable provider or local LLM'),
+  },
+  {
+    icon: 'network',
+    title: t('مسیر لبه', 'Edge path'),
+    text: t('عامل داده سمت مشتری برای شبکه خصوصی', 'Customer-side data agent for private networks'),
+  },
+];
+
+const pillars = [
+  {
+    icon: 'lock-keyhole',
+    title: t('هویت و دسترسی', 'Identity and access'),
+    text: t(
+      'دسترسی نقش‌محور در سازمان‌ها و پروژه‌ها، API Key محدود و چرخش نشست مدیریت‌شده',
+      'Role-based access across organizations and projects, scoped API keys, and managed key rotation'
+    ),
+  },
+  {
+    icon: 'shield-check',
+    title: t('امنیت پرسش', 'Query security'),
+    text: t(
+      'اجرای فقط SELECT، اعتبارسنجی SQL و سیاست سطر/ستون در زمان پرسش',
+      'SELECT-only execution, SQL validation, and row/column policy at query time'
+    ),
+  },
+  {
+    icon: 'chart-column-increasing',
+    title: t('سنجه‌های حاکمیت‌شده', 'Governed metrics'),
+    text: t(
+      'نسخه‌های تغییرناپذیر، چرخه تأیید و منشأ در پاسخ‌ها',
+      'Immutable versions, approval workflow, and lineage in answers'
+    ),
+  },
+  {
+    icon: 'globe',
+    title: t('کنترل استقرار', 'Deployment controls'),
+    text: t(
+      'استقرار Cloud Native، TLS پیش‌فرض، رمزنگاری اعتبارنامه، حسابرسی و snapshot بازگشت',
+      'Cloud Native deployment, TLS by default, credential encryption, audit, and rollback snapshots'
+    ),
+  },
+];
+
+const specIcons = ['globe', 'database', 'shield-check', 'cloud', 'lock-keyhole'];
+const specs = (p.specs ?? []).map(([label, value], i) => ({
+  label,
+  value,
+  icon: specIcons[i] ?? 'shield-check',
+}));
+
+const oldStops = [
+  t('پرسش', 'Question'),
+  t('تیکت', 'Ticket'),
+  t('تحلیل‌گر', 'Analyst'),
+  t('SQL', 'SQL'),
+  t('گزارش', 'Report'),
+  t('جلسه', 'Meeting'),
+  t('تصمیم', 'Decision'),
+];
+
+const newStops = [
+  t('پرسش', 'Question'),
+  t('پاسخ قابل بررسی', 'Verifiable answer'),
+  t('تصمیم', 'Decision'),
+];
+
+const outcomes = [
+  {
+    icon: 'message-square',
+    title: t('تحویل دستی کمتر', 'Less manual handoff'),
+    text: t('کاربر کسب‌وکار مستقیم و به زبان خودش می‌پرسد.', 'Business users ask directly in their own words.'),
+  },
+  {
+    icon: 'clock',
+    title: t('پاسخ اول سریع‌تر', 'Faster first answer'),
+    text: t('برنامه‌ریزی قطعی و نتیجه جریانی حلقه را کوتاه می‌کند.', 'Deterministic planning and streamed results shorten the loop.'),
+  },
+  {
+    icon: 'layers',
+    title: t('یک تعریف حاکمیت‌شده', 'One governed definition'),
+    text: t('سنجه‌های منتشرشده و زمینه معنایی همراه پرسش می‌آیند.', 'Published measures and semantic context travel with every question.'),
+  },
+  {
+    icon: 'shield-check',
+    title: t('تصمیم با شواهد', 'Decisions with evidence'),
+    text: t('SQL، سطرهای منبع، توضیح و اقدام قابل پیگیری می‌مانند.', 'SQL, source rows, explanation, and follow-up actions stay traceable.'),
+  },
+];
+
+const stepIcons = ['plug', 'layers', 'chart-column-increasing', 'rocket'];
+const steps = (p.steps ?? []).map(([title, text], i) => ({
+  title,
+  text,
+  icon: stepIcons[i] ?? 'rocket',
+  num: lang === 'fa' ? ['۰۱', '۰۲', '۰۳', '۰۴'][i] ?? '' : `0${i + 1}`,
+}));
+const panelNums = ['۰۱', '۰۲', '۰۳', '۰۴', '۰۵'].map((fa, i) =>
+  lang === 'fa' ? fa : `0${i + 1}`
+);
 ---
 
 <BaseLayout
-  title={pt(lang, '${p.name} | ${p.fa} — ISDS شریف', { 'p.name': p.name, 'p.fa': p.fa })}
+  title={`${p.name} — ${t('هوش تجاری ISDS شریف', 'ISDS Sharif business intelligence')}`}
   description={p.summary}
   navTheme="light"
 >
   <main class="jana-page">
     <!-- Hero -->
     <section class="jana-hero" aria-labelledby="jana-title">
-      <div class="hero-mesh" aria-hidden="true"></div>
       <div class="wrap">
-        <nav class="jana-breadcrumb" aria-label={pt(lang, "مسیر صفحه")}>
-          <a href={L("/products")}>{pt(lang, "محصولات")}</a>
+        <nav class="crumbs" aria-label={t('مسیر صفحه', 'Breadcrumb')}>
+          <a href={L('/')}>{t('خانه', 'Home')}</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">{pt(lang, "جانا | Jana")}</span>
+          <a href={L('/products')}>{t('محصولات', 'Products')}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{p.name}</span>
         </nav>
-
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="hero-badge">
-              <span class="badge-dot" aria-hidden="true"></span>
-              {pt(lang, "محصول هوش تجاری ISDS شریف")}
+              <i class="badge-dot" aria-hidden="true"></i>
+              {t('جانا · هوش تجاری هوش‌مصنوعی‌محور', 'Jana · AI-native business intelligence')}
             </span>
             <h1 id="jana-title">
-              <span class="hero-name">{pt(lang, "جانا")}</span>
-              {lang === 'fa' && <span class="hero-latin" dir="ltr">Jana</span>}
+              {t('هوش تجاری،', 'Business intelligence,')}
+              <span>{t('برای تصمیم‌های واقعی.', 'for real decisions.')}</span>
             </h1>
-            <p class="hero-sub">{p.fa}</p>
+            <p class="hero-lead">
+              {t(
+                'به زبان خودتان از داده‌های کسب‌وکار بپرسید؛ SQL، شواهد و قدم بعدی را ببینید.',
+                'Ask your business data in your own words; see the SQL, the evidence, and the next step.'
+              )}
+            </p>
             <p class="hero-summary">{p.summary}</p>
-
             <div class="hero-actions">
-              <a class="jana-btn primary" href={L("/contact")}>
-                {pt(lang, "درخواست دموی اختصاصی")}
+              <a class="jana-btn primary" href={L('/contact')}>
+                {t('درخواست دموی زنده', 'Request a live demo')}
                 <Icon name="arrow-left" size={18} />
               </a>
               <a class="jana-btn ghost" href="#tour">
+                {t('مشاهدهٔ تور محصول', 'Explore the product tour')}
                 <Icon name="chart-column-increasing" size={18} />
-                {pt(lang, "مشاهدهٔ تور محصول")}
               </a>
             </div>
-
-            <ul class="hero-tags" aria-label={pt(lang, "ویژگی‌های کلیدی")}>
+            <ul class="hero-tags" aria-label={t('ویژگی‌های کلیدی', 'Key characteristics')}>
               {p.tags.map((tag) => <li>{tag}</li>)}
             </ul>
           </div>
 
           <div class="hero-visual">
-            <div class="visual-aura" aria-hidden="true"></div>
-            <figure class="hero-frame">
+            <div class="hero-aura" aria-hidden="true"></div>
+            <div class="hero-frame">
               <div class="frame-bar">
-                <div class="frame-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <span class="frame-title" dir="rtl">{pt(lang, "jana / داشبورد مدیریتی")}</span>
-                <span class="frame-live"><i aria-hidden="true"></i>{pt(lang, "نمای زنده")}</span>
+                <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame-title" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+                  {t('jana / گفت‌وگو', 'jana / conversation')}
+                </span>
+                <span class="frame-live"><i aria-hidden="true"></i>{t('نمای محصول', 'Product view')}</span>
               </div>
               <button
                 type="button"
                 class="shot-trigger hero-shot-trigger"
-                data-open-shot="0"
-                aria-label={pt(lang, "بزرگ‌نمایی تصویر داشبورد مدیریتی جانا")}
+                data-lightbox-trigger
+                data-lightbox-index={0}
+                data-lightbox-target="shot-dialog"
+                aria-label={t('بزرگ‌نمایی نمای گفت‌وگوی محصول جانا', 'Enlarge the Jana conversation product view')}
               >
                 <img
-                  src={heroSrc}
-                  alt={heroAlt}
-                  width="1200"
-                  height="760"
+                  src={galleryShots[0].src}
+                  alt={galleryShots[0].alt}
+                  width="1440"
+                  height="900"
                   loading="eager"
                   fetchpriority="high"
                 />
-                <span class="zoom-hint">
-                  <Icon name="search" size={15} />
-                  {pt(lang, "بزرگ‌نمایی")}
-                </span>
+                <span class="zoom-hint"><Icon name="search" size={15} />{t('بزرگ‌نمایی', 'Enlarge')}</span>
               </button>
-            </figure>
-
+            </div>
             <div class="float-card float-query">
               <span class="float-icon"><Icon name="message-square" size={18} /></span>
               <div>
-                <span>{pt(lang, "پرسش فارسی")}</span>
-                <strong>{pt(lang, "روند فروش این فصل چطور است؟")}</strong>
+                <span class="float-label">{t('پرسش فارسی', 'Persian question')}</span>
+                <p>{sampleQuestion}</p>
               </div>
             </div>
             <div class="float-card float-answer">
               <span class="float-icon ok"><Icon name="shield-check" size={18} /></span>
               <div>
-                <span>{pt(lang, "پاسخ قابل بررسی")}</span>
-                <strong>{pt(lang, "SQL + جدول + نمودار")}</strong>
+                <span class="float-label">{t('پاسخ قابل بررسی', 'Verifiable answer')}</span>
+                <p>{t('SQL، جدول، نمودار و توضیح', 'SQL, table, chart, and explanation')}</p>
+                <div class="float-chips" dir="ltr">
+                  <span>SQL</span><span>SELECT</span><span>chart</span>
+                </div>
               </div>
             </div>
+            <p class="hero-note">{sampleNote}</p>
           </div>
         </div>
 
-        <dl class="hero-stats">
-          <div>
-            <dt>{pt(lang, "نوع فایل و پایگاه داده قابل اتصال")}</dt>
-            <dd>{pt(lang, "۱۰")}</dd>
-          </div>
-          <div>
-            <dt>{pt(lang, "گام از اتصال داده تا اقدام")}</dt>
-            <dd>{p.steps.length || 4}</dd>
-          </div>
-          <div>
-            <dt>{pt(lang, "تجربهٔ پیش‌فرض فارسی و راست‌به‌چپ")}</dt>
-            <dd class="stat-word">RTL</dd>
-          </div>
-          <div>
-            <dt>{pt(lang, "استقرار بومی ابری در محیط سازمان")}</dt>
-            <dd class="stat-word">Cloud</dd>
-          </div>
+        <dl class="hero-stats" aria-label={t('نگاه سریع به محصول', 'Product at a glance')}>
+          {stats.map((stat) => (
+            <div class="hero-stat">
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
         </dl>
       </div>
     </section>
 
-    <!-- Promise band -->
-    <section class="promise-band" aria-label={pt(lang, "اصول طراحی جانا")}>
-      <div class="wrap promise-grid">
-        <div class="promise-lead">
-          <span class="promise-kicker"><Icon name="sparkles" size={16} /> {pt(lang, "اصل طراحی جانا")}</span>
-          <h2>{pt(lang, "پاسخ باید قابل بررسی باشد؛ نه یک جعبهٔ سیاه.")}</h2>
-        </div>
-        <ul class="promise-list">
-          {promises.map(([title, text], i) => (
-            <li>
-              <span class="promise-icon"><Icon name={i === 0 ? 'search' : i === 1 ? 'shield-check' : 'globe'} size={18} /></span>
-              <div>
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- Journey -->
-    <section class="section jana-journey" id="why">
+    <!-- Problem and old vs new path -->
+    <section class="section why-section" id="why" aria-labelledby="why-title">
       <div class="wrap">
         <SectionHead
-          label={pt(lang, "رویکرد جانا")}
-          title={pt(lang, "از داده‌های سازمان تا تصمیم قابل اتکا")}
-          lead={pt(lang, "جانا فقط نمودار نمی‌سازد؛ زنجیرهٔ کامل داده تا تصمیم را در یک تجربهٔ یکپارچه و قابل اتکا کنار هم می‌نشاند.")}
+          label={t('شکاف تصمیم', 'The decision gap')}
+          title={t('داده دارید؛ اما پاسخ دارید؟', 'You have data. Do you have answers?')}
+          lead={t(
+            'گزارش‌ها در سیستم‌ها و نسخه‌های متفاوت پخش‌اند. تصمیم معطل می‌ماند تا کسی تصویر را کنار هم بگذارد.',
+            'Reports are scattered across systems and versions. Decisions wait while someone pieces the picture together.'
+          )}
         />
-        <div class="journey-grid">
-          {journey.map((item, i) => (
-            <article class="journey-card">
-              <div class="journey-top">
-                <span class="journey-num">{faDigits[i]}</span>
-                <span class="journey-icon"><Icon name={item.icon} size={24} /></span>
-              </div>
-              <span class="journey-tag">{item.tag}</span>
+
+        <div class="friction-grid">
+          {friction.map((item, i) => (
+            <article class="friction-card">
+              <span class={`icon-box ${['', 'cyan', 'violet', 'success'][i] ?? ''}`}>
+                <Icon name={item.icon} size={18} />
+              </span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
-              <div class="journey-line" aria-hidden="true"></div>
             </article>
           ))}
         </div>
-      </div>
-    </section>
 
-    <!-- Capabilities bento -->
-    <section class="section cap-section" id="capabilities">
-      <div class="wrap">
-        <SectionHead
-          label={pt(lang, "قابلیت‌ها")}
-          title={pt(lang, "یک فضای کاری کامل برای هوش تجاری سازمان")}
-          lead={pt(lang, "از پرسش طبیعی و داشبوردسازی تا مدل معنایی، حکمرانی داده و اتصال به منابع سازمانی؛ همه در جانا.")}
-        />
-        <div class="cap-grid">
-          {p.features.map(([title, text], i) => (
-            <article
-              class:list={[
-                'cap-card',
-                { 'cap-featured': i === 0, 'cap-wide': i === 6 },
-              ]}
-            >
-              <div class="cap-head">
-                <span class="cap-icon">
-                  <Icon name={featureIcons[i] ?? 'sparkles'} size={22} />
-                </span>
-                <span class="cap-index">{faDigits[i]}</span>
+        <div class="path-compare" aria-label={t('مقایسه مسیر سنتی و مسیر جانا', 'Traditional path versus Jana path')}>
+          <article class="path-panel">
+            <div class="path-head">
+              <h3>{t('هوش تجاری سنتی', 'Traditional business intelligence')}</h3>
+              <span class="path-badge">{t('۵ گام', '5 stops')}</span>
+            </div>
+            <ol class="path-steps">
+              {oldPath.map((step, i) => (
+                <li class="path-step">
+                  <span class="path-num">{panelNums[i]}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </article>
+          <article class="path-panel is-new">
+            <div class="path-head">
+              <h3>{t('با جانا', 'With Jana')}</h3>
+              <span class="path-badge">{t('مستقیم', 'Direct')}</span>
+            </div>
+            <ol class="path-steps">
+              {newPath.map((step, i) => (
+                <li class={`path-step ${i === newPath.length - 1 ? 'is-final' : ''}`}>
+                  <span class="path-num">{panelNums[i]}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </article>
+        </div>
+
+        <div class="principles-grid">
+          {pathPrinciples.map((item) => (
+            <article class="principle-card">
+              <span class="icon-box"><Icon name={item.icon} size={18} /></span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-              {i === 0 && (
-                <div class="prompt-demo" aria-hidden="true">
-                  <span class="demo-label">{pt(lang, "نمونهٔ پرسش")}</span>
-                  <div class="demo-question">{pt(lang, "میزان تحقق هدف فروش در شعبه‌های شمال کشور چقدر است؟")}</div>
-                  <div class="demo-result">
-                    <span><Icon name="check" size={13} /> {pt(lang, "پرس‌وجوی SQL")}</span>
-                    <span><Icon name="check" size={13} /> {pt(lang, "جدول و نمودار")}</span>
-                    <span><Icon name="check" size={13} /> {pt(lang, "توضیح تحلیلی")}</span>
-                  </div>
-                </div>
-              )}
-              {i === 6 && (
-                <div class="source-orbit" aria-hidden="true">
-                  <span>{pt(lang, "فایل")}</span>
-                  <span>{pt(lang, "پایگاه داده")}</span>
-                  <span>MCP</span>
-                  <span>{pt(lang, "عامل سازمان")}</span>
-                </div>
-              )}
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Product tour -->
-    <section class="tour-section" id="tour">
-      <div class="tour-glow" aria-hidden="true"></div>
+    <!-- Product tour and insight -->
+    <section class="tour-section" id="tour" aria-labelledby="tour-title">
       <div class="wrap">
         <SectionHead
-          label={pt(lang, "تور محصول")}
-          title={pt(lang, "یک نگاه به فضای کاری جانا")}
-          lead={pt(lang, "از پرسش فارسی تا پایش شاخص‌ها و مدیریت منابع داده؛ چهار نمای کلیدی محصول را ببینید.")}
+          label={t('تجربه محصول', 'Product experience')}
+          title={t('به زبان خودتان بپرسید؛ پاسخ را ببینید.', 'Ask in your own words; see the answer.')}
+          lead={t(
+            'فارسی یا انگلیسی. پرسش انسانی می‌ماند؛ محاسبه زیر حاکمیت انجام می‌شود.',
+            'Persian or English. The question stays human; computation stays governed.'
+          )}
           tone="dark"
         />
-        <div class="tour-shell">
-          <div class="tour-tabs" role="tablist" aria-label={pt(lang, "نماهای محصول جانا")} aria-orientation="vertical">
-            {tourShots.map(([src, alt, caption], i) => (
+
+        <div class="tour-layout">
+          <div class="tour-tabs" role="tablist" aria-label={t('نماهای محصول جانا', 'Jana product views')} aria-orientation="vertical">
+            {tourLabels.map((label, i) => (
               <button
                 type="button"
-                class:list={['tour-tab', { active: i === 0 }]}
-                id={`tour-tab-${i}`}
+                class="tour-tab"
                 role="tab"
+                id={`tour-tab-${i}`}
                 aria-controls={`tour-panel-${i}`}
                 aria-selected={i === 0 ? 'true' : 'false'}
                 tabindex={i === 0 ? 0 : -1}
                 data-tour-tab={i}
               >
-                <span class="tour-num">{faDigits[i]}</span>
-                <span class="tour-copy">
-                  <strong>{tourLabels[i] ?? alt}</strong>
-                  <small>{caption}</small>
-                </span>
-                <span class="tour-arrow"><Icon name="arrow-left" size={18} /></span>
+                <span class="tour-num">{panelNums[i]}</span>
+                <span class="tour-label">{label}</span>
+                <span class="tour-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={16} /></span>
               </button>
             ))}
           </div>
 
           <div class="tour-stage">
-            {tourShots.map(([src, alt, caption], i) => (
+            {galleryShots.map((shot, i) => (
               <div
                 class="tour-panel"
                 id={`tour-panel-${i}`}
                 role="tabpanel"
                 aria-labelledby={`tour-tab-${i}`}
-                hidden={i !== 0}
                 data-tour-panel={i}
+                hidden={i !== 0}
               >
                 <figure class="tour-figure">
-                  <div class="frame-bar dark">
-                    <div class="frame-dots" aria-hidden="true">
-                      <span></span><span></span><span></span>
-                    </div>
-                    <span class="frame-title" dir="rtl">jana / {tourLabels[i] ?? pt(lang, "نمای محصول")}</span>
-                    <span class="frame-live"><i aria-hidden="true"></i>Jana UI</span>
-                  </div>
                   <button
                     type="button"
-                    class="shot-trigger tour-shot-trigger"
-                    data-open-shot={i}
-                    aria-label={pt(lang, 'بزرگ‌نمایی ${alt}', { alt })}
+                    class="tour-shot"
+                    data-lightbox-trigger
+                    data-lightbox-index={i}
+                    data-lightbox-target="shot-dialog"
+                    aria-label={t(`بزرگ‌نمایی ${tourLabels[i]}`, `Enlarge ${tourLabels[i]}`)}
                   >
-                    <img src={src} alt={alt} loading="eager" width="1400" height="900" />
-                    <span class="zoom-hint">
-                      <Icon name="search" size={15} />
-                      {pt(lang, "بزرگ‌نمایی")}
-                    </span>
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      width="1440"
+                      height="900"
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                    <span class="tour-zoom"><Icon name="search" size={15} />{t('بزرگ‌نمایی', 'Enlarge')}</span>
                   </button>
-                  <figcaption>
-                    <span>{caption}</span>
-                    <button type="button" class="tour-expand" data-open-shot={i}>
-                      {pt(lang, "نمای تمام‌صفحه")}
-                      <Icon name="arrow-up-right" size={16} />
-                    </button>
+                  <figcaption class="tour-caption">
+                    <span>{tourLabels[i]}</span>
+                    <span>{shot.caption}</span>
                   </figcaption>
                 </figure>
               </div>
             ))}
           </div>
         </div>
+
+        <div class="insight-block">
+          <div class="insight-intro">
+            <span class="kicker">{t('از پرسش تا بینش', 'From question to insight')}</span>
+            <h3>{t('از یک پرسش تا یک نمای زنده.', 'From one question to a live view.')}</h3>
+            <p>
+              {t(
+                'شاخص‌ها، روندها، بررسی عمیق و داشبوردها به اعداد حاکمیت‌شده پشت خود وصل می‌مانند.',
+                'Metrics, trends, drill-downs, and dashboards stay tied to the governed numbers behind them.'
+              )}
+            </p>
+            <div class="insight-points">
+              {insightPoints.map((point) => (
+                <div class="insight-point">
+                  <span class="icon-box"><Icon name={point.icon} size={17} /></span>
+                  <div>
+                    <strong>{point.title}</strong>
+                    <p>{point.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="insight-chart-card">
+            <div class="chart-head">
+              <div>
+                <strong>{t('روند درآمد · فضای کاری نمونه', 'Revenue trend · sample workspace')}</strong>
+                <span>{t('داده توضیحی از فضای کاری نمونه محصول', 'Illustrative data from the product sample workspace')}</span>
+              </div>
+              <span class="chart-tag">{t('نمونه', 'Sample')}</span>
+            </div>
+            <div
+              class="chart-bars"
+              role="img"
+              aria-label={t(
+                'نمودار میله‌ای نمونه روند درآمد از فروردین تا آبان؛ داده توضیحی',
+                'Sample bar chart of revenue trend from Farvardin to Aban; illustrative data'
+              )}
+            >
+              {chartValues.map((value, i) => (
+                <div class="chart-col">
+                  <span class="chart-val">{formatChartValue(value)}</span>
+                  <div class="chart-track">
+                    <div class="chart-fill" style={`--bar-h:${Math.round((value / 30) * 100)}%`}></div>
+                  </div>
+                  <span class="chart-month">{chartMonths[i]}</span>
+                </div>
+              ))}
+            </div>
+            <div class="chart-foot">
+              <span>{t('فروردین تا آبان', 'Farvardin to Aban')}</span>
+              <span>{t('داده نمونه · بدون ادعای عملکرد', 'Sample data · no performance claim')}</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Specs and governance -->
-    <section class="section specs-section" id="specs">
+    <!-- Capabilities -->
+    <section class="section caps-section" id="capabilities" aria-labelledby="capabilities-title">
       <div class="wrap">
         <SectionHead
-          label={pt(lang, "مشخصات محصول")}
-          title={pt(lang, "جزئیات فنی و سازمانی جانا")}
-          lead={pt(lang, "طراحی‌شده برای استقرار در محیط سازمان، با کنترل دسترسی، تجربهٔ فارسی و انعطاف در لایهٔ مدل زبانی.")}
+          label={t('قابلیت‌های محصول', 'Product capabilities')}
+          title={t('یک فضای کاری کامل برای هوش تجاری سازمان', 'A complete workspace for enterprise business intelligence')}
+          lead={t(
+            'از پرسش فارسی تا مدل معنایی، ویجت‌های داشبورد و اقدام قابل پیگیری.',
+            'From Persian questions to the semantic model, dashboard widgets, and follow-up action.'
+          )}
         />
-        <div class="specs-layout">
-          <div class="specs-grid">
-            {p.specs.map(([label, value], i) => (
-              <article class="spec-card">
-                <span class="spec-icon">
-                  <Icon name={specIcons[i] ?? 'info'} size={20} />
+
+        <div class="cap-grid">
+          {features.map((feature, i) => (
+            <article class="cap-card">
+              <div class="cap-top">
+                <span class={`icon-box ${['', 'cyan', 'violet', 'success'][i % 4] ?? ''}`}>
+                  <Icon name={feature.icon} size={18} />
                 </span>
+                <span class="cap-index" aria-hidden="true">{lang === 'fa' ? ['۰۱','۰۲','۰۳','۰۴','۰۵','۰۶','۰۷','۰۸'][i] ?? '' : `0${i + 1}`}</span>
+              </div>
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </article>
+          ))}
+        </div>
+        <p class="cap-note">
+          <Icon name="sparkles" size={16} />
+          {t(
+            '۲۷ نوع ویجت داشبورد، ویرایش دستی، تاریخچه نسخه‌ها و خروجی استاندارد در یک فضای کاری.',
+            '27 dashboard widget types, manual editing, version history, and standard export in one workspace.'
+          )}
+        </p>
+
+        <article class="cap-demo" aria-labelledby="cap-demo-title">
+          <div class="demo-copy">
+            <span class="demo-badge"><Icon name="sparkles" size={14} />{t('نمونه پاسخ', 'Sample answer')}</span>
+            <h3 id="cap-demo-title">{t('از پرسش تا پاسخ قابل بررسی', 'From a question to a verifiable answer')}</h3>
+            <p class="demo-question">
+              <Icon name="message-square" size={17} />
+              <span>{sampleQuestion}</span>
+            </p>
+            <p class="demo-answer">{sampleAnswer}</p>
+            <div class="demo-tags">
+              <span>{t('SQL قابل بررسی', 'Verifiable SQL')}</span>
+              <span>{t('فقط SELECT', 'SELECT only')}</span>
+              <span>{t('جدول + نمودار + توضیح', 'Table + chart + explanation')}</span>
+            </div>
+          </div>
+          <div class="demo-code">
+            <div class="code-bar">
+              <span>jana · sql</span>
+              <span>SQL</span>
+            </div>
+            <pre><code>{sampleSql}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section arch-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <SectionHead
+          label={t('معماری هوش مصنوعی', 'AI architecture')}
+          title={t('یک سرپرست. شش متخصص. یک مسیر قابل بررسی.', 'One supervisor. Six specialists. One verifiable path.')}
+          lead={t(
+            'یک سرپرست هر پرسش را به عامل متخصص مناسب می‌فرستد. ابزارها موتورهای قطعی را صدا می‌زنند؛ AI توضیح می‌دهد — نه محاسبه.',
+            'A supervisor routes each question to the right specialist agent. Tools call deterministic engines; AI explains — it does not calculate.'
+          )}
+        />
+
+        <div class="arch-layout">
+          <div class="arch-map" aria-label={t('نقشه جریان پرسش در معماری جانا', 'Jana architecture question flow')}>
+            <div class="arch-flow-node arch-question">
+              <span class="icon-box"><Icon name="message-square" size={18} /></span>
+              <div>
+                <span class="node-kicker">{t('پرسش کسب‌وکار', 'Business question')}</span>
+                <p>{t('فروش خالص در کدام منطقه افت کرد؟', 'Which region drove the net sales drop?')}</p>
+              </div>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+
+            <div class="arch-flow-node arch-supervisor">
+              <span class="icon-box"><Icon name="sparkles" size={18} /></span>
+              <div>
+                <h3>{t('سرپرست', 'Supervisor')}</h3>
+                <p>{t('مسیریابی، ترکیب و کنترل کیفیت', 'Routing, composition, and quality control')}</p>
+              </div>
+              <div class="arch-supervisor-meta">
+                <span>{t('۱ سرپرست', '1 supervisor')}</span>
+              </div>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+
+            <div>
+              <span class="arch-group-label">{t('۶ عامل متخصص', '6 specialist agents')}</span>
+              <div class="arch-agents">
+                {agents.map((agent) => (
+                  <div class="arch-agent">
+                    <div class="arch-agent-top">
+                      <span class="icon-box"><Icon name={agent.icon} size={14} /></span>
+                      <strong>{agent.title}</strong>
+                    </div>
+                    <p>{agent.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+
+            <div class="arch-flow-node arch-registry">
+              <span class="icon-box"><Icon name="plug" size={18} /></span>
+              <div>
+                <strong>{t('رجیستری ابزارها', 'Tool registry')}</strong>
+                <p>{t('مرز میان هماهنگ‌سازی AI و موتورهای اجرایی', 'The boundary between AI orchestration and execution engines')}</p>
+              </div>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+
+            <div>
+              <span class="arch-group-label">{t('موتورهای قطعی', 'Deterministic engines')}</span>
+              <div class="arch-engines">
+                {engines.map((engine) => <span class="arch-engine">{engine}</span>)}
+              </div>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+
+            <div>
+              <span class="arch-group-label">{t('خروجی قابل بررسی', 'Verifiable output')}</span>
+              <div class="arch-outputs">
+                {outputs.map((output) => (
+                  <div class="arch-output"><i class="dot" aria-hidden="true"></i>{output}</div>
+                ))}
+              </div>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+
+            <div class="arch-guard">
+              <Icon name="shield-check" size={17} />
+              <span>{t('SQL اعتبارسنجی‌شده', 'Validated SQL')}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>{t('فقط SELECT', 'SELECT only')}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>{t('سیاست سطر/ستون', 'Row/column policy')}</span>
+            </div>
+          </div>
+
+          <aside class="arch-side" aria-label={t('اصول طراحی معماری', 'Architecture design principles')}>
+            <span class="kicker dark">{t('اصول طراحی', 'Design principles')}</span>
+            {archPrinciples.map((principle) => (
+              <article class="arch-principle">
+                <span class="icon-box"><Icon name={principle.icon} size={18} /></span>
                 <div>
-                  <h3>{label}</h3>
-                  <p>{value}</p>
+                  <h3>{principle.title}</h3>
+                  <p>{principle.text}</p>
                 </div>
               </article>
             ))}
-          </div>
-
-          <aside class="governance-panel">
-            <span class="governance-mark"><Icon name="shield-check" size={22} /></span>
-            <span class="governance-kicker">{pt(lang, "حاکمیت و اعتماد")}</span>
-            <h3>{pt(lang, "داده در کنترل سازمان می‌ماند")}</h3>
-            <p>
-              {pt(lang, "جانا با اتصال فقط‌خواندنی، کنترل دسترسی سطر و ستون و رمزنگاری اعتبارنامه‌ها، امنیت داده را در قلب معماری خود قرار می‌دهد.")}
-            </p>
-            <ul>
-              <li><Icon name="check" size={16} /> {pt(lang, "احراز هویت توکنی (JWT) و نقش‌های سازمانی")}</li>
-              <li><Icon name="check" size={16} /> {pt(lang, "اتصال فقط‌خواندنی (Read-only) به منابع داده")}</li>
-              <li><Icon name="check" size={16} /> {pt(lang, "رمزنگاری اعتبارنامه‌های اتصال")}</li>
-              <li><Icon name="check" size={16} /> {pt(lang, "استقرار بومی ابری (Cloud Native) در محیط سازمان")}</li>
-            </ul>
-            <a class="governance-link" href={L("/contact")}>
-              {pt(lang, "گفت‌وگو دربارهٔ نیازهای سازمانی")}
-              <Icon name="arrow-left" size={17} />
-            </a>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- Steps -->
-    <section class="section steps-section" id="steps">
+    <!-- Applications -->
+    <section class="section apps-section" id="applications" aria-labelledby="applications-title">
       <div class="wrap">
         <SectionHead
-          label={pt(lang, "مسیر استقرار")}
-          title={pt(lang, "از اتصال داده تا اقدام سازمانی، در چهار گام")}
-          lead={pt(lang, "مسیر شروع با جانا شفاف و مرحله‌به‌مرحله است؛ از معرفی منابع داده تا استقرار، حکمرانی و بهبود عملیاتی.")}
+          label={t('کاربردهای کسب‌وکار', 'Business applications')}
+          title={t('برای پرسش‌های عملیاتی ساخته شده.', 'Built for operational questions.')}
+          lead={t(
+            'جایی که تصمیم به «چه تغییر کرد»، «چرا» و «قدم بعدی چیست» وابسته است.',
+            'Where decisions depend on what changed, why, and what happens next.'
+          )}
         />
-        <ol class="steps-grid">
-          {p.steps.map(([title, text], i) => (
-            <li class="step-card">
-              <div class="step-top">
-                <span class="step-num">{faDigits[i]}</span>
-                <span class="step-icon"><Icon name={stepIcons[i] ?? 'sparkles'} size={20} /></span>
+
+        <div class="apps-grid">
+          {applications.map((app, i) => (
+            <article class="app-card">
+              <div class="app-top">
+                <span class={`icon-box ${['', 'cyan', 'violet', 'success'][i % 4] ?? ''}`}>
+                  <Icon name={app.icon} size={18} />
+                </span>
+                <span class="app-number" aria-hidden="true">{lang === 'fa' ? ['۰۱','۰۲','۰۳','۰۴','۰۵','۰۶'][i] ?? '' : `0${i + 1}`}</span>
               </div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
+              <h3>{app.title}</h3>
+              <p class="app-question">{app.question}</p>
+            </article>
           ))}
-        </ol>
+        </div>
+        <p class="apps-footnote">
+          <Icon name="info" size={16} />
+          <span>
+            {t(
+              'بسته‌های دامنه تأییدشده در محصول شامل بانکداری و توزیع دارو است.',
+              'Confirmed domain packs in the product include banking and pharmaceutical distribution.'
+            )}
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Connectivity -->
+    <section class="section connect-section" id="connectivity" aria-labelledby="connectivity-title">
+      <div class="wrap">
+        <SectionHead
+          label={t('اتصال داده', 'Data connectivity')}
+          title={t('سازمان را وصل کنید. مدل را شفاف نگه دارید.', 'Connect the organization. Keep the model transparent.')}
+          lead={t(
+            'ده کانکتور تأییدشده به یک لایه معنایی حاکمیت‌مند می‌رسند — با اعتبارنامه رمزنگاری‌شده و مسیر پرسش فقط‌خواندنی.',
+            'Ten approved connectors feed one governed semantic layer — with encrypted credentials and a read-only query path.'
+          )}
+        />
+
+        <div class="connect-grid">
+          <div class="source-column">
+            <div class="source-group">
+              <h3>{t('پایگاه‌های داده سازمانی', 'Enterprise databases')}</h3>
+              <div class="db-grid">
+                {databases.map((db) => (
+                  <div class="db-card">
+                    <span class="db-logo">
+                      <img
+                        src={db.logo}
+                        alt={t(`لوگوی ${db.name}`, `${db.name} logo`)}
+                        width="32"
+                        height="32"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <span>{db.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="source-group">
+              <h3>{t('فایل‌ها و محتوا', 'Files and content')}</h3>
+              <div class="format-chips" dir="ltr">
+                {formats.map((format) => <span class="format-chip">{format}</span>)}
+              </div>
+            </div>
+          </div>
+
+          <div class="semantic-hub">
+            <span class="hub-mark"><Icon name="layers" size={24} /></span>
+            <span class="hub-kicker">{t('لایه معنایی', 'Semantic layer')}</span>
+            <h3>{t('لایه معنایی جانا', 'Jana semantic layer')}</h3>
+            <p>{t('یک تعریف مشترک از جدول‌ها، سنجه‌ها و روابط', 'One shared definition of tables, metrics, and relationships')}</p>
+          </div>
+        </div>
+
+        <div class="trust-chips">
+          {trustChips.map((chip) => (
+            <span class="trust-chip"><i class="trust-dot" aria-hidden="true"></i>{chip}</span>
+          ))}
+        </div>
+
+        <p class="connect-footnote">
+          <Icon name="info" size={16} />
+          <span>
+            {t(
+              'مسیرهای مکمل محصول: رجیستری کانکتور MCP، ورود CODAL و عامل داده سمت مشتری.',
+              'Complementary product paths: MCP connector registry, CODAL integration, and a customer-side data agent.'
+            )}
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Enterprise readiness and specs -->
+    <section class="section readiness-section" id="readiness" aria-labelledby="readiness-title">
+      <div class="wrap">
+        <SectionHead
+          label={t('آمادگی سازمانی', 'Enterprise readiness')}
+          title={t('داده درون مرز سازمان شما می‌ماند.', 'Your data stays inside your organization boundary.')}
+          lead={t(
+            'استقرار Cloud Native، دسترسی حاکمیت‌شده و مسیر پرسش قابل حسابرسی.',
+            'Cloud Native deployment, governed access, and an auditable query path.'
+          )}
+        />
+
+        <div class="readiness-grid">
+          <div class="pod-panel">
+            <span class="panel-kicker"><Icon name="cloud" size={16} />{t('زیرساخت مشتری', 'Customer infrastructure')}</span>
+            <div class="pod-stack">
+              {podLayers.map((layer, i) => (
+                <div class="pod-layer">
+                  <span class="pod-num" aria-hidden="true">{panelNums[i]}</span>
+                  <span class="icon-box"><Icon name={layer.icon} size={17} /></span>
+                  <div>
+                    <h3>{layer.title}</h3>
+                    <p>{layer.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="pillars-panel">
+            <span class="panel-kicker"><Icon name="shield-check" size={16} />{t('حاکمیت و کنترل', 'Governance and control')}</span>
+            <div class="pillars-grid">
+              {pillars.map((pillar) => (
+                <article class="pillar-card">
+                  <span class="icon-box"><Icon name={pillar.icon} size={17} /></span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.text}</p>
+                </article>
+              ))}
+            </div>
+            <div class="scope-strip">
+              <Icon name="shield-check" size={16} />
+              <strong>{t('کنترل سازمانی:', 'Enterprise controls:')}</strong>
+              <span>
+                {t(
+                  'دسترسی نقش‌محور · سیاست‌های زمان پرسش · سنجه‌های حاکمیت‌شده · حسابرسی و snapshot بازگشت.',
+                  'Role-based access · Query-time policies · Governed metrics · Audit and rollback snapshots.'
+                )}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs-wrap">
+          <h3 class="specs-heading">{t('مشخصات فنی', 'Technical specifications')}</h3>
+          <div class="specs-grid">
+            {specs.map((spec) => (
+              <article class="spec-card">
+                <span class="icon-box"><Icon name={spec.icon} size={16} /></span>
+                <span class="spec-label">{spec.label}</span>
+                <span class="spec-value">{spec.value}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value and deployment -->
+    <section class="section value-section" id="value" aria-labelledby="value-title">
+      <div class="wrap">
+        <SectionHead
+          label={t('ارزش کسب‌وکار', 'Business value')}
+          title={t('انتظار کمتر. تصمیم بیشتر.', 'Less waiting. More deciding.')}
+          lead={t(
+            'جانا مسیر پرسش تا پاسخ قابل بررسی را کوتاه می‌کند تا وابستگی تیم کسب‌وکار به گزارش‌سازی دستی کم شود.',
+            'Jana shortens the path from question to verifiable answer so business teams depend less on manual reporting.'
+          )}
+        />
+
+        <div class="value-compare" aria-label={t('مقایسه مسیر گزارش دستی و مسیر جانا', 'Manual reporting path versus Jana path')}>
+          <article class="stops-panel">
+            <div class="stops-head">
+              <h3>{t('مسیر گزارش دستی', 'Manual reporting path')}</h3>
+              <span class="stops-count">{t('۷ توقف', '7 stops')}</span>
+            </div>
+            <ol class="stops-line">
+              {oldStops.map((stop, i) => (
+                <li class="stop-item"><small aria-hidden="true">{panelNums[i]}</small>{stop}</li>
+              ))}
+            </ol>
+          </article>
+          <article class="stops-panel is-new">
+            <div class="stops-head">
+              <h3>{t('مسیر جانا', 'Jana path')}</h3>
+              <span class="stops-count">{t('۳ توقف', '3 stops')}</span>
+            </div>
+            <ol class="stops-line">
+              {newStops.map((stop, i) => (
+                <li class="stop-item"><small aria-hidden="true">{panelNums[i]}</small>{stop}</li>
+              ))}
+            </ol>
+          </article>
+        </div>
+
+        <div class="value-outcomes">
+          {outcomes.map((outcome) => (
+            <article class="outcome-card">
+              <span class="icon-box"><Icon name={outcome.icon} size={18} /></span>
+              <h3>{outcome.title}</h3>
+              <p>{outcome.text}</p>
+            </article>
+          ))}
+        </div>
+        <p class="callout-note">
+          <Icon name="info" size={16} />
+          <span>
+            {t(
+              'ارزش گردش‌کار در عمل سنجیده می‌شود: دقت پاسخ، سرعت و پذیرش را در یک پایلوت روی داده خودتان بسنجید.',
+              'Workflow value is measured in practice: evaluate answer accuracy, speed, and adoption in a pilot on your own data.'
+            )}
+          </span>
+        </p>
+
+        <div class="subsection-head">
+          <span class="panel-kicker"><Icon name="rocket" size={16} />{t('مسیر استقرار', 'Deployment path')}</span>
+          <h3>{t('از اتصال داده تا اقدام سازمانی، در چهار گام', 'From data connection to organizational action, in four steps')}</h3>
+          <p>{t('چهار گام روشن از اتصال داده تا استفاده سازمانی.', 'Four clear steps from connecting data to organizational use.')}</p>
+        </div>
+        <div class="steps-grid">
+          {steps.map((step) => (
+            <article class="step-card">
+              <div class="step-top">
+                <span class="icon-box"><Icon name={step.icon} size={18} /></span>
+                <span class="step-num" aria-hidden="true">{step.num}</span>
+              </div>
+              <h4>{step.title}</h4>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section faq-section" id="faq">
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-layout">
         <div class="faq-intro">
           <SectionHead
-            label={pt(lang, "پرسش‌های متداول")}
-            title={pt(lang, "پاسخ به پرسش‌های شما دربارهٔ جانا")}
-            lead={pt(lang, "اگر پاسخ پرسش خود را پیدا نکردید، تیم محصول جانا آمادهٔ گفت‌وگو با شماست.")}
+            label={t('پرسش‌های متداول', 'FAQ')}
+            title={t('پاسخ به پرسش‌های شما دربارهٔ جانا', 'Answers to your questions about Jana')}
+            lead={t(
+              'اگر پاسخ پرسش خود را پیدا نکردید، تیم محصول جانا آمادهٔ گفت‌وگو با شماست.',
+              'If you did not find what you were looking for, the Jana product team is ready to talk.'
+            )}
           />
-          <a class="jana-btn ghost" href={L("/contact")}>
-            {pt(lang, "پرسش دیگری دارم")}
+          <a class="jana-btn ghost" href={L('/contact')}>
+            {t('گفت‌وگو با تیم محصول', 'Talk to the product team')}
             <Icon name="arrow-left" size={18} />
           </a>
         </div>
@@ -437,307 +1158,348 @@ const promises = [
     </section>
 
     <CtaBand
-      label={pt(lang, "گام بعدی")}
-      title={pt(lang, "آماده‌اید داده‌های سازمان با جانا حرف بزنند؟")}
-      lead={pt(lang, "برای مشاهدهٔ دموی اختصاصی، بررسی منابع داده سازمان و طراحی مسیر استقرار با تیم جانا گفت‌وگو کنید.")}
-      primary={[pt(lang, "درخواست دموی اختصاصی"), '/contact']}
-      secondary={[pt(lang, "مشاهدهٔ سایر محصولات"), '/products']}
-      note={pt(lang, "پاسخ‌ها مبتنی بر داده‌های سازمان شما و قابل بررسی هستند.")}
+      label={t('قدم بعدی', 'Next step')}
+      title={t('هوش، در مسیر اقدام.', 'Intelligence, on the path to action.')}
+      lead={t(
+        'جانا را روی داده‌های خودتان ببینید. یک دموی متمرکز، حول پرسش‌هایی که رهبری سازمان همین امروز می‌پرسد.',
+        'See Jana on your own data. A focused demo built around the questions your leadership is asking today.'
+      )}
+      primary={[t('درخواست دموی زنده', 'Request a live demo'), '/contact']}
+      secondary={[t('مشاهدهٔ سایر محصولات', 'Explore other products'), '/products']}
+      note={t('دموی زنده · داده شما · پرسش‌های شما', 'Live demo · your data · your questions')}
+      lang={lang}
     />
   </main>
 
-  <!-- Lightbox -->
-  <dialog id="shot-dialog" class="shot-dialog" aria-labelledby="shot-dialog-caption">
-    <div class="dialog-shell">
-      <div class="dialog-bar">
-        <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span id="shot-dialog-caption" class="dialog-caption"></span>
-        <button type="button" class="dialog-close" data-close-shot aria-label={pt(lang, "بستن تصویر")}>
-          <Icon name="x" size={20} />
-        </button>
-      </div>
-      <div class="dialog-body">
-        <button type="button" class="dialog-nav prev" data-lightbox-prev aria-label={pt(lang, "تصویر قبلی")}>
-          <Icon name="arrow-right" size={20} />
-        </button>
-        <img id="shot-dialog-img" alt="" />
-        <button type="button" class="dialog-nav next" data-lightbox-next aria-label={pt(lang, "تصویر بعدی")}>
-          <Icon name="arrow-left" size={20} />
-        </button>
-      </div>
-    </div>
-  </dialog>
+  <ImageLightbox id="shot-dialog" lang={lang} items={galleryShots} />
 </BaseLayout>
+
+<script>
+  const root = document.querySelector('.jana-page');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tour-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-tour-panel]'));
+
+    if (tabs.length && tabs.length === panels.length) {
+      const select = (index: number, focus = false) => {
+        tabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+          if (selected && focus) tab.focus();
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => select(tabs.indexOf(tab)));
+
+        tab.addEventListener('keydown', (event) => {
+          const current = tabs.indexOf(tab);
+          if (current < 0) return;
+
+          let next: number | null = null;
+          if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') {
+            next = (current + 1) % tabs.length;
+          } else if (event.key === 'ArrowUp' || event.key === 'ArrowRight') {
+            next = (current - 1 + tabs.length) % tabs.length;
+          } else if (event.key === 'Home') {
+            next = 0;
+          } else if (event.key === 'End') {
+            next = tabs.length - 1;
+          }
+
+          if (next !== null) {
+            event.preventDefault();
+            select(next, true);
+          }
+        });
+      });
+    }
+  }
+</script>
 
 <style>
   .jana-page {
-    overflow: clip;
     background: var(--color-bg);
     color: var(--color-ink);
+    overflow-x: clip;
   }
 
-  /* ——— Hero ——— */
-  .jana-hero {
+  .jana-page :global(.section-head) {
     position: relative;
-    padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(2.5rem, 5vw, 4.25rem);
-    background:
-      radial-gradient(90rem 42rem at 88% -5%, rgba(30, 112, 255, 0.11), transparent 60%),
-      linear-gradient(180deg, #fbfdff 0%, var(--color-bg) 100%);
   }
 
-  .hero-mesh {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(30, 112, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(30, 112, 255, 0.035) 1px, transparent 1px);
-    background-size: 52px 52px;
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 78%);
-  }
-
-  .jana-breadcrumb {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    color: var(--color-ink-faint);
-    font-size: 0.82rem;
-    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  }
-
-  .jana-breadcrumb a {
-    color: var(--color-ink-soft);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .jana-breadcrumb a:hover {
-    color: var(--color-primary);
-  }
-
-  .hero-grid {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4.5rem);
-  }
-
-  .hero-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.45rem 0.9rem;
-    border-radius: 999px;
-    border: 1px solid rgba(30, 112, 255, 0.18);
-    background: rgba(255, 255, 255, 0.78);
+  .kicker {
+    display: inline-block;
     color: var(--color-primary-deep);
-    font-size: 0.82rem;
-    font-weight: 700;
-    box-shadow: 0 8px 22px rgba(12, 37, 82, 0.05);
-    backdrop-filter: blur(8px);
+    font-size: 0.74rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
   }
 
-  .badge-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
-    box-shadow: 0 0 0 4px rgba(30, 112, 255, 0.12);
+  .kicker.dark {
+    margin-bottom: 0;
   }
 
-  .hero-copy h1 {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.15rem 0.8rem;
-    margin: 1rem 0 0;
-    font-size: clamp(3.1rem, 6.8vw, 5.25rem);
-    line-height: 0.98;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--color-ink);
-  }
-
-  .hero-latin {
-    font-family: var(--font-latin, var(--font-sans));
-    font-size: 0.48em;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    color: transparent;
-    background: linear-gradient(135deg, var(--color-primary) 10%, var(--color-cyan) 70%, var(--color-violet));
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-
-  .hero-sub {
-    margin: 0.9rem 0 0;
-    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
-    font-weight: 800;
-    color: var(--color-primary-deep);
-    letter-spacing: -0.01em;
-  }
-
-  .hero-summary {
-    margin: 1.1rem 0 0;
-    max-width: 37rem;
-    color: var(--color-ink-soft);
-    font-size: clamp(0.98rem, 1.5vw, 1.08rem);
-    line-height: 1.95;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-  }
-
+  /* Shared buttons and icon boxes */
   .jana-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0.75rem 1.35rem;
-    border-radius: 999px;
+    min-height: 2.9rem;
+    padding: 0.7rem 1.15rem;
     border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
     font-size: 0.94rem;
-    font-weight: 800;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.4;
     text-decoration: none;
     cursor: pointer;
-    transition:
-      transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
-      box-shadow 0.35s cubic-bezier(0.23, 1, 0.32, 1),
-      background-color 0.25s ease,
-      border-color 0.25s ease;
+    transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), background 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
   }
 
-  .jana-btn:hover {
-    transform: translateY(-2px);
-  }
-
-  .jana-btn:active {
-    transform: translateY(0);
+  .jana-btn :global(svg) {
+    flex: 0 0 auto;
+    width: 1.05rem;
+    height: 1.05rem;
   }
 
   .jana-btn.primary {
+    background: var(--color-primary);
     color: #fff;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
-    box-shadow: 0 16px 34px rgba(30, 112, 255, 0.28);
+    box-shadow: 0 0.8rem 1.7rem color-mix(in srgb, var(--color-primary) 28%, transparent);
   }
 
   .jana-btn.primary:hover {
-    box-shadow: 0 20px 42px rgba(30, 112, 255, 0.36);
+    background: var(--color-primary-deep);
+    transform: translateY(-2px);
   }
 
   .jana-btn.ghost {
+    background: var(--color-surface);
     color: var(--color-ink);
-    background: rgba(255, 255, 255, 0.86);
     border-color: var(--color-line-strong);
-    box-shadow: 0 8px 22px rgba(12, 37, 82, 0.05);
   }
 
   .jana-btn.ghost:hover {
-    border-color: rgba(30, 112, 255, 0.45);
-    background: #fff;
+    border-color: var(--color-primary);
+    color: var(--color-primary-deep);
+    transform: translateY(-2px);
+  }
+
+  .icon-box {
+    --icon-tint: var(--color-primary);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.55rem;
+    height: 2.55rem;
+    border: 1px solid color-mix(in srgb, var(--icon-tint) 24%, transparent);
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--icon-tint) 12%, #fff);
+    color: color-mix(in srgb, var(--icon-tint) 68%, var(--color-ink));
+  }
+
+  .icon-box.cyan {
+    --icon-tint: var(--color-cyan);
+  }
+
+  .icon-box.violet {
+    --icon-tint: var(--color-violet);
+  }
+
+  .icon-box.success {
+    --icon-tint: var(--color-success);
+  }
+
+  .icon-box :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.15rem;
+    color: var(--color-ink-faint);
+    font-size: 0.74rem;
+    line-height: 1.6;
+  }
+
+  .crumbs a {
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .crumbs a:hover {
+    color: var(--color-primary-deep);
+  }
+
+  .crumbs span[aria-current='page'] {
+    color: var(--color-ink);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Hero */
+  .jana-hero {
+    position: relative;
+    padding-block: clamp(2.75rem, 5.5vw, 4.5rem) clamp(2.5rem, 4.5vw, 3.8rem);
+    background:
+      radial-gradient(58rem 30rem at 88% -8%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 65%),
+      radial-gradient(46rem 28rem at 0% 14%, color-mix(in srgb, var(--color-cyan) 8%, transparent), transparent 68%),
+      linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: clamp(1.6rem, 4vw, 3.4rem);
+    align-items: center;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.38rem 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-primary) 7%, #fff);
+    color: var(--color-primary-deep);
+    font-size: 0.76rem;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .badge-dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 0.22rem color-mix(in srgb, var(--color-primary) 16%, transparent);
+    flex: 0 0 auto;
+  }
+
+  .hero-copy h1 {
+    margin: 1rem 0 0.9rem;
+    font-size: clamp(2.15rem, 4.9vw, 3.85rem);
+    font-weight: var(--font-weight-black);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  .hero-copy h1 span {
+    display: block;
+    background: linear-gradient(100deg, var(--color-primary) 10%, var(--color-primary-deep) 55%, var(--color-violet) 110%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-lead {
+    margin: 0;
+    max-width: 35rem;
+    color: var(--color-ink-soft);
+    font-size: clamp(1.03rem, 1.6vw, 1.22rem);
+    line-height: 1.85;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .hero-summary {
+    margin: 0.75rem 0 0;
+    max-width: 35rem;
+    color: var(--color-ink-faint);
+    font-size: 0.88rem;
+    line-height: 1.85;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.35rem;
   }
 
   .hero-tags {
+    list-style: none;
+    margin: 1.15rem 0 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1.4rem 0 0;
-    padding: 0;
-    list-style: none;
+    gap: 0.45rem;
   }
 
   .hero-tags li {
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    background: rgba(30, 112, 255, 0.07);
-    color: var(--color-primary-deep);
-    font-size: 0.76rem;
-    font-weight: 700;
+    padding: 0.26rem 0.62rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+    color: var(--color-ink-soft);
+    font-size: 0.72rem;
+    line-height: 1.5;
   }
 
   .hero-visual {
     position: relative;
-    padding: 1.25rem 0.75rem;
+    min-width: 0;
   }
 
-  .visual-aura {
+  .hero-aura {
     position: absolute;
-    inset: 6% 3% 4% 5%;
-    border-radius: 50%;
-    background: conic-gradient(from 130deg, rgba(30, 112, 255, 0.28), rgba(11, 185, 230, 0.18), rgba(109, 93, 252, 0.22), rgba(30, 112, 255, 0.28));
-    filter: blur(58px);
-    opacity: 0.75;
+    inset: 12% -6% -10% 4%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 74%);
+    filter: blur(38px);
     pointer-events: none;
   }
 
-  .hero-frame,
-  .tour-figure {
+  .hero-frame {
     position: relative;
-    margin: 0;
-    border-radius: 1.4rem;
-    background: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow:
-      0 30px 70px rgba(7, 22, 47, 0.16),
-      0 6px 18px rgba(7, 22, 47, 0.06);
+    border: 1px solid color-mix(in srgb, var(--color-line) 75%, #fff);
+    border-radius: var(--radius-xl2);
+    background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+    box-shadow: var(--shadow-glow), var(--shadow-card);
     overflow: hidden;
+    backdrop-filter: blur(12px);
   }
 
   .frame-bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    min-height: 2.65rem;
-    padding: 0.55rem 0.9rem;
-    background: #f8faff;
-    border-bottom: 1px solid var(--color-line);
-    color: var(--color-ink-soft);
-    font-size: 0.76rem;
-  }
-
-  .frame-bar.dark {
-    background: rgba(7, 22, 47, 0.72);
-    border-bottom-color: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.68);
+    gap: 0.65rem;
+    padding: 0.68rem 0.95rem;
+    background: var(--color-navy);
+    color: #fff;
+    font-size: 0.74rem;
   }
 
   .frame-dots {
-    display: inline-flex;
-    gap: 0.32rem;
+    display: flex;
+    gap: 0.3rem;
     flex: 0 0 auto;
   }
 
-  .frame-dots span {
-    width: 0.48rem;
-    height: 0.48rem;
-    border-radius: 999px;
-    background: #d5deec;
+  .frame-dots i {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.26);
   }
 
-  .frame-dots span:first-child {
-    background: var(--color-warning);
-  }
-
-  .frame-dots span:nth-child(2) {
-    background: #f7c948;
-  }
-
-  .frame-dots span:last-child {
-    background: var(--color-success);
+  .frame-dots i:first-child {
+    background: var(--color-cyan);
   }
 
   .frame-title {
@@ -745,26 +1507,26 @@ const promises = [
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-weight: 600;
-    letter-spacing: 0.01em;
+    font-weight: var(--font-weight-semibold);
+    opacity: 0.92;
   }
 
   .frame-live {
+    margin-inline-start: auto;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    flex: 0 0 auto;
-    color: var(--color-success);
-    font-weight: 700;
-    font-size: 0.7rem;
+    gap: 0.38rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.68rem;
+    white-space: nowrap;
   }
 
   .frame-live i {
     width: 0.4rem;
     height: 0.4rem;
-    border-radius: 999px;
-    background: currentColor;
-    box-shadow: 0 0 0 3px rgba(18, 185, 129, 0.15);
+    border-radius: 50%;
+    background: var(--color-success);
+    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--color-success) 22%, transparent);
   }
 
   .shot-trigger {
@@ -773,583 +1535,405 @@ const promises = [
     width: 100%;
     padding: 0;
     border: 0;
-    background: #07162f;
+    background: var(--color-navy);
     cursor: zoom-in;
     overflow: hidden;
-    text-align: inherit;
   }
 
   .shot-trigger img {
     display: block;
     width: 100%;
     height: auto;
-    transition: transform 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.5s var(--ease-out);
   }
 
   .shot-trigger:hover img {
-    transform: scale(1.025);
+    transform: scale(1.015);
   }
 
-  .hero-shot-trigger img {
-    aspect-ratio: 16 / 10.5;
-    object-fit: cover;
-    object-position: top center;
+  .shot-trigger:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
   }
 
-  .zoom-hint {
+  .zoom-hint,
+  .tour-zoom {
     position: absolute;
-    inset-inline-end: 0.85rem;
-    bottom: 0.85rem;
+    inset-block-end: 0.8rem;
+    inset-inline-end: 0.8rem;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.42rem 0.7rem;
-    border-radius: 999px;
-    background: rgba(7, 22, 47, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(8px);
+    padding: 0.4rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-navy) 82%, transparent);
     color: #fff;
     font-size: 0.72rem;
-    font-weight: 700;
-    opacity: 0.88;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    backdrop-filter: blur(8px);
+    transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out);
   }
 
-  .shot-trigger:hover .zoom-hint {
+  .zoom-hint {
+    opacity: 0;
+    transform: translateY(0.3rem);
+  }
+
+  .shot-trigger:hover .zoom-hint,
+  .shot-trigger:focus-visible .zoom-hint {
     opacity: 1;
-    transform: translateY(-2px);
+    transform: none;
+  }
+
+  .hero-note {
+    margin: 0.7rem 0 0;
+    color: var(--color-ink-faint);
+    font-size: 0.72rem;
+    text-align: center;
   }
 
   .float-card {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.65rem;
-    padding: 0.7rem 0.85rem;
+    max-width: 17.5rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--color-line);
     border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 18px 38px rgba(7, 22, 47, 0.16);
-    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(10px);
+    font-size: 0.78rem;
+    line-height: 1.55;
   }
 
   .float-query {
-    inset-inline-start: -0.6rem;
-    top: 7%;
-    max-width: 14.5rem;
+    inset-block-start: 15%;
+    inset-inline-start: -1.5rem;
   }
 
   .float-answer {
-    inset-inline-end: -0.35rem;
-    bottom: 3%;
+    inset-block-end: 12%;
+    inset-inline-end: -1.2rem;
+    max-width: 15.5rem;
   }
 
   .float-icon {
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 1.95rem;
+    height: 1.95rem;
     flex: 0 0 auto;
-    border-radius: 0.75rem;
-    color: var(--color-primary);
-    background: rgba(30, 112, 255, 0.1);
+    border-radius: 0.65rem;
+    background: color-mix(in srgb, var(--color-primary) 12%, #fff);
+    color: var(--color-primary-deep);
   }
 
   .float-icon.ok {
-    color: var(--color-success);
-    background: rgba(18, 185, 129, 0.12);
+    background: color-mix(in srgb, var(--color-success) 12%, #fff);
+    color: color-mix(in srgb, var(--color-success) 72%, var(--color-ink));
   }
 
-  .float-card div {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    min-width: 0;
+  .float-icon :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
   }
 
-  .float-card span {
-    font-size: 0.68rem;
-    font-weight: 700;
+  .float-label {
+    display: block;
+    margin-bottom: 0.12rem;
     color: var(--color-ink-faint);
+    font-size: 0.67rem;
+    font-weight: var(--font-weight-semibold);
   }
 
-  .float-card strong {
-    font-size: 0.76rem;
-    line-height: 1.55;
+  .float-card p {
+    margin: 0;
     color: var(--color-ink);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .float-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+  }
+
+  .float-chips span {
+    padding: 0.12rem 0.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-ink-soft);
+    font-family: var(--font-latin);
+    font-size: 0.62rem;
   }
 
   .hero-stats {
     position: relative;
+    z-index: 2;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
-    padding: 1.35rem 0.5rem;
-    border-radius: 1.5rem;
-    background: rgba(255, 255, 255, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 16px 40px rgba(12, 37, 82, 0.07);
-    backdrop-filter: blur(14px);
-  }
-
-  .hero-stats > div {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem;
-    padding: 0.35rem 0.9rem;
-    text-align: center;
-    border-inline-start: 1px solid var(--color-line);
-  }
-
-  .hero-stats > div:first-child {
-    border-inline-start: 0;
-  }
-
-  .hero-stats dt {
-    color: var(--color-ink-soft);
-    font-size: 0.78rem;
-    line-height: 1.65;
-  }
-
-  .hero-stats dd {
-    margin: 0;
-    color: var(--color-primary-deep);
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    font-weight: 900;
-    line-height: 1.1;
-  }
-
-  .hero-stats dd.stat-word {
-    font-family: var(--font-latin, var(--font-sans));
-    font-size: clamp(1.15rem, 2vw, 1.45rem);
-    letter-spacing: -0.02em;
-  }
-
-  /* ——— Promise band ——— */
-  .promise-band {
-    position: relative;
-    padding: clamp(2rem, 4vw, 3rem) 0;
-    color: #fff;
-    background:
-      radial-gradient(48rem 24rem at 85% 20%, rgba(30, 112, 255, 0.34), transparent 62%),
-      linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-2) 60%, var(--color-navy-3) 100%);
+    gap: 1px;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl2);
+    background: var(--color-line);
+    box-shadow: var(--shadow-soft);
     overflow: hidden;
   }
 
-  .promise-band::before {
+  .hero-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 1.05rem 1.25rem;
+    background: var(--color-surface);
+  }
+
+  .hero-stat dd {
+    margin: 0;
+    color: var(--color-primary-deep);
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: var(--font-weight-black);
+    line-height: 1.1;
+  }
+
+  .hero-stat dt {
+    margin-top: 0.35rem;
+    color: var(--color-ink-soft);
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  /* Section backgrounds */
+  .why-section {
+    background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%);
+  }
+
+  .caps-section {
+    background: var(--color-surface);
+  }
+
+  .arch-section {
+    background: linear-gradient(180deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 60%, var(--color-surface)) 100%);
+  }
+
+  .apps-section {
+    background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%);
+  }
+
+  .connect-section {
+    background: var(--color-surface);
+  }
+
+  .readiness-section {
+    background: linear-gradient(180deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 65%, var(--color-surface)) 100%);
+  }
+
+  .value-section {
+    background: var(--color-surface);
+  }
+
+  /* Why section */
+  .friction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+    gap: 1rem;
+    margin-top: 2.2rem;
+  }
+
+  .friction-card,
+  .principle-card,
+  .cap-card,
+  .outcome-card,
+  .step-card,
+  .spec-card,
+  .app-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .friction-card {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .friction-card h3 {
+    margin: 0.15rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .friction-card p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.75;
+  }
+
+  .path-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 1.15rem;
+  }
+
+  .path-panel {
+    padding: 1.35rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl2);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .path-panel.is-new {
+    border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-navy-3));
+    background: linear-gradient(155deg, var(--color-navy) 0%, var(--color-navy-2) 68%, var(--color-navy-3) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-card);
+  }
+
+  .path-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .path-head h3 {
+    margin: 0;
+    font-size: 1.04rem;
+  }
+
+  .path-badge {
+    flex: 0 0 auto;
+    padding: 0.25rem 0.62rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-ink-soft);
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .path-panel.is-new .path-badge {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .path-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .path-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.42rem 0.65rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-ink-soft);
+    font-size: 0.81rem;
+    line-height: 1.4;
+  }
+
+  .path-num {
+    font-family: var(--font-latin);
+    font-size: 0.62rem;
+    opacity: 0.6;
+  }
+
+  .path-panel.is-new .path-step {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.09);
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .path-panel.is-new .path-step.is-final {
+    border-color: transparent;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.15rem;
+  }
+
+  .principle-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1.1rem;
+  }
+
+  .principle-card h3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .principle-card p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.75;
+  }
+
+  /* Tour section */
+  .tour-section {
+    position: relative;
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+    color: #fff;
+    background:
+      radial-gradient(60rem 30rem at 8% 0%, color-mix(in srgb, var(--color-primary) 26%, transparent), transparent 62%),
+      radial-gradient(46rem 28rem at 95% 100%, color-mix(in srgb, var(--color-cyan) 13%, transparent), transparent 65%),
+      linear-gradient(150deg, var(--color-navy) 0%, var(--color-navy-2) 62%, var(--color-navy-3) 100%);
+    overflow: hidden;
+  }
+
+  .tour-section::before {
     content: '';
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.8), transparent 70%);
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    mask-image: radial-gradient(ellipse at 50% 20%, var(--color-navy) 0%, transparent 72%);
     pointer-events: none;
   }
 
-  .promise-grid {
+  .tour-section :global(.wrap) {
     position: relative;
+    z-index: 1;
+  }
+
+  .tour-layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(1.75rem, 4vw, 3.5rem);
-    align-items: center;
-  }
-
-  .promise-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: #8fc0ff;
-    font-size: 0.8rem;
-    font-weight: 700;
-    margin-bottom: 0.65rem;
-  }
-
-  .promise-lead h2 {
-    margin: 0;
-    font-size: clamp(1.45rem, 2.8vw, 2.15rem);
-    line-height: 1.55;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-  }
-
-  .promise-list {
-    display: grid;
-    gap: 0.9rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .promise-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.85rem;
-    padding: 0.95rem 1rem;
-    border-radius: 1.05rem;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(8px);
-  }
-
-  .promise-icon {
-    display: grid;
-    place-items: center;
-    width: 2.35rem;
-    height: 2.35rem;
-    flex: 0 0 auto;
-    border-radius: 0.8rem;
-    color: #9bd8ff;
-    background: rgba(11, 185, 230, 0.12);
-  }
-
-  .promise-list div {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .promise-list strong {
-    font-size: 0.92rem;
-    font-weight: 800;
-  }
-
-  .promise-list span {
-    color: rgba(255, 255, 255, 0.68);
-    font-size: 0.8rem;
-    line-height: 1.75;
-  }
-
-  /* ——— Shared section polish ——— */
-  .jana-journey,
-  .cap-section,
-  .specs-section,
-  .steps-section,
-  .faq-section {
-    position: relative;
-  }
-
-  .jana-journey {
-    padding-bottom: clamp(2rem, 4vw, 3rem);
-  }
-
-  .cap-section {
-    background:
-      radial-gradient(60rem 30rem at 8% 10%, rgba(30, 112, 255, 0.06), transparent 60%),
-      var(--color-bg);
-  }
-
-  /* ——— Journey ——— */
-  .journey-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-top: clamp(1.75rem, 3vw, 2.5rem);
-  }
-
-  .journey-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem;
-    border-radius: 1.5rem;
-    background: #fff;
-    border: 1px solid var(--color-line);
-    box-shadow: 0 10px 30px rgba(12, 37, 82, 0.04);
-    overflow: hidden;
-    transition:
-      transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
-      box-shadow 0.45s cubic-bezier(0.23, 1, 0.32, 1),
-      border-color 0.3s ease;
-  }
-
-  .journey-card::before {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-cyan));
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .journey-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(30, 112, 255, 0.22);
-    box-shadow: 0 22px 46px rgba(12, 37, 82, 0.1);
-  }
-
-  .journey-card:hover::before {
-    opacity: 1;
-  }
-
-  .journey-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.2rem;
-  }
-
-  .journey-num {
-    font-family: var(--font-latin, var(--font-sans));
-    color: var(--color-ink-faint);
-    font-size: 0.9rem;
-    font-weight: 800;
-  }
-
-  .journey-icon {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 1rem;
-    color: var(--color-primary-deep);
-    background: linear-gradient(135deg, rgba(30, 112, 255, 0.12), rgba(11, 185, 230, 0.12));
-    border: 1px solid rgba(30, 112, 255, 0.1);
-  }
-
-  .journey-tag {
-    align-self: flex-start;
-    padding: 0.28rem 0.65rem;
-    border-radius: 999px;
-    background: rgba(30, 112, 255, 0.07);
-    color: var(--color-primary-deep);
-    font-size: 0.7rem;
-    font-weight: 700;
-    margin-bottom: 0.7rem;
-  }
-
-  .journey-card h3 {
-    margin: 0;
-    font-size: 1.16rem;
-    font-weight: 850;
-    color: var(--color-ink);
-  }
-
-  .journey-card p {
-    margin: 0.65rem 0 0;
-    color: var(--color-ink-soft);
-    font-size: 0.88rem;
-    line-height: 1.95;
-  }
-
-  .journey-line {
-    margin-top: 1.25rem;
-    height: 1px;
-    background: linear-gradient(90deg, var(--color-line), transparent);
-  }
-
-  /* ——— Capabilities bento ——— */
-  .cap-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.15rem;
-    margin-top: clamp(1.75rem, 3vw, 2.5rem);
-  }
-
-  .cap-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 1.45rem;
-    border-radius: 1.45rem;
-    background: #fff;
-    border: 1px solid var(--color-line);
-    box-shadow: 0 10px 30px rgba(12, 37, 82, 0.035);
-    overflow: hidden;
-    transition:
-      transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
-      box-shadow 0.45s cubic-bezier(0.23, 1, 0.32, 1),
-      border-color 0.3s ease;
-  }
-
-  .cap-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(30, 112, 255, 0.22);
-    box-shadow: 0 20px 44px rgba(12, 37, 82, 0.09);
-  }
-
-  .cap-featured {
-    grid-column: span 2;
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.08);
-    background:
-      radial-gradient(36rem 20rem at 86% 0%, rgba(30, 112, 255, 0.42), transparent 60%),
-      linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-2) 100%);
-    box-shadow: 0 22px 50px rgba(7, 22, 47, 0.18);
-  }
-
-  .cap-featured:hover {
-    border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: 0 28px 58px rgba(7, 22, 47, 0.24);
-  }
-
-  .cap-wide {
-    grid-column: span 2;
-  }
-
-  .cap-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-  }
-
-  .cap-icon {
-    display: grid;
-    place-items: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 0.95rem;
-    color: var(--color-primary-deep);
-    background: rgba(30, 112, 255, 0.09);
-    border: 1px solid rgba(30, 112, 255, 0.1);
-  }
-
-  .cap-featured .cap-icon {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.15);
-  }
-
-  .cap-index {
-    font-family: var(--font-latin, var(--font-sans));
-    font-size: 0.8rem;
-    font-weight: 800;
-    color: var(--color-ink-faint);
-  }
-
-  .cap-featured .cap-index {
-    color: rgba(255, 255, 255, 0.45);
-  }
-
-  .cap-card h3 {
-    margin: 0;
-    font-size: 1.02rem;
-    line-height: 1.7;
-    font-weight: 850;
-    color: var(--color-ink);
-  }
-
-  .cap-featured h3 {
-    color: #fff;
-    font-size: clamp(1.15rem, 2vw, 1.35rem);
-  }
-
-  .cap-card p {
-    margin: 0.6rem 0 0;
-    color: var(--color-ink-soft);
-    font-size: 0.84rem;
-    line-height: 1.95;
-  }
-
-  .cap-featured p {
-    max-width: 42rem;
-    color: rgba(255, 255, 255, 0.74);
-    font-size: 0.88rem;
-  }
-
-  .prompt-demo {
-    margin-top: 1.2rem;
-    padding: 0.9rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(8px);
-  }
-
-  .demo-label {
-    display: block;
-    color: #97caff;
-    font-size: 0.68rem;
-    font-weight: 700;
-    margin-bottom: 0.45rem;
-  }
-
-  .demo-question {
-    padding: 0.68rem 0.8rem;
-    border-radius: 0.75rem 0.75rem 0.2rem 0.75rem;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    font-size: 0.8rem;
-    line-height: 1.7;
-  }
-
-  .demo-result {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.7rem;
-  }
-
-  .demo-result span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.28rem;
-    padding: 0.28rem 0.55rem;
-    border-radius: 999px;
-    background: rgba(18, 185, 129, 0.13);
-    color: #84f0c8;
-    font-size: 0.67rem;
-    font-weight: 700;
-  }
-
-  .source-orbit {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 1.1rem;
-  }
-
-  .source-orbit span {
-    padding: 0.32rem 0.68rem;
-    border-radius: 999px;
-    background: rgba(30, 112, 255, 0.07);
-    border: 1px solid rgba(30, 112, 255, 0.11);
-    color: var(--color-primary-deep);
-    font-size: 0.7rem;
-    font-weight: 700;
-  }
-
-  /* ——— Tour ——— */
-  .tour-section {
-    position: relative;
-    padding: clamp(3.25rem, 6vw, 5rem) 0;
-    color: #fff;
-    background:
-      radial-gradient(60rem 30rem at 8% 0%, rgba(30, 112, 255, 0.25), transparent 60%),
-      radial-gradient(45rem 28rem at 95% 100%, rgba(11, 185, 230, 0.13), transparent 62%),
-      linear-gradient(150deg, #061127 0%, var(--color-navy) 42%, #0a2148 100%);
-    overflow: hidden;
-  }
-
-  .tour-glow {
-    position: absolute;
-    inset: auto 12% -12rem auto;
-    width: 26rem;
-    height: 26rem;
-    border-radius: 50%;
-    background: rgba(70, 108, 255, 0.22);
-    filter: blur(80px);
-    pointer-events: none;
-  }
-
-  .tour-section :global(.section-head) {
-    position: relative;
-  }
-
-  .tour-shell {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(17rem, 0.75fr) minmax(0, 1.25fr);
+    grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.28fr);
     gap: 1.4rem;
-    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    margin-top: clamp(1.9rem, 3vw, 2.5rem);
     align-items: start;
   }
 
@@ -1361,91 +1945,56 @@ const promises = [
 
   .tour-tab {
     display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
+    align-items: center;
+    gap: 0.7rem;
     width: 100%;
-    padding: 0.95rem 0.9rem;
+    padding: 0.88rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 1.05rem;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    background: rgba(255, 255, 255, 0.04);
-    color: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.78);
+    font: inherit;
+    font-size: 0.89rem;
     text-align: start;
     cursor: pointer;
-    transition:
-      background-color 0.3s ease,
-      border-color 0.3s ease,
-      transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: background 0.22s var(--ease-out), border-color 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
   }
 
   .tour-tab:hover {
-    background: rgba(255, 255, 255, 0.075);
-    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.2);
   }
 
-  .tour-tab.active {
-    background: linear-gradient(135deg, rgba(30, 112, 255, 0.3), rgba(30, 112, 255, 0.12));
-    border-color: rgba(116, 173, 255, 0.55);
+  .tour-tab[aria-selected='true'] {
+    border-color: color-mix(in srgb, var(--color-cyan) 38%, transparent);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
     color: #fff;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 1rem 2rem color-mix(in srgb, var(--color-navy) 42%, transparent);
   }
 
   .tour-num {
-    display: grid;
-    place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    flex: 0 0 auto;
-    border-radius: 0.75rem;
-    background: rgba(255, 255, 255, 0.08);
-    color: #a9cdff;
-    font-family: var(--font-latin, var(--font-sans));
-    font-size: 0.78rem;
-    font-weight: 800;
+    min-width: 1.4rem;
+    font-family: var(--font-latin);
+    font-size: 0.68rem;
+    opacity: 0.6;
   }
 
-  .tour-tab.active .tour-num {
-    background: var(--color-primary);
-    color: #fff;
-  }
-
-  .tour-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+  .tour-label {
     flex: 1;
-    min-width: 0;
-  }
-
-  .tour-copy strong {
-    font-size: 0.9rem;
-    font-weight: 800;
-  }
-
-  .tour-copy small {
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 0.72rem;
-    line-height: 1.7;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .tour-tab.active .tour-copy small {
-    color: rgba(255, 255, 255, 0.72);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
   }
 
   .tour-arrow {
+    display: inline-flex;
     flex: 0 0 auto;
-    margin-top: 0.35rem;
-    color: rgba(255, 255, 255, 0.35);
-    transition: transform 0.3s ease, color 0.3s ease;
+    opacity: 0.45;
+    transition: transform 0.22s var(--ease-out), opacity 0.22s var(--ease-out);
   }
 
-  .tour-tab:hover .tour-arrow,
-  .tour-tab.active .tour-arrow {
-    color: #fff;
-    transform: translateX(-3px);
+  .tour-tab[aria-selected='true'] .tour-arrow {
+    opacity: 1;
+    transform: translate(0.15rem, -0.15rem);
   }
 
   .tour-stage {
@@ -1456,442 +2005,1364 @@ const promises = [
     display: none;
   }
 
-  .tour-panel {
-    animation: tourIn 0.42s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  @keyframes tourIn {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   .tour-figure {
-    background: #0a1630;
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-xl2);
+    background: var(--color-navy-2);
+    box-shadow: 0 2rem 4rem color-mix(in srgb, var(--color-navy) 55%, transparent);
+    overflow: hidden;
   }
 
-  .tour-shot-trigger img {
+  .tour-shot {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--color-surface);
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+
+  .tour-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top center;
+    transition: transform 0.5s var(--ease-out);
   }
 
-  .tour-figure figcaption {
+  .tour-shot:hover img {
+    transform: scale(1.012);
+  }
+
+  .tour-shot:focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+
+  .tour-zoom {
+    inset-block-end: 0.85rem;
+    inset-inline-end: 0.85rem;
+  }
+
+  .tour-shot:hover .tour-zoom {
+    transform: translateY(-2px);
+  }
+
+  .tour-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.78rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.75rem;
+    line-height: 1.65;
+  }
+
+  .tour-caption span:first-child {
+    color: #fff;
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+  }
+
+  .insight-block {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.6rem, 4vw, 3.2rem);
+    margin-top: clamp(2.6rem, 5vw, 4rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    align-items: center;
+  }
+
+  .insight-intro .kicker {
+    color: color-mix(in srgb, var(--color-cyan) 74%, #fff);
+  }
+
+  .insight-intro h3 {
+    margin: 0.15rem 0 0.75rem;
+    color: #fff;
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    line-height: 1.3;
+  }
+
+  .insight-intro > p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+
+  .insight-points {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 1.35rem;
+  }
+
+  .insight-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.72rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .insight-point .icon-box {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-color: color-mix(in srgb, var(--color-cyan) 25%, transparent);
+    border-radius: 0.7rem;
+    background: color-mix(in srgb, var(--color-cyan) 12%, transparent);
+    color: var(--color-cyan);
+  }
+
+  .insight-point .icon-box :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .insight-point strong {
+    display: block;
+    margin-bottom: 0.12rem;
+    color: #fff;
+    font-size: 0.85rem;
+  }
+
+  .insight-point p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+
+  .insight-chart-card {
+    padding: 1.25rem 1.25rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-xl2);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .chart-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .chart-head strong {
+    display: block;
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .chart-head span:not(.chart-tag) {
+    display: block;
+    margin-top: 0.2rem;
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.7rem;
+    line-height: 1.6;
+  }
+
+  .chart-tag {
+    flex: 0 0 auto;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-pill);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    direction: ltr;
+    padding-top: 0.25rem;
+  }
+
+  .chart-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .chart-val {
+    color: rgba(255, 255, 255, 0.72);
+    font-family: var(--font-latin);
+    font-size: 0.6rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .chart-track {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 2.15rem;
+    height: 9.5rem;
+    border-radius: 0.55rem 0.55rem 0.25rem 0.25rem;
+    background: rgba(255, 255, 255, 0.055);
+    overflow: hidden;
+  }
+
+  .chart-fill {
+    width: 100%;
+    height: var(--bar-h);
+    border-radius: 0.45rem 0.45rem 0.18rem 0.18rem;
+    background: linear-gradient(180deg, var(--color-cyan), var(--color-primary));
+    box-shadow: 0 0 1.4rem color-mix(in srgb, var(--color-cyan) 28%, transparent);
+  }
+
+  .chart-month {
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.63rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .chart-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-top: 0.85rem;
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.67rem;
+  }
+
+  /* Capabilities */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+    gap: 1rem;
+    margin-top: 2.2rem;
+  }
+
+  .cap-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.25rem;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+  }
+
+  .cap-card:hover,
+  .app-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--color-primary) 32%, var(--color-line));
+    box-shadow: var(--shadow-card);
+  }
+
+  .cap-top,
+  .app-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .cap-index,
+  .app-number,
+  .step-num {
+    color: var(--color-ink-faint);
+    font-family: var(--font-latin);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+  }
+
+  .cap-card h3 {
+    margin: 0.1rem 0 0;
+    font-size: 0.97rem;
+    line-height: 1.5;
+  }
+
+  .cap-card p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.75;
+  }
+
+  .cap-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 1.2rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: 0.83rem;
+    line-height: 1.7;
+  }
+
+  .cap-note :global(svg) {
+    color: var(--color-primary);
+    flex: 0 0 auto;
+    margin-top: 0.18rem;
+  }
+
+  .cap-demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    margin-top: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl2);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .demo-copy {
+    padding: clamp(1.35rem, 3vw, 2rem);
+  }
+
+  .demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-primary) 10%, #fff);
+    color: var(--color-primary-deep);
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .demo-copy h3 {
+    margin: 0.8rem 0 0.75rem;
+    font-size: clamp(1.22rem, 2.2vw, 1.62rem);
+    line-height: 1.35;
+  }
+
+  .demo-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-size: 0.87rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.7;
+  }
+
+  .demo-question :global(svg) {
+    flex: 0 0 auto;
+    margin-top: 0.22rem;
+    color: var(--color-primary);
+  }
+
+  .demo-answer {
+    margin: 0.85rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: 0.86rem;
+    line-height: 1.8;
+  }
+
+  .demo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .demo-tags span {
+    padding: 0.26rem 0.58rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-ink-soft);
+    font-size: 0.69rem;
+  }
+
+  .demo-code {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.2rem 1.35rem;
+    background:
+      radial-gradient(24rem 14rem at 100% 0%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 70%),
+      var(--color-navy);
+    color: rgba(255, 255, 255, 0.92);
+    direction: ltr;
+  }
+
+  .code-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    margin-bottom: 0.85rem;
+    color: rgba(255, 255, 255, 0.56);
+    font-family: var(--font-latin);
+    font-size: 0.67rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .code-bar span:last-child {
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.82);
+    letter-spacing: 0.02em;
+  }
+
+  .demo-code pre {
+    margin: 0;
+    overflow-x: auto;
+    color: rgba(255, 255, 255, 0.92);
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    line-height: 1.85;
+    text-align: left;
+  }
+
+  .demo-code code {
+    font-family: inherit;
+    white-space: pre;
+  }
+
+  /* Architecture */
+  .arch-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    gap: 1.15rem;
+    margin-top: 2.2rem;
+    align-items: start;
+  }
+
+  .arch-map {
+    padding: clamp(1.1rem, 2.2vw, 1.6rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl2);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .arch-flow-node {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     padding: 0.85rem 1rem;
-    background: rgba(255, 255, 255, 0.04);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.78rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.05rem;
+    background: var(--color-bg);
+  }
+
+  .arch-question {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .node-kicker,
+  .arch-group-label {
+    display: block;
+    color: var(--color-ink-faint);
+    font-size: 0.67rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.02em;
+  }
+
+  .arch-question p {
+    margin: 0.16rem 0 0;
+    color: var(--color-ink);
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.6;
+  }
+
+  .arch-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.16rem;
+    height: 1.4rem;
+    color: var(--color-line-strong);
+  }
+
+  .arch-connector::before {
+    content: '';
+    width: 1px;
+    flex: 1;
+    background: currentColor;
+  }
+
+  .arch-connector::after {
+    content: '';
+    width: 0.34rem;
+    height: 0.34rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .arch-supervisor {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
+    color: #fff;
+    box-shadow: 0 0.9rem 1.8rem color-mix(in srgb, var(--color-primary) 26%, transparent);
+  }
+
+  .arch-supervisor .icon-box {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  .arch-supervisor h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1rem;
+  }
+
+  .arch-supervisor p {
+    margin: 0.16rem 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.79rem;
+    line-height: 1.55;
+  }
+
+  .arch-supervisor-meta {
+    margin-inline-start: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+
+  .arch-supervisor-meta span {
+    padding: 0.22rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 0.67rem;
+    white-space: nowrap;
+  }
+
+  .arch-group-label {
+    margin-bottom: 0.45rem;
+  }
+
+  .arch-agents {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .arch-agent {
+    padding: 0.7rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9rem;
+    background: var(--color-surface);
+  }
+
+  .arch-agent-top {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    margin-bottom: 0.28rem;
+  }
+
+  .arch-agent .icon-box {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.58rem;
+  }
+
+  .arch-agent .icon-box :global(svg) {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .arch-agent strong {
+    font-size: 0.82rem;
+  }
+
+  .arch-agent p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.72rem;
+    line-height: 1.55;
+  }
+
+  .arch-registry {
+    border-style: dashed;
+  }
+
+  .arch-registry strong {
+    display: block;
+    margin-bottom: 0.08rem;
+    font-size: 0.85rem;
+  }
+
+  .arch-registry p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.79rem;
+    line-height: 1.6;
+  }
+
+  .arch-engines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .arch-engine {
+    padding: 0.34rem 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink-soft);
+    font-size: 0.73rem;
+    line-height: 1.5;
+  }
+
+  .arch-outputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .arch-output {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid color-mix(in srgb, var(--color-success) 20%, transparent);
+    border-radius: 0.8rem;
+    background: color-mix(in srgb, var(--color-success) 7%, #fff);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+  }
+
+  .arch-output .dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-success);
+  }
+
+  .arch-guard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.9rem;
+    background: var(--color-navy);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.73rem;
+    line-height: 1.6;
+  }
+
+  .arch-guard :global(svg) {
+    flex: 0 0 auto;
+    color: var(--color-cyan);
+  }
+
+  .arch-guard .sep {
+    opacity: 0.45;
+  }
+
+  .arch-side {
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1rem, 2vw, 1.25rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl2);
+    background: color-mix(in srgb, var(--color-surface) 76%, var(--color-bg));
+  }
+
+  .arch-principle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.95rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .arch-principle h3 {
+    margin: 0 0 0.22rem;
+    font-size: 0.92rem;
+  }
+
+  .arch-principle p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.82rem;
     line-height: 1.75;
   }
 
-  .tour-expand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
+  /* Applications */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+    gap: 1rem;
+    margin-top: 2.2rem;
+  }
+
+  .app-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.3rem;
+    overflow: hidden;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+  }
+
+  .app-card::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: -2.2rem;
+    inset-block-start: -2.2rem;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+    pointer-events: none;
+  }
+
+  .app-top,
+  .app-card h3,
+  .app-question {
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-card h3 {
+    margin: 0.1rem 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .app-question {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.86rem;
+    line-height: 1.75;
+  }
+
+  .apps-footnote,
+  .connect-footnote,
+  .callout-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 1.4rem 0 0;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 16%, transparent);
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--color-primary) 6%, #fff);
+    color: var(--color-ink-soft);
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  .apps-footnote :global(svg),
+  .connect-footnote :global(svg),
+  .callout-note :global(svg) {
     flex: 0 0 auto;
-    padding: 0.4rem 0.7rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.25s ease, border-color 0.25s ease;
+    margin-top: 0.2rem;
+    color: var(--color-primary);
   }
 
-  .tour-expand:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-
-  /* ——— Specs ——— */
-  .specs-layout {
+  /* Connectivity */
+  .connect-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-    gap: 1.25rem;
-    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    gap: 1.15rem;
+    margin-top: 2.2rem;
     align-items: stretch;
+  }
+
+  .source-column {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .source-group {
+    padding: 1.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .source-group h3 {
+    margin: 0 0 0.8rem;
+    font-size: 0.94rem;
+  }
+
+  .db-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .db-card {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.85rem;
+    background: var(--color-bg);
+    font-size: 0.82rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+  }
+
+  .db-logo {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.28rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.55rem;
+    background: var(--color-surface);
+  }
+
+  .db-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .format-chips,
+  .trust-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .format-chip {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.62rem;
+    background: var(--color-bg);
+    color: var(--color-ink-soft);
+    font-family: var(--font-latin);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .semantic-hub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 24%, var(--color-line));
+    border-radius: var(--radius-xl2);
+    background:
+      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary) 13%, #fff), var(--color-surface) 72%);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .semantic-hub::before {
+    content: '';
+    position: absolute;
+    inset: 0.9rem;
+    border: 1px dashed color-mix(in srgb, var(--color-primary) 18%, transparent);
+    border-radius: calc(var(--radius-xl2) - 0.45rem);
+    pointer-events: none;
+  }
+
+  .semantic-hub > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hub-mark {
+    display: grid;
+    place-items: center;
+    width: 3.15rem;
+    height: 3.15rem;
+    margin-bottom: 0.85rem;
+    border-radius: 1rem;
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 0.9rem 1.6rem color-mix(in srgb, var(--color-primary) 28%, transparent);
+  }
+
+  .hub-kicker {
+    margin-bottom: 0.25rem;
+    color: var(--color-primary-deep);
+    font-size: 0.69rem;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .semantic-hub h3 {
+    margin: 0.12rem 0 0.45rem;
+    font-size: clamp(1.15rem, 2vw, 1.38rem);
+  }
+
+  .semantic-hub p {
+    max-width: 22rem;
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.75;
+  }
+
+  .trust-chips {
+    margin-top: 1.15rem;
+  }
+
+  .trust-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.44rem 0.68rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink-soft);
+    font-size: 0.77rem;
+    line-height: 1.5;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-navy) 5%, transparent);
+  }
+
+  .trust-dot {
+    width: 0.38rem;
+    height: 0.38rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-success);
+  }
+
+  /* Readiness */
+  .readiness-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 1.15rem;
+    margin-top: 2.2rem;
+    align-items: start;
+  }
+
+  .pod-panel,
+  .pillars-panel {
+    padding: clamp(1.15rem, 2.3vw, 1.55rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl2);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .panel-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary-deep);
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.5;
+  }
+
+  .panel-kicker :global(svg) {
+    flex: 0 0 auto;
+  }
+
+  .pod-stack {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .pod-layer {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.82rem 0.88rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-bg);
+  }
+
+  .pod-layer .icon-box {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 0.7rem;
+  }
+
+  .pod-layer .icon-box :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .pod-num {
+    min-width: 1.1rem;
+    padding-top: 0.25rem;
+    color: var(--color-ink-faint);
+    font-family: var(--font-latin);
+    font-size: 0.64rem;
+  }
+
+  .pod-layer h3 {
+    margin: 0 0 0.16rem;
+    font-size: 0.89rem;
+    line-height: 1.5;
+  }
+
+  .pod-layer p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.79rem;
+    line-height: 1.65;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .pillar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.95rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.05rem;
+    background: var(--color-bg);
+  }
+
+  .pillar-card .icon-box {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 0.7rem;
+  }
+
+  .pillar-card h3 {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.5;
+  }
+
+  .pillar-card p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+
+  .scope-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: 0.9rem;
+    background: var(--color-navy);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.77rem;
+    line-height: 1.7;
+  }
+
+  .scope-strip :global(svg) {
+    flex: 0 0 auto;
+    color: var(--color-cyan);
+  }
+
+  .scope-strip strong {
+    color: var(--color-cyan);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .specs-wrap {
+    margin-top: 2rem;
+  }
+
+  .specs-heading {
+    margin: 0 0 1rem;
+    font-size: 1.02rem;
   }
 
   .specs-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem;
   }
 
   .spec-card {
     display: flex;
-    gap: 0.85rem;
-    padding: 1.25rem;
-    border-radius: 1.25rem;
-    background: #fff;
-    border: 1px solid var(--color-line);
-    box-shadow: 0 8px 26px rgba(12, 37, 82, 0.035);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .spec-card:last-child:nth-child(odd) {
-    grid-column: span 2;
-  }
-
-  .spec-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(30, 112, 255, 0.2);
-    box-shadow: 0 16px 34px rgba(12, 37, 82, 0.075);
-  }
-
-  .spec-icon {
-    display: grid;
-    place-items: center;
-    width: 2.45rem;
-    height: 2.45rem;
-    flex: 0 0 auto;
-    border-radius: 0.8rem;
-    color: var(--color-primary-deep);
-    background: rgba(30, 112, 255, 0.08);
-  }
-
-  .spec-card h3 {
-    margin: 0.1rem 0 0;
-    font-size: 0.94rem;
-    font-weight: 850;
-    color: var(--color-ink);
-  }
-
-  .spec-card p {
-    margin: 0.45rem 0 0;
-    color: var(--color-ink-soft);
-    font-size: 0.82rem;
-    line-height: 1.9;
-  }
-
-  .governance-panel {
-    position: relative;
-    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 1.65rem;
-    border-radius: 1.5rem;
-    color: #fff;
-    background:
-      radial-gradient(24rem 16rem at 100% 0%, rgba(11, 185, 230, 0.28), transparent 65%),
-      linear-gradient(150deg, var(--color-navy) 0%, var(--color-navy-2) 100%);
-    box-shadow: 0 22px 50px rgba(7, 22, 47, 0.17);
-    overflow: hidden;
-  }
-
-  .governance-mark {
-    display: grid;
-    place-items: center;
-    width: 2.9rem;
-    height: 2.9rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #8fd7ff;
-    margin-bottom: 1rem;
-  }
-
-  .governance-kicker {
-    color: #8fc0ff;
-    font-size: 0.76rem;
-    font-weight: 700;
-  }
-
-  .governance-panel h3 {
-    margin: 0.45rem 0 0;
-    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-    line-height: 1.55;
-    font-weight: 900;
-  }
-
-  .governance-panel p {
-    margin: 0.75rem 0 0;
-    color: rgba(255, 255, 255, 0.68);
-    font-size: 0.83rem;
-    line-height: 1.95;
-  }
-
-  .governance-panel ul {
-    display: grid;
     gap: 0.55rem;
-    margin: 1rem 0 1.35rem;
-    padding: 0;
-    list-style: none;
+    padding: 1rem;
   }
 
-  .governance-panel li {
+  .spec-card .icon-box {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.68rem;
+  }
+
+  .spec-card .icon-box :global(svg) {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .spec-label {
+    color: var(--color-ink-faint);
+    font-size: 0.71rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+  }
+
+  .spec-value {
+    color: var(--color-ink);
+    font-size: 0.81rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.65;
+  }
+
+  /* Value and deployment */
+  .value-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 2.2rem;
+  }
+
+  .stops-panel {
+    padding: 1.35rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl2);
+    background: var(--color-bg);
+  }
+
+  .stops-panel.is-new {
+    border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-navy-3));
+    background: linear-gradient(155deg, var(--color-navy) 0%, var(--color-navy-2) 68%, var(--color-navy-3) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-card);
+  }
+
+  .stops-head {
     display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 0.78rem;
-    line-height: 1.8;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.95rem;
   }
 
-  .governance-panel li :global(svg) {
+  .stops-head h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .stops-count {
     flex: 0 0 auto;
-    margin-top: 0.18rem;
-    color: #6fe6bd;
+    padding: 0.24rem 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink-soft);
+    font-size: 0.7rem;
+    white-space: nowrap;
   }
 
-  .governance-link {
+  .stops-panel.is-new .stops-count {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .stops-line {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .stop-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    margin-top: auto;
+    gap: 0.38rem;
+    padding: 0.42rem 0.65rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink-soft);
+    font-size: 0.79rem;
+    line-height: 1.4;
+  }
+
+  .stop-item small {
+    font-family: var(--font-latin);
+    font-size: 0.61rem;
+    opacity: 0.6;
+  }
+
+  .stops-panel.is-new .stop-item {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.09);
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .stops-panel.is-new .stop-item:last-child {
+    border-color: transparent;
+    background: var(--color-primary);
     color: #fff;
-    font-size: 0.82rem;
-    font-weight: 800;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-    padding-bottom: 0.2rem;
-    transition: border-color 0.25s ease, gap 0.25s ease;
+    font-weight: var(--font-weight-bold);
   }
 
-  .governance-link:hover {
-    gap: 0.6rem;
-    border-color: #fff;
+  .value-outcomes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.15rem;
   }
 
-  /* ——— Steps ——— */
-  .steps-section {
-    background:
-      radial-gradient(45rem 24rem at 88% 5%, rgba(109, 93, 252, 0.075), transparent 62%),
-      linear-gradient(180deg, var(--color-bg) 0%, #eef3fc 100%);
+  .outcome-card {
+    padding: 1.2rem;
+  }
+
+  .outcome-card h3 {
+    margin: 0.72rem 0 0.35rem;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .outcome-card p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.83rem;
+    line-height: 1.75;
+  }
+
+  .subsection-head {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .subsection-head h3 {
+    margin: 0.15rem 0 0.45rem;
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    line-height: 1.35;
+  }
+
+  .subsection-head p {
+    max-width: 44rem;
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.8;
   }
 
   .steps-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 1rem;
-    margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
-    padding: 0;
-    list-style: none;
+    margin-top: 1.6rem;
   }
 
   .step-card {
-    position: relative;
-    padding: 1.35rem;
-    border-radius: 1.35rem;
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 12px 32px rgba(12, 37, 82, 0.055);
-    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
-  }
-
-  .step-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 42px rgba(12, 37, 82, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.2rem;
   }
 
   .step-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    gap: 0.5rem;
   }
 
-  .step-num {
-    font-family: var(--font-latin, var(--font-sans));
-    font-size: 1.45rem;
-    font-weight: 900;
-    color: transparent;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
-    -webkit-background-clip: text;
-    background-clip: text;
-    line-height: 1;
-  }
-
-  .step-icon {
-    display: grid;
-    place-items: center;
-    width: 2.45rem;
-    height: 2.45rem;
-    border-radius: 0.8rem;
-    background: rgba(30, 112, 255, 0.08);
-    color: var(--color-primary-deep);
-  }
-
-  .step-card h3 {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.7;
-    font-weight: 850;
-    color: var(--color-ink);
+  .step-card h4 {
+    margin: 0.1rem 0 0;
+    font-size: 0.93rem;
+    line-height: 1.5;
   }
 
   .step-card p {
-    margin: 0.55rem 0 0;
+    margin: 0;
     color: var(--color-ink-soft);
-    font-size: 0.8rem;
-    line-height: 1.95;
+    font-size: 0.82rem;
+    line-height: 1.75;
   }
 
-  /* ——— FAQ ——— */
+  /* FAQ */
   .faq-section {
-    padding-top: clamp(3rem, 5vw, 4rem);
+    background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%);
   }
 
   .faq-layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
     align-items: start;
   }
 
   .faq-intro {
     position: sticky;
-    top: 6rem;
+    top: 6.5rem;
   }
 
-  .faq-intro :global(.jana-btn) {
-    margin-top: 0.4rem;
+  .faq-intro .jana-btn {
+    margin-top: 1.1rem;
   }
 
-  /* ——— Dialog / Lightbox ——— */
-  .shot-dialog {
-    width: min(75rem, calc(100vw - 2rem));
-    max-width: none;
-    max-height: calc(100vh - 2rem);
-    padding: 0;
-    border: 0;
-    border-radius: 1.35rem;
-    background: transparent;
-    color: #fff;
-    overflow: visible;
-  }
-
-  .shot-dialog::backdrop {
-    background: rgba(4, 12, 28, 0.82);
-    backdrop-filter: blur(8px);
-  }
-
-  .dialog-shell {
-    border-radius: 1.35rem;
-    background: #0a1733;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-    overflow: hidden;
-  }
-
-  .dialog-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.8rem;
-    padding: 0.75rem 0.95rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  }
-
-  .dialog-caption {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 0.8rem;
-    text-align: center;
-  }
-
-  .dialog-close {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    flex: 0 0 auto;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-
-  .dialog-close:hover {
-    background: rgba(255, 255, 255, 0.14);
-  }
-
-  .dialog-body {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #071329;
-    max-height: calc(100vh - 6.5rem);
-    overflow: auto;
-  }
-
-  .dialog-body img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    max-height: calc(100vh - 7rem);
-    object-fit: contain;
-  }
-
-  .dialog-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(7, 22, 47, 0.72);
-    color: #fff;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    transition: background-color 0.2s ease;
-  }
-
-  .dialog-nav:hover {
-    background: rgba(30, 112, 255, 0.8);
-  }
-
-  .dialog-nav.prev {
-    inset-inline-start: 0.75rem;
-  }
-
-  .dialog-nav.next {
-    inset-inline-end: 0.75rem;
-  }
-
-  /* ——— Focus ——— */
+  /* Focus and motion */
   .jana-page a:focus-visible,
-  .jana-page button:focus-visible,
-  .shot-dialog button:focus-visible {
-    outline: 2px solid var(--color-primary);
+  .jana-page button:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-primary) 70%, #fff);
     outline-offset: 3px;
   }
 
-  .shot-dialog button:focus-visible {
-    outline-color: #fff;
+  .tour-section a:focus-visible,
+  .tour-section button:focus-visible {
+    outline-color: var(--color-cyan);
   }
 
-  /* ——— Responsive ——— */
-  @media (max-width: 1024px) {
+  @media (max-width: 1120px) {
+    .float-card {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1020px) {
     .hero-grid {
       grid-template-columns: 1fr;
-      gap: 2.25rem;
     }
 
     .hero-copy {
@@ -1899,46 +3370,49 @@ const promises = [
     }
 
     .hero-visual {
-      max-width: 50rem;
-      margin-inline: auto;
+      max-width: 48rem;
       width: 100%;
+      margin-top: 0.5rem;
     }
 
-    .cap-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .arch-layout {
+      grid-template-columns: 1fr;
     }
 
-    .cap-featured,
-    .cap-wide {
-      grid-column: span 2;
+    .arch-side {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .cap-card:nth-child(3),
-    .cap-card:nth-child(4),
-    .cap-card:nth-child(5),
-    .cap-card:nth-child(6),
-    .cap-card:nth-child(7),
-    .cap-card:nth-child(8) {
-      grid-column: span 1;
+    .arch-side .kicker {
+      grid-column: 1 / -1;
+      margin-bottom: 0;
     }
+  }
 
-    .tour-shell {
+  @media (max-width: 940px) {
+    .tour-layout {
       grid-template-columns: 1fr;
     }
 
     .tour-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      flex-direction: row;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: thin;
     }
 
-    .specs-layout {
+    .tour-tab {
+      flex: 1 0 auto;
+      width: auto;
+      min-width: 11rem;
+    }
+
+    .insight-block {
       grid-template-columns: 1fr;
     }
 
-    .steps-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
+    .connect-grid,
+    .readiness-grid,
     .faq-layout {
       grid-template-columns: 1fr;
     }
@@ -1946,221 +3420,136 @@ const promises = [
     .faq-intro {
       position: static;
     }
+  }
 
-    .faq-intro :global(.section-head) {
-      margin-bottom: 0;
+  @media (max-width: 860px) {
+    .path-compare,
+    .value-compare {
+      grid-template-columns: 1fr;
+    }
+
+    .cap-demo {
+      grid-template-columns: 1fr;
     }
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 720px) {
     .hero-stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding: 1rem 0.35rem;
     }
 
-    .hero-stats > div:nth-child(odd) {
-      border-inline-start: 0;
-    }
-
-    .hero-stats > div:nth-child(n + 3) {
-      border-top: 1px solid var(--color-line);
-      padding-top: 0.9rem;
-      margin-top: 0.55rem;
-    }
-
-    .promise-grid {
+    .arch-side {
       grid-template-columns: 1fr;
     }
 
-    .journey-grid {
-      grid-template-columns: 1fr;
+    .arch-agents {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .cap-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .cap-featured,
-    .cap-wide,
-    .cap-card:nth-child(3),
-    .cap-card:nth-child(4),
-    .cap-card:nth-child(5),
-    .cap-card:nth-child(6),
-    .cap-card:nth-child(7),
-    .cap-card:nth-child(8),
-    .cap-card:last-child:nth-child(even) {
-      grid-column: auto;
-    }
-
-    .tour-tabs {
-      grid-template-columns: 1fr;
-    }
-
-    .specs-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .spec-card:last-child:nth-child(odd) {
-      grid-column: auto;
-    }
-
-    .steps-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .float-card {
-      position: static;
-      max-width: none;
-      margin-top: 0.65rem;
-    }
-
-    .hero-visual {
-      padding: 0;
-    }
-
-    .float-answer {
-      margin-top: 0.65rem;
-    }
-
-    .visual-aura {
-      inset: 5% 8%;
-    }
-
-    .tour-figure figcaption {
-      flex-direction: column;
+    .arch-supervisor {
       align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .arch-supervisor-meta {
+      margin-inline-start: 0;
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .insight-chart-card {
+      padding: 1rem 0.85rem 0.85rem;
+    }
+
+    .chart-bars {
+      gap: 0.32rem;
+    }
+
+    .chart-val {
+      font-size: 0.54rem;
+    }
+
+    .chart-month {
+      font-size: 0.57rem;
     }
   }
 
-  @media (max-width: 480px) {
-    .hero-actions {
-      flex-direction: column;
-      width: 100%;
+  @media (max-width: 560px) {
+    .hero-actions .jana-btn {
+      flex: 1 1 100%;
     }
 
-    .jana-btn {
-      width: 100%;
+    .hero-copy h1 {
+      font-size: clamp(2rem, 10vw, 2.65rem);
     }
 
-    .float-query strong {
-      font-size: 0.74rem;
+    .hero-badge {
+      font-size: 0.7rem;
+      align-items: flex-start;
+      line-height: 1.6;
     }
 
-    .tour-tab {
-      padding: 0.85rem 0.75rem;
+    .badge-dot {
+      margin-top: 0.32rem;
     }
 
-    .tour-arrow {
+    .frame-live {
       display: none;
     }
 
-    .dialog-nav {
-      width: 2.2rem;
-      height: 2.2rem;
+    .hero-stats {
+      border-radius: var(--radius-card);
     }
 
-    .dialog-nav.prev {
-      inset-inline-start: 0.4rem;
+    .db-grid,
+    .pillars-grid {
+      grid-template-columns: 1fr;
     }
 
-    .dialog-nav.next {
-      inset-inline-end: 0.4rem;
+    .arch-agents,
+    .arch-outputs {
+      grid-template-columns: 1fr;
+    }
+
+    .tour-caption {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .tour-caption span:first-child {
+      white-space: normal;
+    }
+
+    .tour-tab {
+      min-width: 10rem;
+      padding: 0.75rem 0.82rem;
+      font-size: 0.82rem;
+    }
+
+    .chart-bars {
+      gap: 0.22rem;
+    }
+
+    .chart-track {
+      height: 7.8rem;
+    }
+
+    .chart-val {
+      display: none;
+    }
+
+    .chart-head {
+      flex-wrap: wrap;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .jana-page *,
-    .shot-dialog * {
-      animation-duration: 0.001ms !important;
-      transition-duration: 0.001ms !important;
+    .jana-page *::before,
+    .jana-page *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
     }
   }
 </style>
-
-<script>
-  const tabs = Array.from(document.querySelectorAll('[data-tour-tab]'));
-  const panels = Array.from(document.querySelectorAll('[data-tour-panel]'));
-
-  function selectTab(index) {
-    tabs.forEach((tab, i) => {
-      const active = i === index;
-      tab.classList.toggle('active', active);
-      tab.setAttribute('aria-selected', active ? 'true' : 'false');
-      tab.setAttribute('tabindex', active ? '0' : '-1');
-    });
-    panels.forEach((panel, i) => {
-      if (i === index) panel.removeAttribute('hidden');
-      else panel.setAttribute('hidden', '');
-    });
-  }
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectTab(i));
-    tab.addEventListener('keydown', (event) => {
-      const key = event.key;
-      let next = i;
-      if (key === 'ArrowDown' || key === 'ArrowLeft') next = (i + 1) % tabs.length;
-      else if (key === 'ArrowUp' || key === 'ArrowRight') next = (i - 1 + tabs.length) % tabs.length;
-      else if (key === 'Home') next = 0;
-      else if (key === 'End') next = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      selectTab(next);
-      tabs[next]?.focus();
-    });
-  });
-
-  const dialog = document.getElementById('shot-dialog');
-  const dialogImg = document.getElementById('shot-dialog-img');
-  const dialogCaption = document.getElementById('shot-dialog-caption');
-  const shotSources = Array.from(document.querySelectorAll('[data-tour-panel] img')).map((img) => ({
-    src: img.getAttribute('src') || '',
-    alt: img.getAttribute('alt') || '',
-  }));
-  const maybeHeroImg = document.querySelector('.hero-shot-trigger img');
-  if (maybeHeroImg) {
-    shotSources[0] = {
-      src: maybeHeroImg.getAttribute('src') || shotSources[0]?.src || '',
-      alt: maybeHeroImg.getAttribute('alt') || shotSources[0]?.alt || '',
-    };
-  }
-  let currentShot = 0;
-
-  function showShot(index) {
-    if (!dialog || !dialogImg || !shotSources.length) return;
-    currentShot = ((index % shotSources.length) + shotSources.length) % shotSources.length;
-    const shot = shotSources[currentShot];
-    const caption = document.querySelector(`#tour-panel-${currentShot} figcaption span`);
-    dialogImg.setAttribute('src', shot.src);
-    dialogImg.setAttribute('alt', shot.alt);
-    if (dialogCaption) dialogCaption.textContent = caption?.textContent || shot.alt;
-    if (!dialog.open) {
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else dialog.setAttribute('open', '');
-    }
-  }
-
-  document.querySelectorAll('[data-open-shot]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const raw = trigger.getAttribute('data-open-shot') || '0';
-      showShot(Number(raw));
-    });
-  });
-
-  document.querySelector('[data-close-shot]')?.addEventListener('click', () => {
-    if (dialog?.open) dialog.close();
-  });
-
-  dialog?.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-
-  document.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => showShot(currentShot - 1));
-  document.querySelector('[data-lightbox-next]')?.addEventListener('click', () => showShot(currentShot + 1));
-
-  document.addEventListener('keydown', (event) => {
-    if (!dialog?.open) return;
-    if (event.key === 'ArrowRight') showShot(currentShot - 1);
-    if (event.key === 'ArrowLeft') showShot(currentShot + 1);
-  });
-</script>

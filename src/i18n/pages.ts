@@ -344,6 +344,7 @@ const en: Record<string, string> = {
   "درخواست دمو": "Request a demo",
   "همهٔ محصولات": "All products",
   "مشخصات ${p.name}": "Specifications of ${p.name}",
+  "نمایش بزرگ تصویر": "Enlarge image",
   "نمایش بزرگ تصویر: ${item.title}": "Enlarge image: ${item.title}",
   "نمایش بزرگ تصویر محصول": "Enlarge product image",
   "بستن نمایش بزرگ": "Close enlarged view",

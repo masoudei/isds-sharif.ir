@@ -1,0 +1,488 @@
+---
+import { pt } from '../i18n/pages';
+
+export interface LightboxItem {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  id?: string;
+  lang?: string;
+  items: LightboxItem[];
+}
+
+const { id = 'site-lightbox', lang = 'fa', items = [] } = Astro.props;
+const safeItems = JSON.stringify(items).replace(/</g, '\\u003c');
+const labels = {
+  dialog: pt(lang, 'نمایش بزرگ تصویر'),
+  close: pt(lang, 'بستن نمایش بزرگ'),
+  prev: pt(lang, 'تصویر قبلی'),
+  next: pt(lang, 'تصویر بعدی'),
+};
+---
+
+<dialog
+  id={id}
+  class="site-lightbox"
+  dir={lang === 'fa' ? 'rtl' : 'ltr'}
+  data-image-lightbox
+  data-lightbox-items={safeItems}
+  aria-label={labels.dialog}
+>
+  <div class="site-lightbox-frame">
+    <div class="site-lightbox-bar">
+      <span class="site-lightbox-count" data-lightbox-count dir="ltr" hidden></span>
+      <span class="site-lightbox-caption" data-lightbox-caption></span>
+      <button type="button" class="site-lightbox-close" data-lightbox-close aria-label={labels.close}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="site-lightbox-stage" data-lightbox-backdrop>
+      <button type="button" class="site-lightbox-nav site-lightbox-prev" data-lightbox-prev aria-label={labels.prev} hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+      <img class="site-lightbox-img" data-lightbox-img alt="" decoding="async" />
+      <button type="button" class="site-lightbox-nav site-lightbox-next" data-lightbox-next aria-label={labels.next} hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>('dialog[data-image-lightbox]').forEach((dialog) => {
+    if (dialog.dataset.lightboxReady === '1') return;
+    dialog.dataset.lightboxReady = '1';
+
+    let items: Array<{ src: string; alt?: string; caption?: string }> = [];
+    try {
+      items = JSON.parse(dialog.dataset.lightboxItems || '[]');
+    } catch {
+      items = [];
+    }
+
+    const img = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const counter = dialog.querySelector<HTMLElement>('[data-lightbox-count]');
+    const closeButton = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+    const prevButton = dialog.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+    const nextButton = dialog.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+    if (!img || !items.length) return;
+
+    let current = 0;
+    let lastTrigger: HTMLElement | null = null;
+    let closing = false;
+    let prevHtmlOverflow = '';
+    let prevBodyOverflow = '';
+    const multi = items.length > 1;
+
+    if (counter) counter.hidden = !multi;
+    if (prevButton) prevButton.hidden = !multi;
+    if (nextButton) nextButton.hidden = !multi;
+
+    const resolveItem = (trigger: HTMLElement) => {
+      const indexAttr = trigger.dataset.lightboxIndex;
+      if (indexAttr !== undefined && items[Number(indexAttr)]) return Number(indexAttr);
+      if (trigger.dataset.lightboxSrc) {
+        const found = items.findIndex((item) => item.src === trigger.dataset.lightboxSrc);
+        if (found >= 0) return found;
+        items.push({
+          src: trigger.dataset.lightboxSrc,
+          alt: trigger.dataset.lightboxAlt || '',
+          caption: trigger.dataset.lightboxCaption || '',
+        });
+        return items.length - 1;
+      }
+      return 0;
+    };
+
+    const preloadAdjacent = () => {
+      if (!multi) return;
+      for (const offset of [1, -1]) {
+        const item = items[(current + offset + items.length) % items.length];
+        if (item?.src) new Image().src = item.src;
+      }
+    };
+
+    const show = (index: number) => {
+      current = ((index % items.length) + items.length) % items.length;
+      const item = items[current];
+      img.src = item.src;
+      img.alt = item.alt || item.caption || '';
+      if (caption) caption.textContent = item.caption || item.alt || '';
+      if (counter) counter.textContent = `${current + 1} / ${items.length}`;
+      preloadAdjacent();
+    };
+
+    const lockScroll = () => {
+      prevHtmlOverflow = document.documentElement.style.overflow;
+      prevBodyOverflow = document.body.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    };
+
+    const unlockScroll = () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+    };
+
+    const finishClose = () => {
+      closing = false;
+      dialog.classList.remove('is-closing');
+      if (dialog.open) dialog.close();
+    };
+
+    const close = () => {
+      if (!dialog.open || closing) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        finishClose();
+        return;
+      }
+      closing = true;
+      dialog.classList.add('is-closing');
+      window.setTimeout(finishClose, 170);
+    };
+
+    const open = (trigger: HTMLElement) => {
+      lastTrigger = trigger;
+      closing = false;
+      dialog.classList.remove('is-closing');
+      show(resolveItem(trigger));
+      if (!dialog.open) {
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+      }
+      lockScroll();
+      window.requestAnimationFrame(() => closeButton?.focus({ preventScroll: true }));
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-lightbox-trigger]').forEach((trigger) => {
+      const target = trigger.dataset.lightboxTarget;
+      if (target && target !== dialog.id) return;
+      if (trigger.dataset.lightboxBound === '1') return;
+      trigger.dataset.lightboxBound = '1';
+      trigger.addEventListener('click', () => open(trigger));
+    });
+
+    closeButton?.addEventListener('click', close);
+    prevButton?.addEventListener('click', () => show(current - 1));
+    nextButton?.addEventListener('click', () => show(current + 1));
+
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (target === dialog || target?.dataset.lightboxBackdrop !== undefined) close();
+    });
+
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      close();
+    });
+
+    dialog.addEventListener('close', () => {
+      closing = false;
+      dialog.classList.remove('is-closing');
+      unlockScroll();
+      const restore = lastTrigger;
+      lastTrigger = null;
+      if (restore?.isConnected) window.requestAnimationFrame(() => restore.focus({ preventScroll: true }));
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (!dialog.open) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(current - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + 1);
+      }
+    });
+
+    let touchStartX: number | null = null;
+    let touchStartY: number | null = null;
+    dialog.addEventListener(
+      'touchstart',
+      (event) => {
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+      },
+      { passive: true },
+    );
+    dialog.addEventListener(
+      'touchend',
+      (event) => {
+        if (touchStartX === null || touchStartY === null || !multi) return;
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+        show(dx > 0 ? current - 1 : current + 1);
+      },
+      { passive: true },
+    );
+  });
+</script>
+
+<style>
+  .site-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .site-lightbox::backdrop {
+    background: rgba(4, 12, 28, 0.78);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    backdrop-filter: blur(16px) saturate(120%);
+  }
+
+  .site-lightbox[open] {
+    display: flex;
+    animation: siteLightboxFadeIn 0.24s var(--ease-out, ease) both;
+  }
+
+  .site-lightbox[open]::backdrop {
+    animation: siteLightboxBackdropIn 0.24s ease both;
+  }
+
+  .site-lightbox.is-closing {
+    animation: siteLightboxFadeOut 0.16s ease both;
+  }
+
+  .site-lightbox.is-closing::backdrop {
+    animation: siteLightboxBackdropOut 0.16s ease both;
+  }
+
+  .site-lightbox-frame {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    height: 100%;
+    padding:
+      max(0.75rem, env(safe-area-inset-top))
+      max(1rem, env(safe-area-inset-right))
+      max(0.85rem, env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+    background: radial-gradient(120% 85% at 50% 0%, rgba(20, 58, 122, 0.38), rgba(7, 22, 47, 0.28) 52%, rgba(4, 12, 28, 0.5) 100%);
+  }
+
+  .site-lightbox-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.1rem;
+    padding-inline: 0.15rem;
+  }
+
+  .site-lightbox-count {
+    flex: none;
+    padding: 0.32rem 0.68rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-pill, 999px);
+    background: rgba(7, 22, 47, 0.66);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .site-lightbox-caption {
+    flex: 1;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: clamp(0.86rem, 1.3vw, 1rem);
+    font-weight: 600;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+
+  .site-lightbox-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-pill, 999px);
+    background: rgba(7, 22, 47, 0.72);
+    color: #fff;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .site-lightbox-close:hover {
+    background: var(--color-primary, #1e70ff);
+    border-color: transparent;
+    transform: scale(1.04);
+  }
+
+  .site-lightbox-close:focus-visible,
+  .site-lightbox-nav:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.78);
+    outline-offset: 3px;
+  }
+
+  .site-lightbox-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    padding-inline: clamp(0.35rem, 4vw, 4.5rem);
+  }
+
+  .site-lightbox-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: clamp(10px, 1.5vw, 18px);
+    background: rgba(4, 12, 28, 0.55);
+    box-shadow:
+      0 30px 90px -20px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .site-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-pill, 999px);
+    background: rgba(7, 22, 47, 0.72);
+    color: #fff;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .site-lightbox-nav:hover {
+    background: var(--color-primary, #1e70ff);
+    border-color: transparent;
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  .site-lightbox-nav[hidden],
+  .site-lightbox-count[hidden] {
+    display: none;
+  }
+
+  .site-lightbox-prev {
+    left: clamp(0.25rem, 1.2vw, 1rem);
+  }
+
+  .site-lightbox-next {
+    right: clamp(0.25rem, 1.2vw, 1rem);
+  }
+
+  @keyframes siteLightboxFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes siteLightboxFadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes siteLightboxBackdropIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes siteLightboxBackdropOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .site-lightbox-frame {
+      gap: 0.5rem;
+      padding:
+        max(0.55rem, env(safe-area-inset-top))
+        max(0.55rem, env(safe-area-inset-right))
+        max(0.65rem, env(safe-area-inset-bottom))
+        max(0.55rem, env(safe-area-inset-left));
+    }
+
+    .site-lightbox-bar {
+      gap: 0.55rem;
+      min-height: 2.85rem;
+    }
+
+    .site-lightbox-caption {
+      font-size: 0.8rem;
+      line-height: 1.65;
+    }
+
+    .site-lightbox-close,
+    .site-lightbox-nav {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .site-lightbox-stage {
+      padding-inline: 0.15rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-lightbox[open],
+    .site-lightbox[open]::backdrop,
+    .site-lightbox.is-closing,
+    .site-lightbox.is-closing::backdrop {
+      animation: none;
+    }
+
+    .site-lightbox-close,
+    .site-lightbox-nav {
+      transition: none;
+    }
+  }
+</style>
