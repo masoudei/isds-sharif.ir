@@ -30,6 +30,8 @@ services:
       HOST: 0.0.0.0
       PORT: 4321
       NODE_ENV: production
+      SITE_URL: ${SITE_URL:?Set SITE_URL in .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?Set ALLOWED_ORIGINS in .env}
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
       CMS_PG_HOST: db
       CMS_PG_PORT: 5432

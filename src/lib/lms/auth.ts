@@ -119,7 +119,26 @@ export function checkOrigin(request: Request) {
   const origin = request.headers.get('origin');
   if (!origin) return true;
   try {
-    return new URL(origin).host === new URL(request.url).host;
+    const originHost = new URL(origin).host.toLowerCase();
+    const allowed = new Set<string>();
+    const add = (value: string | null | undefined) => {
+      if (!value) return;
+      for (const part of value.split(',')) {
+        const trimmed = part.trim();
+        if (!trimmed) continue;
+        try {
+          allowed.add(new URL(trimmed).host.toLowerCase());
+        } catch {
+          allowed.add(trimmed.toLowerCase());
+        }
+      }
+    };
+    add(request.url);
+    add(process.env.SITE_URL);
+    add(process.env.ALLOWED_ORIGINS);
+    add(request.headers.get('host'));
+    add(request.headers.get('x-forwarded-host'));
+    return allowed.has(originHost);
   } catch {
     return false;
   }
