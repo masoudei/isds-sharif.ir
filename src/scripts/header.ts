@@ -34,17 +34,22 @@ function initHeader(header: HTMLElement) {
     requestAnimationFrame(() => {
       drawer.setAttribute('data-open', '');
       scrim.setAttribute('data-open', '');
+      closeBtn?.focus();
     });
+    burger?.style.setProperty('visibility', 'hidden');
     setBurgerState(true);
     document.documentElement.style.overflow = 'hidden';
   };
 
   const closeDrawer = () => {
     if (!drawer || !scrim || !menuOpen) return;
+    const restoreFocus = drawer.contains(document.activeElement);
     menuOpen = false;
     drawer.removeAttribute('data-open');
     scrim.removeAttribute('data-open');
+    burger?.style.removeProperty('visibility');
     setBurgerState(false);
+    if (restoreFocus) burger?.focus();
     document.documentElement.style.overflow = '';
     window.setTimeout(() => {
       if (menuOpen) return;

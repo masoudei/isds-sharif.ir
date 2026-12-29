@@ -2,9 +2,10 @@
 import LmsLayout from '../../layouts/LmsLayout.astro';
 import { getCurrentUser } from '../../lib/lms/auth';
 import { query } from '../../lib/lms/db';
+import { formatFaPrice, formatFaNumber } from '../../lib/lms/format';
 
 const user = await getCurrentUser(Astro.request);
-if (!user) return Astro.redirect('/lms/login');
+if (!user) return Astro.redirect('/lms/login?next=/lms');
 
 const enrollments = await query(
   `SELECT e.id, e.status, e.payment_reference, e.created_at,
@@ -17,54 +18,141 @@ const enrollments = await query(
    ORDER BY e.created_at DESC`,
   [user.id]
 );
+
 const certificates = await query(
-  `SELECT cert.id, cert.title, cert.file_path, cert.issued_at, c.title AS course_title, c.slug AS course_slug
-   FROM lms_certificates cert JOIN lms_courses c ON c.id = cert.course_id
-   WHERE cert.user_id = $1 ORDER BY cert.issued_at DESC`,
+  `SELECT cert.id, cert.title, cert.file_path, cert.issued_at,
+          c.title AS course_title, c.slug AS course_slug
+   FROM lms_certificates cert
+   JOIN lms_courses c ON c.id = cert.course_id
+   WHERE cert.user_id = $1
+   ORDER BY cert.issued_at DESC`,
   [user.id]
 );
 
+const formatPrice = (price: number | string) => formatFaPrice(price);
+
 const statusLabels: Record<string, string> = {
   pending_payment: 'در انتظار پرداخت',
-  pending_approval: 'در انتظار تأیید پرداخت',
+  pending_approval: 'در انتظار تأیید',
   active: 'فعال',
   rejected: 'رد شده',
-  cancelled: 'لغو شده'
+  cancelled: 'لغو شده',
 };
+
 const statusClass = (status: string) =>
-  status === 'active' ? 'lms-badge-active' : status === 'rejected' || status === 'cancelled' ? 'lms-badge-rejected' : 'lms-badge-pending';
-const formatPrice = (price: number | string) => Number(price) > 0 ? `${Number(price).toLocaleString('fa-IR')} تومان` : 'رایگان';
-const fmtDate = (value: string) => new Date(value).toLocaleDateString('fa-IR');
+  status === 'active'
+    ? 'lms-badge-active'
+    : status === 'rejected' || status === 'cancelled'
+      ? 'lms-badge-rejected'
+      : 'lms-badge-pending';
+
+const fmtDate = (value: string | Date) => {
+  if (!value) return '—';
+  try {
+    return new Date(value).toLocaleDateString('fa-IR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  } catch {
+    return '—';
+  }
+};
+
+const enrollmentRows = enrollments.rows as any[];
+const certificateRows = certificates.rows as any[];
+const stats = {
+  total: enrollmentRows.length,
+  active: enrollmentRows.filter((item) => item.status === 'active').length,
+  pending: enrollmentRows.filter(
+    (item) => item.status === 'pending_payment' || item.status === 'pending_approval'
+  ).length,
+  certificates: certificateRows.length,
+};
+const initial = (user.name || '?').trim().charAt(0);
+const isAdmin = user.role === 'admin';
 ---
-<LmsLayout title="پروفایل LMS | ISDS" description="پروفایل و دوره‌های من در سامانه آموزش ISDS">
+
+<LmsLayout title="پروفایل LMS | ISDS" description="پروفایل یادگیری، دوره‌ها و گواهی‌های من در سامانه آموزش ISDS">
   <div class="lms-wrap">
-    <div class="lms-topbar">
-      <div>
-        <h1 class="lms-title">سلام، {user.name} 👋</h1>
-        <p class="lms-subtitle">این پروفایل یادگیری شماست؛ دوره‌ها، وضعیت ثبت‌نام و گواهی‌هایتان را اینجا ببینید.</p>
+    <section class="lms-identity" aria-labelledby="profile-heading">
+      <span class="lms-identity-avatar" aria-hidden="true">{initial}</span>
+      <div class="lms-identity-body">
+        <h1 class="lms-identity-name" id="profile-heading">سلام، {user.name}</h1>
+        <p class="lms-identity-sub">به پنل یادگیری خود خوش آمدید؛ دوره‌ها، وضعیت پرداخت و گواهی‌هایتان را یک‌جا ببینید.</p>
+        <div class="lms-identity-chips">
+          <span class="lms-chip">{isAdmin ? 'مدیر سامانه' : 'دانشجوی آکادمی'}</span>
+          <span class="lms-chip">{user.email}</span>
+          {user.phone && <span class="lms-chip" dir="ltr">{user.phone}</span>}
+        </div>
       </div>
-      <div class="lms-actions">
-        <a class="lms-btn lms-btn-gold" href="/lms/courses">مشاهده دوره‌ها</a>
-        {user.role === 'admin' && <a class="lms-btn lms-btn-outline" href="/admin">پنل مدیریت</a>}
-        <button class="lms-btn lms-btn-outline" id="logout-btn" type="button">خروج</button>
+      <div class="lms-identity-actions">
+        <a class="lms-btn lms-btn-gold lms-btn-sm" href="/lms/courses">مشاهده دوره‌ها</a>
+        {isAdmin && (
+          <a class="lms-btn lms-btn-outline lms-btn-sm" href="/admin">پنل مدیریت</a>
+        )}
+        <button class="lms-btn lms-btn-outline lms-btn-sm" id="logout-btn" type="button">خروج</button>
       </div>
-    </div>
+    </section>
+
+    <section class="lms-stats" aria-label="خلاصه فعالیت من">
+      <article class="lms-stat">
+        <span class="lms-stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 016.5 4H20v15H6.5A2.5 2.5 0 004 21.5z" /><path d="M4 19V6.5M8 8h8M8 12h6" /></svg>
+        </span>
+        <span class="lms-stat-body">
+          <strong class="lms-stat-value">{formatFaNumber(stats.total)}</strong>
+          <span class="lms-stat-label">کل ثبت‌نام‌ها</span>
+        </span>
+      </article>
+      <article class="lms-stat">
+        <span class="lms-stat-icon is-success" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M8.5 12.5l2.4 2.4 4.6-5" /></svg>
+        </span>
+        <span class="lms-stat-body">
+          <strong class="lms-stat-value">{formatFaNumber(stats.active)}</strong>
+          <span class="lms-stat-label">دوره‌های فعال</span>
+        </span>
+      </article>
+      <article class="lms-stat">
+        <span class="lms-stat-icon is-warning" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 1.8" /></svg>
+        </span>
+        <span class="lms-stat-body">
+          <strong class="lms-stat-value">{formatFaNumber(stats.pending)}</strong>
+          <span class="lms-stat-label">در انتظار پرداخت / تأیید</span>
+        </span>
+      </article>
+      <article class="lms-stat">
+        <span class="lms-stat-icon is-cyan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5" /><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" /></svg>
+        </span>
+        <span class="lms-stat-body">
+          <strong class="lms-stat-value">{formatFaNumber(stats.certificates)}</strong>
+          <span class="lms-stat-label">گواهی‌های صادرشده</span>
+        </span>
+      </article>
+    </section>
 
     <div class="lms-profile-grid">
-      <aside class="lms-card">
-        <h2 class="lms-title" style="font-size: 1.15rem;">اطلاعات پروفایل</h2>
-        <form id="profile-form" class="lms-form" style="margin-top: 1rem;">
+      <aside class="lms-card" aria-labelledby="profile-form-title">
+        <div class="lms-section-head">
+          <h2 class="lms-section-title" id="profile-form-title">اطلاعات پروفایل</h2>
+          <span class="lms-badge lms-badge-neutral">حساب کاربری</span>
+        </div>
+        <p class="lms-muted" style="margin: 0 0 1rem;">نام، اطلاعات تماس و در صورت نیاز رمز عبور خود را به‌روزرسانی کنید.</p>
+        <form id="profile-form" class="lms-form">
           <div class="lms-field">
             <label class="lms-label" for="profile-name">نام و نام خانوادگی</label>
             <input class="lms-input" id="profile-name" name="name" value={user.name} required />
           </div>
           <div class="lms-field">
             <label class="lms-label" for="profile-email">ایمیل</label>
-            <input class="lms-input" id="profile-email" value={user.email} disabled />
+            <input class="lms-input" id="profile-email" value={user.email} dir="ltr" disabled />
           </div>
           <div class="lms-field">
             <label class="lms-label" for="profile-phone">شماره موبایل</label>
-            <input class="lms-input" id="profile-phone" name="phone" value={user.phone || ''} inputmode="tel" />
+            <input class="lms-input" id="profile-phone" name="phone" value={user.phone || ''} inputmode="tel" dir="ltr" />
           </div>
           <div class="lms-field">
             <label class="lms-label" for="profile-bio">درباره من</label>
@@ -74,37 +162,49 @@ const fmtDate = (value: string) => new Date(value).toLocaleDateString('fa-IR');
             <label class="lms-label" for="profile-password">رمز عبور جدید (اختیاری)</label>
             <input class="lms-input" id="profile-password" name="password" type="password" autocomplete="new-password" minlength="8" />
           </div>
-          <div id="profile-msg" class="lms-alert" hidden></div>
+          <div id="profile-msg" class="lms-alert" role="status" aria-live="polite" hidden></div>
           <button class="lms-btn lms-btn-primary" type="submit">ذخیره تغییرات</button>
         </form>
       </aside>
 
       <section class="lms-stack">
         <div class="lms-card">
-          <div class="lms-topbar" style="margin-bottom: .75rem;">
-            <h2 class="lms-title" style="font-size: 1.15rem;">دوره‌های من</h2>
-            <span class="lms-badge lms-badge-neutral">{enrollments.rows.length.toLocaleString('fa-IR')} دوره</span>
+          <div class="lms-section-head">
+            <h2 class="lms-section-title">دوره‌های من</h2>
+            <span class="lms-badge lms-badge-neutral">{formatFaNumber(enrollmentRows.length)} دوره</span>
           </div>
-          {enrollments.rows.length === 0 && (
-            <p class="lms-muted">هنوز در دوره‌ای ثبت‌نام نکرده‌اید. <a href="/lms/courses">دوره‌های موجود را ببینید.</a></p>
+          {enrollmentRows.length === 0 && (
+            <p class="lms-muted lms-empty-inline">
+              هنوز در دوره‌ای ثبت‌نام نکرده‌اید. <a href="/lms/courses">دوره‌های موجود را ببینید.</a>
+            </p>
           )}
           <div class="lms-grid lms-grid-2">
-            {enrollments.rows.map((item: any) => (
-              <article class="lms-card" style="box-shadow: none; margin: 0;">
-                {item.image_url && <img class="lms-cover" src={item.image_url} alt={item.title} style="max-height: 130px; margin-bottom: .75rem;" />}
-                <div class="lms-inline" style="justify-content: space-between;">
-                  <h3 style="margin: 0; font-size: 1rem; color: var(--lms-navy);">{item.title}</h3>
-                  <span class={`lms-badge ${statusClass(item.status)}`}>{statusLabels[item.status] || item.status}</span>
-                </div>
-                <p class="lms-muted" style="margin: .4rem 0;">{formatPrice(item.price)} • ثبت‌نام: {fmtDate(item.created_at)}</p>
-                {item.status === 'pending_approval' && <p class="lms-muted">کد پیگیری: {item.payment_reference || '—'}</p>}
-                <div class="lms-actions" style="margin-top: .7rem;">
-                  <a class="lms-btn lms-btn-outline lms-btn-sm" href={`/lms/courses/${item.slug}`}>
-                    {item.status === 'active' ? 'ورود به دوره و منابع' : 'مشاهده جزئیات دوره'}
-                  </a>
-                  {item.certificate_path && (
-                    <a class="lms-btn lms-btn-gold lms-btn-sm" href={`/api/lms/files/${item.certificate_path}`} target="_blank" rel="noopener">گواهی من</a>
+            {enrollmentRows.map((item: any) => (
+              <article class="lms-card lms-enrollment-card">
+                <div class="lms-enrollment-cover">
+                  {item.image_url ? (
+                    <img src={item.image_url} alt={item.title} loading="lazy" />
+                  ) : (
+                    <span class="lms-enrollment-cover-placeholder" aria-hidden="true">ISDS ACADEMY</span>
                   )}
+                </div>
+                <div class="lms-enrollment-body">
+                  <div class="lms-enrollment-title-row">
+                    <h3 class="lms-enrollment-title">{item.title}</h3>
+                    <span class={`lms-badge ${statusClass(item.status)}`}>{statusLabels[item.status] || item.status}</span>
+                  </div>
+                  <p class="lms-enrollment-meta">{formatPrice(item.price)} • ثبت‌نام: {fmtDate(item.created_at)}</p>
+                  {item.status === 'pending_approval' && (
+                    <p class="lms-enrollment-meta">کد پیگیری: {item.payment_reference || '—'}</p>
+                  )}
+                  <div class="lms-enrollment-actions">
+                    <a class="lms-btn lms-btn-outline lms-btn-sm" href={`/lms/courses/${item.slug}`}>
+                      {item.status === 'active' ? 'ورود به دوره و منابع' : 'مشاهده جزئیات دوره'}
+                    </a>
+                    {item.certificate_path && (
+                      <a class="lms-btn lms-btn-gold lms-btn-sm" href={`/api/lms/files/${item.certificate_path}`} target="_blank" rel="noopener">گواهی من</a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
@@ -112,19 +212,29 @@ const fmtDate = (value: string) => new Date(value).toLocaleDateString('fa-IR');
         </div>
 
         <div class="lms-card">
-          <h2 class="lms-title" style="font-size: 1.15rem;">گواهی‌های من</h2>
-          {certificates.rows.length === 0 ? (
-            <p class="lms-muted" style="margin-top: .75rem;">هنوز گواهی‌ای برای شما صادر نشده است. پس از تکمیل دوره، گواهی شما اینجا نمایش داده می‌شود.</p>
+          <div class="lms-section-head">
+            <h2 class="lms-section-title">گواهی‌های من</h2>
+            {certificateRows.length > 0 && (
+              <span class="lms-badge lms-badge-active">{formatFaNumber(certificateRows.length)} گواهی</span>
+            )}
+          </div>
+          {certificateRows.length === 0 ? (
+            <p class="lms-muted lms-empty-inline" style="margin: 0;">
+              هنوز گواهی‌ای برای شما صادر نشده است. پس از تکمیل دوره، گواهی شما اینجا نمایش داده می‌شود.
+            </p>
           ) : (
-            <div class="lms-stack" style="margin-top: .75rem;">
-              {certificates.rows.map((cert: any) => (
-                <div class="lms-resource-item">
-                  <div>
-                    <strong>{cert.title}</strong>
-                    <div class="lms-muted">{cert.course_title} • {fmtDate(cert.issued_at)}</div>
-                  </div>
+            <div class="lms-cert-list">
+              {certificateRows.map((cert: any) => (
+                <article class="lms-cert-item">
+                  <span class="lms-cert-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5" /><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" /></svg>
+                  </span>
+                  <span class="lms-cert-body">
+                    <strong class="lms-cert-title">{cert.title}</strong>
+                    <span class="lms-cert-meta">{cert.course_title} • {fmtDate(cert.issued_at)}</span>
+                  </span>
                   <a class="lms-btn lms-btn-primary lms-btn-sm" href={`/api/lms/files/${cert.file_path}`} target="_blank" rel="noopener">مشاهده / دانلود گواهی</a>
-                </div>
+                </article>
               ))}
             </div>
           )}
@@ -132,6 +242,7 @@ const fmtDate = (value: string) => new Date(value).toLocaleDateString('fa-IR');
       </section>
     </div>
   </div>
+
   <script is:inline>
     const profileForm = document.getElementById('profile-form');
     const profileMsg = document.getElementById('profile-msg');

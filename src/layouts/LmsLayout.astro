@@ -8,22 +8,42 @@ interface Props {
   description?: string;
   wide?: boolean;
 }
-const { title, description = 'سامانه آموزش و دوره‌های ISDS', wide = false } = Astro.props;
+
+const {
+  title,
+  description = 'سامانه آموزش و دوره‌های ISDS',
+  wide = false,
+} = Astro.props;
 
 const user = await getCurrentUser(Astro.request);
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isAdmin = user?.role === 'admin';
 const initial = (user?.name || '?').trim().charAt(0);
+
 const nav = [
   { href: '/lms', label: 'داشبورد من', show: Boolean(user), active: path === '/lms' },
-  { href: '/lms/courses', label: 'دوره‌ها', show: true, active: path === '/lms/courses' || path.startsWith('/lms/courses/') },
-  { href: '/admin', label: 'پنل مدیریت', show: isAdmin, active: path === '/admin' || path.startsWith('/admin/') },
+  {
+    href: '/lms/courses',
+    label: 'دوره‌ها',
+    show: true,
+    active: path === '/lms/courses' || path.startsWith('/lms/courses/'),
+  },
+  {
+    href: '/admin',
+    label: 'پنل مدیریت',
+    show: isAdmin,
+    active: path === '/admin' || path.startsWith('/admin/'),
+  },
 ];
-const links = nav.filter((item) => item.show);
+
+const visibleNav = nav.filter((item) => item.show);
 ---
+
 <BaseLayout title={title} description={description}>
   <div class="lms-main">
-    <nav class="lms-appbar" aria-label="ناوبری سامانه آموزش">
+    <a class="lms-skip" href="#lms-content">پرش به محتوای اصلی</a>
+
+    <header class="lms-appbar">
       <div class="lms-appbar-inner">
         <a class="lms-brand" href="/lms" aria-label="آکادمی ISDS">
           <span class="lms-brand-mark" aria-hidden="true">ISDS</span>
@@ -33,66 +53,107 @@ const links = nav.filter((item) => item.show);
           </span>
         </a>
 
-        <div class="lms-appnav">
-          {links.map((item) => (
-            <a href={item.href} class:list={{ 'is-current': item.active }} aria-current={item.active ? 'page' : undefined}>
+        <nav class="lms-appnav" aria-label="ناوبری سامانه آموزش">
+          {visibleNav.map((item) => (
+            <a
+              class:list={['lms-appnav-link', { 'is-current': item.active }]}
+              href={item.href}
+              aria-current={item.active ? 'page' : undefined}
+            >
               {item.label}
             </a>
           ))}
-        </div>
+        </nav>
 
         <div class="lms-appuser">
           {user ? (
             <>
+              {isAdmin && (
+                <a class="lms-btn lms-btn-outline lms-btn-sm lms-appadmin" href="/admin">
+                  مدیریت
+                </a>
+              )}
               <a class="lms-user-chip" href="/lms" title="پروفایل من">
                 <span class="lms-avatar" aria-hidden="true">{initial}</span>
-                <span>{user.name}</span>
+                <span class="lms-user-meta">
+                  <strong>{user.name}</strong>
+                  <span>{isAdmin ? 'مدیر سامانه' : 'دانشجوی آکادمی'}</span>
+                </span>
                 <span class="lms-role-pill">{isAdmin ? 'مدیر' : 'دانشجو'}</span>
               </a>
-              {isAdmin && (
-                <a class="lms-btn lms-btn-outline lms-btn-sm" href="/admin">مدیریت</a>
-              )}
             </>
           ) : (
             <>
-              <a class="lms-btn lms-btn-outline lms-btn-sm" href="/lms/login">ورود</a>
-              <a class="lms-btn lms-btn-primary lms-btn-sm" href="/lms/register">ثبت‌نام</a>
+              <a class="lms-btn lms-btn-ghost-light lms-btn-sm" href="/lms/login">ورود</a>
+              <a class="lms-btn lms-btn-gold lms-btn-sm" href="/lms/register">ثبت‌نام</a>
             </>
           )}
         </div>
 
         <details class="lms-mobile">
-          <summary aria-label="باز کردن منوی سامانه آموزش">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <summary aria-label="باز کردن منوی ناوبری">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           </summary>
           <div class="lms-mobile-panel">
-            {user && (
-              <div class="lms-inline" style="padding: .35rem .5rem .55rem;">
-                <span class="lms-avatar lms-avatar-sm" aria-hidden="true" style="background: linear-gradient(135deg, #1e70ff, #6d5dfc); color: #fff;">{initial}</span>
-                <strong style="font-size: .88rem;">{user.name}</strong>
+            {user ? (
+              <div class="lms-mobile-user">
+                <span class="lms-avatar lms-avatar-sm" aria-hidden="true">{initial}</span>
+                <span class="lms-user-meta">
+                  <strong>{user.name}</strong>
+                  <span>{isAdmin ? 'مدیر سامانه' : 'دانشجوی آکادمی'}</span>
+                </span>
               </div>
+            ) : (
+              <span class="lms-mobile-guest">به آکادمی ISDS خوش آمدید</span>
             )}
-            {links.map((item) => (
-              <a href={item.href} class:list={{ 'is-current': item.active }} aria-current={item.active ? 'page' : undefined}>
-                {item.label}
-              </a>
-            ))}
-            {!user && (
-              <>
-                <div class="lms-mobile-sep" aria-hidden="true"></div>
-                <a href="/lms/login">ورود به حساب</a>
-                <a href="/lms/register">ساخت حساب کاربری</a>
-              </>
-            )}
+
+            <nav class="lms-mobile-nav" aria-label="ناوبری موبایل">
+              {visibleNav.map((item) => (
+                <a
+                  class:list={['lms-mobile-link', { 'is-current': item.active }]}
+                  href={item.href}
+                  aria-current={item.active ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))}
+              {!user && (
+                <>
+                  <span class="lms-mobile-sep" aria-hidden="true"></span>
+                  <a class="lms-mobile-link" href="/lms/login">ورود به حساب</a>
+                  <a class="lms-mobile-link lms-mobile-link-primary" href="/lms/register">ساخت حساب کاربری</a>
+                </>
+              )}
+              {user && (
+                <>
+                  <span class="lms-mobile-sep" aria-hidden="true"></span>
+                  <a class="lms-mobile-link" href="/lms">پروفایل و دوره‌های من</a>
+                </>
+              )}
+            </nav>
           </div>
         </details>
       </div>
-    </nav>
+    </header>
 
-    <div class:list={['lms-content', { 'lms-wide': wide }]}>
+    <main id="lms-content" class:list={['lms-content', wide && 'lms-wide']}>
       <slot />
-    </div>
+    </main>
   </div>
 </BaseLayout>
+
+<script is:inline>
+  const lmsMobileMenu = document.querySelector('.lms-mobile');
+  if (lmsMobileMenu) {
+    const closeLmsMobileMenu = () => lmsMobileMenu.removeAttribute('open');
+    lmsMobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeLmsMobileMenu));
+    document.addEventListener('click', (event) => {
+      if (lmsMobileMenu.open && !lmsMobileMenu.contains(event.target)) closeLmsMobileMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeLmsMobileMenu();
+    });
+  }
+</script>

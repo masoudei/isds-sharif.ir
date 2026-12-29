@@ -5,34 +5,75 @@ import { getCurrentUser } from '../../lib/lms/auth';
 if (await getCurrentUser(Astro.request)) return Astro.redirect('/lms');
 ---
 <LmsLayout title="ثبت‌نام در LMS | ISDS" description="ساخت حساب کاربری در سامانه آموزش ISDS">
-  <div class="lms-wrap lms-auth-wrap" style="max-width: 560px;">
-    <div class="lms-card lms-auth-card">
-      <span class="lms-auth-eyebrow">عضویت در آکادمی ISDS</span>
-      <h1 class="lms-title">ساخت حساب کاربری</h1>
-      <p class="lms-subtitle">ثبت‌نام کنید تا بتوانید در دوره‌ها ثبت‌نام کرده و به منابع آموزشی دسترسی داشته باشید.</p>
-      <form id="register-form" class="lms-form" style="margin-top: 1.2rem;">
-        <div class="lms-field">
-          <label class="lms-label" for="name">نام و نام خانوادگی</label>
-          <input class="lms-input" id="name" name="name" autocomplete="name" required />
+  <div class="lms-wrap lms-auth-wrap">
+    <div class="lms-auth-shell">
+      <aside class="lms-auth-aside" aria-label="معرفی آکادمی ISDS">
+        <div>
+          <span class="lms-auth-brand">
+            <span class="lms-brand-mark" aria-hidden="true">ISDS</span>
+            آکادمی ISDS
+          </span>
+          <h2 class="lms-auth-aside-title">اولین قدم برای یادگیری ساختارمند را بردارید.</h2>
+          <p class="lms-auth-aside-text">
+            با ساخت حساب کاربری، در دوره‌های منتشرشده ثبت‌نام کنید و پس از تأیید پرداخت، به منابع آموزشی دسترسی داشته باشید.
+          </p>
+          <ul class="lms-auth-points">
+            <li class="lms-auth-point">
+              <span class="lms-auth-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4 4 10-10" /></svg>
+              </span>
+              ثبت‌نام سریع در دوره‌های رایگان و پرداختی
+            </li>
+            <li class="lms-auth-point">
+              <span class="lms-auth-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4 4 10-10" /></svg>
+              </span>
+              پیگیری شفاف مراحل پرداخت و تأیید
+            </li>
+            <li class="lms-auth-point">
+              <span class="lms-auth-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4 4 10-10" /></svg>
+              </span>
+              مدیریت دوره‌ها و گواهی‌ها در پروفایل شخصی
+            </li>
+          </ul>
         </div>
-        <div class="lms-field">
-          <label class="lms-label" for="email">ایمیل</label>
-          <input class="lms-input" id="email" name="email" type="email" autocomplete="email" required />
-        </div>
-        <div class="lms-field">
-          <label class="lms-label" for="phone">شماره موبایل (اختیاری)</label>
-          <input class="lms-input" id="phone" name="phone" autocomplete="tel" inputmode="tel" />
-        </div>
-        <div class="lms-field">
-          <label class="lms-label" for="password">رمز عبور (حداقل ۸ کاراکتر)</label>
-          <input class="lms-input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required />
-        </div>
-        <div id="register-error" class="lms-alert lms-alert-error" hidden></div>
-        <button class="lms-btn lms-btn-primary" type="submit">ثبت‌نام و ورود</button>
-      </form>
-      <p class="lms-muted" style="margin-top: 1rem;">حساب دارید؟ <a href="/lms/login">وارد شوید</a></p>
+        <p class="lms-auth-foot">آکادمی ISDS · سامانه آموزش و دوره‌های تخصصی</p>
+      </aside>
+
+      <div class="lms-card lms-auth-card">
+        <span class="lms-auth-eyebrow">عضویت در آکادمی ISDS</span>
+        <h1 class="lms-title">ساخت حساب کاربری</h1>
+        <p class="lms-subtitle">ثبت‌نام کنید تا بتوانید در دوره‌ها ثبت‌نام کرده و به منابع آموزشی دسترسی داشته باشید.</p>
+
+        <form id="register-form" class="lms-form">
+          <div class="lms-field">
+            <label class="lms-label" for="name">نام و نام خانوادگی</label>
+            <input class="lms-input" id="name" name="name" autocomplete="name" required />
+          </div>
+          <div class="lms-form-row">
+            <div class="lms-field">
+              <label class="lms-label" for="email">ایمیل</label>
+              <input class="lms-input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" required />
+            </div>
+            <div class="lms-field">
+              <label class="lms-label" for="phone">شماره موبایل (اختیاری)</label>
+              <input class="lms-input" id="phone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" />
+            </div>
+          </div>
+          <div class="lms-field">
+            <label class="lms-label" for="password">رمز عبور (حداقل ۸ کاراکتر)</label>
+            <input class="lms-input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+          </div>
+          <div id="register-error" class="lms-alert lms-alert-error" role="alert" hidden></div>
+          <button class="lms-btn lms-btn-primary" type="submit">ثبت‌نام و ورود</button>
+        </form>
+
+        <p class="lms-muted" style="margin-top: 1rem;">حساب دارید؟ <a href="/lms/login">وارد شوید</a></p>
+      </div>
     </div>
   </div>
+
   <script is:inline>
     const form = document.getElementById('register-form');
     const errorBox = document.getElementById('register-error');

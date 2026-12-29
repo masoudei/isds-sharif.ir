@@ -5,26 +5,65 @@ import { getCurrentUser } from '../../lib/lms/auth';
 if (await getCurrentUser(Astro.request)) return Astro.redirect('/lms');
 ---
 <LmsLayout title="ورود به LMS | ISDS" description="ورود به سامانه آموزش ISDS">
-  <div class="lms-wrap lms-auth-wrap" style="max-width: 520px;">
-    <div class="lms-card lms-auth-card">
-      <span class="lms-auth-eyebrow">آکادمی ISDS</span>
-      <h1 class="lms-title">ورود به سامانه آموزش</h1>
-      <p class="lms-subtitle">با حساب کاربری خود وارد شوید و دوره‌هایتان را مدیریت کنید.</p>
-      <form id="login-form" class="lms-form" style="margin-top: 1.2rem;">
-        <div class="lms-field">
-          <label class="lms-label" for="email">ایمیل</label>
-          <input class="lms-input" id="email" name="email" type="email" autocomplete="email" required />
+  <div class="lms-wrap lms-auth-wrap">
+    <div class="lms-auth-shell">
+      <aside class="lms-auth-aside" aria-label="معرفی آکادمی ISDS">
+        <div>
+          <span class="lms-auth-brand">
+            <span class="lms-brand-mark" aria-hidden="true">ISDS</span>
+            آکادمی ISDS
+          </span>
+          <h2 class="lms-auth-aside-title">مسیر یادگیری‌تان را از همین‌جا ادامه دهید.</h2>
+          <p class="lms-auth-aside-text">
+            با ورود به سامانه آموزش، دوره‌های ثبت‌نام‌شده، وضعیت پرداخت و گواهی‌های خود را یک‌جا مدیریت کنید.
+          </p>
+          <ul class="lms-auth-points">
+            <li class="lms-auth-point">
+              <span class="lms-auth-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4 4 10-10" /></svg>
+              </span>
+              دسترسی به منابع و ویدیوهای دوره‌های فعال
+            </li>
+            <li class="lms-auth-point">
+              <span class="lms-auth-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4 4 10-10" /></svg>
+              </span>
+              پیگیری آسان وضعیت ثبت‌نام و پرداخت
+            </li>
+            <li class="lms-auth-point">
+              <span class="lms-auth-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4 4 10-10" /></svg>
+              </span>
+              دریافت و دانلود گواهی پایان دوره
+            </li>
+          </ul>
         </div>
-        <div class="lms-field">
-          <label class="lms-label" for="password">رمز عبور</label>
-          <input class="lms-input" id="password" name="password" type="password" autocomplete="current-password" required />
-        </div>
-        <div id="login-error" class="lms-alert lms-alert-error" hidden></div>
-        <button class="lms-btn lms-btn-primary" type="submit">ورود</button>
-      </form>
-      <p class="lms-muted" style="margin-top: 1rem;">حساب ندارید؟ <a href="/lms/register">ثبت‌نام کنید</a></p>
+        <p class="lms-auth-foot">آکادمی ISDS · سامانه آموزش و دوره‌های تخصصی</p>
+      </aside>
+
+      <div class="lms-card lms-auth-card">
+        <span class="lms-auth-eyebrow">ورود اعضا</span>
+        <h1 class="lms-title">ورود به سامانه آموزش</h1>
+        <p class="lms-subtitle">با حساب کاربری خود وارد شوید و دوره‌هایتان را مدیریت کنید.</p>
+
+        <form id="login-form" class="lms-form">
+          <div class="lms-field">
+            <label class="lms-label" for="email">ایمیل</label>
+            <input class="lms-input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" required />
+          </div>
+          <div class="lms-field">
+            <label class="lms-label" for="password">رمز عبور</label>
+            <input class="lms-input" id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <div id="login-error" class="lms-alert lms-alert-error" role="alert" hidden></div>
+          <button class="lms-btn lms-btn-primary" type="submit">ورود به حساب</button>
+        </form>
+
+        <p class="lms-muted" style="margin-top: 1rem;">حساب ندارید؟ <a href="/lms/register">ثبت‌نام کنید</a></p>
+      </div>
     </div>
   </div>
+
   <script is:inline>
     const form = document.getElementById('login-form');
     const errorBox = document.getElementById('login-error');
