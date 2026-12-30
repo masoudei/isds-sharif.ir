@@ -1,3555 +1,1544 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import FaqList from '../../components/FaqList.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import Icon from '../../components/Icon.astro';
-import ImageLightbox from '../../components/ImageLightbox.astro';
 import { getLocaleFromPath, localizePath } from '../../i18n/config';
 import { getContent } from '../../data/index';
+import '../../styles/jana.css';
 
 const lang = getLocaleFromPath(Astro.url.pathname);
+const isFa = lang === 'fa';
 const L = (path: string) => localizePath(path, lang);
-const t = (fa: string, en: string) => (lang === 'fa' ? fa : en);
+const t = (fa: string, en: string) => (isFa ? fa : en);
 const { products } = getContent(lang);
-
 const p = products.find((x) => x.slug === 'jana')!;
-const oldShots = p.shots ?? [];
-const kpi = oldShots[2];
-const datasets = oldShots[3];
-const sampleNote = t('نمای محصول · داده نمونه توضیحی', 'Product view · illustrative sample data');
 
-const galleryShots = [
-  {
-    src: '/images/products/jana/jana-conversation-fa.webp',
-    alt: t('گفت‌وگوی فارسی با جانا در فضای کاری محصول؛ داده نمونه توضیحی', 'Persian conversation with Jana in the product workspace; illustrative sample data'),
-    caption: `${t('گفت‌وگو و پاسخ قابل بررسی', 'Conversation and verifiable answer')} · ${sampleNote}`,
-  },
-  {
-    src: '/images/products/jana/jana-dashboard-fa.webp',
-    alt: t('داشبورد مدیریتی فارسی جانا با نمودارها و شاخص‌های نمونه', 'Jana Persian executive dashboard with illustrative charts and metrics'),
-    caption: `${t('داشبورد مدیریتی', 'Executive dashboard')} · ${sampleNote}`,
-  },
-  {
-    src: kpi?.[0] ?? '/images/products/jana/jana-kpis.webp',
-    alt: kpi?.[1] ?? t('مخزن شاخص‌های کلیدی جانا', 'Jana KPI repository'),
-    caption: `${kpi?.[2] ?? t('پایش شاخص‌ها', 'KPI monitoring')} · ${sampleNote}`,
-  },
-  {
-    src: datasets?.[0] ?? '/images/products/jana/jana-datasets.webp',
-    alt: datasets?.[1] ?? t('منابع داده و اتصال‌ها در جانا', 'Data sources and connections in Jana'),
-    caption: `${datasets?.[2] ?? t('منابع و مدل داده', 'Data sources and model')} · ${sampleNote}`,
-  },
-];
-
-const tourLabels = [
-  t('گفت‌وگو و پاسخ', 'Conversation'),
-  t('داشبورد مدیریتی', 'Dashboard'),
-  t('پایش شاخص‌ها', 'KPI monitoring'),
-  t('منابع و مدل داده', 'Data sources & model'),
-];
-
-const stats = [
-  { value: t('۱۰', '10'), label: t('کانکتور تأییدشده', 'Approved connectors') },
-  { value: t('۶ + ۱', '6 + 1'), label: t('عامل متخصص + سرپرست', 'Specialist agents + supervisor') },
-  { value: t('۲۷', '27'), label: t('نوع ویجت داشبورد', 'Dashboard widget types') },
-  { value: t('۴', '4'), label: t('گام تا استقرار', 'Steps to deployment') },
-];
-
-const friction = [
-  {
-    icon: 'waypoints',
-    title: t('سیستم‌های ناهم‌پیوند', 'Disconnected systems'),
-    text: t('ERP، اکسل، پایگاه‌داده و سندها تعریف مشترکی ندارند.', 'ERP, spreadsheets, databases, and documents share no common definition.'),
-  },
-  {
-    icon: 'file-text',
-    title: t('گزارش‌سازی دستی', 'Manual reporting'),
-    text: t('هر پرسش تازه، یک درخواست و یک گزارش دیگر می‌شود.', 'Every new question becomes another request and another report.'),
-  },
-  {
-    icon: 'gauge',
-    title: t('عددهای متناقض', 'Conflicting numbers'),
-    text: t('یک شاخص در هر واحد معنای متفاوتی پیدا می‌کند.', 'The same metric takes on a different meaning in every team.'),
-  },
-  {
-    icon: 'clock',
-    title: t('تصمیم دیرهنگام', 'Late decisions'),
-    text: t('وقتی گزارش می‌رسد، لحظه تصمیم گذشته است.', 'By the time the report arrives, the moment to decide has passed.'),
-  },
-];
-
-const oldPath = [
-  t('پرسش', 'Question'),
-  t('درخواست', 'Request'),
-  t('SQL', 'SQL'),
-  t('گزارش', 'Report'),
-  t('تصمیم', 'Decision'),
-];
-
-const newPath = [
-  t('پرسش', 'Question'),
-  t('مدل معنایی', 'Semantic model'),
-  t('محافظ SQL', 'SQL guard'),
-  t('پاسخ قابل بررسی', 'Verifiable answer'),
-  t('تصمیم', 'Decision'),
-];
-
-const pathPrinciples = [
-  {
-    icon: 'zap',
-    title: t('اول قطعی، بعد AI', 'Deterministic first, then AI'),
-    text: t('قواعد و SQL پیش از توضیح مدل زبانی اجرا می‌شوند.', 'Rules and SQL execute before the language model explains.'),
-  },
-  {
-    icon: 'shield-check',
-    title: t('SQL قابل بررسی', 'Verifiable SQL'),
-    text: t('فقط SELECT، اعتبارسنجی مطابق سیاست و نمایش در پاسخ.', 'SELECT-only, policy-validated, and shown with the answer.'),
-  },
-  {
-    icon: 'layers',
-    title: t('زمینه در یک جا', 'Context in one place'),
-    text: t('مدل معنایی، سنجه‌ها و واژه‌نامه همراه هر پرسش می‌آیند.', 'Semantic model, metrics, and glossary travel with every question.'),
-  },
-];
-
-const insightPoints = [
-  {
-    icon: 'gauge',
-    title: t('نبض شاخص‌ها', 'Metric pulse'),
-    text: t('هدف‌ها و آستانه‌ها روی همان پنجره زمانی سنجیده می‌شوند.', 'Targets and thresholds are evaluated on the same time window.'),
-  },
-  {
-    icon: 'chart-column-increasing',
-    title: t('مسیر ریشه‌یابی', 'Root-cause path'),
-    text: t('تفکیک ابعادی نشان می‌دهد عدد کجا جابه‌جا شده است.', 'Dimensional breakdown reveals where the number shifted.'),
-  },
-  {
-    icon: 'layers',
-    title: t('داشبورد نسخه‌دار', 'Versioned dashboard'),
-    text: t('۲۷ نوع ویجت، ویرایش دستی، تاریخچه و خروجی.', '27 widget types, manual editing, history, and export.'),
-  },
-];
-
-const chartValues = [18.2, 19.4, 21.8, 20.6, 23.1, 24.8, 24.1, 26.3];
-const chartMonths = [
-  t('فرو', 'Far'),
-  t('ارد', 'Ord'),
-  t('خرد', 'Kho'),
-  t('تیر', 'Tir'),
-  t('مرد', 'Mor'),
-  t('شهر', 'Sha'),
-  t('مهر', 'Meh'),
-  t('آبا', 'Aba'),
-];
-const formatChartValue = (value: number) =>
-  lang === 'fa'
-    ? value.toLocaleString('fa-IR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-    : value.toFixed(1);
-
-const sampleQuestion = t(
-  'فروش خالص ماهانه در طول سال چه روندی داشت و کجا افت کرد؟',
-  'What was the monthly net sales trend through the year, and where did it drop?'
+const pageTitle = t('جانا | تحلیلگر هوش مصنوعی داده و داشبوردهای توضیح‌پذیر', 'Jana | AI data analyst & explainable dashboards');
+const pageDescription = t(
+  'جانا سؤال کسب‌وکار را به زبان طبیعی می‌فهمد، از لایه معنایی و SQL قابل ردیابی پاسخ می‌سازد و داشبورد، تحلیل علت و اقدام بعدی را در یک تجربه یکپارچه ارائه می‌دهد.',
+  'Jana understands business questions in natural language, answers from a governed semantic layer and traceable SQL, and turns every answer into dashboards, root-cause analysis, and next actions.'
 );
-const sampleAnswer = t(
-  'فروش خالص در طول سال افزایش یافت و در دوره‌های اخیر نرم شد. روند و سطرهای زیرین در ادامه نمایش داده شده است.',
-  'Net sales increased through the year and softened in recent periods. The trend and underlying rows are shown below.'
-);
-const sampleSql = `SELECT month, SUM(net_amount) AS net_sales
-FROM sales
-GROUP BY month
-ORDER BY month;`;
 
-const featureIcons = [
-  'message-square',
-  'chart-column-increasing',
-  'gauge',
-  'waypoints',
-  'layers',
-  'database',
-  'sparkles',
-  'plug',
-];
-const features = (p.features ?? []).map(([title, text], i) => ({
-  title,
-  text,
-  icon: featureIcons[i] ?? 'sparkles',
-}));
+const promptDemos = isFa
+  ? [
+      {
+        chip: 'فروش',
+        label: 'فروش منطقه‌ای',
+        q: 'فروش خالص به تفکیک استان در ۹۰ روز گذشته را نشان بده و استان‌های نزولی را مشخص کن.',
+        title: 'فروش خالص منطقه‌ای — ۹۰ روز گذشته',
+        badge: 'ساخته‌شده در ۴ ثانیه',
+        kpis: [
+          ['فروش خالص', '۴۲٫۸ میلیارد', '+۱۲٪', 'is-up'],
+          ['حاشیه سود', '۳۱٫۴٪', '-۲٫۱٪', ''],
+          ['تعداد سفارش', '۱۸٬۲۴۰', '+۸٪', 'is-up'],
+        ],
+        bars: [54, 72, 48, 86, 64, 92],
+      },
+      {
+        chip: 'مالی',
+        label: 'تحلیل علت',
+        q: 'چرا حاشیه سود ماه گذشته کاهش داشت؟ سهم هر عامل را مقایسه کن.',
+        title: 'تحلیل علت کاهش حاشیه سود',
+        badge: 'با تفکیک محرک‌ها',
+        kpis: [
+          ['حاشیه سود', '۲۴٫۶٪', '-۴٫۸٪', ''],
+          ['هزینه حمل', '۸٫۲ میلیارد', '+۲۳٪', ''],
+          ['تخفیف فروش', '۵٫۱ میلیارد', '+۱۷٪', ''],
+        ],
+        bars: [78, 62, 55, 43, 38, 34],
+      },
+      {
+        chip: 'مشتری',
+        label: 'ریسک ریزش',
+        q: 'مشتریان در معرض ریزش ۳۰ روز آینده را بر اساس ارزش قرارداد اولویت‌بندی کن.',
+        title: 'ریسک ریزش مشتریان کلیدی',
+        badge: 'قابل اقدام',
+        kpis: [
+          ['مشتریان پرریسک', '۱۲۸', '+۱۴', ''],
+          ['ارزش در معرض خطر', '۹٫۴ میلیارد', '', ''],
+          ['پوشش اقدام', '۷۲٪', '+۹٪', 'is-up'],
+        ],
+        bars: [44, 58, 66, 52, 76, 68],
+      },
+    ]
+  : [
+      {
+        chip: 'Sales',
+        label: 'Regional sales',
+        q: 'Show net sales by province for the last 90 days and flag the declining regions.',
+        title: 'Regional net sales — last 90 days',
+        badge: 'Built in 4 seconds',
+        kpis: [
+          ['Net sales', '$42.8M', '+12%', 'is-up'],
+          ['Gross margin', '31.4%', '-2.1%', ''],
+          ['Orders', '18,240', '+8%', 'is-up'],
+        ],
+        bars: [54, 72, 48, 86, 64, 92],
+      },
+      {
+        chip: 'Finance',
+        label: 'Root cause',
+        q: 'Why did gross margin drop last month? Compare the contribution of each driver.',
+        title: 'Gross margin driver analysis',
+        badge: 'Driver breakdown',
+        kpis: [
+          ['Gross margin', '24.6%', '-4.8%', ''],
+          ['Freight cost', '$8.2M', '+23%', ''],
+          ['Sales discounts', '$5.1M', '+17%', ''],
+        ],
+        bars: [78, 62, 55, 43, 38, 34],
+      },
+      {
+        chip: 'Customer',
+        label: 'Churn risk',
+        q: 'Prioritize customers at risk of churn in the next 30 days by contract value.',
+        title: 'Key account churn risk',
+        badge: 'Action ready',
+        kpis: [
+          ['At-risk accounts', '128', '+14', ''],
+          ['Value at risk', '$9.4M', '', ''],
+          ['Action coverage', '72%', '+9%', 'is-up'],
+        ],
+        bars: [44, 58, 66, 52, 76, 68],
+      },
+    ];
 
-const agents = [
-  {
-    icon: 'message-square',
-    title: t('پرسش', 'Query'),
-    text: t('برنامه + SQL + توضیح', 'Plan + SQL + explanation'),
-  },
-  {
-    icon: 'chart-column-increasing',
-    title: t('داشبورد', 'Dashboard'),
-    text: t('مشخصات ویجت + چیدمان', 'Widget specs + layout'),
-  },
-  {
-    icon: 'search',
-    title: t('تحلیل', 'Analysis'),
-    text: t('پروفایل + کاوش', 'Profiling + exploration'),
-  },
-  {
-    icon: 'layers',
-    title: t('پاک‌سازی', 'Cleaning'),
-    text: t('آماده‌سازی + تبدیل', 'Preparation + transformation'),
-  },
-  {
-    icon: 'message-square',
-    title: t('گفت‌وگو', 'Conversation'),
-    text: t('زمینه + پی‌گیری', 'Context + follow-up'),
-  },
-  {
-    icon: 'file-text',
-    title: t('توصیف', 'Description'),
-    text: t('توضیح مجموعه‌داده', 'Dataset explanation'),
-  },
-];
+const drillData = isFa
+  ? [
+      {
+        region: 'شمال',
+        h: 88,
+        rows: [
+          ['فروش خالص', '۱۸٫۴ میلیارد', '+۹٪'],
+          ['حاشیه سود', '۳۴٪', '+۲٪'],
+          ['سفارش‌ها', '۷٬۸۲۰', '+۱۱٪'],
+        ],
+      },
+      {
+        region: 'مرکز',
+        h: 64,
+        rows: [
+          ['فروش خالص', '۱۳٫۱ میلیارد', '-۳٪'],
+          ['حاشیه سود', '۲۸٪', '-۱٪'],
+          ['سفارش‌ها', '۶٬۱۴۰', '+۴٪'],
+        ],
+      },
+      {
+        region: 'جنوب',
+        h: 76,
+        rows: [
+          ['فروش خالص', '۱۱٫۳ میلیارد', '+۶٪'],
+          ['حاشیه سود', '۳۰٪', '+۳٪'],
+          ['سفارش‌ها', '۴٬۲۸۰', '+۷٪'],
+        ],
+      },
+    ]
+  : [
+      {
+        region: 'North',
+        h: 88,
+        rows: [
+          ['Net sales', '$18.4M', '+9%'],
+          ['Gross margin', '34%', '+2 pts'],
+          ['Orders', '7,820', '+11%'],
+        ],
+      },
+      {
+        region: 'Central',
+        h: 64,
+        rows: [
+          ['Net sales', '$13.1M', '-3%'],
+          ['Gross margin', '28%', '-1 pt'],
+          ['Orders', '6,140', '+4%'],
+        ],
+      },
+      {
+        region: 'South',
+        h: 76,
+        rows: [
+          ['Net sales', '$11.3M', '+6%'],
+          ['Gross margin', '30%', '+3 pts'],
+          ['Orders', '4,280', '+7%'],
+        ],
+      },
+    ];
 
-const engines = [
-  t('برنامه‌ریز پرسش', 'Query planner'),
-  t('اجراگر SQL', 'SQL executor'),
-  t('مدل معنایی', 'Semantic model'),
-  t('موتور بینش', 'Insight engine'),
-  t('موتور داشبورد', 'Dashboard engine'),
-  t('KPI و پایش', 'KPI & monitoring'),
-];
+const followUps = isFa
+  ? [
+      {
+        chip: 'تفکیک ماهانه',
+        q: 'همین روند را ماه‌به‌ماه نشان بده.',
+        a: 'روند ماهانه نشان می‌دهد افت از نیمه خرداد شروع شده و بیشترین اثر از استان مرکزی است.',
+      },
+      {
+        chip: 'مقایسه با سال قبل',
+        q: 'با دوره مشابه سال قبل مقایسه کن.',
+        a: 'فروش خالص ۱۲٪ بالاتر است، اما حاشیه سود ۲٫۱ واحد عقب‌تر مانده؛ محرک اصلی تخفیف فروش است.',
+      },
+      {
+        chip: 'ساخت اقدام',
+        q: 'برای استان‌های نزولی یک اقدام پیگیری بساز.',
+        a: 'اقدام «بازبینی سیاست تخفیف مرکزی» با مسئول فروش منطقه و مهلت ۷ روزه آماده ثبت شد.',
+      },
+    ]
+  : [
+      {
+        chip: 'Monthly split',
+        q: 'Break that trend down by month.',
+        a: 'The monthly view shows the dip started in mid-June, with Central contributing most of the impact.',
+      },
+      {
+        chip: 'Compare YoY',
+        q: 'Compare with the same period last year.',
+        a: 'Net sales are 12% higher, but gross margin trails by 2.1 points. Discounting is the main driver.',
+      },
+      {
+        chip: 'Create action',
+        q: 'Create a follow-up action for declining regions.',
+        a: 'Action “Review Central discount policy” is ready with the regional sales owner and a 7-day due date.',
+      },
+    ];
 
-const outputs = [
-  t('SQL قابل مشاهده', 'Visible SQL'),
-  t('سطرهای نتیجه + نمودار', 'Result rows + chart'),
-  t('توضیح کسب‌وکار', 'Business explanation'),
-  t('جریان زنده', 'Live stream'),
-];
+const trustTabs = isFa
+  ? [
+      {
+        q: 'همه چطور به یک عدد یکسان می‌رسند؟',
+        hint: 'لایه معنایی مشترک، تعریف واحد شاخص‌ها و SQL بازتولیدپذیر',
+        title: 'یک تعریف واحد، برای همه تیم‌ها و همه سؤال‌ها',
+        steps: [
+          { title: 'پرسش به زبان طبیعی', desc: 'جانا نیت سؤال، ابعاد، بازه زمانی و شاخص‌های مرتبط را استخراج می‌کند.' },
+          { title: 'تطبیق با لایه معنایی', desc: 'شاخص «فروش خالص» از تعریف تأییدشده سازمان استفاده می‌کند؛ نه یک برداشت متفاوت در هر گزارش.' },
+          { title: 'اجرای SQL و نمایش شاهد', desc: 'همان پرس‌وجوی ساختاریافته اجرا می‌شود و کنار پاسخ، جدول‌ها و تعریف‌ها قابل مشاهده‌اند.' },
+        ],
+        code: 'SELECT region, SUM(net_sales) AS net_sales\nFROM semantic.fact_orders\nWHERE order_date >= CURRENT_DATE - INTERVAL \'90 days\'\nGROUP BY region\nORDER BY net_sales DESC;',
+        lineage: [
+          ['DWH', 'منبع تأییدشده'],
+          ['Semantic Layer', 'تعریف شاخص'],
+          ['Query Engine', 'SQL فقط‌خواندنی'],
+          ['Answer', 'عدد + شاهد'],
+        ],
+      },
+      {
+        q: 'پاسخ از کجا آمده است؟',
+        hint: 'ردیابی کامل از عدد تا جدول، ستون و تعریف شاخص',
+        title: 'هر عدد یک ردّ قابل بررسی دارد',
+        steps: [
+          { title: 'منبع داده مشخص است', desc: 'پاسخ به جدول و مدل داده متصل است و وابستگی‌ها نمایش داده می‌شوند.' },
+          { title: 'منطق محاسبه شفاف است', desc: 'فیلترها، تجمیع‌ها و تعریف شاخص در کنار پاسخ دیده می‌شوند.' },
+          { title: 'پرس‌وجو قابل استفاده مجدد است', desc: 'تیم داده می‌تواند SQL تولیدشده را بررسی، تأیید یا به دانش سازمان اضافه کند.' },
+        ],
+        lineage: [
+          ['Raw Tables', 'Orders · Customers'],
+          ['Governed Model', 'Metrics · Dimensions'],
+          ['Validated SQL', 'Read-only'],
+          ['Traceable Insight', 'Number + context'],
+        ],
+      },
+      {
+        q: 'اگر مدل زبانی اشتباه متوجه شود؟',
+        hint: 'عدد فقط از موتور تحلیل می‌آید؛ متن و نمودار از داده ساخته می‌شوند',
+        title: 'مدل زبانی پاسخ عددی حدس نمی‌زند',
+        steps: [
+          { title: 'عدد از موتور پرس‌وجو می‌آید', desc: 'جانا اعداد را از نتیجه SQL می‌سازد؛ خروجی متنی مدل به‌عنوان منبع عدد استفاده نمی‌شود.' },
+          { title: 'ابهام قبل از اجرا شفاف می‌شود', desc: 'اگر سؤال چند برداشت داشته باشد، جانا بازه زمانی یا شاخص را تأیید می‌گیرد.' },
+          { title: 'پاسخ قابل بازبینی است', desc: 'کاربر می‌تواند SQL، جدول‌ها و فرض‌های محاسبه را ببیند و سؤال را اصلاح کند.' },
+        ],
+        code: '-- Only read-only, parameterized queries are executed\nSELECT metric_value, period, dimension\nFROM governed_metrics\nWHERE metric = :metric AND period = :period;',
+      },
+      {
+        q: 'داده‌های ما کجا پردازش می‌شود؟',
+        hint: 'استقرار خصوصی، دسترسی نقش‌پایه و گزارش ممیزی',
+        title: 'کنترل داده در دست سازمان می‌ماند',
+        steps: [
+          { title: 'استقرار درون‌سازمانی', desc: 'جانا برای اجرا روی زیرساخت سازمان یا شبکه خصوصی طراحی شده است.' },
+          { title: 'دسترسی نقش‌پایه', desc: 'هر کاربر فقط داده‌ها و شاخص‌هایی را می‌بیند که مجوز آن را دارد.' },
+          { title: 'ممیزی و شفافیت', desc: 'پرسش‌ها، پرس‌وجوها و پاسخ‌ها قابل ثبت و بررسی هستند تا حاکمیت داده حفظ شود.' },
+        ],
+      },
+    ]
+  : [
+      {
+        q: 'How does everyone get the same number?',
+        hint: 'Shared semantic layer, single metric definitions, reproducible SQL',
+        title: 'One definition for every team and every question',
+        steps: [
+          { title: 'Question in natural language', desc: 'Jana extracts intent, dimensions, time range, and the relevant governed metrics.' },
+          { title: 'Match to the semantic layer', desc: '“Net sales” resolves to the organization’s approved definition — not a fresh interpretation in every report.' },
+          { title: 'Execute SQL and show evidence', desc: 'The same structured query runs, and tables plus metric definitions stay visible beside the answer.' },
+        ],
+        code: 'SELECT region, SUM(net_sales) AS net_sales\nFROM semantic.fact_orders\nWHERE order_date >= CURRENT_DATE - INTERVAL \'90 days\'\nGROUP BY region\nORDER BY net_sales DESC;',
+        lineage: [
+          ['DWH', 'Governed source'],
+          ['Semantic Layer', 'Metric definition'],
+          ['Query Engine', 'Read-only SQL'],
+          ['Answer', 'Number + evidence'],
+        ],
+      },
+      {
+        q: 'Where did this answer come from?',
+        hint: 'End-to-end lineage from number to table, column, and metric definition',
+        title: 'Every number carries a reviewable trail',
+        steps: [
+          { title: 'Source is explicit', desc: 'The answer stays connected to its table and data model, with dependencies surfaced.' },
+          { title: 'Calculation logic is visible', desc: 'Filters, aggregations, and metric definitions are shown alongside the result.' },
+          { title: 'Query is reusable', desc: 'Data teams can inspect the generated SQL, approve it, or add the logic to shared knowledge.' },
+        ],
+        lineage: [
+          ['Raw Tables', 'Orders · Customers'],
+          ['Governed Model', 'Metrics · Dimensions'],
+          ['Validated SQL', 'Read-only'],
+          ['Traceable Insight', 'Number + context'],
+        ],
+      },
+      {
+        q: 'What if the language model misreads the question?',
+        hint: 'Numbers come from the analytics engine; text and charts are built from data',
+        title: 'The LLM never guesses the number',
+        steps: [
+          { title: 'Numbers come from the query engine', desc: 'Jana renders figures from SQL results; model prose is never the source of a number.' },
+          { title: 'Ambiguity is resolved first', desc: 'When a question has multiple interpretations, Jana confirms the time range or metric before execution.' },
+          { title: 'Answers are inspectable', desc: 'Users can view SQL, tables, and assumptions, then refine the question in place.' },
+        ],
+        code: '-- Only read-only, parameterized queries are executed\nSELECT metric_value, period, dimension\nFROM governed_metrics\nWHERE metric = :metric AND period = :period;',
+      },
+      {
+        q: 'Where is our data processed?',
+        hint: 'Private deployment, role-based access, and audit logging',
+        title: 'Data control stays with your organization',
+        steps: [
+          { title: 'In-organization deployment', desc: 'Jana is designed to run on your infrastructure or private network.' },
+          { title: 'Role-based access', desc: 'Each user sees only the data and metrics they are authorized to access.' },
+          { title: 'Auditability and transparency', desc: 'Questions, queries, and answers can be logged and reviewed to preserve data governance.' },
+        ],
+      },
+    ];
 
-const archPrinciples = [
-  {
-    icon: 'zap',
-    title: t('اول قطعی', 'Deterministic first'),
-    text: t('قواعد و SQL پیش از توضیح مدل زبانی اجرا می‌شوند.', 'Rules and SQL execute before the language model explains.'),
-  },
-  {
-    icon: 'sparkles',
-    title: t('پشتیبان LLM', 'LLM fallback'),
-    text: t('اگر قواعد قطعی کافی نبود، LLM با حلقه ترمیم وارد می‌شود.', 'When deterministic rules are insufficient, the LLM enters with a repair loop.'),
-  },
-  {
-    icon: 'shield-check',
-    title: t('حلقه ترمیم', 'Repair loop'),
-    text: t('خطای SQL پیش از نمایش پاسخ اعتبارسنجی و اصلاح می‌شود.', 'SQL errors are validated and repaired before the answer is shown.'),
-  },
-];
+const teamCases = isFa
+  ? [
+      {
+        label: 'مالی',
+        chip: 'تیم مالی',
+        title: 'بستن ماهانه با پاسخ‌های قابل دفاع',
+        desc: 'تحلیل انحراف بودجه، تشخیص محرک‌های حاشیه سود و ساخت گزارش مدیریتی بدون رفت‌وبرگشت میان تیم داده و کسب‌وکار.',
+        prompt: 'انحراف بودجه فروش خرداد را نسبت به برنامه توضیح بده و سه محرک اصلی را مشخص کن.',
+        answer: 'انحراف ۶٫۲ درصدی عمدتاً از تأخیر سه قرارداد بزرگ و افزایش هزینه حمل است. <strong>حاشیه سود عملیاتی ۱٫۸ واحد</strong> پایین‌تر از برنامه است.',
+        chipResult: 'مبتنی بر SQL · قابل ردیابی',
+        kpis: [['فروش واقعی', '۴۲٫۸ میلیارد'], ['انحراف بودجه', '-۶٫۲٪'], ['محرک اصلی', 'هزینه حمل']],
+        bars: [62, 74, 58, 81, 69, 88],
+        barsNavy: [1, 3],
+      },
+      {
+        label: 'فروش',
+        chip: 'تیم فروش',
+        title: 'اولویت‌بندی فرصت‌ها و ریسک مشتریان',
+        desc: 'پاسخ فوری به سؤالات مناطق، مقایسه عملکرد نمایندگی‌ها و شناسایی مشتریان در معرض ریزش با اقدام مشخص.',
+        prompt: 'مشتریان پرریسک شمال کشور را با ارزش قرارداد و تاریخ تمدید نشان بده.',
+        answer: '۱۴ حساب با ارزش مجموع <strong>۶٫۸ میلیارد</strong> در ۳۰ روز آینده ریسک تمدید دارند؛ ۵ حساب بالاترین اولویت اقدام هستند.',
+        chipResult: 'اولویت‌بندی‌شده بر اساس ریسک',
+        kpis: [['حساب‌های پرریسک', '۱۴'], ['ارزش در معرض خطر', '۶٫۸ میلیارد'], ['میانگین تمدید', '۲۱ روز']],
+        bars: [48, 72, 64, 85, 57, 92],
+        barsNavy: [0, 4],
+      },
+      {
+        label: 'عملیات',
+        chip: 'تیم عملیات',
+        title: 'دیدن گلوگاه‌ها قبل از تبدیل شدن به بحران',
+        desc: 'پایش زنجیره تأمین، ظرفیت توزیع و کیفیت خدمات با 분석 علت و هشدارهای تکرارشونده.',
+        prompt: 'کدام مسیر توزیع بیشترین تأخیر را داشته و علت اصلی آن چیست؟',
+        answer: 'مسیر مرکز به جنوب با <strong>۱۸٪ تأخیر</strong> بیشترین اثر را دارد؛ کمبود ظرفیت بارگیری در ساعت ۱۴ تا ۱۷ محرک اصلی است.',
+        chipResult: 'تحلیل علت + اقدام پیشنهادی',
+        kpis: [['تحویل به‌موقع', '۹۱٫۴٪'], ['تأخیر میانگین', '۳٫۲ ساعت'], ['مسیر بحرانی', 'مرکز → جنوب']],
+        bars: [82, 70, 61, 76, 54, 65],
+        barsNavy: [2, 4],
+      },
+      {
+        label: 'منابع انسانی',
+        chip: 'تیم افراد و فرهنگ',
+        title: 'تصمیم‌گیری بهتر درباره سرمایه انسانی',
+        desc: 'تحلیل گردش نیروی کار، ترکیب مهارت‌ها و روند جذب با نگاه یکپارچه به شاخص‌های سازمانی.',
+        prompt: 'نرخ گردش نیروی کار واحد فنی را در سه فصل گذشته تحلیل کن.',
+        answer: 'نرخ گردش از ۹٫۱ به <strong>۱۲٫۴ درصد</strong> رسیده؛ بیشترین افزایش در سابقه کمتر از دو سال رخ داده است.',
+        chipResult: 'روند فصلی + تفکیک علت',
+        kpis: [['نرخ گردش', '۱۲٫۴٪'], ['تغییر فصلی', '+۳٫۳ واحد'], ['گروه پرریسک', 'سابقه < ۲ سال']],
+        bars: [56, 60, 67, 73, 78, 84],
+        barsNavy: [0, 2],
+      },
+    ]
+  : [
+      {
+        label: 'Finance',
+        chip: 'Finance team',
+        title: 'Close the month with answers you can defend',
+        desc: 'Explain budget variance, diagnose margin drivers, and build management reporting without back-and-forth between data and business teams.',
+        prompt: 'Explain the June sales budget variance and identify the top three drivers.',
+        answer: 'The 6.2% variance comes mainly from three delayed large contracts and higher freight cost. <strong>Operating margin is 1.8 points</strong> below plan.',
+        chipResult: 'SQL-backed · Traceable',
+        kpis: [['Actual sales', '$42.8M'], ['Budget variance', '-6.2%'], ['Top driver', 'Freight cost']],
+        bars: [62, 74, 58, 81, 69, 88],
+        barsNavy: [1, 3],
+      },
+      {
+        label: 'Sales',
+        chip: 'Sales team',
+        title: 'Prioritize opportunities and account risk',
+        desc: 'Answer regional questions instantly, compare territory performance, and surface at-risk customers with clear next actions.',
+        prompt: 'Show at-risk accounts in the North region with contract value and renewal date.',
+        answer: '14 accounts worth <strong>$6.8M</strong> are at renewal risk in the next 30 days; 5 accounts need immediate action.',
+        chipResult: 'Risk-ranked and actionable',
+        kpis: [['At-risk accounts', '14'], ['Value at risk', '$6.8M'], ['Avg. renewal', '21 days']],
+        bars: [48, 72, 64, 85, 57, 92],
+        barsNavy: [0, 4],
+      },
+      {
+        label: 'Operations',
+        chip: 'Operations team',
+        title: 'Spot bottlenecks before they become incidents',
+        desc: 'Monitor supply chain, distribution capacity, and service quality with root-cause analysis and recurring alerts.',
+        prompt: 'Which distribution route has the highest delay, and what is driving it?',
+        answer: 'The Central → South route drives <strong>18% of delays</strong>; loading capacity between 2–5 PM is the primary cause.',
+        chipResult: 'Root cause + recommended action',
+        kpis: [['On-time delivery', '91.4%'], ['Avg. delay', '3.2 hrs'], ['Critical route', 'Central → South']],
+        bars: [82, 70, 61, 76, 54, 65],
+        barsNavy: [2, 4],
+      },
+      {
+        label: 'People',
+        chip: 'People team',
+        title: 'Make better workforce decisions',
+        desc: 'Analyze attrition, skills mix, and hiring trends through one connected view of organizational metrics.',
+        prompt: 'Analyze engineering attrition over the last three quarters.',
+        answer: 'Attrition moved from 9.1% to <strong>12.4%</strong>; the sharpest increase is among employees with under two years of tenure.',
+        chipResult: 'Quarterly trend + driver split',
+        kpis: [['Attrition rate', '12.4%'], ['Quarterly change', '+3.3 pts'], ['Highest-risk group', 'Tenure < 2 yrs']],
+        bars: [56, 60, 67, 73, 78, 84],
+        barsNavy: [0, 2],
+      },
+    ];
 
-const applications = [
-  {
-    icon: 'chart-column-increasing',
-    title: t('عملکرد فروش', 'Sales performance'),
-    question: t('کدام محصول، منطقه و فروشنده عدد را می‌سازند؟', 'Which product, region, and seller drive the number?'),
-  },
-  {
-    icon: 'waypoints',
-    title: t('توزیع', 'Distribution'),
-    question: t('تقاضا در کدام قلمرو و کانال جابه‌جا می‌شود؟', 'Where does demand shift across territory and channel?'),
-  },
-  {
-    icon: 'network',
-    title: t('زنجیره تأمین', 'Supply chain'),
-    question: t('کدام جریان، تأمین‌کننده و زمان تحویل ریسک می‌سازد؟', 'Which flow, supplier, and lead time create risk?'),
-  },
-  {
-    icon: 'layers',
-    title: t('موجودی', 'Inventory'),
-    question: t('کدام کالا بیش‌ازحد، کم یا کند گردش است؟', 'Which item is overstocked, short, or slow-moving?'),
-  },
-  {
-    icon: 'gauge',
-    title: t('عملیات', 'Operations'),
-    question: t('هزینه، توان عملیاتی و کیفیت کجا از هدف فاصله می‌گیرد؟', 'Where do cost, capacity, and quality miss target?'),
-  },
-  {
-    icon: 'sparkles',
-    title: t('تصمیم مدیریتی', 'Executive decisions'),
-    question: t('چه چیزی تغییر کرد، چرا و مسئول اقدام بعدی کیست؟', 'What changed, why, and who owns the next action?'),
-  },
-];
+const extraFaqs: [string, string][] = isFa
+  ? [
+      ['تفاوت جانا با چت‌بات‌های عمومی چیست؟', 'چت‌بات‌های عمومی متن تولید می‌کنند، اما جانا عدد را از پرس‌وجوی ساختاریافته روی داده سازمان و لایه معنایی می‌سازد؛ پاسخ همراه با SQL، منبع و تعریف شاخص ارائه می‌شود.'],
+      ['آیا می‌توان جانا را روی زیرساخت خودمان اجرا کرد؟', 'بله؛ معماری جانا برای استقرار درون‌سازمانی و شبکه خصوصی طراحی شده و دسترسی کاربران بر اساس نقش و سیاست‌های سازمان کنترل می‌شود.'],
+      ['اتصال به چه منابع داده‌ای ممکن است؟', 'جانا از طریق لایه مدل‌سازی و کانکتورهای داده به انبار داده، پایگاه‌های داده تحلیلی و سرویس‌های داده سازمان متصل می‌شود؛ جزئیات کانکتورها در جلسه ارزیابی مشخص می‌شود.'],
+      ['چطور دقت پاسخ‌ها را ارزیابی کنیم؟', 'با مجموعه‌ای از پرسش‌های واقعی سازمان و شاخص‌های تأییدشده شروع کنید. هر پاسخ باید SQL و منبع قابل بررسی داشته باشد و تیم داده بتواند صحت شاخص‌ها را تأیید کند.'],
+    ]
+  : [
+      ['How is Jana different from a general-purpose chatbot?', 'General chatbots generate prose. Jana builds numbers from governed, read-only SQL over your data and semantic layer, and shows the query, source, and metric definition with every answer.'],
+      ['Can we run Jana on our own infrastructure?', 'Yes. Jana is designed for deployment inside your organization or private network, with user access governed by roles and organizational policies.'],
+      ['Which data sources can Jana connect to?', 'Jana connects through the modeling layer and data connectors to warehouses, analytical databases, and organizational data services; connector scope is defined during evaluation.'],
+      ['How do we evaluate answer accuracy?', 'Start with a set of real business questions and approved metric definitions. Every answer should expose reviewable SQL and sources so your data team can validate the logic.'],
+    ];
 
-const databases = [
-  { name: 'PostgreSQL', logo: '/images/products/jana/connector-postgresql.svg' },
-  { name: 'MySQL', logo: '/images/products/jana/connector-mysql.svg' },
-  { name: 'SQL Server', logo: '/images/products/jana/connector-microsoft-sql-server.svg' },
-  { name: 'SQLite', logo: '/images/products/jana/connector-sqlite.svg' },
-];
+const faqItems: [string, string][] = [...(p.faq ?? []), ...extraFaqs];
 
-const formats = ['CSV', 'Excel', 'PDF', 'HTML', 'TXT', 'JSON'];
-
-const trustChips = [
-  t('اعتبارنامه رمزنگاری‌شده', 'Encrypted credentials'),
-  t('TLS پیش‌فرض', 'TLS by default'),
-  t('پرسش فقط‌خواندنی', 'Read-only queries'),
-  t('همگام‌سازی افزایشی', 'Incremental sync'),
-  t('تأیید تغییر طرح‌واره', 'Schema-change approval'),
-];
-
-const podLayers = [
-  {
-    icon: 'layers',
-    title: t('اپلیکیشن جانا', 'Jana application'),
-    text: t('فضای کاری یکپارچه و هماهنگ‌سازی', 'Unified workspace and orchestration'),
-  },
-  {
-    icon: 'chart-column-increasing',
-    title: t('موتور تحلیلی', 'Analytics engine'),
-    text: t('اجرای SQL فقط‌خواندنی روی Data Warehouse', 'Read-only SQL execution on the data warehouse'),
-  },
-  {
-    icon: 'database',
-    title: t('کاتالوگ', 'Catalog'),
-    text: t('کاتالوگ فراداده حاکمیت‌شده', 'Governed metadata catalog'),
-  },
-  {
-    icon: 'sparkles',
-    title: t('لایه مدل', 'Model layer'),
-    text: t('ارائه‌دهنده قابل تنظیم یا LLM محلی', 'Configurable provider or local LLM'),
-  },
-  {
-    icon: 'network',
-    title: t('مسیر لبه', 'Edge path'),
-    text: t('عامل داده سمت مشتری برای شبکه خصوصی', 'Customer-side data agent for private networks'),
-  },
-];
-
-const pillars = [
-  {
-    icon: 'lock-keyhole',
-    title: t('هویت و دسترسی', 'Identity and access'),
-    text: t(
-      'دسترسی نقش‌محور در سازمان‌ها و پروژه‌ها، API Key محدود و چرخش نشست مدیریت‌شده',
-      'Role-based access across organizations and projects, scoped API keys, and managed key rotation'
-    ),
-  },
-  {
-    icon: 'shield-check',
-    title: t('امنیت پرسش', 'Query security'),
-    text: t(
-      'اجرای فقط SELECT، اعتبارسنجی SQL و سیاست سطر/ستون در زمان پرسش',
-      'SELECT-only execution, SQL validation, and row/column policy at query time'
-    ),
-  },
-  {
-    icon: 'chart-column-increasing',
-    title: t('سنجه‌های حاکمیت‌شده', 'Governed metrics'),
-    text: t(
-      'نسخه‌های تغییرناپذیر، چرخه تأیید و منشأ در پاسخ‌ها',
-      'Immutable versions, approval workflow, and lineage in answers'
-    ),
-  },
-  {
-    icon: 'globe',
-    title: t('کنترل استقرار', 'Deployment controls'),
-    text: t(
-      'استقرار Cloud Native، TLS پیش‌فرض، رمزنگاری اعتبارنامه، حسابرسی و snapshot بازگشت',
-      'Cloud Native deployment, TLS by default, credential encryption, audit, and rollback snapshots'
-    ),
-  },
-];
-
-const specIcons = ['globe', 'database', 'shield-check', 'cloud', 'lock-keyhole'];
-const specs = (p.specs ?? []).map(([label, value], i) => ({
-  label,
-  value,
-  icon: specIcons[i] ?? 'shield-check',
-}));
-
-const oldStops = [
-  t('پرسش', 'Question'),
-  t('تیکت', 'Ticket'),
-  t('تحلیل‌گر', 'Analyst'),
-  t('SQL', 'SQL'),
-  t('گزارش', 'Report'),
-  t('جلسه', 'Meeting'),
-  t('تصمیم', 'Decision'),
-];
-
-const newStops = [
-  t('پرسش', 'Question'),
-  t('پاسخ قابل بررسی', 'Verifiable answer'),
-  t('تصمیم', 'Decision'),
-];
-
-const outcomes = [
-  {
-    icon: 'message-square',
-    title: t('تحویل دستی کمتر', 'Less manual handoff'),
-    text: t('کاربر کسب‌وکار مستقیم و به زبان خودش می‌پرسد.', 'Business users ask directly in their own words.'),
-  },
-  {
-    icon: 'clock',
-    title: t('پاسخ اول سریع‌تر', 'Faster first answer'),
-    text: t('برنامه‌ریزی قطعی و نتیجه جریانی حلقه را کوتاه می‌کند.', 'Deterministic planning and streamed results shorten the loop.'),
-  },
-  {
-    icon: 'layers',
-    title: t('یک تعریف حاکمیت‌شده', 'One governed definition'),
-    text: t('سنجه‌های منتشرشده و زمینه معنایی همراه پرسش می‌آیند.', 'Published measures and semantic context travel with every question.'),
-  },
-  {
-    icon: 'shield-check',
-    title: t('تصمیم با شواهد', 'Decisions with evidence'),
-    text: t('SQL، سطرهای منبع، توضیح و اقدام قابل پیگیری می‌مانند.', 'SQL, source rows, explanation, and follow-up actions stay traceable.'),
-  },
-];
-
-const stepIcons = ['plug', 'layers', 'chart-column-increasing', 'rocket'];
-const steps = (p.steps ?? []).map(([title, text], i) => ({
-  title,
-  text,
-  icon: stepIcons[i] ?? 'rocket',
-  num: lang === 'fa' ? ['۰۱', '۰۲', '۰۳', '۰۴'][i] ?? '' : `0${i + 1}`,
-}));
-const panelNums = ['۰۱', '۰۲', '۰۳', '۰۴', '۰۵'].map((fa, i) =>
-  lang === 'fa' ? fa : `0${i + 1}`
+const finalCta = t(
+  'بیایید یک سؤال واقعی از داده‌های شما بپرسیم.',
+  'Let’s ask one real question of your data.'
 );
 ---
 
-<BaseLayout
-  title={`${p.name} — ${t('هوش تجاری ISDS شریف', 'ISDS Sharif business intelligence')}`}
-  description={p.summary}
-  navTheme="light"
->
-  <main class="jana-page">
+<BaseLayout title={pageTitle} description={pageDescription} lang={lang}>
+  <div class="jp-page" data-lang={lang} dir={isFa ? 'rtl' : 'ltr'}>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.7A8.5 8.5 0 1 1 21 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 12h.01M12 12h.01M16 12h.01" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3 7.6 7.5 9 4.5-1.4 7.5-4.5 7.5-9V6L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.3-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.5a3 3 0 0 1 0 5.8M17.5 14.2a5.2 5.2 0 0 1 3.7 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.2 18-3.5-7.3L3 10.2 21 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m10.3 13.7 4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 8-12h-6l1-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3.5 12.5 12 17l8.5-4.5M3.5 17 12 21.5 20.5 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" fill="currentColor"/></symbol>
+      </defs>
+    </svg>
+
     <!-- Hero -->
-    <section class="jana-hero" aria-labelledby="jana-title">
-      <div class="wrap">
-        <nav class="crumbs" aria-label={t('مسیر صفحه', 'Breadcrumb')}>
-          <a href={L('/')}>{t('خانه', 'Home')}</a>
-          <span aria-hidden="true">/</span>
-          <a href={L('/products')}>{t('محصولات', 'Products')}</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{p.name}</span>
-        </nav>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <span class="hero-badge">
-              <i class="badge-dot" aria-hidden="true"></i>
-              {t('جانا · هوش تجاری هوش‌مصنوعی‌محور', 'Jana · AI-native business intelligence')}
-            </span>
-            <h1 id="jana-title">
-              {t('هوش تجاری،', 'Business intelligence,')}
-              <span>{t('برای تصمیم‌های واقعی.', 'for real decisions.')}</span>
-            </h1>
-            <p class="hero-lead">
-              {t(
-                'به زبان خودتان از داده‌های کسب‌وکار بپرسید؛ SQL، شواهد و قدم بعدی را ببینید.',
-                'Ask your business data in your own words; see the SQL, the evidence, and the next step.'
-              )}
-            </p>
-            <p class="hero-summary">{p.summary}</p>
-            <div class="hero-actions">
-              <a class="jana-btn primary" href={L('/contact')}>
-                {t('درخواست دموی زنده', 'Request a live demo')}
-                <Icon name="arrow-left" size={18} />
-              </a>
-              <a class="jana-btn ghost" href="#tour">
-                {t('مشاهدهٔ تور محصول', 'Explore the product tour')}
-                <Icon name="chart-column-increasing" size={18} />
-              </a>
+    <section class="jp-hero" aria-labelledby="jp-hero-title">
+      <div class="jp-wrap">
+        <div class="jp-hero-copy">
+          <a class="jp-announce" href="#features">
+            <strong>JANA <svg class="jp-ico" aria-hidden="true"><use href="#i-spark"/></svg></strong>
+            <span>{t('تحلیلگر داده هوش مصنوعی برای سازمان‌های داده‌محور', 'The AI data analyst for data-driven organizations')}</span>
+            <svg class="jp-ico jp-flip-rtl" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <h1 class="jp-h1" id="jp-hero-title">
+            {t('داشبوردهایی که می‌گویند ', 'Dashboards that explain ')}
+            <span class="jp-h1-mark">{t('چه شد، چرا شد', 'what changed and why')}</span>
+            {t(' و قدم بعدی چیست.', ' — with an AI analyst built in.')}
+          </h1>
+          <p class="jp-hero-lead">
+            {t(
+              'جانا سؤال کسب‌وکار را به زبان طبیعی می‌فهمد، از لایه معنایی و SQL قابل ردیابی پاسخ می‌سازد و داشبورد، تحلیل علت و اقدام بعدی را در یک تجربه یکپارچه به شما می‌دهد.',
+              'Jana understands business questions in natural language, answers from a governed semantic layer and traceable SQL, and turns every answer into dashboards, root-cause analysis, and next actions.'
+            )}
+          </p>
+          <div class="jp-hero-ctas">
+            <a class="jp-btn" href={L('/contact')}>
+              {t('درخواست دمو', 'Request a demo')}
+              <svg class="jp-ico jp-flip-rtl" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="jp-btn is-cyan" href="#conversation">
+              <svg class="jp-ico" aria-hidden="true"><use href="#i-chat"/></svg>
+              {t('گفت‌وگو با جانا', 'See Jana in conversation')}
+            </a>
+          </div>
+          <ul class="jp-hero-proof">
+            <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('استقرار خصوصی', 'Private deployment')}</li>
+            <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('پرس‌وجوی فقط‌خواندنی', 'Read-only SQL')}</li>
+            <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('فارسی و انگلیسی', 'Persian & English')}</li>
+          </ul>
+        </div>
+
+        <div class="jp-hero-stage">
+          <div class="jp-app-window" aria-hidden="true">
+            <div class="jp-app-top">
+              <span class="jp-dots"><span></span><span></span><span></span></span>
+              <span class="jp-app-url">app.jana.ai / workspace / sales</span>
+              <span class="jp-app-live">{t('پاسخ زنده', 'Live answer')}</span>
             </div>
-            <ul class="hero-tags" aria-label={t('ویژگی‌های کلیدی', 'Key characteristics')}>
-              {p.tags.map((tag) => <li>{tag}</li>)}
+            <div class="jp-app-body">
+              <aside class="jp-side">
+                <div class="jp-side-brand"><span class="jp-chat-avatar">J</span> JANA</div>
+                <div class="jp-side-item is-active"><svg class="jp-ico"><use href="#i-chart"/></svg>{t('داشبوردها', 'Dashboards')}</div>
+                <div class="jp-side-item"><svg class="jp-ico"><use href="#i-chat"/></svg>{t('گفت‌وگو با داده', 'Ask data')}</div>
+                <div class="jp-side-item"><svg class="jp-ico"><use href="#i-db"/></svg>{t('مدل داده', 'Data model')}</div>
+                <div class="jp-side-label">{t('فضای کاری', 'Workspace')}</div>
+                <div class="jp-side-item"><svg class="jp-ico"><use href="#i-clock"/></svg>{t('گزارش‌های من', 'My reports')}</div>
+                <div class="jp-side-item"><svg class="jp-ico"><use href="#i-users"/></svg>{t('اشتراک تیم', 'Team sharing')}</div>
+                <div class="jp-side-label">{t('حاکمیت', 'Governance')}</div>
+                <div class="jp-side-item"><svg class="jp-ico"><use href="#i-shield"/></svg>{t('شاخص‌ها', 'Metrics')}</div>
+              </aside>
+              <div class="jp-main">
+                <div class="jp-main-head">
+                  <div>
+                    <div class="jp-main-title">{t('فروش خالص منطقه‌ای', 'Regional net sales')}</div>
+                    <div class="jp-main-sub">{t('۹۰ روز گذشته · داده تأییدشده', 'Last 90 days · governed data')}</div>
+                  </div>
+                  <span class="jp-chip"><svg class="jp-ico"><use href="#i-spark"/></svg>{t('خلاصه جانا', 'Jana summary')}</span>
+                </div>
+                <div class="jp-kpis">
+                  <div class="jp-kpi">
+                    <div class="jp-kpi-label">{t('فروش خالص', 'Net sales')}</div>
+                    <div class="jp-kpi-value">۴۲٫۸B <small class="is-up">+۱۲٪</small></div>
+                  </div>
+                  <div class="jp-kpi">
+                    <div class="jp-kpi-label">{t('حاشیه سود', 'Gross margin')}</div>
+                    <div class="jp-kpi-value">۳۱٫۴٪ <small>-۲٫۱٪</small></div>
+                  </div>
+                  <div class="jp-kpi">
+                    <div class="jp-kpi-label">{t('سفارش‌ها', 'Orders')}</div>
+                    <div class="jp-kpi-value">۱۸٬۲۴۰ <small class="is-up">+۸٪</small></div>
+                  </div>
+                </div>
+                <div class="jp-chart-card">
+                  <div class="jp-chart-head">
+                    <span>{t('روند فروش و هدف', 'Sales vs. target')}</span>
+                    <span class="jp-chart-legend"><span><i></i>{t('واقعی', 'Actual')}</span><span><i class="is-navy"></i>{t('هدف', 'Target')}</span></span>
+                  </div>
+                  <svg class="jp-line-chart" viewBox="0 0 440 148" role="presentation">
+                    <defs>
+                      <linearGradient id="jpArea" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#04d1ff" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#04d1ff" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <g stroke="#e8ebf2" stroke-width="1">
+                      <line x1="0" y1="28" x2="440" y2="28"/><line x1="0" y1="66" x2="440" y2="66"/>
+                      <line x1="0" y1="104" x2="440" y2="104"/><line x1="0" y1="140" x2="440" y2="140"/>
+                    </g>
+                    <path d="M0 110 C35 98 55 112 85 92 S140 78 170 82 S220 62 255 68 S310 44 345 48 S395 28 440 20 L440 140 L0 140 Z" fill="url(#jpArea)"/>
+                    <path class="jp-line-draw" d="M0 110 C35 98 55 112 85 92 S140 78 170 82 S220 62 255 68 S310 44 345 48 S395 28 440 20" fill="none" stroke="#04d1ff" stroke-width="3" stroke-linecap="round"/>
+                    <path class="jp-line-draw-2" d="M0 118 C45 108 70 104 100 100 S155 88 190 90 S245 76 280 74 S340 62 370 56 S410 50 440 46" fill="none" stroke="#08062b" stroke-width="2" stroke-dasharray="5 6" opacity="0.55"/>
+                    <circle cx="345" cy="48" r="5" fill="#08062b" stroke="#fff" stroke-width="2.5"/>
+                    <circle class="jp-pulse-dot" cx="345" cy="48" r="8" fill="none" stroke="#04d1ff" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="jp-main-row">
+                  <div class="jp-mini-card">
+                    <div class="jp-mini-title">{t('فروش به تفکیک استان', 'Sales by province')}</div>
+                    <div class="jp-mini-bars">
+                      <span style="--h:56%"></span><span style="--h:82%"></span><span style="--h:64%"></span><span style="--h:74%"></span><span style="--h:91%"></span><span style="--h:48%"></span>
+                    </div>
+                  </div>
+                  <div class="jp-mini-card">
+                    <div class="jp-mini-title">{t('ترکیب کانال', 'Channel mix')}</div>
+                    <div class="jp-donut">
+                      <svg viewBox="0 0 42 42" aria-hidden="true">
+                        <circle cx="21" cy="21" r="15" fill="none" stroke="#e8ebf2" stroke-width="6"/>
+                        <circle cx="21" cy="21" r="15" fill="none" stroke="#04d1ff" stroke-width="6" stroke-dasharray="46 94" transform="rotate(-90 21 21)"/>
+                        <circle cx="21" cy="21" r="15" fill="none" stroke="#08062b" stroke-width="6" stroke-dasharray="30 94" stroke-dashoffset="-46" transform="rotate(-90 21 21)"/>
+                      </svg>
+                      <div class="jp-donut-legend">
+                        <span><i></i>{t('آنلاین ۴۹٪', 'Online 49%')}</span>
+                        <span><i></i>{t('نمایندگی ۳۲٪', 'Retail 32%')}</span>
+                        <span><i></i>{t('سازمانی ۱۹٪', 'B2B 19%')}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <aside class="jp-chat">
+                <div class="jp-chat-head">
+                  <span class="jp-chat-avatar">J</span> Jana AI
+                  <small>{t('آنلاین', 'Online')}</small>
+                </div>
+                <div class="jp-chat-body">
+                  <div class="jp-bubble is-user">
+                    {t('چرا فروش مرکز در خرداد افت کرد؟', 'Why did Central sales drop in June?')}
+                  </div>
+                  <div class="jp-bubble is-ai">
+                    {t('فروش مرکز ', 'Central sales fell ')}<strong>۸٫۴٪</strong>{t(' کاهش یافت؛ عمدتاً به‌دلیل تأخیر ۳ قرارداد بزرگ و افزایش تخفیف.', ' mainly due to 3 delayed enterprise deals and higher discounting.')}
+                    <span class="jp-sql-chip"><svg class="jp-ico"><use href="#i-code"/></svg>SQL · 3 tables · verified</span>
+                  </div>
+                  <div class="jp-typing"><span></span><span></span><span></span></div>
+                </div>
+                <div class="jp-chat-input">
+                  {t('سؤال بعدی را بپرسید…', 'Ask a follow-up…')}
+                  <svg class="jp-ico"><use href="#i-send"/></svg>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <div class="jp-float-card is-left">
+            <span class="jp-float-icon"><svg class="jp-ico"><use href="#i-code"/></svg></span>
+            <span>{t('پاسخ قابل ردیابی', 'Traceable answer')}<small>{t('SQL و منبع کنار عدد', 'SQL and source beside every number')}</small></span>
+          </div>
+          <div class="jp-float-card is-right">
+            <span class="jp-float-icon"><svg class="jp-ico"><use href="#i-bolt"/></svg></span>
+            <span>{t('از سؤال تا اقدام', 'From question to action')}<small>{t('در همان جریان کاری', 'Inside the same flow')}</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust bar -->
+    <section class="jp-trust" aria-label={t('حوزه‌های کاربردی', 'Industry coverage')}>
+      <div class="jp-wrap">
+        <div class="jp-trust-label">{t('ساخته‌شده برای تیم‌های داده در سازمان‌های جدی', 'Built for data teams in serious organizations')}</div>
+        <div class="jp-logo-row">
+          <span class="jp-logo">{t('بانکداری', 'Banking')}</span>
+          <span class="jp-logo">{t('بیمه', 'Insurance')}</span>
+          <span class="jp-logo">{t('خرده‌فروشی', 'Retail')}</span>
+          <span class="jp-logo">{t('تولید', 'Manufacturing')}</span>
+          <span class="jp-logo">{t('سلامت', 'Healthcare')}</span>
+          <span class="jp-logo">{t('زنجیره تأمین', 'Supply chain')}</span>
+          <span class="jp-logo">{t('خدمات مالی', 'Financial services')}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="jp-section jp-features" id="features" aria-labelledby="jp-features-title">
+      <div class="jp-wrap">
+        <div class="jp-section-head jp-reveal">
+          <p class="jp-eyebrow">{t('داشبوردهای هوش مصنوعی', 'AI dashboards')}</p>
+          <h2 class="jp-h2" id="jp-features-title">{t('بپرسید یا خودتان بسازید؛ کنترل همه‌چیز دست شماست.', 'Prompt it, or build it yourself. Control every detail.')}</h2>
+          <p class="jp-lead">{t('جانا فاصله میان سؤال کسب‌وکار و داشبورد قابل اتکا را حذف می‌کند. هر نمودار، هر فیلتر و هر عدد قابل بررسی است.', 'Jana removes the gap between a business question and a trustworthy dashboard. Every chart, filter, and number stays inspectable.')}</p>
+        </div>
+
+        <!-- Feature 1 -->
+        <article class="jp-feature jp-reveal">
+          <div class="jp-feature-copy">
+            <div class="jp-feature-num"><b>01</b>{t('از پرسش تا داشبورد', 'Prompt to dashboard')}</div>
+            <h3 class="jp-h3">{t('بپرسید یا خودتان بسازید.', 'Prompt it, or build it yourself.')}</h3>
+            <p>{t('سؤال را همان‌طور که در جلسه می‌پرسید بنویسید. جانا آن را به شاخص‌های سازمانی، نمودار مناسب و داشبورد قابل ویرایش تبدیل می‌کند.', 'Write the question the way you would ask it in a meeting. Jana maps it to governed metrics, picks the right visual, and returns an editable dashboard.')}</p>
+            <ul class="jp-check-list">
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('ساخت داشبورد کامل از یک پرسش', 'Generate a complete dashboard from one prompt')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('پیشنهاد خودکار شاخص و نمودار', 'Automatic metric and chart suggestions')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('ویرایش کامل با زبان طبیعی', 'Refine everything in natural language')}</li>
+            </ul>
+            <a class="jp-link-arrow" href="#conversation">{t('دیدن همه قابلیت‌ها', 'Explore all capabilities')} <svg class="jp-ico jp-flip-rtl" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="jp-feature-media">
+            <div class="jp-visual jp-visual-prompt">
+              <div class="jp-panel jp-prompt-box">
+                <div class="jp-prompt-top">
+                  <svg class="jp-ico" aria-hidden="true"><use href="#i-spark"/></svg>
+                  <span>{t('بپرسید؛ جانا می‌سازد', 'Ask Jana to build')}</span>
+                  <span class="jp-prompt-send"><svg class="jp-ico" aria-hidden="true"><use href="#i-send"/></svg></span>
+                </div>
+                <div class="jp-prompt-line" id="js-prompt-line">{promptDemos[0].q}</div>
+              </div>
+              <div class="jp-prompt-chips" role="tablist" aria-label={t('نمونه پرسش‌ها', 'Sample prompts')}>
+                {promptDemos.map((d, i) => (
+                  <button class="jp-pill-btn" type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-prompt-tab={i} data-q={d.q}>{d.chip}</button>
+                ))}
+              </div>
+              {promptDemos.map((d, i) => (
+                <div class="jp-prompt-result jp-panel" role="tabpanel" data-prompt-panel={i} hidden={i !== 0}>
+                  <div class="jp-prompt-result-title">
+                    <span>{d.title}</span>
+                    <span class="jp-chip">{d.badge}</span>
+                  </div>
+                  <div class="jp-prompt-kpis">
+                    {d.kpis.map(([label, value, delta, cls]) => (
+                      <div class="jp-prompt-kpi">
+                        <span>{label}</span>
+                        <b class={cls === 'is-up' ? 'is-cyan' : cls === '' ? 'is-coral' : ''}>{value}</b>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="jp-prompt-visual">
+                    <div class="jp-bars">
+                      {d.bars.map((h) => <span style={`--h:${h}%`}></span>)}
+                    </div>
+                    <div class="jp-line-mini">
+                      <svg viewBox="0 0 160 76" aria-hidden="true">
+                        <path d="M4 60 C28 54 34 44 54 46 S86 32 104 36 S136 16 156 14" fill="none" stroke="#04d1ff" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M4 64 C30 62 44 56 64 58 S96 48 116 50 S140 42 156 40" fill="none" stroke="#08062b" stroke-width="2" stroke-dasharray="4 5" opacity="0.35"/>
+                        <circle cx="104" cy="36" r="4" fill="#08062b" stroke="#fff" stroke-width="2"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="jp-feature is-reversed jp-reveal">
+          <div class="jp-feature-copy">
+            <div class="jp-feature-num"><b>02</b>{t('کنترل دقیق نمودار', 'Chart control')}</div>
+            <h3 class="jp-h3">{t('هر نمودار را تا جزئی‌ترین جزئیات بسازید.', 'Build every chart. Control every detail.')}</h3>
+            <p>{t('از نوع نمودار و محورها تا رنگ، مرتب‌سازی و فرمت عدد؛ همه‌چیز قابل تنظیم است و تغییرات همان‌جا روی داشبورد اعمال می‌شود.', 'From chart type and axes to color, sorting, and number format — tune every property and watch the dashboard update in place.')}</p>
+            <ul class="jp-check-list">
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('کتابخانه کامل نمودارهای تحلیلی', 'A full library of analytical visuals')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('کنترل محور، مرتب‌سازی و برچسب‌ها', 'Axis, sort, and label controls')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('قالب‌بندی و تم‌های سازمانی', 'Organization themes and formatting')}</li>
             </ul>
           </div>
-
-          <div class="hero-visual">
-            <div class="hero-aura" aria-hidden="true"></div>
-            <div class="hero-frame">
-              <div class="frame-bar">
-                <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="frame-title" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
-                  {t('jana / گفت‌وگو', 'jana / conversation')}
-                </span>
-                <span class="frame-live"><i aria-hidden="true"></i>{t('نمای محصول', 'Product view')}</span>
-              </div>
-              <button
-                type="button"
-                class="shot-trigger hero-shot-trigger"
-                data-lightbox-trigger
-                data-lightbox-index={0}
-                data-lightbox-target="shot-dialog"
-                aria-label={t('بزرگ‌نمایی نمای گفت‌وگوی محصول جانا', 'Enlarge the Jana conversation product view')}
-              >
-                <img
-                  src={galleryShots[0].src}
-                  alt={galleryShots[0].alt}
-                  width="1440"
-                  height="900"
-                  loading="eager"
-                  fetchpriority="high"
-                />
-                <span class="zoom-hint"><Icon name="search" size={15} />{t('بزرگ‌نمایی', 'Enlarge')}</span>
-              </button>
-            </div>
-            <div class="float-card float-query">
-              <span class="float-icon"><Icon name="message-square" size={18} /></span>
-              <div>
-                <span class="float-label">{t('پرسش فارسی', 'Persian question')}</span>
-                <p>{sampleQuestion}</p>
-              </div>
-            </div>
-            <div class="float-card float-answer">
-              <span class="float-icon ok"><Icon name="shield-check" size={18} /></span>
-              <div>
-                <span class="float-label">{t('پاسخ قابل بررسی', 'Verifiable answer')}</span>
-                <p>{t('SQL، جدول، نمودار و توضیح', 'SQL, table, chart, and explanation')}</p>
-                <div class="float-chips" dir="ltr">
-                  <span>SQL</span><span>SELECT</span><span>chart</span>
+          <div class="jp-feature-media">
+            <div class="jp-visual jp-builder">
+              <div class="jp-builder-grid">
+                <div class="jp-tool-rail" aria-hidden="true">
+                  <span class="jp-tool is-active"><svg class="jp-ico"><use href="#i-chart"/></svg></span>
+                  <span class="jp-tool"><svg class="jp-ico"><use href="#i-filter"/></svg></span>
+                  <span class="jp-tool"><svg class="jp-ico"><use href="#i-layers"/></svg></span>
+                  <span class="jp-tool"><svg class="jp-ico"><use href="#i-spark"/></svg></span>
+                </div>
+                <div class="jp-panel jp-builder-canvas">
+                  <div class="jp-panel-bar">
+                    <span class="jp-dots"><span></span><span></span><span></span></span>
+                    {t('فروش خالص به تفکیک استان', 'Net sales by province')}
+                    <span class="jp-chip">{t('میله‌ای', 'Bar')}</span>
+                  </div>
+                  <div class="jp-bars" aria-hidden="true">
+                    <span style="--h:58%"></span><span style="--h:84%"></span><span style="--h:47%"></span><span style="--h:92%"></span><span style="--h:66%"></span><span style="--h:74%"></span>
+                  </div>
+                  <div class="jp-drag-dot" aria-hidden="true">
+                    <svg class="jp-ico"><use href="#i-spark"/></svg>{t('کشیدن و رها کردن', 'Drag & drop')}
+                  </div>
+                </div>
+                <div class="jp-builder-props">
+                  <div class="jp-prop">{t('نوع نمودار', 'Chart type')}<b>{t('میله‌ای عمودی', 'Vertical bar')}</b></div>
+                  <div class="jp-prop">{t('رنگ سری', 'Series color')}<div class="jp-swatches"><i></i><i></i><i></i><i></i></div></div>
+                  <div class="jp-prop">{t('مرتب‌سازی', 'Sort')}<b>{t('نزولی', 'Descending')}</b><div class="jp-slider"></div></div>
                 </div>
               </div>
             </div>
-            <p class="hero-note">{sampleNote}</p>
           </div>
-        </div>
+        </article>
 
-        <dl class="hero-stats" aria-label={t('نگاه سریع به محصول', 'Product at a glance')}>
-          {stats.map((stat) => (
-            <div class="hero-stat">
-              <dt>{stat.label}</dt>
-              <dd>{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-
-    <!-- Problem and old vs new path -->
-    <section class="section why-section" id="why" aria-labelledby="why-title">
-      <div class="wrap">
-        <SectionHead
-          label={t('شکاف تصمیم', 'The decision gap')}
-          title={t('داده دارید؛ اما پاسخ دارید؟', 'You have data. Do you have answers?')}
-          lead={t(
-            'گزارش‌ها در سیستم‌ها و نسخه‌های متفاوت پخش‌اند. تصمیم معطل می‌ماند تا کسی تصویر را کنار هم بگذارد.',
-            'Reports are scattered across systems and versions. Decisions wait while someone pieces the picture together.'
-          )}
-        />
-
-        <div class="friction-grid">
-          {friction.map((item, i) => (
-            <article class="friction-card">
-              <span class={`icon-box ${['', 'cyan', 'violet', 'success'][i] ?? ''}`}>
-                <Icon name={item.icon} size={18} />
-              </span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-
-        <div class="path-compare" aria-label={t('مقایسه مسیر سنتی و مسیر جانا', 'Traditional path versus Jana path')}>
-          <article class="path-panel">
-            <div class="path-head">
-              <h3>{t('هوش تجاری سنتی', 'Traditional business intelligence')}</h3>
-              <span class="path-badge">{t('۵ گام', '5 stops')}</span>
-            </div>
-            <ol class="path-steps">
-              {oldPath.map((step, i) => (
-                <li class="path-step">
-                  <span class="path-num">{panelNums[i]}</span>
-                  {step}
-                </li>
-              ))}
-            </ol>
-          </article>
-          <article class="path-panel is-new">
-            <div class="path-head">
-              <h3>{t('با جانا', 'With Jana')}</h3>
-              <span class="path-badge">{t('مستقیم', 'Direct')}</span>
-            </div>
-            <ol class="path-steps">
-              {newPath.map((step, i) => (
-                <li class={`path-step ${i === newPath.length - 1 ? 'is-final' : ''}`}>
-                  <span class="path-num">{panelNums[i]}</span>
-                  {step}
-                </li>
-              ))}
-            </ol>
-          </article>
-        </div>
-
-        <div class="principles-grid">
-          {pathPrinciples.map((item) => (
-            <article class="principle-card">
-              <span class="icon-box"><Icon name={item.icon} size={18} /></span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+        <!-- Feature 3 -->
+        <article class="jp-feature jp-reveal">
+          <div class="jp-feature-copy">
+            <div class="jp-feature-num"><b>03</b>{t('تحلیل علت', 'Root cause')}</div>
+            <h3 class="jp-h3">{t('بدانید چه شد، چرا شد و قدم بعدی چیست.', 'Know what changed, why, and what’s next.')}</h3>
+            <p>{t('جانا فقط افت یا رشد را نشان نمی‌دهد؛ محرک‌های اصلی را تفکیک می‌کند و بر اساس داده، اقدام بعدی را پیشنهاد می‌دهد.', 'Jana doesn’t stop at a dip or spike. It decomposes the drivers behind it and proposes the next action grounded in your data.')}</p>
+            <ul class="jp-check-list">
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('تشخیص خودکار انحراف و ناهنجاری', 'Automatic anomaly and variance detection')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('تفکیک سهم هر محرک', 'Driver contribution breakdown')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('پیشنهاد اقدام قابل پیگیری', 'Actionable next-step recommendations')}</li>
+            </ul>
+          </div>
+          <div class="jp-feature-media">
+            <div class="jp-visual jp-visual-why">
+              <div class="jp-panel jp-why-chart">
+                <div class="jp-why-chart-head">
+                  <span>{t('کاهش حاشیه سود — خرداد', 'Gross margin dip — June')}</span>
+                  <span class="jp-chip">{t('انحراف شناسایی‌شده', 'Anomaly detected')}</span>
+                </div>
+                <svg viewBox="0 0 460 138" aria-hidden="true">
+                  <g stroke="#e8ebf2" stroke-width="1"><line x1="0" y1="34" x2="460" y2="34"/><line x1="0" y1="72" x2="460" y2="72"/><line x1="0" y1="110" x2="460" y2="110"/></g>
+                  <path d="M0 48 C45 40 76 52 112 44 S172 38 212 46 S268 42 300 58 S340 92 374 96 S420 72 460 60" fill="none" stroke="#08062b" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M0 60 C50 54 88 62 124 58 S190 52 232 60 S292 62 326 76 S372 104 398 104 S436 88 460 82" fill="none" stroke="#04d1ff" stroke-width="2.5" stroke-dasharray="5 6" opacity="0.8"/>
+                  <circle cx="374" cy="96" r="6" fill="#ff6e5e" stroke="#fff" stroke-width="2.5"/>
+                  <circle class="jp-pulse-dot" cx="374" cy="96" r="9" fill="none" stroke="#ff6e5e" stroke-width="2"/>
+                </svg>
               </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Product tour and insight -->
-    <section class="tour-section" id="tour" aria-labelledby="tour-title">
-      <div class="wrap">
-        <SectionHead
-          label={t('تجربه محصول', 'Product experience')}
-          title={t('به زبان خودتان بپرسید؛ پاسخ را ببینید.', 'Ask in your own words; see the answer.')}
-          lead={t(
-            'فارسی یا انگلیسی. پرسش انسانی می‌ماند؛ محاسبه زیر حاکمیت انجام می‌شود.',
-            'Persian or English. The question stays human; computation stays governed.'
-          )}
-          tone="dark"
-        />
-
-        <div class="tour-layout">
-          <div class="tour-tabs" role="tablist" aria-label={t('نماهای محصول جانا', 'Jana product views')} aria-orientation="vertical">
-            {tourLabels.map((label, i) => (
-              <button
-                type="button"
-                class="tour-tab"
-                role="tab"
-                id={`tour-tab-${i}`}
-                aria-controls={`tour-panel-${i}`}
-                aria-selected={i === 0 ? 'true' : 'false'}
-                tabindex={i === 0 ? 0 : -1}
-                data-tour-tab={i}
-              >
-                <span class="tour-num">{panelNums[i]}</span>
-                <span class="tour-label">{label}</span>
-                <span class="tour-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={16} /></span>
-              </button>
-            ))}
+              <div class="jp-why-cards">
+                <div class="jp-why-card">
+                  <b>{t('چه شد؟', 'What changed?')}</b>
+                  {t('حاشیه سود ۴٫۸ واحد کاهش یافت.', 'Gross margin dropped 4.8 points.')}
+                </div>
+                <div class="jp-why-card is-cause">
+                  <b>{t('چرا شد؟', 'Why?')}</b>
+                  {t('هزینه حمل و تخفیف، ۷۴٪ اثر را ساختند.', 'Freight and discounts drove 74% of the impact.')}
+                </div>
+                <div class="jp-why-card is-next">
+                  <b>{t('قدم بعدی', 'Next')}</b>
+                  {t('بازبینی سیاست تخفیف منطقه مرکزی.', 'Review Central region discount policy.')}
+                </div>
+              </div>
+            </div>
           </div>
+        </article>
 
-          <div class="tour-stage">
-            {galleryShots.map((shot, i) => (
-              <div
-                class="tour-panel"
-                id={`tour-panel-${i}`}
-                role="tabpanel"
-                aria-labelledby={`tour-tab-${i}`}
-                data-tour-panel={i}
-                hidden={i !== 0}
-              >
-                <figure class="tour-figure">
-                  <button
-                    type="button"
-                    class="tour-shot"
-                    data-lightbox-trigger
-                    data-lightbox-index={i}
-                    data-lightbox-target="shot-dialog"
-                    aria-label={t(`بزرگ‌نمایی ${tourLabels[i]}`, `Enlarge ${tourLabels[i]}`)}
-                  >
-                    <img
-                      src={shot.src}
-                      alt={shot.alt}
-                      width="1440"
-                      height="900"
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                    <span class="tour-zoom"><Icon name="search" size={15} />{t('بزرگ‌نمایی', 'Enlarge')}</span>
+        <!-- Feature 4 -->
+        <article class="jp-feature is-reversed jp-reveal">
+          <div class="jp-feature-copy">
+            <div class="jp-feature-num"><b>04</b>{t('کاوش بدون مسیر از پیش‌تعریف‌شده', 'Drill anywhere')}</div>
+            <h3 class="jp-h3">{t('در هر نقطه از داده کاوش کنید؛ بدون مسیرهای از پیش ساخته‌شده.', 'Drill anywhere, with no paths to pre-configure.')}</h3>
+            <p>{t('روی هر میله یا نقطه کلیک کنید و همان‌جا به جزئیات بروید؛ ابعاد بعدی را انتخاب کنید و سؤال جدید را در همان بستر ادامه دهید.', 'Click any bar or point and drill straight into detail. Choose the next dimension and keep exploring without waiting for a new dashboard.')}</p>
+            <ul class="jp-check-list">
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('کاوش تعاملی روی هر نمودار', 'Interactive drill on every visual')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('مسیر پویا مبتنی بر مدل داده', 'Dynamic drill paths from your data model')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('حفظ زمینه در طول کاوش', 'Context preserved across the drill')}</li>
+            </ul>
+          </div>
+          <div class="jp-feature-media">
+            <div class="jp-visual jp-visual-drill">
+              <div class="jp-drill-top">
+                <div class="jp-breadcrumb">
+                  <span>{t('فروش کل', 'Total sales')}</span>
+                  <span>{t('استان', 'Province')}</span>
+                  <span class="is-current" data-drill-current>{drillData[0].region}</span>
+                </div>
+                <span class="jp-chip">{t('کلیک برای کاوش', 'Click to drill')}</span>
+              </div>
+              <div class="jp-panel jp-drill-bars" role="group" aria-label={t('فروش استانی', 'Regional sales')}>
+                {drillData.map((d, i) => (
+                  <button class="jp-drill-bar" type="button" data-drill-bar={i} data-region={d.region} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={d.region}>
+                    <i style={`--h:${d.h}%`}></i>
+                    <span>{d.region}</span>
                   </button>
-                  <figcaption class="tour-caption">
-                    <span>{tourLabels[i]}</span>
-                    <span>{shot.caption}</span>
-                  </figcaption>
-                </figure>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div class="insight-block">
-          <div class="insight-intro">
-            <span class="kicker">{t('از پرسش تا بینش', 'From question to insight')}</span>
-            <h3>{t('از یک پرسش تا یک نمای زنده.', 'From one question to a live view.')}</h3>
-            <p>
-              {t(
-                'شاخص‌ها، روندها، بررسی عمیق و داشبوردها به اعداد حاکمیت‌شده پشت خود وصل می‌مانند.',
-                'Metrics, trends, drill-downs, and dashboards stay tied to the governed numbers behind them.'
-              )}
-            </p>
-            <div class="insight-points">
-              {insightPoints.map((point) => (
-                <div class="insight-point">
-                  <span class="icon-box"><Icon name={point.icon} size={17} /></span>
-                  <div>
-                    <strong>{point.title}</strong>
-                    <p>{point.text}</p>
+              {drillData.map((d, i) => (
+                <div class="jp-panel jp-drill-table" data-drill-panel={i} hidden={i !== 0}>
+                  <div class="jp-drill-row is-head">
+                    <span>{t('شاخص', 'Metric')}</span><span>{t('مقدار', 'Value')}</span><span>{t('تغییر', 'Change')}</span>
                   </div>
+                  {d.rows.map((row) => (
+                    <div class="jp-drill-row">
+                      <span>{row[0]}</span><b>{row[1]}</b><span>{row[2]}</span>
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
           </div>
+        </article>
 
-          <div class="insight-chart-card">
-            <div class="chart-head">
-              <div>
-                <strong>{t('روند درآمد · فضای کاری نمونه', 'Revenue trend · sample workspace')}</strong>
-                <span>{t('داده توضیحی از فضای کاری نمونه محصول', 'Illustrative data from the product sample workspace')}</span>
-              </div>
-              <span class="chart-tag">{t('نمونه', 'Sample')}</span>
-            </div>
-            <div
-              class="chart-bars"
-              role="img"
-              aria-label={t(
-                'نمودار میله‌ای نمونه روند درآمد از فروردین تا آبان؛ داده توضیحی',
-                'Sample bar chart of revenue trend from Farvardin to Aban; illustrative data'
-              )}
-            >
-              {chartValues.map((value, i) => (
-                <div class="chart-col">
-                  <span class="chart-val">{formatChartValue(value)}</span>
-                  <div class="chart-track">
-                    <div class="chart-fill" style={`--bar-h:${Math.round((value / 30) * 100)}%`}></div>
+        <!-- Feature 5 -->
+        <article class="jp-feature jp-reveal">
+          <div class="jp-feature-copy">
+            <div class="jp-feature-num"><b>05</b>{t('سؤال‌های بعدی در همان داشبورد', 'Follow-ups on the dashboard')}</div>
+            <h3 class="jp-h3">{t('سؤال‌های بعدی را همان‌جا روی داشبورد بپرسید.', 'Ask follow-ups right on the dashboard.')}</h3>
+            <p>{t('نیازی به ترک داشبورد یا ساخت گزارش جدید نیست. پاسخ بعدی در کنار همان نمودار می‌آید و بافت تحلیل حفظ می‌شود.', 'No need to leave the dashboard or build a new report. The next answer arrives beside the same chart, keeping the analysis in context.')}</p>
+            <ul class="jp-check-list">
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('گفت‌وگوی زمینه‌دار با داشبورد', 'Context-aware conversation with the dashboard')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('به‌روزرسانی زنده نمودارها', 'Live chart updates')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('حفظ تاریخچه تحلیل', 'Analysis history preserved')}</li>
+            </ul>
+          </div>
+          <div class="jp-feature-media">
+            <div class="jp-visual jp-visual-follow">
+              <div class="jp-follow-grid">
+                <div class="jp-panel jp-follow-dash">
+                  <div class="jp-follow-dash-title">{t('فروش خالص — ۹۰ روز', 'Net sales — 90 days')}</div>
+                  <div class="jp-follow-kpis">
+                    <div class="jp-follow-kpi">{t('فروش خالص', 'Net sales')}<b>۴۲٫۸B</b></div>
+                    <div class="jp-follow-kpi">{t('حاشیه سود', 'Margin')}<b>۳۱٫۴٪</b></div>
                   </div>
-                  <span class="chart-month">{chartMonths[i]}</span>
+                  <div class="jp-bars" aria-hidden="true">
+                    <span style="--h:52%"></span><span style="--h:70%"></span><span style="--h:88%"></span><span style="--h:62%"></span><span style="--h:80%"></span><span style="--h:46%"></span>
+                  </div>
                 </div>
-              ))}
-            </div>
-            <div class="chart-foot">
-              <span>{t('فروردین تا آبان', 'Farvardin to Aban')}</span>
-              <span>{t('داده نمونه · بدون ادعای عملکرد', 'Sample data · no performance claim')}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Capabilities -->
-    <section class="section caps-section" id="capabilities" aria-labelledby="capabilities-title">
-      <div class="wrap">
-        <SectionHead
-          label={t('قابلیت‌های محصول', 'Product capabilities')}
-          title={t('یک فضای کاری کامل برای هوش تجاری سازمان', 'A complete workspace for enterprise business intelligence')}
-          lead={t(
-            'از پرسش فارسی تا مدل معنایی، ویجت‌های داشبورد و اقدام قابل پیگیری.',
-            'From Persian questions to the semantic model, dashboard widgets, and follow-up action.'
-          )}
-        />
-
-        <div class="cap-grid">
-          {features.map((feature, i) => (
-            <article class="cap-card">
-              <div class="cap-top">
-                <span class={`icon-box ${['', 'cyan', 'violet', 'success'][i % 4] ?? ''}`}>
-                  <Icon name={feature.icon} size={18} />
-                </span>
-                <span class="cap-index" aria-hidden="true">{lang === 'fa' ? ['۰۱','۰۲','۰۳','۰۴','۰۵','۰۶','۰۷','۰۸'][i] ?? '' : `0${i + 1}`}</span>
+                <div class="jp-follow-chat">
+                  <div class="jp-follow-msg is-user js-follow-q">{followUps[0].q}</div>
+                  <div class="jp-follow-msg is-ai js-follow-a">{followUps[0].a}</div>
+                  <div class="jp-follow-chips">
+                    {followUps.map((f, i) => (
+                      <button class="jp-pill-btn" type="button" data-follow={i} data-q={f.q} data-a={f.a} aria-pressed={i === 0 ? 'true' : 'false'}>{f.chip}</button>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <h3>{feature.title}</h3>
-              <p>{feature.text}</p>
-            </article>
-          ))}
-        </div>
-        <p class="cap-note">
-          <Icon name="sparkles" size={16} />
-          {t(
-            '۲۷ نوع ویجت داشبورد، ویرایش دستی، تاریخچه نسخه‌ها و خروجی استاندارد در یک فضای کاری.',
-            '27 dashboard widget types, manual editing, version history, and standard export in one workspace.'
-          )}
-        </p>
-
-        <article class="cap-demo" aria-labelledby="cap-demo-title">
-          <div class="demo-copy">
-            <span class="demo-badge"><Icon name="sparkles" size={14} />{t('نمونه پاسخ', 'Sample answer')}</span>
-            <h3 id="cap-demo-title">{t('از پرسش تا پاسخ قابل بررسی', 'From a question to a verifiable answer')}</h3>
-            <p class="demo-question">
-              <Icon name="message-square" size={17} />
-              <span>{sampleQuestion}</span>
-            </p>
-            <p class="demo-answer">{sampleAnswer}</p>
-            <div class="demo-tags">
-              <span>{t('SQL قابل بررسی', 'Verifiable SQL')}</span>
-              <span>{t('فقط SELECT', 'SELECT only')}</span>
-              <span>{t('جدول + نمودار + توضیح', 'Table + chart + explanation')}</span>
             </div>
           </div>
-          <div class="demo-code">
-            <div class="code-bar">
-              <span>jana · sql</span>
-              <span>SQL</span>
+        </article>
+
+        <!-- Feature 6 -->
+        <article class="jp-feature is-reversed jp-reveal">
+          <div class="jp-feature-copy">
+            <div class="jp-feature-num"><b>06</b>{t('از بینش تا اقدام', 'Insight to action')}</div>
+            <h3 class="jp-h3">{t('از بینش به اقدام برسید؛ نه فقط یک نمودار دیگر.', 'Go from insight to action.')}</h3>
+            <p>{t('پاسخ را به اقدام تبدیل کنید: مسئول کار را مشخص کنید، هشدار یا گزارش زمان‌بندی‌شده بسازید و نتیجه را در همان فضای کاری پیگیری کنید.', 'Turn an answer into action: assign an owner, schedule an alert or report, and track the outcome inside the same workspace.')}</p>
+            <ul class="jp-check-list">
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('ساخت اقدام و تعیین مسئول', 'Create actions with clear owners')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('هشدار و گزارش زمان‌بندی‌شده', 'Scheduled alerts and reports')}</li>
+              <li><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>{t('اشتراک‌گذاری کنترل‌شده با تیم', 'Governed sharing with your team')}</li>
+            </ul>
+            <button class="jp-btn js-action-btn" type="button" data-default={t('شبیه‌سازی ثبت اقدام', 'Simulate creating action')} data-done={t('اقدام ثبت شد', 'Action created')}>
+              <svg class="jp-ico" aria-hidden="true"><use href="#i-bolt"/></svg>
+              <span>{t('شبیه‌سازی ثبت اقدام', 'Simulate creating action')}</span>
+            </button>
+          </div>
+          <div class="jp-feature-media">
+            <div class="jp-visual jp-visual-action">
+              <div class="jp-action-flow">
+                <div class="jp-action-step">
+                  <span class="jp-action-step-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-spark"/></svg></span>
+                  <span><b>{t('بینش شناسایی شد', 'Insight detected')}</b><small>{t('افت حاشیه سود منطقه مرکزی', 'Central region margin drop')}</small></span>
+                  <span class="jp-badge-auto">{t('خودکار', 'Auto')}</span>
+                </div>
+                <div class="jp-action-step">
+                  <span class="jp-action-step-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+                  <span><b>{t('مسئول اقدام مشخص شد', 'Owner assigned')}</b><small>{t('مدیر فروش منطقه — مهلت ۷ روز', 'Regional sales lead — 7 day due date')}</small></span>
+                </div>
+                <div class="jp-action-step">
+                  <span class="jp-action-step-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
+                  <span><b>{t('پیگیری زمان‌بندی شد', 'Follow-up scheduled')}</b><small>{t('گزارش هفتگی برای تیم مدیریت', 'Weekly report to leadership')}</small></span>
+                </div>
+              </div>
+              <div class="jp-action-toast js-action-toast">
+                <svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg>
+                <span class="js-action-toast-text">{t('آماده برای ثبت در گردش‌کار تیم', 'Ready to add to your team workflow')}</span>
+              </div>
             </div>
-            <pre><code>{sampleSql}</code></pre>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Architecture -->
-    <section class="section arch-section" id="architecture" aria-labelledby="architecture-title">
-      <div class="wrap">
-        <SectionHead
-          label={t('معماری هوش مصنوعی', 'AI architecture')}
-          title={t('یک سرپرست. شش متخصص. یک مسیر قابل بررسی.', 'One supervisor. Six specialists. One verifiable path.')}
-          lead={t(
-            'یک سرپرست هر پرسش را به عامل متخصص مناسب می‌فرستد. ابزارها موتورهای قطعی را صدا می‌زنند؛ AI توضیح می‌دهد — نه محاسبه.',
-            'A supervisor routes each question to the right specialist agent. Tools call deterministic engines; AI explains — it does not calculate.'
-          )}
-        />
-
-        <div class="arch-layout">
-          <div class="arch-map" aria-label={t('نقشه جریان پرسش در معماری جانا', 'Jana architecture question flow')}>
-            <div class="arch-flow-node arch-question">
-              <span class="icon-box"><Icon name="message-square" size={18} /></span>
-              <div>
-                <span class="node-kicker">{t('پرسش کسب‌وکار', 'Business question')}</span>
-                <p>{t('فروش خالص در کدام منطقه افت کرد؟', 'Which region drove the net sales drop?')}</p>
+    <!-- Migration dark band -->
+    <section class="jp-migrate" aria-labelledby="jp-migrate-title">
+      <div class="jp-wrap">
+        <div class="jp-migrate-grid">
+          <div class="jp-reveal">
+            <p class="jp-eyebrow">{t('مهاجرت بدون بازسازی', 'Migration without rebuild')}</p>
+            <h2 class="jp-h2" id="jp-migrate-title">{t('داشبوردهایتان را ببندید و بار را به جانا بسپارید.', 'Pack up your dashboards. We’ll handle the move.')}</h2>
+            <p>{t('دارایی‌های تحلیلی موجود را به فضای جانا بیاورید؛ تعریف شاخص‌ها و حاکمیت داده حفظ می‌شود و تیم‌ها از روز اول روی یک منبع حقیقت کار می‌کنند.', 'Bring existing analytical assets into Jana while preserving metric definitions and data governance, so teams start from one source of truth.')}</p>
+            <ol class="jp-migrate-steps">
+              <li><b>۱</b><span>{t('کشف و اتصال منابع داده', 'Discover and connect data sources')}<small>{t('انبار داده، پایگاه‌های تحلیلی و مدل‌های موجود', 'Warehouses, analytical databases, and existing models')}</small></span></li>
+              <li><b>۲</b><span>{t('انتقال تعریف شاخص‌ها', 'Bring metric definitions across')}<small>{t('یک لایه معنایی مشترک برای همه تیم‌ها', 'One shared semantic layer for every team')}</small></span></li>
+              <li><b>۳</b><span>{t('فعال‌سازی داشبورد و پرسش طبیعی', 'Activate dashboards and natural-language Q&A')}<small>{t('گام‌به‌گام، با کنترل کامل تیم داده', 'Step by step, with full data-team control')}</small></span></li>
+            </ol>
+            <a class="jp-btn is-cyan" href={L('/contact')}>{t('برنامه مهاجرت را شروع کنید', 'Plan your migration')} <svg class="jp-ico jp-flip-rtl" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="jp-reveal" data-delay="1">
+            <div class="jp-migrate-visual" aria-hidden="true">
+              <div class="jp-migrate-card">
+                <h4>{t('داشبورد قدیمی', 'Legacy dashboard')}</h4>
+                <div class="jp-migrate-sketch"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <span class="jp-migrate-arrow"><svg class="jp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <div class="jp-migrate-card is-new">
+                <h4>JANA LIVEBOARD</h4>
+                <div class="jp-migrate-sketch"><i></i><i></i><i></i><i></i></div>
               </div>
             </div>
-            <div class="arch-connector" aria-hidden="true"></div>
-
-            <div class="arch-flow-node arch-supervisor">
-              <span class="icon-box"><Icon name="sparkles" size={18} /></span>
-              <div>
-                <h3>{t('سرپرست', 'Supervisor')}</h3>
-                <p>{t('مسیریابی، ترکیب و کنترل کیفیت', 'Routing, composition, and quality control')}</p>
-              </div>
-              <div class="arch-supervisor-meta">
-                <span>{t('۱ سرپرست', '1 supervisor')}</span>
-              </div>
-            </div>
-            <div class="arch-connector" aria-hidden="true"></div>
-
-            <div>
-              <span class="arch-group-label">{t('۶ عامل متخصص', '6 specialist agents')}</span>
-              <div class="arch-agents">
-                {agents.map((agent) => (
-                  <div class="arch-agent">
-                    <div class="arch-agent-top">
-                      <span class="icon-box"><Icon name={agent.icon} size={14} /></span>
-                      <strong>{agent.title}</strong>
-                    </div>
-                    <p>{agent.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div class="arch-connector" aria-hidden="true"></div>
-
-            <div class="arch-flow-node arch-registry">
-              <span class="icon-box"><Icon name="plug" size={18} /></span>
-              <div>
-                <strong>{t('رجیستری ابزارها', 'Tool registry')}</strong>
-                <p>{t('مرز میان هماهنگ‌سازی AI و موتورهای اجرایی', 'The boundary between AI orchestration and execution engines')}</p>
-              </div>
-            </div>
-            <div class="arch-connector" aria-hidden="true"></div>
-
-            <div>
-              <span class="arch-group-label">{t('موتورهای قطعی', 'Deterministic engines')}</span>
-              <div class="arch-engines">
-                {engines.map((engine) => <span class="arch-engine">{engine}</span>)}
-              </div>
-            </div>
-            <div class="arch-connector" aria-hidden="true"></div>
-
-            <div>
-              <span class="arch-group-label">{t('خروجی قابل بررسی', 'Verifiable output')}</span>
-              <div class="arch-outputs">
-                {outputs.map((output) => (
-                  <div class="arch-output"><i class="dot" aria-hidden="true"></i>{output}</div>
-                ))}
-              </div>
-            </div>
-            <div class="arch-connector" aria-hidden="true"></div>
-
-            <div class="arch-guard">
-              <Icon name="shield-check" size={17} />
-              <span>{t('SQL اعتبارسنجی‌شده', 'Validated SQL')}</span>
-              <span class="sep" aria-hidden="true">·</span>
-              <span>{t('فقط SELECT', 'SELECT only')}</span>
-              <span class="sep" aria-hidden="true">·</span>
-              <span>{t('سیاست سطر/ستون', 'Row/column policy')}</span>
+            <div class="jp-migrate-stats">
+              <span><b>۱</b>{t('منبع حقیقت مشترک', 'One shared source of truth')}</span>
+              <span><b>۰</b>{t('نیاز به بازسازی دستی مسیرها', 'Manual rebuilds required')}</span>
+              <span><b>۱۰۰٪</b>{t('قابل ردیابی تا منبع داده', 'Traceable to source data')}</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <aside class="arch-side" aria-label={t('اصول طراحی معماری', 'Architecture design principles')}>
-            <span class="kicker dark">{t('اصول طراحی', 'Design principles')}</span>
-            {archPrinciples.map((principle) => (
-              <article class="arch-principle">
-                <span class="icon-box"><Icon name={principle.icon} size={18} /></span>
-                <div>
-                  <h3>{principle.title}</h3>
-                  <p>{principle.text}</p>
+    <!-- Liveboard bento -->
+    <section class="jp-section" aria-labelledby="jp-liveboard-title">
+      <div class="jp-wrap">
+        <div class="jp-section-head jp-bento-head jp-reveal">
+          <div>
+            <p class="jp-eyebrow">{t('ساخته‌شده در هسته جانا', 'Built into every Liveboard')}</p>
+            <h2 class="jp-h2" id="jp-liveboard-title">{t('داشبورد سازمانی، از همان ابتدا.', 'Enterprise dashboards, from day one.')}</h2>
+          </div>
+          <p class="jp-lead">{t('مقیاس، زمان‌بندی، فیلتر و حاکمیت بخشی از محصول‌اند؛ نه افزونه‌های بعدی.', 'Scale, scheduling, filters, and governance are part of the product — not afterthoughts.')}</p>
+        </div>
+        <div class="jp-bento">
+          <article class="jp-bento-card jp-reveal">
+            <span class="jp-bento-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <h3>{t('مقیاس و نگهداری در همه واحدها', 'Scale and maintain across orgs')}</h3>
+            <p>{t('ساختار سازمانی، فضاهای کاری و دسترسی‌ها را یکجا مدیریت کنید و داشبوردها را بدون تکرار به همه تیم‌ها برسانید.', 'Manage organizational structure, workspaces, and access in one place, and deliver dashboards across teams without duplication.')}</p>
+            <div class="jp-bento-art" aria-hidden="true">
+              <div class="jp-org-chart">
+                <span class="jp-org-node is-top">{t('ستاد داده', 'Data HQ')}</span>
+                <div class="jp-org-row">
+                  <span class="jp-org-node">{t('مالی', 'Finance')}</span>
+                  <span class="jp-org-node">{t('فروش', 'Sales')}</span>
+                  <span class="jp-org-node">{t('عملیات', 'Ops')}</span>
                 </div>
-              </article>
+              </div>
+            </div>
+          </article>
+          <article class="jp-bento-card jp-reveal" data-delay="1">
+            <span class="jp-bento-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <h3>{t('زمان‌بندی و خروجی تحت کنترل', 'Schedules and exports under control')}</h3>
+            <p>{t('گزارش‌های دوره‌ای را با دسترسی مشخص ارسال کنید و خروجی‌ها را با قالب‌بندی درست به ایمیل، فایل یا فضای کاری مقصد برسانید.', 'Send recurring reports with scoped access and deliver formatted outputs to email, file, or the destination workspace.')}</p>
+            <div class="jp-bento-art" aria-hidden="true">
+              <div class="jp-schedule">
+                <span class="jp-schedule-icon"><svg class="jp-ico"><use href="#i-clock"/></svg></span>
+                <span><b>{t('گزارش صبحگاهی مدیران', 'Executive morning report')}</b><small>{t('هر روز ۸:۰۰ · تیم مدیریت', 'Daily 08:00 · Leadership')}</small></span>
+                <span class="jp-toggle"></span>
+              </div>
+            </div>
+          </article>
+          <article class="jp-bento-card jp-reveal">
+            <span class="jp-bento-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-filter"/></svg></span>
+            <h3>{t('فیلترهایی که برای هر بیننده جواب می‌دهند', 'Filter controls that fit every viewer')}</h3>
+            <p>{t('بازه زمانی، واحد سازمانی، محصول و هر بُعد دیگر را با کنترل‌های ساده و قابل فهم برای همه لایه‌های سازمان فراهم کنید.', 'Offer time range, business unit, product, and any other dimension through controls that make sense to every viewer.')}</p>
+            <div class="jp-bento-art" aria-hidden="true">
+              <div class="jp-filter-stack">
+                <div class="jp-filter-chip"><span>{t('بازه زمانی', 'Date range')}</span><b>{t('۹۰ روز', '90 days')}</b></div>
+                <div class="jp-filter-chip"><span>{t('منطقه', 'Region')}</span><b>{t('همه', 'All')}</b></div>
+                <div class="jp-filter-chip"><span>{t('کانال فروش', 'Channel')}</span><b>{t('آنلاین', 'Online')}</b></div>
+              </div>
+            </div>
+          </article>
+          <article class="jp-bento-card jp-reveal" data-delay="1">
+            <span class="jp-bento-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <h3>{t('دسترسی حاکم بر هر پرس‌وجو', 'Governed access on every query')}</h3>
+            <p>{t('هر کاربر همان چیزی را می‌بیند که مجاز است؛ سیاست‌های دسترسی و نقش‌ها در کل مسیر از داده تا داشبورد اعمال می‌شوند.', 'Every user sees what they are authorized to see; roles and access policies are enforced across the path from data to dashboard.')}</p>
+            <div class="jp-bento-art" aria-hidden="true">
+              <div class="jp-govern">
+                <span class="jp-govern-lock"><svg class="jp-ico"><use href="#i-lock"/></svg></span>
+                <span><b>{t('دسترسی تأییدشده', 'Access verified')}</b><small>{t('نقش: تحلیلگر مالی · منطقه شمال', 'Role: Finance analyst · North')}</small></span>
+                <span class="jp-govern-tags"><span>RLS</span><span>RBAC</span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conversation capabilities -->
+    <section class="jp-section jp-conv" id="conversation" aria-labelledby="jp-conv-title">
+      <div class="jp-wrap">
+        <div class="jp-section-head is-center jp-reveal">
+          <p class="jp-eyebrow">{t('تحلیل گفت‌وگویی', 'Conversational analytics')}</p>
+          <h2 class="jp-h2" id="jp-conv-title">{t('جانا فقط داشبورد نمی‌سازد؛ مثل یک تحلیلگر داده جواب می‌دهد.', 'Jana is more than dashboards. It answers like a data analyst.')}</h2>
+          <p class="jp-lead">{t('سؤال را به زبان خودتان بپرسید و پاسخی بگیرید که قابل فهم، قابل بررسی و قابل اقدام است — برای همه تیم‌ها.', 'Ask in your own words and get an answer that is understandable, verifiable, and actionable — for every team.')}</p>
+        </div>
+        <div class="jp-cap-grid">
+          <article class="jp-cap-card is-wide jp-reveal">
+            <span class="jp-cap-kicker"><svg class="jp-ico" aria-hidden="true"><use href="#i-shield"/></svg>{t('اعتماد و یکپارچگی', 'Trust & consistency')}</span>
+            <h3>{t('یک پاسخ؛ هر بار، برای همه.', 'One answer. Every time. For everyone.')}</h3>
+            <p>{t('همان سؤال از سوی مدیر مالی یا مدیرعامل باید به یک عدد برسد. جانا روی لایه معنایی و شاخص‌های تأییدشده تکیه می‌کند و منطق محاسبه را شفاف نشان می‌دهد.', 'The same question from finance or the CEO should produce the same number. Jana relies on the semantic layer and approved metric definitions, with transparent calculation logic.')}</p>
+            <div class="jp-cap-art" aria-hidden="true">
+              <div class="jp-same-answer">
+                <div class="jp-answer-chip">{t('پرسش مدیر مالی', 'Finance lead')}<b>۳۱٫۴٪</b></div>
+                <span class="jp-answer-eq">=</span>
+                <div class="jp-answer-chip">{t('پرسش مدیرعامل', 'CEO view')}<b>۳۱٫۴٪</b></div>
+              </div>
+            </div>
+          </article>
+          <article class="jp-cap-card is-half jp-reveal" data-delay="1">
+            <span class="jp-cap-kicker"><svg class="jp-ico" aria-hidden="true"><use href="#i-chart"/></svg>{t('تحلیل علت', 'Root cause')}</span>
+            <h3>{t('فراتر از «چه شد؟» تا «چرا شد؟»', 'Go beyond what happened to why.')}</h3>
+            <p>{t('جانا محرک‌های تغییر را تفکیک می‌کند و در گفت‌وگو نشان می‌دهد کدام عامل بیشترین سهم را داشته است.', 'Jana breaks down the drivers of change and shows, in conversation, which factor had the biggest impact.')}</p>
+            <div class="jp-cap-art" aria-hidden="true">
+              <div class="jp-waterfall">
+                <i class="is-up" style="--h:52%"></i><i class="is-up" style="--h:76%"></i><i class="is-down" style="--h:94%"></i><i class="is-down" style="--h:64%"></i><i class="is-up" style="--h:43%"></i><i style="--h:57%"></i><i style="--h:72%"></i>
+              </div>
+            </div>
+          </article>
+          <article class="jp-cap-card jp-reveal">
+            <span class="jp-cap-kicker"><svg class="jp-ico" aria-hidden="true"><use href="#i-layers"/></svg>{t('تصویر کامل', 'Big picture')}</span>
+            <h3>{t('اعداد را به تصویر بزرگ وصل کنید.', 'Connect the numbers to the bigger picture.')}</h3>
+            <p>{t('از یک شاخص جزئی تا اثرش بر درآمد، مشتری و عملیات؛ پاسخ‌ها در بستر مدل داده سازمان معنا پیدا می‌کنند.', 'From one metric to its impact on revenue, customers, and operations — answers gain meaning inside your data model.')}</p>
+            <div class="jp-cap-art" aria-hidden="true">
+              <div class="jp-mini-alert"><svg class="jp-ico"><use href="#i-layers"/></svg><span>{t('اثر بر حاشیه سود', 'Margin impact')}</span><b>+۲٫۱٪</b></div>
+            </div>
+          </article>
+          <article class="jp-cap-card jp-reveal" data-delay="1">
+            <span class="jp-cap-kicker"><svg class="jp-ico" aria-hidden="true"><use href="#i-globe"/></svg>{t('دانش کسب‌وکار', 'Business context')}</span>
+            <h3>{t('تحلیلگری که کسب‌وکار شما را می‌شناسد.', 'An analyst that knows your business.')}</h3>
+            <p>{t('نام محصولات، تعریف شاخص‌ها، واحدها و قواعد کسب‌وکار در لایه معنایی تعریف می‌شوند تا سؤال با زبان سازمان فهمیده شود.', 'Products, metric definitions, units, and business rules live in the semantic layer so questions are understood in your organization’s language.')}</p>
+            <div class="jp-cap-art" aria-hidden="true">
+              <div class="jp-def-pills"><span class="is-on">{t('فروش خالص', 'Net sales')}</span><span>{t('درآمد تحقق‌یافته', 'Recognized revenue')}</span><span class="is-on">{t('مشتری فعال', 'Active customer')}</span><span>{t('حاشیه سود', 'Gross margin')}</span></div>
+            </div>
+          </article>
+          <article class="jp-cap-card jp-reveal" data-delay="2">
+            <span class="jp-cap-kicker"><svg class="jp-ico" aria-hidden="true"><use href="#i-clock"/></svg>{t('پاسخ‌های تکرارشونده', 'Recurring answers')}</span>
+            <h3>{t('بدون پرسیدن دوباره، پاسخ را دریافت کنید.', 'Get recurring answers without asking again.')}</h3>
+            <p>{t('پرسش‌های تکراری را به هشدار یا گزارش زمان‌بندی‌شده تبدیل کنید و تغییرات مهم را قبل از جلسه بعدی ببینید.', 'Turn repeated questions into alerts or scheduled reports and see meaningful changes before the next meeting.')}</p>
+            <div class="jp-cap-art" aria-hidden="true">
+              <div class="jp-mini-alert"><svg class="jp-ico"><use href="#i-calendar"/></svg><span>{t('گزارش هفتگی فروش', 'Weekly sales digest')}</span><b>{t('هر شنبه', 'Every Mon')}</b></div>
+            </div>
+          </article>
+          <article class="jp-cap-card jp-reveal" data-delay="2">
+            <span class="jp-cap-kicker"><svg class="jp-ico" aria-hidden="true"><use href="#i-users"/></svg>{t('برای هر تیم', 'For every team')}</span>
+            <h3>{t('هر تیم، تحلیلگر داده خودش را دارد.', 'Give every team its own AI analyst.')}</h3>
+            <p>{t('مالی، فروش، عملیات و منابع انسانی با یک زبان مشترک سؤال می‌پرسند و پاسخ‌ها بر اساس دسترسی و دامنه هر نقش ارائه می‌شود.', 'Finance, sales, operations, and people teams ask in one shared language, with answers scoped to each role’s access.')}</p>
+            <div class="jp-cap-art" aria-hidden="true">
+              <div class="jp-role-stack">
+                <span class="jp-role-avatar">{t('ما', 'FI')}</span><span class="jp-role-avatar">{t('فر', 'SA')}</span><span class="jp-role-avatar">{t('عم', 'OP')}</span><span class="jp-role-avatar">{t('من', 'HR')}</span>
+                <span class="jp-role-label">{t('۴ تیم متصل', '4 connected teams')}</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust interactive -->
+    <section class="jp-section jp-trust-ai" aria-labelledby="jp-trustai-title">
+      <div class="jp-wrap">
+        <div class="jp-section-head jp-reveal">
+          <p class="jp-eyebrow">{t('پاسخ قابل اعتماد', 'Trusted answers')}</p>
+          <h2 class="jp-h2" id="jp-trustai-title">{t('همه تحلیلگرهای هوش مصنوعی یکسان به پاسخ نمی‌رسند.', 'Not all AI analysts arrive at answers the same way.')}</h2>
+          <p class="jp-lead">{t('روی هر سؤال کلیک کنید تا ببینید جانا چطور از داده خام به پاسخ قابل دفاع می‌رسد.', 'Choose a question to see how Jana moves from raw data to a defensible answer.')}</p>
+        </div>
+        <div class="jp-trust-grid">
+          <div class="jp-trust-tabs" role="tablist" aria-label={t('پرسش‌های اعتماد', 'Trust questions')}>
+            {trustTabs.map((tab, i) => (
+              <button class="jp-trust-tab" type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-trust-tab={i}>
+                <span class="jp-trust-tab-num">{isFa ? ['۱', '۲', '۳', '۴'][i] : `0${i + 1}`}</span>
+                <span><b>{tab.q}</b><span>{tab.hint}</span></span>
+              </button>
             ))}
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Applications -->
-    <section class="section apps-section" id="applications" aria-labelledby="applications-title">
-      <div class="wrap">
-        <SectionHead
-          label={t('کاربردهای کسب‌وکار', 'Business applications')}
-          title={t('برای پرسش‌های عملیاتی ساخته شده.', 'Built for operational questions.')}
-          lead={t(
-            'جایی که تصمیم به «چه تغییر کرد»، «چرا» و «قدم بعدی چیست» وابسته است.',
-            'Where decisions depend on what changed, why, and what happens next.'
-          )}
-        />
-
-        <div class="apps-grid">
-          {applications.map((app, i) => (
-            <article class="app-card">
-              <div class="app-top">
-                <span class={`icon-box ${['', 'cyan', 'violet', 'success'][i % 4] ?? ''}`}>
-                  <Icon name={app.icon} size={18} />
-                </span>
-                <span class="app-number" aria-hidden="true">{lang === 'fa' ? ['۰۱','۰۲','۰۳','۰۴','۰۵','۰۶'][i] ?? '' : `0${i + 1}`}</span>
-              </div>
-              <h3>{app.title}</h3>
-              <p class="app-question">{app.question}</p>
-            </article>
-          ))}
-        </div>
-        <p class="apps-footnote">
-          <Icon name="info" size={16} />
-          <span>
-            {t(
-              'بسته‌های دامنه تأییدشده در محصول شامل بانکداری و توزیع دارو است.',
-              'Confirmed domain packs in the product include banking and pharmaceutical distribution.'
-            )}
-          </span>
-        </p>
-      </div>
-    </section>
-
-    <!-- Connectivity -->
-    <section class="section connect-section" id="connectivity" aria-labelledby="connectivity-title">
-      <div class="wrap">
-        <SectionHead
-          label={t('اتصال داده', 'Data connectivity')}
-          title={t('سازمان را وصل کنید. مدل را شفاف نگه دارید.', 'Connect the organization. Keep the model transparent.')}
-          lead={t(
-            'ده کانکتور تأییدشده به یک لایه معنایی حاکمیت‌مند می‌رسند — با اعتبارنامه رمزنگاری‌شده و مسیر پرسش فقط‌خواندنی.',
-            'Ten approved connectors feed one governed semantic layer — with encrypted credentials and a read-only query path.'
-          )}
-        />
-
-        <div class="connect-grid">
-          <div class="source-column">
-            <div class="source-group">
-              <h3>{t('پایگاه‌های داده سازمانی', 'Enterprise databases')}</h3>
-              <div class="db-grid">
-                {databases.map((db) => (
-                  <div class="db-card">
-                    <span class="db-logo">
-                      <img
-                        src={db.logo}
-                        alt={t(`لوگوی ${db.name}`, `${db.name} logo`)}
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </span>
-                    <span>{db.name}</span>
+          </div>
+          <div class="jp-trust-panel">
+            {trustTabs.map((tab, i) => (
+              <div class="jp-trust-pane" role="tabpanel" data-trust-panel={i} hidden={i !== 0}>
+                <div class="jp-trust-pane-title"><svg class="jp-ico" aria-hidden="true"><use href="#i-shield"/></svg>{tab.title}</div>
+                {tab.steps.map((step) => (
+                  <div class="jp-trust-step">
+                    <span class="jp-trust-step-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    <span><b>{step.title}</b><small>{step.desc}</small></span>
                   </div>
                 ))}
-              </div>
-            </div>
-            <div class="source-group">
-              <h3>{t('فایل‌ها و محتوا', 'Files and content')}</h3>
-              <div class="format-chips" dir="ltr">
-                {formats.map((format) => <span class="format-chip">{format}</span>)}
-              </div>
-            </div>
-          </div>
-
-          <div class="semantic-hub">
-            <span class="hub-mark"><Icon name="layers" size={24} /></span>
-            <span class="hub-kicker">{t('لایه معنایی', 'Semantic layer')}</span>
-            <h3>{t('لایه معنایی جانا', 'Jana semantic layer')}</h3>
-            <p>{t('یک تعریف مشترک از جدول‌ها، سنجه‌ها و روابط', 'One shared definition of tables, metrics, and relationships')}</p>
-          </div>
-        </div>
-
-        <div class="trust-chips">
-          {trustChips.map((chip) => (
-            <span class="trust-chip"><i class="trust-dot" aria-hidden="true"></i>{chip}</span>
-          ))}
-        </div>
-
-        <p class="connect-footnote">
-          <Icon name="info" size={16} />
-          <span>
-            {t(
-              'مسیرهای مکمل محصول: رجیستری کانکتور MCP، ورود CODAL و عامل داده سمت مشتری.',
-              'Complementary product paths: MCP connector registry, CODAL integration, and a customer-side data agent.'
-            )}
-          </span>
-        </p>
-      </div>
-    </section>
-
-    <!-- Enterprise readiness and specs -->
-    <section class="section readiness-section" id="readiness" aria-labelledby="readiness-title">
-      <div class="wrap">
-        <SectionHead
-          label={t('آمادگی سازمانی', 'Enterprise readiness')}
-          title={t('داده درون مرز سازمان شما می‌ماند.', 'Your data stays inside your organization boundary.')}
-          lead={t(
-            'استقرار Cloud Native، دسترسی حاکمیت‌شده و مسیر پرسش قابل حسابرسی.',
-            'Cloud Native deployment, governed access, and an auditable query path.'
-          )}
-        />
-
-        <div class="readiness-grid">
-          <div class="pod-panel">
-            <span class="panel-kicker"><Icon name="cloud" size={16} />{t('زیرساخت مشتری', 'Customer infrastructure')}</span>
-            <div class="pod-stack">
-              {podLayers.map((layer, i) => (
-                <div class="pod-layer">
-                  <span class="pod-num" aria-hidden="true">{panelNums[i]}</span>
-                  <span class="icon-box"><Icon name={layer.icon} size={17} /></span>
-                  <div>
-                    <h3>{layer.title}</h3>
-                    <p>{layer.text}</p>
+                {tab.lineage && (
+                  <div class="jp-lineage" aria-label={t('مسیر داده', 'Data lineage')}>
+                    {tab.lineage.map(([label, sub]) => (
+                      <div class="jp-lineage-node">{label}<small>{sub}</small></div>
+                    ))}
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div class="pillars-panel">
-            <span class="panel-kicker"><Icon name="shield-check" size={16} />{t('حاکمیت و کنترل', 'Governance and control')}</span>
-            <div class="pillars-grid">
-              {pillars.map((pillar) => (
-                <article class="pillar-card">
-                  <span class="icon-box"><Icon name={pillar.icon} size={17} /></span>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.text}</p>
-                </article>
-              ))}
-            </div>
-            <div class="scope-strip">
-              <Icon name="shield-check" size={16} />
-              <strong>{t('کنترل سازمانی:', 'Enterprise controls:')}</strong>
-              <span>
-                {t(
-                  'دسترسی نقش‌محور · سیاست‌های زمان پرسش · سنجه‌های حاکمیت‌شده · حسابرسی و snapshot بازگشت.',
-                  'Role-based access · Query-time policies · Governed metrics · Audit and rollback snapshots.'
                 )}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div class="specs-wrap">
-          <h3 class="specs-heading">{t('مشخصات فنی', 'Technical specifications')}</h3>
-          <div class="specs-grid">
-            {specs.map((spec) => (
-              <article class="spec-card">
-                <span class="icon-box"><Icon name={spec.icon} size={16} /></span>
-                <span class="spec-label">{spec.label}</span>
-                <span class="spec-value">{spec.value}</span>
-              </article>
+                {tab.code && <pre class="jp-code-block" dir="ltr">{tab.code}</pre>}
+              </div>
             ))}
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Value and deployment -->
-    <section class="section value-section" id="value" aria-labelledby="value-title">
-      <div class="wrap">
-        <SectionHead
-          label={t('ارزش کسب‌وکار', 'Business value')}
-          title={t('انتظار کمتر. تصمیم بیشتر.', 'Less waiting. More deciding.')}
-          lead={t(
-            'جانا مسیر پرسش تا پاسخ قابل بررسی را کوتاه می‌کند تا وابستگی تیم کسب‌وکار به گزارش‌سازی دستی کم شود.',
-            'Jana shortens the path from question to verifiable answer so business teams depend less on manual reporting.'
-          )}
-        />
-
-        <div class="value-compare" aria-label={t('مقایسه مسیر گزارش دستی و مسیر جانا', 'Manual reporting path versus Jana path')}>
-          <article class="stops-panel">
-            <div class="stops-head">
-              <h3>{t('مسیر گزارش دستی', 'Manual reporting path')}</h3>
-              <span class="stops-count">{t('۷ توقف', '7 stops')}</span>
+    <!-- Platform cards -->
+    <section class="jp-platform" aria-labelledby="jp-platform-title">
+      <div class="jp-wrap">
+        <div class="jp-section-head jp-reveal">
+          <p class="jp-eyebrow">{t('پلتفرم پشت هر پاسخ', 'The platform behind every answer')}</p>
+          <h2 class="jp-h2" id="jp-platform-title">{t('زیرساخت یک تحلیلگر قابل اتکا.', 'The platform behind every Spotter-quality answer.')}</h2>
+        </div>
+        <div class="jp-platform-grid">
+          <article class="jp-platform-card jp-reveal">
+            <div>
+              <span class="jp-bento-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
+              <h3>{t('پاسخ‌ها هر جا کار می‌کنید', 'Answers wherever work happens')}</h3>
+              <p>{t('در مرورگر سازمان، ابزارهای گفت‌وگوی تیمی یا از طریق API؛ همان لایه اعتماد و دسترسی در همه کانال‌ها برقرار است.', 'In the browser, inside team messaging tools, or through an API — the same governance and access layer applies everywhere.')}</p>
             </div>
-            <ol class="stops-line">
-              {oldStops.map((stop, i) => (
-                <li class="stop-item"><small aria-hidden="true">{panelNums[i]}</small>{stop}</li>
-              ))}
-            </ol>
+            <div class="jp-platform-art" aria-hidden="true">
+              <span class="jp-art-pill is-active"><svg class="jp-ico"><use href="#i-globe"/></svg>Web</span>
+              <span class="jp-art-pill"><svg class="jp-ico"><use href="#i-chat"/></svg>Chat</span>
+              <span class="jp-art-pill"><svg class="jp-ico"><use href="#i-code"/></svg>API</span>
+              <span class="jp-art-pill"><svg class="jp-ico"><use href="#i-db"/></svg>{t('انبار داده', 'Warehouse')}</span>
+            </div>
           </article>
-          <article class="stops-panel is-new">
-            <div class="stops-head">
-              <h3>{t('مسیر جانا', 'Jana path')}</h3>
-              <span class="stops-count">{t('۳ توقف', '3 stops')}</span>
+          <article class="jp-platform-card jp-reveal" data-delay="1">
+            <div>
+              <span class="jp-bento-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
+              <h3>{t('هوشی که کسب‌وکار شما را می‌فهمد', 'Intelligence that understands your business')}</h3>
+              <p>{t('لایه معنایی، تعریف شاخص‌ها و قواعد سازمانی به مدل کمک می‌کند سؤال را درست تفسیر کند و پاسخ را با زبان تیم شما بیان کند.', 'Your semantic layer, metric definitions, and business rules help the system interpret questions correctly and respond in your team’s language.')}</p>
             </div>
-            <ol class="stops-line">
-              {newStops.map((stop, i) => (
-                <li class="stop-item"><small aria-hidden="true">{panelNums[i]}</small>{stop}</li>
-              ))}
-            </ol>
+            <div class="jp-platform-art" aria-hidden="true">
+              <span class="jp-art-pill">{t('تعریف شاخص', 'Metric definition')}</span>
+              <span class="jp-art-pill is-active">{t('لایه معنایی', 'Semantic layer')}</span>
+              <span class="jp-art-pill">{t('سلسله‌مراتب', 'Hierarchies')}</span>
+              <span class="jp-art-pill">{t('دسترسی نقش', 'Row-level access')}</span>
+            </div>
+          </article>
+          <article class="jp-platform-card jp-reveal">
+            <div>
+              <span class="jp-bento-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-spark"/></svg></span>
+              <h3>{t('پاسخ‌هایی که شخصی‌تر می‌شوند', 'Answers that get more personal')}</h3>
+              <p>{t('پرسش‌های پرتکرار، نمای مورد علاقه و پیگیری‌های قبلی در فضای کاری هر کاربر حفظ می‌شود تا تحلیل سریع‌تر ادامه پیدا کند.', 'Frequent questions, preferred views, and previous follow-ups stay in each user’s workspace so analysis moves faster.')}</p>
+            </div>
+            <div class="jp-platform-art" aria-hidden="true">
+              <span class="jp-art-pill is-active">{t('نمای من', 'My view')}</span>
+              <span class="jp-art-pill">{t('سؤال‌های اخیر', 'Recent questions')}</span>
+              <span class="jp-art-pill">{t('پیگیری‌ها', 'Follow-ups')}</span>
+            </div>
+          </article>
+          <article class="jp-platform-card jp-reveal" data-delay="1">
+            <div>
+              <span class="jp-bento-icon"><svg class="jp-ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <h3>{t('بدانید هوش مصنوعی شما چطور عمل می‌کند', 'Know how your AI is performing')}</h3>
+              <p>{t('تیم داده می‌تواند کیفیت پاسخ، پرسش‌های بدون پاسخ و مسیرهای پرکاربرد را ببیند و لایه معنایی را بهتر کند.', 'Data teams can inspect answer quality, unanswered questions, and common paths, then keep improving the semantic layer.')}</p>
+            </div>
+            <div class="jp-platform-art" aria-hidden="true">
+              <span class="jp-meter" style="--w:86%"><span></span></span>
+              <span class="jp-art-pill">{t('کیفیت پاسخ ۸۶٪', 'Answer quality 86%')}</span>
+            </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="value-outcomes">
-          {outcomes.map((outcome) => (
-            <article class="outcome-card">
-              <span class="icon-box"><Icon name={outcome.icon} size={18} /></span>
-              <h3>{outcome.title}</h3>
-              <p>{outcome.text}</p>
-            </article>
+    <!-- Team use cases -->
+    <section class="jp-section jp-teams" aria-labelledby="jp-teams-title">
+      <div class="jp-wrap">
+        <div class="jp-section-head is-center jp-reveal">
+          <p class="jp-eyebrow">{t('در عمل', 'In practice')}</p>
+          <h2 class="jp-h2" id="jp-teams-title">{t('تیم‌ها چطور از جانا استفاده می‌کنند؟', 'How teams put Jana to work')}</h2>
+          <p class="jp-lead">{t('یک پرسش واقعی، یک پاسخ مبتنی بر داده و یک قدم بعدی روشن — برای هر تیم.', 'A real question, a data-backed answer, and a clear next step — for every team.')}</p>
+        </div>
+        <div class="jp-team-tabs" role="tablist" aria-label={t('تیم‌ها', 'Teams')}>
+          {teamCases.map((c, i) => (
+            <button class="jp-team-tab" type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-team-tab={i}>{c.label}</button>
           ))}
         </div>
-        <p class="callout-note">
-          <Icon name="info" size={16} />
-          <span>
-            {t(
-              'ارزش گردش‌کار در عمل سنجیده می‌شود: دقت پاسخ، سرعت و پذیرش را در یک پایلوت روی داده خودتان بسنجید.',
-              'Workflow value is measured in practice: evaluate answer accuracy, speed, and adoption in a pilot on your own data.'
-            )}
-          </span>
-        </p>
-
-        <div class="subsection-head">
-          <span class="panel-kicker"><Icon name="rocket" size={16} />{t('مسیر استقرار', 'Deployment path')}</span>
-          <h3>{t('از اتصال داده تا اقدام سازمانی، در چهار گام', 'From data connection to organizational action, in four steps')}</h3>
-          <p>{t('چهار گام روشن از اتصال داده تا استفاده سازمانی.', 'Four clear steps from connecting data to organizational use.')}</p>
-        </div>
-        <div class="steps-grid">
-          {steps.map((step) => (
-            <article class="step-card">
-              <div class="step-top">
-                <span class="icon-box"><Icon name={step.icon} size={18} /></span>
-                <span class="step-num" aria-hidden="true">{step.num}</span>
+        <div class="jp-team-stage">
+          {teamCases.map((c, i) => (
+            <div class="jp-team-inner" role="tabpanel" data-team-panel={i} hidden={i !== 0}>
+              <div class="jp-team-copy">
+                <span class="jp-chip">{c.chip}</span>
+                <h3>{c.title}</h3>
+                <p>{c.desc}</p>
+                <div class="jp-team-prompt"><small>{t('پرسش نمونه', 'Sample prompt')}</small>{c.prompt}</div>
               </div>
-              <h4>{step.title}</h4>
-              <p>{step.text}</p>
-            </article>
+              <div class="jp-team-canvas">
+                <div class="jp-team-answer">
+                  <span set:html={c.answer}></span>
+                  <div><span class="jp-chip"><svg class="jp-ico" aria-hidden="true"><use href="#i-shield"/></svg>{c.chipResult}</span></div>
+                </div>
+                <div class="jp-team-chart" aria-hidden="true">
+                  {c.bars.map((h, bi) => <i class={c.barsNavy.includes(bi) ? 'is-navy' : ''} style={`--h:${h}%`}></i>)}
+                </div>
+                <div class="jp-team-metrics">
+                  {c.kpis.map(([label, val]) => <div class="jp-team-metric">{label}<b>{val}</b></div>)}
+                </div>
+              </div>
+            </div>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof quote -->
+    <section class="jp-section jp-proof" aria-labelledby="jp-proof-title">
+      <div class="jp-wrap">
+        <div class="jp-proof-grid">
+          <div class="jp-quote-card jp-reveal">
+            <span class="jp-quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              {t(
+                'جانا سؤال را به زبان خود تیم می‌فهمد، اما عدد را از لایه معنایی و SQL می‌سازد. برای ما مهم‌تر از سرعت پاسخ، قابلیت دفاع از عدد بود.',
+                'Jana understands the question in our team’s own language, but builds the number from the semantic layer and SQL. More important than speed was being able to defend every number.'
+              )}
+            </blockquote>
+            <div class="jp-quote-author">
+              <span class="jp-quote-avatar">{t('د', 'D')}</span>
+              <span><b>{t('تیم داده سازمان', 'Enterprise data team')}</b>{t('الگوی رایج تیم‌های داده‌محور', 'A common pattern for data-driven teams')}</span>
+              <span class="jp-quote-tag">{t('دیدگاه تیم داده', 'Data team perspective')}</span>
+            </div>
+          </div>
+          <div class="jp-proof-stats jp-reveal" data-delay="1">
+            <div class="jp-proof-stat">
+              <b>۱۰۰٪</b>
+              <span>{t('اعداد از پرس‌وجوی ساختاریافته؛ نه حدس مدل زبانی', 'Numbers come from structured queries, not language-model guesses')}</span>
+            </div>
+            <div class="jp-proof-stat">
+              <b>۳</b>
+              <span>{t('خروجی قابل استفاده: پاسخ روشن، نمودار مرتبط، اقدام بعدی', 'Usable outcomes: a clear answer, the right visual, and a next action')}</span>
+            </div>
+            <div class="jp-proof-stat">
+              <b>۰</b>
+              <span>{t('نیاز به طراحی دستی مسیر کاوش برای هر نمودار', 'Manual drill-path design required for each visual')}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scenarios -->
+    <section class="jp-section jp-scenarios" aria-labelledby="jp-scenarios-title">
+      <div class="jp-wrap">
+        <div class="jp-section-head is-center jp-reveal">
+          <p class="jp-eyebrow">{t('ساخته‌شده برای هر سؤال', 'Built for every question')}</p>
+          <h2 class="jp-h2" id="jp-scenarios-title">{t('برای هر سؤالی که کسب‌وکار شما می‌پرسد.', 'Built for every question your business asks.')}</h2>
+          <p class="jp-lead">{t('از افت فروش تا ریسک مشتری؛ جانا سؤال را می‌فهمد، داده را می‌خواند و پاسخ را به گفت‌وگو و اقدام تبدیل می‌کند.', 'From a sales dip to customer risk, Jana understands the question, reads the data, and turns the answer into conversation and action.')}</p>
+        </div>
+        <div class="jp-scenario-grid">
+          <article class="jp-scenario jp-reveal">
+            <div class="jp-scenario-art">
+              <div class="jp-scenario-q">{t('چرا فروش خالص ماه گذشته افت کرد؟', 'Why did net sales drop last month?')}</div>
+              <div class="jp-scenario-a">{t('افت ۸٫۴٪ در منطقه مرکزی؛ ', 'An 8.4% drop in Central; ')}<b>{t('۲ محرک اصلی', '2 main drivers')}</b>{t(' شناسایی شد.', ' identified.')}</div>
+            </div>
+            <div class="jp-scenario-body">
+              <span class="jp-scenario-tag">{t('تحلیل انحراف', 'Variance analysis')}</span>
+              <h3>{t('داشبورد افت را نشان می‌دهد؛ جانا دلیلش را می‌گوید.', 'The dashboard shows the dip. Jana explains it.')}</h3>
+              <p>{t('ترکیب نمودار، تفکیک محرک و پاسخ گفت‌وگویی در یک نما؛ بدون رفت‌وبرگشت میان گزارش‌های پراکنده.', 'Combine the chart, driver split, and conversational answer in one view — no hopping across disconnected reports.')}</p>
+              <div class="jp-mini-line"><span>{t('پاسخ اولیه', 'First answer')}</span><b>{t('کمتر از ۱ دقیقه', 'Under 1 minute')}</b></div>
+            </div>
+          </article>
+          <article class="jp-scenario jp-reveal" data-delay="1">
+            <div class="jp-scenario-art">
+              <div class="jp-scenario-q">{t('کدام شعبه بیشترین حاشیه سود را دارد؟', 'Which branch has the highest margin?')}</div>
+              <div class="jp-scenario-a"><b>{t('شعبه شمال', 'North branch')}</b>{t(' با ۳۴٪ حاشیه سود؛ ', ' at 34% margin; ')}{t('۱٫۸ واحد بهتر از هدف.', '1.8 pts above target.')}</div>
+            </div>
+            <div class="jp-scenario-body">
+              <span class="jp-scenario-tag">{t('مقایسه عملکرد', 'Performance comparison')}</span>
+              <h3>{t('پاسخ دقیق برای هر شعبه، در چند ثانیه.', 'A precise answer for every branch, in seconds.')}</h3>
+              <p>{t('مقایسه شعب، کانال‌ها و محصولات با تعریف واحد شاخص‌ها؛ همه به یک زبان و یک عدد می‌رسند.', 'Compare branches, channels, and products against one metric definition; everyone reaches the same number in the same language.')}</p>
+              <div class="jp-mini-line"><span>{t('پوشش داده', 'Data coverage')}</span><b>{t('همه شعب', 'All branches')}</b></div>
+            </div>
+          </article>
+          <article class="jp-scenario jp-reveal" data-delay="2">
+            <div class="jp-scenario-art">
+              <div class="jp-scenario-q">{t('کدام مشتریان در ۳۰ روز آینده در خطرند؟', 'Which accounts are at risk in 30 days?')}</div>
+              <div class="jp-scenario-a"><b>{t('۱۴ حساب', '14 accounts')}</b>{t(' با ارزش ', ' worth ')}<b>{t('۶٫۸ میلیارد', '$6.8M')}</b>{t(' برای اقدام فوری.', ' need immediate action.')}</div>
+            </div>
+            <div class="jp-scenario-body">
+              <span class="jp-scenario-tag">{t('اولویت‌بندی اقدام', 'Action prioritization')}</span>
+              <h3>{t('از ریسک مشتری تا اقدام مشخص تیم فروش.', 'From customer risk to a clear sales action.')}</h3>
+              <p>{t('پاسخ فقط فهرست نمی‌دهد؛ ارزش قرارداد، دلیل ریسک و اقدام پیشنهادی را در همان جریان کاری نشان می‌دهد.', 'The answer doesn’t just list accounts; it shows contract value, risk reason, and a recommended action in the same workflow.')}</p>
+              <div class="jp-mini-line"><span>{t('نوع خروجی', 'Output type')}</span><b>{t('لیست اقدام', 'Action list')}</b></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-layout">
-        <div class="faq-intro">
-          <SectionHead
-            label={t('پرسش‌های متداول', 'FAQ')}
-            title={t('پاسخ به پرسش‌های شما دربارهٔ جانا', 'Answers to your questions about Jana')}
-            lead={t(
-              'اگر پاسخ پرسش خود را پیدا نکردید، تیم محصول جانا آمادهٔ گفت‌وگو با شماست.',
-              'If you did not find what you were looking for, the Jana product team is ready to talk.'
-            )}
-          />
-          <a class="jana-btn ghost" href={L('/contact')}>
-            {t('گفت‌وگو با تیم محصول', 'Talk to the product team')}
-            <Icon name="arrow-left" size={18} />
-          </a>
+    <section class="jp-section jp-faq" id="faq" aria-labelledby="jp-faq-title">
+      <div class="jp-wrap">
+        <div class="jp-faq-layout">
+          <div class="jp-faq-intro jp-reveal">
+            <p class="jp-eyebrow">{t('پرسش‌های متداول', 'FAQ')}</p>
+            <h2 class="jp-h2" id="jp-faq-title">{t('هر چه لازم است قبل از شروع بدانید.', 'What to know before you start.')}</h2>
+            <p class="jp-lead">{t('اگر پاسخ سؤال شما اینجا نبود، در یک جلسه کوتاه با تیم ما بررسی کنیم.', 'If your question isn’t here, let’s cover it in a short working session.')}</p>
+            <a class="jp-btn is-ghost" href={L('/contact')}>{t('گفت‌وگو با تیم جانا', 'Talk to the Jana team')}</a>
+          </div>
+          <div class="jp-faq-list jp-reveal" data-delay="1">
+            {faqItems.map(([q, a], i) => (
+              <details class="jp-faq-item" open={i === 0}>
+                <summary>{q}<span class="jp-faq-plus" aria-hidden="true">+</span></summary>
+                <div class="jp-faq-answer">{a}</div>
+              </details>
+            ))}
+          </div>
         </div>
-        <FaqList items={p.faq} />
       </div>
     </section>
 
-    <CtaBand
-      label={t('قدم بعدی', 'Next step')}
-      title={t('هوش، در مسیر اقدام.', 'Intelligence, on the path to action.')}
-      lead={t(
-        'جانا را روی داده‌های خودتان ببینید. یک دموی متمرکز، حول پرسش‌هایی که رهبری سازمان همین امروز می‌پرسد.',
-        'See Jana on your own data. A focused demo built around the questions your leadership is asking today.'
-      )}
-      primary={[t('درخواست دموی زنده', 'Request a live demo'), '/contact']}
-      secondary={[t('مشاهدهٔ سایر محصولات', 'Explore other products'), '/products']}
-      note={t('دموی زنده · داده شما · پرسش‌های شما', 'Live demo · your data · your questions')}
-      lang={lang}
-    />
-  </main>
+    <!-- Resources -->
+    <section class="jp-section jp-resources" aria-labelledby="jp-resources-title">
+      <div class="jp-wrap">
+        <div class="jp-section-head jp-reveal">
+          <p class="jp-eyebrow">{t('منابع مرتبط', 'Related resources')}</p>
+          <h2 class="jp-h2" id="jp-resources-title">{t('برای تصمیم بهتر، از اینجا شروع کنید.', 'Start here for a better decision.')}</h2>
+        </div>
+        <div class="jp-resource-grid">
+          <a class="jp-resource jp-reveal" href={L('/courses')}>
+            <div class="jp-resource-art" aria-hidden="true">
+              <span class="jp-resource-badge">{t('دوره آموزشی', 'Course')}</span>
+              <span class="jp-resource-art-shape"></span>
+            </div>
+            <div class="jp-resource-body">
+              <h3>{t('دوره جامع کاربرد هوش مصنوعی', 'Comprehensive AI Applications')}</h3>
+              <p>{t('مبانی کاربردی هوش مصنوعی و تحلیل داده برای تیم‌هایی که می‌خواهند از ابزار به تصمیم برسند.', 'Applied AI and analytics foundations for teams that want to move from tools to decisions.')}</p>
+              <span class="jp-link-arrow">{t('مشاهده دوره', 'View course')} <svg class="jp-ico jp-flip-rtl" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </a>
+          <a class="jp-resource jp-reveal" data-delay="1" href={L('/contact')}>
+            <div class="jp-resource-art" aria-hidden="true">
+              <span class="jp-resource-badge">{t('ارزیابی', 'Evaluation')}</span>
+              <span class="jp-resource-art-shape"></span>
+            </div>
+            <div class="jp-resource-body">
+              <h3>{t('چک‌لیست ارزیابی تحلیلگر داده هوش مصنوعی', 'AI data analyst evaluation checklist')}</h3>
+              <p>{t('پرسش‌های کلیدی برای بررسی دقت، حاکمیت داده، شفافیت SQL و آمادگی استقرار سازمانی.', 'Key questions to assess accuracy, data governance, SQL transparency, and enterprise readiness.')}</p>
+              <span class="jp-link-arrow">{t('درخواست چک‌لیست', 'Request checklist')} <svg class="jp-ico jp-flip-rtl" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </a>
+          <a class="jp-resource jp-reveal" data-delay="2" href={L('/about')}>
+            <div class="jp-resource-art" aria-hidden="true">
+              <span class="jp-resource-badge">{t('درباره ما', 'About')}</span>
+              <span class="jp-resource-art-shape"></span>
+            </div>
+            <div class="jp-resource-body">
+              <h3>{t('رویکرد ما به هوش مصنوعی قابل اتکا', 'Our approach to trustworthy AI')}</h3>
+              <p>{t('آشنایی با فلسفه طراحی محصولات ما: شفافیت، حاکمیت داده و تصمیم‌گیری مبتنی بر شواهد.', 'How we design products around transparency, data governance, and evidence-based decisions.')}</p>
+              <span class="jp-link-arrow">{t('آشنایی با ما', 'About us')} <svg class="jp-ico jp-flip-rtl" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
 
-  <ImageLightbox id="shot-dialog" lang={lang} items={galleryShots} />
-</BaseLayout>
+    <!-- Security strip -->
+    <section class="jp-security" aria-labelledby="jp-security-title">
+      <div class="jp-wrap">
+        <div class="jp-security-inner">
+          <div class="jp-security-title" id="jp-security-title">
+            <svg class="jp-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+            {t('امنیت و حاکمیت در سطح سازمان', 'Enterprise-grade security and governance')}
+          </div>
+          <div class="jp-security-badges">
+            <span class="jp-security-badge"><svg class="jp-ico" aria-hidden="true"><use href="#i-lock"/></svg>{t('استقرار خصوصی', 'Private deployment')}</span>
+            <span class="jp-security-badge"><svg class="jp-ico" aria-hidden="true"><use href="#i-users"/></svg>{t('دسترسی نقش‌پایه', 'Role-based access')}</span>
+            <span class="jp-security-badge"><svg class="jp-ico" aria-hidden="true"><use href="#i-code"/></svg>{t('SQL فقط‌خواندنی', 'Read-only SQL')}</span>
+            <span class="jp-security-badge"><svg class="jp-ico" aria-hidden="true"><use href="#i-clock"/></svg>{t('گزارش ممیزی', 'Audit logging')}</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script>
-  const root = document.querySelector('.jana-page');
-  if (root) {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tour-tab]'));
-    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-tour-panel]'));
+    <!-- Final CTA -->
+    <section class="jp-cta" id="cta" aria-labelledby="jp-cta-title">
+      <div class="jp-wrap">
+        <div class="jp-cta-card jp-reveal">
+          <p class="jp-eyebrow">{t('قدم بعدی', 'Next step')}</p>
+          <h2 class="jp-h2" id="jp-cta-title">{finalCta}</h2>
+          <p>{t('در یک جلسه ۳۰ دقیقه‌ای، یک پرسش واقعی از داده‌های شما را بررسی می‌کنیم و مسیر استقرار جانا را نشان می‌دهیم.', 'In a 30-minute session, we’ll explore one real question from your data and walk through how Jana fits your environment.')}</p>
+          <div class="jp-cta-actions">
+            <a class="jp-btn is-cyan" href={L('/contact')}>{t('درخواست دمو', 'Request a demo')} <svg class="jp-ico jp-flip-rtl" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="jp-btn is-on-dark" href={L('/contact')}>{t('گفت‌وگو با تیم فروش', 'Talk to sales')}</a>
+          </div>
+          <p class="jp-cta-note">{t('بدون تعهد · جلسه فنی و محصولی', 'No commitment · Technical and product session')}</p>
+        </div>
+      </div>
+    </section>
+  </div>
 
-    if (tabs.length && tabs.length === panels.length) {
-      const select = (index: number, focus = false) => {
-        tabs.forEach((tab, i) => {
-          const selected = i === index;
-          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-          tab.tabIndex = selected ? 0 : -1;
-          panels[i].hidden = !selected;
-          if (selected && focus) tab.focus();
-        });
-      };
+  <script>
+    (() => {
+      const root = document.querySelector('.jp-page');
+      if (!root) return;
 
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => select(tabs.indexOf(tab)));
+      // Scroll reveal
+      const revealEls = root.querySelectorAll('.jp-reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-in'));
+      }
 
-        tab.addEventListener('keydown', (event) => {
-          const current = tabs.indexOf(tab);
-          if (current < 0) return;
-
-          let next: number | null = null;
-          if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') {
-            next = (current + 1) % tabs.length;
-          } else if (event.key === 'ArrowUp' || event.key === 'ArrowRight') {
-            next = (current - 1 + tabs.length) % tabs.length;
-          } else if (event.key === 'Home') {
-            next = 0;
-          } else if (event.key === 'End') {
-            next = tabs.length - 1;
-          }
-
-          if (next !== null) {
-            event.preventDefault();
-            select(next, true);
-          }
+      // Prompt tabs
+      const promptBtns = [...root.querySelectorAll('[data-prompt-tab]')];
+      const promptLine = root.querySelector('#js-prompt-line');
+      promptBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.promptTab;
+          promptBtns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          root.querySelectorAll('[data-prompt-panel]').forEach((panel) => {
+            panel.hidden = panel.dataset.promptPanel !== idx;
+          });
+          if (promptLine && btn.dataset.q) promptLine.textContent = btn.dataset.q;
         });
       });
-    }
-  }
-</script>
 
-<style>
-  .jana-page {
-    background: var(--color-bg);
-    color: var(--color-ink);
-    overflow-x: clip;
-  }
-
-  .jana-page :global(.section-head) {
-    position: relative;
-  }
-
-  .kicker {
-    display: inline-block;
-    color: var(--color-primary-deep);
-    font-size: 0.74rem;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 0.02em;
-    margin-bottom: 0.5rem;
-  }
-
-  .kicker.dark {
-    margin-bottom: 0;
-  }
-
-  /* Shared buttons and icon boxes */
-  .jana-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.9rem;
-    padding: 0.7rem 1.15rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius-pill);
-    font-family: inherit;
-    font-size: 0.94rem;
-    font-weight: var(--font-weight-bold);
-    line-height: 1.4;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), background 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
-  }
-
-  .jana-btn :global(svg) {
-    flex: 0 0 auto;
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-
-  .jana-btn.primary {
-    background: var(--color-primary);
-    color: #fff;
-    box-shadow: 0 0.8rem 1.7rem color-mix(in srgb, var(--color-primary) 28%, transparent);
-  }
-
-  .jana-btn.primary:hover {
-    background: var(--color-primary-deep);
-    transform: translateY(-2px);
-  }
-
-  .jana-btn.ghost {
-    background: var(--color-surface);
-    color: var(--color-ink);
-    border-color: var(--color-line-strong);
-  }
-
-  .jana-btn.ghost:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary-deep);
-    transform: translateY(-2px);
-  }
-
-  .icon-box {
-    --icon-tint: var(--color-primary);
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-    width: 2.55rem;
-    height: 2.55rem;
-    border: 1px solid color-mix(in srgb, var(--icon-tint) 24%, transparent);
-    border-radius: 0.9rem;
-    background: color-mix(in srgb, var(--icon-tint) 12%, #fff);
-    color: color-mix(in srgb, var(--icon-tint) 68%, var(--color-ink));
-  }
-
-  .icon-box.cyan {
-    --icon-tint: var(--color-cyan);
-  }
-
-  .icon-box.violet {
-    --icon-tint: var(--color-violet);
-  }
-
-  .icon-box.success {
-    --icon-tint: var(--color-success);
-  }
-
-  .icon-box :global(svg) {
-    width: 1.15rem;
-    height: 1.15rem;
-  }
-
-  .crumbs {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 1.15rem;
-    color: var(--color-ink-faint);
-    font-size: 0.74rem;
-    line-height: 1.6;
-  }
-
-  .crumbs a {
-    color: var(--color-ink-soft);
-    text-decoration: none;
-    transition: color 0.2s var(--ease-out);
-  }
-
-  .crumbs a:hover {
-    color: var(--color-primary-deep);
-  }
-
-  .crumbs span[aria-current='page'] {
-    color: var(--color-ink);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  /* Hero */
-  .jana-hero {
-    position: relative;
-    padding-block: clamp(2.75rem, 5.5vw, 4.5rem) clamp(2.5rem, 4.5vw, 3.8rem);
-    background:
-      radial-gradient(58rem 30rem at 88% -8%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 65%),
-      radial-gradient(46rem 28rem at 0% 14%, color-mix(in srgb, var(--color-cyan) 8%, transparent), transparent 68%),
-      linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%);
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-    gap: clamp(1.6rem, 4vw, 3.4rem);
-    align-items: center;
-  }
-
-  .hero-copy {
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.38rem 0.75rem;
-    border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-primary) 7%, #fff);
-    color: var(--color-primary-deep);
-    font-size: 0.76rem;
-    font-weight: var(--font-weight-bold);
-  }
-
-  .badge-dot {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 50%;
-    background: var(--color-primary);
-    box-shadow: 0 0 0 0.22rem color-mix(in srgb, var(--color-primary) 16%, transparent);
-    flex: 0 0 auto;
-  }
-
-  .hero-copy h1 {
-    margin: 1rem 0 0.9rem;
-    font-size: clamp(2.15rem, 4.9vw, 3.85rem);
-    font-weight: var(--font-weight-black);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    color: var(--color-ink);
-    text-wrap: balance;
-  }
-
-  .hero-copy h1 span {
-    display: block;
-    background: linear-gradient(100deg, var(--color-primary) 10%, var(--color-primary-deep) 55%, var(--color-violet) 110%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .hero-lead {
-    margin: 0;
-    max-width: 35rem;
-    color: var(--color-ink-soft);
-    font-size: clamp(1.03rem, 1.6vw, 1.22rem);
-    line-height: 1.85;
-    font-weight: var(--font-weight-medium);
-  }
-
-  .hero-summary {
-    margin: 0.75rem 0 0;
-    max-width: 35rem;
-    color: var(--color-ink-faint);
-    font-size: 0.88rem;
-    line-height: 1.85;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-top: 1.35rem;
-  }
-
-  .hero-tags {
-    list-style: none;
-    margin: 1.15rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .hero-tags li {
-    padding: 0.26rem 0.62rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
-    color: var(--color-ink-soft);
-    font-size: 0.72rem;
-    line-height: 1.5;
-  }
-
-  .hero-visual {
-    position: relative;
-    min-width: 0;
-  }
-
-  .hero-aura {
-    position: absolute;
-    inset: 12% -6% -10% 4%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 74%);
-    filter: blur(38px);
-    pointer-events: none;
-  }
-
-  .hero-frame {
-    position: relative;
-    border: 1px solid color-mix(in srgb, var(--color-line) 75%, #fff);
-    border-radius: var(--radius-xl2);
-    background: color-mix(in srgb, var(--color-surface) 86%, transparent);
-    box-shadow: var(--shadow-glow), var(--shadow-card);
-    overflow: hidden;
-    backdrop-filter: blur(12px);
-  }
-
-  .frame-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.68rem 0.95rem;
-    background: var(--color-navy);
-    color: #fff;
-    font-size: 0.74rem;
-  }
-
-  .frame-dots {
-    display: flex;
-    gap: 0.3rem;
-    flex: 0 0 auto;
-  }
-
-  .frame-dots i {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.26);
-  }
-
-  .frame-dots i:first-child {
-    background: var(--color-cyan);
-  }
-
-  .frame-title {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: var(--font-weight-semibold);
-    opacity: 0.92;
-  }
-
-  .frame-live {
-    margin-inline-start: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.38rem;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 0.68rem;
-    white-space: nowrap;
-  }
-
-  .frame-live i {
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 50%;
-    background: var(--color-success);
-    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--color-success) 22%, transparent);
-  }
-
-  .shot-trigger {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: var(--color-navy);
-    cursor: zoom-in;
-    overflow: hidden;
-  }
-
-  .shot-trigger img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top center;
-    transition: transform 0.5s var(--ease-out);
-  }
-
-  .shot-trigger:hover img {
-    transform: scale(1.015);
-  }
-
-  .shot-trigger:focus-visible {
-    outline: 3px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-
-  .zoom-hint,
-  .tour-zoom {
-    position: absolute;
-    inset-block-end: 0.8rem;
-    inset-inline-end: 0.8rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.4rem 0.65rem;
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-navy) 82%, transparent);
-    color: #fff;
-    font-size: 0.72rem;
-    backdrop-filter: blur(8px);
-    transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out);
-  }
-
-  .zoom-hint {
-    opacity: 0;
-    transform: translateY(0.3rem);
-  }
-
-  .shot-trigger:hover .zoom-hint,
-  .shot-trigger:focus-visible .zoom-hint {
-    opacity: 1;
-    transform: none;
-  }
-
-  .hero-note {
-    margin: 0.7rem 0 0;
-    color: var(--color-ink-faint);
-    font-size: 0.72rem;
-    text-align: center;
-  }
-
-  .float-card {
-    position: absolute;
-    z-index: 3;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-    max-width: 17.5rem;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid var(--color-line);
-    border-radius: 1rem;
-    background: color-mix(in srgb, var(--color-surface) 94%, transparent);
-    box-shadow: var(--shadow-card);
-    backdrop-filter: blur(10px);
-    font-size: 0.78rem;
-    line-height: 1.55;
-  }
-
-  .float-query {
-    inset-block-start: 15%;
-    inset-inline-start: -1.5rem;
-  }
-
-  .float-answer {
-    inset-block-end: 12%;
-    inset-inline-end: -1.2rem;
-    max-width: 15.5rem;
-  }
-
-  .float-icon {
-    display: grid;
-    place-items: center;
-    width: 1.95rem;
-    height: 1.95rem;
-    flex: 0 0 auto;
-    border-radius: 0.65rem;
-    background: color-mix(in srgb, var(--color-primary) 12%, #fff);
-    color: var(--color-primary-deep);
-  }
-
-  .float-icon.ok {
-    background: color-mix(in srgb, var(--color-success) 12%, #fff);
-    color: color-mix(in srgb, var(--color-success) 72%, var(--color-ink));
-  }
-
-  .float-icon :global(svg) {
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-
-  .float-label {
-    display: block;
-    margin-bottom: 0.12rem;
-    color: var(--color-ink-faint);
-    font-size: 0.67rem;
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .float-card p {
-    margin: 0;
-    color: var(--color-ink);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .float-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-top: 0.35rem;
-  }
-
-  .float-chips span {
-    padding: 0.12rem 0.4rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-bg);
-    color: var(--color-ink-soft);
-    font-family: var(--font-latin);
-    font-size: 0.62rem;
-  }
-
-  .hero-stats {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1px;
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-xl2);
-    background: var(--color-line);
-    box-shadow: var(--shadow-soft);
-    overflow: hidden;
-  }
-
-  .hero-stat {
-    display: flex;
-    flex-direction: column-reverse;
-    padding: 1.05rem 1.25rem;
-    background: var(--color-surface);
-  }
-
-  .hero-stat dd {
-    margin: 0;
-    color: var(--color-primary-deep);
-    font-family: var(--font-sans);
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    font-weight: var(--font-weight-black);
-    line-height: 1.1;
-  }
-
-  .hero-stat dt {
-    margin-top: 0.35rem;
-    color: var(--color-ink-soft);
-    font-size: 0.78rem;
-    line-height: 1.6;
-  }
-
-  /* Section backgrounds */
-  .why-section {
-    background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%);
-  }
-
-  .caps-section {
-    background: var(--color-surface);
-  }
-
-  .arch-section {
-    background: linear-gradient(180deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 60%, var(--color-surface)) 100%);
-  }
-
-  .apps-section {
-    background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%);
-  }
-
-  .connect-section {
-    background: var(--color-surface);
-  }
-
-  .readiness-section {
-    background: linear-gradient(180deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 65%, var(--color-surface)) 100%);
-  }
-
-  .value-section {
-    background: var(--color-surface);
-  }
-
-  /* Why section */
-  .friction-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-    gap: 1rem;
-    margin-top: 2.2rem;
-  }
-
-  .friction-card,
-  .principle-card,
-  .cap-card,
-  .outcome-card,
-  .step-card,
-  .spec-card,
-  .app-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .friction-card {
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .friction-card h3 {
-    margin: 0.15rem 0 0;
-    font-size: 0.98rem;
-    line-height: 1.5;
-  }
-
-  .friction-card p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.85rem;
-    line-height: 1.75;
-  }
-
-  .path-compare {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem;
-    margin-top: 1.15rem;
-  }
-
-  .path-panel {
-    padding: 1.35rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-xl2);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .path-panel.is-new {
-    border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-navy-3));
-    background: linear-gradient(155deg, var(--color-navy) 0%, var(--color-navy-2) 68%, var(--color-navy-3) 100%);
-    color: #fff;
-    box-shadow: var(--shadow-card);
-  }
-
-  .path-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .path-head h3 {
-    margin: 0;
-    font-size: 1.04rem;
-  }
-
-  .path-badge {
-    flex: 0 0 auto;
-    padding: 0.25rem 0.62rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-bg);
-    color: var(--color-ink-soft);
-    font-size: 0.7rem;
-    white-space: nowrap;
-  }
-
-  .path-panel.is-new .path-badge {
-    border-color: rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-  }
-
-  .path-steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .path-step {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.38rem;
-    padding: 0.42rem 0.65rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-bg);
-    color: var(--color-ink-soft);
-    font-size: 0.81rem;
-    line-height: 1.4;
-  }
-
-  .path-num {
-    font-family: var(--font-latin);
-    font-size: 0.62rem;
-    opacity: 0.6;
-  }
-
-  .path-panel.is-new .path-step {
-    border-color: rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.09);
-    color: rgba(255, 255, 255, 0.92);
-  }
-
-  .path-panel.is-new .path-step.is-final {
-    border-color: transparent;
-    background: var(--color-primary);
-    color: #fff;
-    font-weight: var(--font-weight-bold);
-  }
-
-  .principles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
-    margin-top: 1.15rem;
-  }
-
-  .principle-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-    padding: 1.1rem;
-  }
-
-  .principle-card h3 {
-    margin: 0 0 0.25rem;
-    font-size: 0.95rem;
-  }
-
-  .principle-card p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.84rem;
-    line-height: 1.75;
-  }
-
-  /* Tour section */
-  .tour-section {
-    position: relative;
-    padding: clamp(3.5rem, 6vw, 5.5rem) 0;
-    color: #fff;
-    background:
-      radial-gradient(60rem 30rem at 8% 0%, color-mix(in srgb, var(--color-primary) 26%, transparent), transparent 62%),
-      radial-gradient(46rem 28rem at 95% 100%, color-mix(in srgb, var(--color-cyan) 13%, transparent), transparent 65%),
-      linear-gradient(150deg, var(--color-navy) 0%, var(--color-navy-2) 62%, var(--color-navy-3) 100%);
-    overflow: hidden;
-  }
-
-  .tour-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 4rem 4rem;
-    mask-image: radial-gradient(ellipse at 50% 20%, var(--color-navy) 0%, transparent 72%);
-    pointer-events: none;
-  }
-
-  .tour-section :global(.wrap) {
-    position: relative;
-    z-index: 1;
-  }
-
-  .tour-layout {
-    display: grid;
-    grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.28fr);
-    gap: 1.4rem;
-    margin-top: clamp(1.9rem, 3vw, 2.5rem);
-    align-items: start;
-  }
-
-  .tour-tabs {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .tour-tab {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    width: 100%;
-    padding: 0.88rem 0.95rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 1.05rem;
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(255, 255, 255, 0.78);
-    font: inherit;
-    font-size: 0.89rem;
-    text-align: start;
-    cursor: pointer;
-    transition: background 0.22s var(--ease-out), border-color 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
-  }
-
-  .tour-tab:hover {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.2);
-  }
-
-  .tour-tab[aria-selected='true'] {
-    border-color: color-mix(in srgb, var(--color-cyan) 38%, transparent);
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
-    color: #fff;
-    box-shadow: 0 1rem 2rem color-mix(in srgb, var(--color-navy) 42%, transparent);
-  }
-
-  .tour-num {
-    min-width: 1.4rem;
-    font-family: var(--font-latin);
-    font-size: 0.68rem;
-    opacity: 0.6;
-  }
-
-  .tour-label {
-    flex: 1;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.5;
-  }
-
-  .tour-arrow {
-    display: inline-flex;
-    flex: 0 0 auto;
-    opacity: 0.45;
-    transition: transform 0.22s var(--ease-out), opacity 0.22s var(--ease-out);
-  }
-
-  .tour-tab[aria-selected='true'] .tour-arrow {
-    opacity: 1;
-    transform: translate(0.15rem, -0.15rem);
-  }
-
-  .tour-stage {
-    min-width: 0;
-  }
-
-  .tour-panel[hidden] {
-    display: none;
-  }
-
-  .tour-figure {
-    margin: 0;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: var(--radius-xl2);
-    background: var(--color-navy-2);
-    box-shadow: 0 2rem 4rem color-mix(in srgb, var(--color-navy) 55%, transparent);
-    overflow: hidden;
-  }
-
-  .tour-shot {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: var(--color-surface);
-    cursor: zoom-in;
-    overflow: hidden;
-  }
-
-  .tour-shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top center;
-    transition: transform 0.5s var(--ease-out);
-  }
-
-  .tour-shot:hover img {
-    transform: scale(1.012);
-  }
-
-  .tour-shot:focus-visible {
-    outline: 3px solid var(--color-cyan);
-    outline-offset: 3px;
-  }
-
-  .tour-zoom {
-    inset-block-end: 0.85rem;
-    inset-inline-end: 0.85rem;
-  }
-
-  .tour-shot:hover .tour-zoom {
-    transform: translateY(-2px);
-  }
-
-  .tour-caption {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.78rem 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.04);
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 0.75rem;
-    line-height: 1.65;
-  }
-
-  .tour-caption span:first-child {
-    color: #fff;
-    font-weight: var(--font-weight-semibold);
-    white-space: nowrap;
-  }
-
-  .insight-block {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(1.6rem, 4vw, 3.2rem);
-    margin-top: clamp(2.6rem, 5vw, 4rem);
-    padding-top: clamp(2rem, 4vw, 3rem);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    align-items: center;
-  }
-
-  .insight-intro .kicker {
-    color: color-mix(in srgb, var(--color-cyan) 74%, #fff);
-  }
-
-  .insight-intro h3 {
-    margin: 0.15rem 0 0.75rem;
-    color: #fff;
-    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
-    line-height: 1.3;
-  }
-
-  .insight-intro > p {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 0.9rem;
-    line-height: 1.85;
-  }
-
-  .insight-points {
-    display: grid;
-    gap: 0.65rem;
-    margin-top: 1.35rem;
-  }
-
-  .insight-point {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.7rem;
-    padding: 0.72rem 0.8rem;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  .insight-point .icon-box {
-    width: 2.15rem;
-    height: 2.15rem;
-    border-color: color-mix(in srgb, var(--color-cyan) 25%, transparent);
-    border-radius: 0.7rem;
-    background: color-mix(in srgb, var(--color-cyan) 12%, transparent);
-    color: var(--color-cyan);
-  }
-
-  .insight-point .icon-box :global(svg) {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .insight-point strong {
-    display: block;
-    margin-bottom: 0.12rem;
-    color: #fff;
-    font-size: 0.85rem;
-  }
-
-  .insight-point p {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.68);
-    font-size: 0.78rem;
-    line-height: 1.65;
-  }
-
-  .insight-chart-card {
-    padding: 1.25rem 1.25rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: var(--radius-xl2);
-    background: rgba(255, 255, 255, 0.06);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .chart-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.1rem;
-  }
-
-  .chart-head strong {
-    display: block;
-    color: #fff;
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-
-  .chart-head span:not(.chart-tag) {
-    display: block;
-    margin-top: 0.2rem;
-    color: rgba(255, 255, 255, 0.56);
-    font-size: 0.7rem;
-    line-height: 1.6;
-  }
-
-  .chart-tag {
-    flex: 0 0 auto;
-    padding: 0.22rem 0.55rem;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: var(--radius-pill);
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 0.66rem;
-    white-space: nowrap;
-  }
-
-  .chart-bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.5rem;
-    direction: ltr;
-    padding-top: 0.25rem;
-  }
-
-  .chart-col {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .chart-val {
-    color: rgba(255, 255, 255, 0.72);
-    font-family: var(--font-latin);
-    font-size: 0.6rem;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  .chart-track {
-    display: flex;
-    align-items: flex-end;
-    width: 100%;
-    max-width: 2.15rem;
-    height: 9.5rem;
-    border-radius: 0.55rem 0.55rem 0.25rem 0.25rem;
-    background: rgba(255, 255, 255, 0.055);
-    overflow: hidden;
-  }
-
-  .chart-fill {
-    width: 100%;
-    height: var(--bar-h);
-    border-radius: 0.45rem 0.45rem 0.18rem 0.18rem;
-    background: linear-gradient(180deg, var(--color-cyan), var(--color-primary));
-    box-shadow: 0 0 1.4rem color-mix(in srgb, var(--color-cyan) 28%, transparent);
-  }
-
-  .chart-month {
-    color: rgba(255, 255, 255, 0.56);
-    font-size: 0.63rem;
-    line-height: 1.4;
-    white-space: nowrap;
-  }
-
-  .chart-foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.4rem 1rem;
-    margin-top: 0.85rem;
-    color: rgba(255, 255, 255, 0.56);
-    font-size: 0.67rem;
-  }
-
-  /* Capabilities */
-  .cap-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
-    gap: 1rem;
-    margin-top: 2.2rem;
-  }
-
-  .cap-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    padding: 1.25rem;
-    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
-  }
-
-  .cap-card:hover,
-  .app-card:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--color-primary) 32%, var(--color-line));
-    box-shadow: var(--shadow-card);
-  }
-
-  .cap-top,
-  .app-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .cap-index,
-  .app-number,
-  .step-num {
-    color: var(--color-ink-faint);
-    font-family: var(--font-latin);
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-  }
-
-  .cap-card h3 {
-    margin: 0.1rem 0 0;
-    font-size: 0.97rem;
-    line-height: 1.5;
-  }
-
-  .cap-card p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.84rem;
-    line-height: 1.75;
-  }
-
-  .cap-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-    margin: 1.2rem 0 0;
-    color: var(--color-ink-soft);
-    font-size: 0.83rem;
-    line-height: 1.7;
-  }
-
-  .cap-note :global(svg) {
-    color: var(--color-primary);
-    flex: 0 0 auto;
-    margin-top: 0.18rem;
-  }
-
-  .cap-demo {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    margin-top: 1.75rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-xl2);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-  }
-
-  .demo-copy {
-    padding: clamp(1.35rem, 3vw, 2rem);
-  }
-
-  .demo-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.65rem;
-    border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-primary) 10%, #fff);
-    color: var(--color-primary-deep);
-    font-size: 0.7rem;
-    font-weight: var(--font-weight-bold);
-  }
-
-  .demo-copy h3 {
-    margin: 0.8rem 0 0.75rem;
-    font-size: clamp(1.22rem, 2.2vw, 1.62rem);
-    line-height: 1.35;
-  }
-
-  .demo-question {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    margin: 0;
-    padding: 0.75rem 0.85rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.9rem;
-    background: var(--color-bg);
-    color: var(--color-ink);
-    font-size: 0.87rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.7;
-  }
-
-  .demo-question :global(svg) {
-    flex: 0 0 auto;
-    margin-top: 0.22rem;
-    color: var(--color-primary);
-  }
-
-  .demo-answer {
-    margin: 0.85rem 0 0;
-    color: var(--color-ink-soft);
-    font-size: 0.86rem;
-    line-height: 1.8;
-  }
-
-  .demo-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 1rem;
-  }
-
-  .demo-tags span {
-    padding: 0.26rem 0.58rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-bg);
-    color: var(--color-ink-soft);
-    font-size: 0.69rem;
-  }
-
-  .demo-code {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 1.2rem 1.35rem;
-    background:
-      radial-gradient(24rem 14rem at 100% 0%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 70%),
-      var(--color-navy);
-    color: rgba(255, 255, 255, 0.92);
-    direction: ltr;
-  }
-
-  .code-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.85rem;
-    color: rgba(255, 255, 255, 0.56);
-    font-family: var(--font-latin);
-    font-size: 0.67rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .code-bar span:last-child {
-    padding: 0.15rem 0.45rem;
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.82);
-    letter-spacing: 0.02em;
-  }
-
-  .demo-code pre {
-    margin: 0;
-    overflow-x: auto;
-    color: rgba(255, 255, 255, 0.92);
-    font-family: var(--font-mono);
-    font-size: 0.77rem;
-    line-height: 1.85;
-    text-align: left;
-  }
-
-  .demo-code code {
-    font-family: inherit;
-    white-space: pre;
-  }
-
-  /* Architecture */
-  .arch-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
-    gap: 1.15rem;
-    margin-top: 2.2rem;
-    align-items: start;
-  }
-
-  .arch-map {
-    padding: clamp(1.1rem, 2.2vw, 1.6rem);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-xl2);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .arch-flow-node {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--color-line);
-    border-radius: 1.05rem;
-    background: var(--color-bg);
-  }
-
-  .arch-question {
-    border-color: var(--color-line-strong);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .node-kicker,
-  .arch-group-label {
-    display: block;
-    color: var(--color-ink-faint);
-    font-size: 0.67rem;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 0.02em;
-  }
-
-  .arch-question p {
-    margin: 0.16rem 0 0;
-    color: var(--color-ink);
-    font-size: 0.9rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.6;
-  }
-
-  .arch-connector {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.16rem;
-    height: 1.4rem;
-    color: var(--color-line-strong);
-  }
-
-  .arch-connector::before {
-    content: '';
-    width: 1px;
-    flex: 1;
-    background: currentColor;
-  }
-
-  .arch-connector::after {
-    content: '';
-    width: 0.34rem;
-    height: 0.34rem;
-    border-radius: 50%;
-    background: currentColor;
-  }
-
-  .arch-supervisor {
-    border-color: transparent;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
-    color: #fff;
-    box-shadow: 0 0.9rem 1.8rem color-mix(in srgb, var(--color-primary) 26%, transparent);
-  }
-
-  .arch-supervisor .icon-box {
-    border-color: rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.16);
-    color: #fff;
-  }
-
-  .arch-supervisor h3 {
-    margin: 0;
-    color: #fff;
-    font-size: 1rem;
-  }
-
-  .arch-supervisor p {
-    margin: 0.16rem 0 0;
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 0.79rem;
-    line-height: 1.55;
-  }
-
-  .arch-supervisor-meta {
-    margin-inline-start: auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.35rem;
-  }
-
-  .arch-supervisor-meta span {
-    padding: 0.22rem 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    font-size: 0.67rem;
-    white-space: nowrap;
-  }
-
-  .arch-group-label {
-    margin-bottom: 0.45rem;
-  }
-
-  .arch-agents {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.55rem;
-  }
-
-  .arch-agent {
-    padding: 0.7rem 0.75rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.9rem;
-    background: var(--color-surface);
-  }
-
-  .arch-agent-top {
-    display: flex;
-    align-items: center;
-    gap: 0.42rem;
-    margin-bottom: 0.28rem;
-  }
-
-  .arch-agent .icon-box {
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 0.58rem;
-  }
-
-  .arch-agent .icon-box :global(svg) {
-    width: 0.85rem;
-    height: 0.85rem;
-  }
-
-  .arch-agent strong {
-    font-size: 0.82rem;
-  }
-
-  .arch-agent p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.72rem;
-    line-height: 1.55;
-  }
-
-  .arch-registry {
-    border-style: dashed;
-  }
-
-  .arch-registry strong {
-    display: block;
-    margin-bottom: 0.08rem;
-    font-size: 0.85rem;
-  }
-
-  .arch-registry p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.79rem;
-    line-height: 1.6;
-  }
-
-  .arch-engines {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .arch-engine {
-    padding: 0.34rem 0.6rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-ink-soft);
-    font-size: 0.73rem;
-    line-height: 1.5;
-  }
-
-  .arch-outputs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  .arch-output {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.55rem 0.7rem;
-    border: 1px solid color-mix(in srgb, var(--color-success) 20%, transparent);
-    border-radius: 0.8rem;
-    background: color-mix(in srgb, var(--color-success) 7%, #fff);
-    color: var(--color-ink);
-    font-size: 0.75rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.5;
-  }
-
-  .arch-output .dot {
-    width: 0.4rem;
-    height: 0.4rem;
-    flex: 0 0 auto;
-    border-radius: 50%;
-    background: var(--color-success);
-  }
-
-  .arch-guard {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.65rem 0.8rem;
-    border-radius: 0.9rem;
-    background: var(--color-navy);
-    color: rgba(255, 255, 255, 0.92);
-    font-size: 0.73rem;
-    line-height: 1.6;
-  }
-
-  .arch-guard :global(svg) {
-    flex: 0 0 auto;
-    color: var(--color-cyan);
-  }
-
-  .arch-guard .sep {
-    opacity: 0.45;
-  }
-
-  .arch-side {
-    display: grid;
-    gap: 0.75rem;
-    padding: clamp(1rem, 2vw, 1.25rem);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-xl2);
-    background: color-mix(in srgb, var(--color-surface) 76%, var(--color-bg));
-  }
-
-  .arch-principle {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.95rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .arch-principle h3 {
-    margin: 0 0 0.22rem;
-    font-size: 0.92rem;
-  }
-
-  .arch-principle p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.82rem;
-    line-height: 1.75;
-  }
-
-  /* Applications */
-  .apps-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
-    gap: 1rem;
-    margin-top: 2.2rem;
-  }
-
-  .app-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    padding: 1.3rem;
-    overflow: hidden;
-    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
-  }
-
-  .app-card::after {
-    content: '';
-    position: absolute;
-    inset-inline-end: -2.2rem;
-    inset-block-start: -2.2rem;
-    width: 5.5rem;
-    height: 5.5rem;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--color-primary) 7%, transparent);
-    pointer-events: none;
-  }
-
-  .app-top,
-  .app-card h3,
-  .app-question {
-    position: relative;
-    z-index: 1;
-  }
-
-  .app-card h3 {
-    margin: 0.1rem 0 0;
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .app-question {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.86rem;
-    line-height: 1.75;
-  }
-
-  .apps-footnote,
-  .connect-footnote,
-  .callout-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.55rem;
-    margin: 1.4rem 0 0;
-    padding: 0.8rem 0.95rem;
-    border: 1px solid color-mix(in srgb, var(--color-primary) 16%, transparent);
-    border-radius: 0.9rem;
-    background: color-mix(in srgb, var(--color-primary) 6%, #fff);
-    color: var(--color-ink-soft);
-    font-size: 0.8rem;
-    line-height: 1.7;
-  }
-
-  .apps-footnote :global(svg),
-  .connect-footnote :global(svg),
-  .callout-note :global(svg) {
-    flex: 0 0 auto;
-    margin-top: 0.2rem;
-    color: var(--color-primary);
-  }
-
-  /* Connectivity */
-  .connect-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-    gap: 1.15rem;
-    margin-top: 2.2rem;
-    align-items: stretch;
-  }
-
-  .source-column {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .source-group {
-    padding: 1.2rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .source-group h3 {
-    margin: 0 0 0.8rem;
-    font-size: 0.94rem;
-  }
-
-  .db-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-
-  .db-card {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.7rem 0.8rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.85rem;
-    background: var(--color-bg);
-    font-size: 0.82rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.5;
-  }
-
-  .db-logo {
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-    width: 2rem;
-    height: 2rem;
-    padding: 0.28rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.55rem;
-    background: var(--color-surface);
-  }
-
-  .db-logo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .format-chips,
-  .trust-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .format-chip {
-    padding: 0.35rem 0.65rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.62rem;
-    background: var(--color-bg);
-    color: var(--color-ink-soft);
-    font-family: var(--font-latin);
-    font-size: 0.75rem;
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .semantic-hub {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(1.5rem, 3vw, 2rem);
-    border: 1px solid color-mix(in srgb, var(--color-primary) 24%, var(--color-line));
-    border-radius: var(--radius-xl2);
-    background:
-      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary) 13%, #fff), var(--color-surface) 72%);
-    box-shadow: var(--shadow-soft);
-    text-align: center;
-    overflow: hidden;
-  }
-
-  .semantic-hub::before {
-    content: '';
-    position: absolute;
-    inset: 0.9rem;
-    border: 1px dashed color-mix(in srgb, var(--color-primary) 18%, transparent);
-    border-radius: calc(var(--radius-xl2) - 0.45rem);
-    pointer-events: none;
-  }
-
-  .semantic-hub > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hub-mark {
-    display: grid;
-    place-items: center;
-    width: 3.15rem;
-    height: 3.15rem;
-    margin-bottom: 0.85rem;
-    border-radius: 1rem;
-    background: var(--color-primary);
-    color: #fff;
-    box-shadow: 0 0.9rem 1.6rem color-mix(in srgb, var(--color-primary) 28%, transparent);
-  }
-
-  .hub-kicker {
-    margin-bottom: 0.25rem;
-    color: var(--color-primary-deep);
-    font-size: 0.69rem;
-    font-weight: var(--font-weight-bold);
-  }
-
-  .semantic-hub h3 {
-    margin: 0.12rem 0 0.45rem;
-    font-size: clamp(1.15rem, 2vw, 1.38rem);
-  }
-
-  .semantic-hub p {
-    max-width: 22rem;
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.84rem;
-    line-height: 1.75;
-  }
-
-  .trust-chips {
-    margin-top: 1.15rem;
-  }
-
-  .trust-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
-    padding: 0.44rem 0.68rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-ink-soft);
-    font-size: 0.77rem;
-    line-height: 1.5;
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-navy) 5%, transparent);
-  }
-
-  .trust-dot {
-    width: 0.38rem;
-    height: 0.38rem;
-    flex: 0 0 auto;
-    border-radius: 50%;
-    background: var(--color-success);
-  }
-
-  /* Readiness */
-  .readiness-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 1.15rem;
-    margin-top: 2.2rem;
-    align-items: start;
-  }
-
-  .pod-panel,
-  .pillars-panel {
-    padding: clamp(1.15rem, 2.3vw, 1.55rem);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-xl2);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .panel-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-    color: var(--color-primary-deep);
-    font-size: 0.7rem;
-    font-weight: var(--font-weight-bold);
-    line-height: 1.5;
-  }
-
-  .panel-kicker :global(svg) {
-    flex: 0 0 auto;
-  }
-
-  .pod-stack {
-    display: grid;
-    gap: 0.6rem;
-  }
-
-  .pod-layer {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.82rem 0.88rem;
-    border: 1px solid var(--color-line);
-    border-radius: 1rem;
-    background: var(--color-bg);
-  }
-
-  .pod-layer .icon-box {
-    width: 2.15rem;
-    height: 2.15rem;
-    border-radius: 0.7rem;
-  }
-
-  .pod-layer .icon-box :global(svg) {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .pod-num {
-    min-width: 1.1rem;
-    padding-top: 0.25rem;
-    color: var(--color-ink-faint);
-    font-family: var(--font-latin);
-    font-size: 0.64rem;
-  }
-
-  .pod-layer h3 {
-    margin: 0 0 0.16rem;
-    font-size: 0.89rem;
-    line-height: 1.5;
-  }
-
-  .pod-layer p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.79rem;
-    line-height: 1.65;
-  }
-
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
-  }
-
-  .pillar-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    padding: 0.95rem;
-    border: 1px solid var(--color-line);
-    border-radius: 1.05rem;
-    background: var(--color-bg);
-  }
-
-  .pillar-card .icon-box {
-    width: 2.15rem;
-    height: 2.15rem;
-    border-radius: 0.7rem;
-  }
-
-  .pillar-card h3 {
-    margin: 0;
-    font-size: 0.89rem;
-    line-height: 1.5;
-  }
-
-  .pillar-card p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.78rem;
-    line-height: 1.7;
-  }
-
-  .scope-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-    margin-top: 0.9rem;
-    padding: 0.75rem 0.85rem;
-    border-radius: 0.9rem;
-    background: var(--color-navy);
-    color: rgba(255, 255, 255, 0.92);
-    font-size: 0.77rem;
-    line-height: 1.7;
-  }
-
-  .scope-strip :global(svg) {
-    flex: 0 0 auto;
-    color: var(--color-cyan);
-  }
-
-  .scope-strip strong {
-    color: var(--color-cyan);
-    font-weight: var(--font-weight-bold);
-  }
-
-  .specs-wrap {
-    margin-top: 2rem;
-  }
-
-  .specs-heading {
-    margin: 0 0 1rem;
-    font-size: 1.02rem;
-  }
-
-  .specs-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 0.75rem;
-  }
-
-  .spec-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    padding: 1rem;
-  }
-
-  .spec-card .icon-box {
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 0.68rem;
-  }
-
-  .spec-card .icon-box :global(svg) {
-    width: 0.95rem;
-    height: 0.95rem;
-  }
-
-  .spec-label {
-    color: var(--color-ink-faint);
-    font-size: 0.71rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.5;
-  }
-
-  .spec-value {
-    color: var(--color-ink);
-    font-size: 0.81rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.65;
-  }
-
-  /* Value and deployment */
-  .value-compare {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem;
-    margin-top: 2.2rem;
-  }
-
-  .stops-panel {
-    padding: 1.35rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-xl2);
-    background: var(--color-bg);
-  }
-
-  .stops-panel.is-new {
-    border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-navy-3));
-    background: linear-gradient(155deg, var(--color-navy) 0%, var(--color-navy-2) 68%, var(--color-navy-3) 100%);
-    color: #fff;
-    box-shadow: var(--shadow-card);
-  }
-
-  .stops-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.95rem;
-  }
-
-  .stops-head h3 {
-    margin: 0;
-    font-size: 1rem;
-  }
-
-  .stops-count {
-    flex: 0 0 auto;
-    padding: 0.24rem 0.6rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-ink-soft);
-    font-size: 0.7rem;
-    white-space: nowrap;
-  }
-
-  .stops-panel.is-new .stops-count {
-    border-color: rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-  }
-
-  .stops-line {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .stop-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.38rem;
-    padding: 0.42rem 0.65rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-ink-soft);
-    font-size: 0.79rem;
-    line-height: 1.4;
-  }
-
-  .stop-item small {
-    font-family: var(--font-latin);
-    font-size: 0.61rem;
-    opacity: 0.6;
-  }
-
-  .stops-panel.is-new .stop-item {
-    border-color: rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.09);
-    color: rgba(255, 255, 255, 0.92);
-  }
-
-  .stops-panel.is-new .stop-item:last-child {
-    border-color: transparent;
-    background: var(--color-primary);
-    color: #fff;
-    font-weight: var(--font-weight-bold);
-  }
-
-  .value-outcomes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
-    gap: 1rem;
-    margin-top: 1.15rem;
-  }
-
-  .outcome-card {
-    padding: 1.2rem;
-  }
-
-  .outcome-card h3 {
-    margin: 0.72rem 0 0.35rem;
-    font-size: 0.94rem;
-    line-height: 1.5;
-  }
-
-  .outcome-card p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.83rem;
-    line-height: 1.75;
-  }
-
-  .subsection-head {
-    margin-top: clamp(3rem, 6vw, 4.5rem);
-    padding-top: clamp(2rem, 4vw, 3rem);
-    border-top: 1px solid var(--color-line);
-  }
-
-  .subsection-head h3 {
-    margin: 0.15rem 0 0.45rem;
-    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
-    line-height: 1.35;
-  }
-
-  .subsection-head p {
-    max-width: 44rem;
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.9rem;
-    line-height: 1.8;
-  }
-
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 1rem;
-    margin-top: 1.6rem;
-  }
-
-  .step-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    padding: 1.2rem;
-  }
-
-  .step-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .step-card h4 {
-    margin: 0.1rem 0 0;
-    font-size: 0.93rem;
-    line-height: 1.5;
-  }
-
-  .step-card p {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.82rem;
-    line-height: 1.75;
-  }
-
-  /* FAQ */
-  .faq-section {
-    background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%);
-  }
-
-  .faq-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: start;
-  }
-
-  .faq-intro {
-    position: sticky;
-    top: 6.5rem;
-  }
-
-  .faq-intro .jana-btn {
-    margin-top: 1.1rem;
-  }
-
-  /* Focus and motion */
-  .jana-page a:focus-visible,
-  .jana-page button:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--color-primary) 70%, #fff);
-    outline-offset: 3px;
-  }
-
-  .tour-section a:focus-visible,
-  .tour-section button:focus-visible {
-    outline-color: var(--color-cyan);
-  }
-
-  @media (max-width: 1120px) {
-    .float-card {
-      display: none;
-    }
-  }
-
-  @media (max-width: 1020px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-copy {
-      max-width: 46rem;
-    }
-
-    .hero-visual {
-      max-width: 48rem;
-      width: 100%;
-      margin-top: 0.5rem;
-    }
-
-    .arch-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .arch-side {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .arch-side .kicker {
-      grid-column: 1 / -1;
-      margin-bottom: 0;
-    }
-  }
-
-  @media (max-width: 940px) {
-    .tour-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .tour-tabs {
-      flex-direction: row;
-      overflow-x: auto;
-      padding-bottom: 0.35rem;
-      scrollbar-width: thin;
-    }
-
-    .tour-tab {
-      flex: 1 0 auto;
-      width: auto;
-      min-width: 11rem;
-    }
-
-    .insight-block {
-      grid-template-columns: 1fr;
-    }
-
-    .connect-grid,
-    .readiness-grid,
-    .faq-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .faq-intro {
-      position: static;
-    }
-  }
-
-  @media (max-width: 860px) {
-    .path-compare,
-    .value-compare {
-      grid-template-columns: 1fr;
-    }
-
-    .cap-demo {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 720px) {
-    .hero-stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .arch-side {
-      grid-template-columns: 1fr;
-    }
-
-    .arch-agents {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .arch-supervisor {
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
-
-    .arch-supervisor-meta {
-      margin-inline-start: 0;
-      width: 100%;
-      justify-content: flex-start;
-    }
-
-    .insight-chart-card {
-      padding: 1rem 0.85rem 0.85rem;
-    }
-
-    .chart-bars {
-      gap: 0.32rem;
-    }
-
-    .chart-val {
-      font-size: 0.54rem;
-    }
-
-    .chart-month {
-      font-size: 0.57rem;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .hero-actions .jana-btn {
-      flex: 1 1 100%;
-    }
-
-    .hero-copy h1 {
-      font-size: clamp(2rem, 10vw, 2.65rem);
-    }
-
-    .hero-badge {
-      font-size: 0.7rem;
-      align-items: flex-start;
-      line-height: 1.6;
-    }
-
-    .badge-dot {
-      margin-top: 0.32rem;
-    }
-
-    .frame-live {
-      display: none;
-    }
-
-    .hero-stats {
-      border-radius: var(--radius-card);
-    }
-
-    .db-grid,
-    .pillars-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .arch-agents,
-    .arch-outputs {
-      grid-template-columns: 1fr;
-    }
-
-    .tour-caption {
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .tour-caption span:first-child {
-      white-space: normal;
-    }
-
-    .tour-tab {
-      min-width: 10rem;
-      padding: 0.75rem 0.82rem;
-      font-size: 0.82rem;
-    }
-
-    .chart-bars {
-      gap: 0.22rem;
-    }
-
-    .chart-track {
-      height: 7.8rem;
-    }
-
-    .chart-val {
-      display: none;
-    }
-
-    .chart-head {
-      flex-wrap: wrap;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .jana-page *,
-    .jana-page *::before,
-    .jana-page *::after {
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-    }
-  }
-</style>
+      // Drill bars
+      const drillBtns = [...root.querySelectorAll('[data-drill-bar]')];
+      drillBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.drillBar;
+          drillBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          root.querySelectorAll('[data-drill-panel]').forEach((panel) => {
+            panel.hidden = panel.dataset.drillPanel !== idx;
+          });
+          root.querySelectorAll('[data-drill-current]').forEach((el) => {
+            el.textContent = btn.dataset.region || '';
+          });
+        });
+      });
+
+      // Follow-up chips
+      const followBtns = [...root.querySelectorAll('[data-follow]')];
+      const followQ = root.querySelector('.js-follow-q');
+      const followA = root.querySelector('.js-follow-a');
+      followBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          followBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (followQ) followQ.textContent = btn.dataset.q || '';
+          if (followA) followA.textContent = btn.dataset.a || '';
+        });
+      });
+
+      // Action simulation
+      const actionBtn = root.querySelector('.js-action-btn');
+      const toast = root.querySelector('.js-action-toast');
+      const toastText = root.querySelector('.js-action-toast-text');
+      if (actionBtn && toast) {
+        actionBtn.addEventListener('click', () => {
+          const done = toast.classList.toggle('is-done');
+          const label = actionBtn.querySelector('span');
+          if (label) label.textContent = done ? actionBtn.dataset.done : actionBtn.dataset.default;
+          if (toastText) {
+            toastText.textContent = done
+              ? (root.dataset.lang === 'fa' ? 'اقدام در گردش‌کار ثبت شد' : 'Action added to the workflow')
+              : (root.dataset.lang === 'fa' ? 'آماده برای ثبت در گردش‌کار تیم' : 'Ready to add to your team workflow');
+          }
+        });
+      }
+
+      // Trust tabs
+      const trustBtns = [...root.querySelectorAll('[data-trust-tab]')];
+      trustBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.trustTab;
+          trustBtns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          root.querySelectorAll('[data-trust-panel]').forEach((panel) => {
+            panel.hidden = panel.dataset.trustPanel !== idx;
+          });
+        });
+      });
+
+      // Team tabs
+      const teamBtns = [...root.querySelectorAll('[data-team-tab]')];
+      teamBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.teamTab;
+          teamBtns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          root.querySelectorAll('[data-team-panel]').forEach((panel) => {
+            panel.hidden = panel.dataset.teamPanel !== idx;
+          });
+        });
+      });
+
+      // FAQ: keep one open at a time
+      const faqItems = [...root.querySelectorAll('.jp-faq-item')];
+      faqItems.forEach((item) => {
+        item.addEventListener('toggle', () => {
+          if (item.open) faqItems.forEach((other) => { if (other !== item) other.open = false; });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
